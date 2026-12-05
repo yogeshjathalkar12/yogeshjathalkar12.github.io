@@ -102,7 +102,7 @@ export function DashboardLayout() {
             <div>
               <div className="dash-credits-label">Available Credits</div>
               <div className="dash-credits-value">{credits ?? '—'}</div>
-              <div className="dash-credits-sub">of {totalCredits} · {plan} plan</div>
+              <div className="dash-credits-sub">of {totalCredits} credits · {plan}</div>
             </div>
           </div>
 

@@ -562,7 +562,7 @@ export default function CrmPipeline() {
         ref={topBarRef}
         className="pipeline-board pipeline-board-top"
         onScroll={() => mirrorScroll(topBarRef.current, boardRef.current)}
-        style={{ overflowX: 'auto', overflowY: 'hidden', display: boardScrollWidth ? 'block' : 'none', marginBottom: '0.6rem', position: 'sticky', top: 64, zIndex: 5, background: 'var(--black)', paddingBottom: '0.3rem' }}
+        style={{ overflowX: 'auto', overflowY: 'hidden', display: boardScrollWidth ? 'block' : 'none', marginBottom: '0.6rem', position: 'sticky', top: 'var(--crm-sticky-top, 64px)', zIndex: 5, background: 'var(--black)', paddingBottom: '0.3rem' }}
       >
         <div style={{ width: boardScrollWidth, height: 1 }} />
       </div>
