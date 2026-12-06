@@ -39,11 +39,23 @@ export function bookNormalizeName(name: string): string {
   return (kept.length ? kept : words).join(' ');
 }
 
-export interface DossierIdentity { url?: string; website?: string; company_name?: string; display_name?: string; target_type?: string }
+export interface DossierIdentity { url?: string; website?: string; company_name?: string; display_name?: string; target_type?: string; profile_url?: string; employer?: string; city?: string }
+
+/** A person's key (book.py: person_key): their public profile if they have one, else name@employer, else name|city. Two people who share a name stay two records. */
+export function personKey(identity: DossierIdentity): string {
+  const id = identity || {};
+  const profile = (id.profile_url || '').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
+  if (profile) return 'p:' + profile;
+  const name = bookNormalizeName(id.display_name || id.company_name || '');
+  if (!name) return '';
+  const employer = bookNormalizeName(id.employer || '');
+  return employer ? `p:${name}@${employer}` : `p:${name}|${bookNormalizeName(id.city || '')}`;
+}
 
 export function canonicalKey(identity: DossierIdentity): string {
   const id = identity || {};
-  const domain = id.target_type === 'person' ? '' : bookDomain(id.url || id.website || '');
+  if (id.target_type === 'person') return personKey(id);
+  const domain = bookDomain(id.url || id.website || '');
   if (domain && !SHARED_HOSTS.has(domain)) return 'd:' + domain;
   const name = bookNormalizeName(id.display_name || id.company_name || '');
   return name ? 'n:' + name : '';

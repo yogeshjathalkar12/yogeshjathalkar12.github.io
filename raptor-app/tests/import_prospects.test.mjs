@@ -19,6 +19,9 @@ const NAMES = ['Acme Pvt. Ltd.', 'ACME', 'The Acme Company', 'Müller GmbH', 'Lt
 const IDENTITIES = [
   { url: 'https://www.acme.in', company_name: 'Acme' }, { company_name: 'Acme Pvt Ltd' }, { url: 'https://linkedin.com/company/acme', company_name: 'Acme' },
   { url: 'https://acme.com', company_name: 'Acme', target_type: 'person' }, { display_name: 'Display Co', company_name: 'Other' }, { website: 'x.co.in', company_name: '' }, {}, { url: '', company_name: 'Ltd' },
+  // people (prospects/book.py: person_key): a public profile first, else name at employer, else name and city; never a web address, never merged with a company
+  { target_type: 'person', display_name: 'Asha Rao', profile_url: 'https://www.linkedin.com/in/asha-rao/' }, { target_type: 'person', display_name: 'Asha Rao', employer: 'Northwind Pvt. Ltd.' },
+  { target_type: 'person', display_name: 'Asha Rao', city: 'Pune' }, { target_type: 'person', display_name: 'Asha Rao' }, { target_type: 'person', company_name: 'Ravi Iyer (Acme)', employer: 'Acme', profile_url: 'HTTP://Example.com/ravi//' }, { target_type: 'person' },
 ];
 
 test('the prospect key is exactly the desktop engine\'s (checked against book.py itself)', (t) => {

@@ -10,6 +10,7 @@ import { useOrg } from '../../hooks/OrgContext';
 import { supabase as savedSupabase } from '../../lib/supabaseClient';
 import { emailFromRow, htmlToBlocks, saveTemplate } from '../../lib/savedTemplates';
 import { findPlaceholders, type EmailTemplate, type TemplateBlock } from '../../lib/emailTemplates';
+import { MAX_FILES, removeRelayFiles, sizeText, uploadRelayFile, type RelayFile } from '../../lib/relayAttachments';
 
 const EMAIL_API = `${toolApiBase('email')}`; // now the same backend as every other tool — see lib/config.ts
 
@@ -40,6 +41,29 @@ export default function EmailCampaigns() {
   const [decidingWinner, setDecidingWinner] = useState<string | null>(null);
   const [formResetKey, setFormResetKey] = useState(0);
   const [templateBlocks, setTemplateBlocks] = useState<TemplateBlock[] | undefined>(undefined);
+  // Files that go with every email of the campaign. Only mail sent through the desktop app can carry them (the server refuses rather than send without).
+  const [files, setFiles] = useState<RelayFile[]>([]);
+  const [fileNote, setFileNote] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const desktopAccount = accounts.find((a) => a.id === accountId)?.provider === 'desktop';
+
+  async function addFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const picked = e.target.files?.[0];
+    e.target.value = '';
+    if (!picked) return;
+    setUploading(true);
+    setFileNote('');
+    const { data } = await supabase.auth.getUser();
+    const result = data.user ? await uploadRelayFile(data.user.id, picked, files) : { error: 'Sign in again to add a file.' };
+    if (result.file) setFiles((prev) => [...prev, result.file!]);
+    else setFileNote(result.error || '');
+    setUploading(false);
+  }
+
+  async function dropFile(file: RelayFile) {
+    setFiles((prev) => prev.filter((f) => f.path !== file.path));
+    await removeRelayFiles([file]).catch(() => undefined);
+  }
 
   useEffect(() => {
     fetchAccounts();
@@ -152,8 +176,13 @@ export default function EmailCampaigns() {
         ab_test_percentage: abTestEnabled ? parseInt(abTestPercentage, 10) : 100,
         ab_winner_metric: abWinnerMetric,
         ab_test_duration_hours: abTestEnabled ? parseInt(abTestDurationHours, 10) : 4,
+        attachments: files.length ? files : null,
       }).select();
-      if (insertErr) throw insertErr;
+      if (insertErr) {
+        await removeRelayFiles(files).catch(() => undefined);      // nothing will use them
+        setFiles([]);
+        throw insertErr;
+      }
 
       if (abTestEnabled && campaignRows && campaignRows[0]) {
         const campaignId = campaignRows[0].id;
@@ -170,6 +199,8 @@ export default function EmailCampaigns() {
 
       setName('');
       setSubject('');
+      setFiles([]);
+      setFileNote('');
       setAudienceTag('');
       setAbTestEnabled(false);
       setVariants([
@@ -374,6 +405,22 @@ export default function EmailCampaigns() {
               {can('create') && <SaveAsTemplate onSave={saveAsTemplate} defaultName={name} disabledReason={!subject.trim() || !bodyHtml.trim() ? 'Write the subject and the email first.' : undefined} />}
             </>
           )}
+          <div style={{ fontSize: '0.78rem', lineHeight: 1.6 }} data-testid="campaign-files">
+            <strong>Files to attach (optional)</strong>
+            {!desktopAccount && <div style={{ color: 'var(--text-dim)' }}>Files can only go with email sent through your desktop app. This account sends another way, so none can be added.</div>}
+            {files.map((f) => (
+              <div key={f.path}>{f.name} <span style={{ color: 'var(--text-dim)' }}>{sizeText(f.size)}</span>{' '}
+                <button type="button" onClick={() => dropFile(f)} style={{ fontSize: '0.7rem' }}>Remove</button></div>
+            ))}
+            {desktopAccount && files.length < MAX_FILES && (
+              <label style={{ display: 'inline-block', cursor: uploading ? 'wait' : 'pointer', textDecoration: 'underline' }}>
+                {uploading ? 'Adding...' : '+ Add a file'}
+                <input type="file" style={{ display: 'none' }} disabled={uploading} onChange={addFile} />
+              </label>
+            )}
+            {fileNote && <div style={{ color: '#f44336' }}>{fileNote}</div>}
+            <div style={{ color: 'var(--text-dim)' }}>A file makes cold email more likely to be marked as spam. Attach only when it helps. Up to {MAX_FILES} files, 10 MB each.</div>
+          </div>
           <select style={fieldInputStyle} value={segmentId} onChange={(e) => setSegmentId(e.target.value)}>
             <option value="">No segment — use plain audience tag below</option>
             {segments.map((s) => (
