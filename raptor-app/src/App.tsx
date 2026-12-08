@@ -56,6 +56,7 @@ import CompetitorDetail from './pages/competitors/CompetitorDetail';
 import CompetitorFeed from './pages/competitors/CompetitorFeed';
 import CompetitorWinLoss from './pages/competitors/CompetitorWinLoss';
 import CompetitorSettings from './pages/competitors/CompetitorSettings';
+import Personas from './pages/team/Personas';
 import CallsList from './pages/calls/CallsList';
 import CallDetail from './pages/calls/CallDetail';
 import CallsTeam from './pages/calls/CallsTeam';
@@ -124,6 +125,7 @@ export default function App() {
                       <Route path=":id" element={<CompetitorDetail />} />
                     </Route>
 
+                    <Route path="/personas" element={<ProGate {...PRO_COPY.personas}><Personas /></ProGate>} />
                     <Route path="/calls" element={<ProGate {...PRO_COPY.calls}><TabsLayout tabs={CALL_TABS} /></ProGate>}>
                       <Route index element={<CallsList />} />
                       <Route path="ask" element={<CallsAsk />} />

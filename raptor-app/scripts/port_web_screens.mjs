@@ -24,6 +24,7 @@ export const SCREENS = [
     'Automations', 'Forms', 'Booking', 'Campaigns', 'Tickets', 'Analytics', 'Reports', 'Marketing', 'Api', 'Trash', 'Guide'].map((n) => `pages/crm/Crm${n}.tsx`),
   'components/crm/WhatsAppDispatcher.tsx',                // sends the queued CRM WhatsApp messages while the app is open
   'pages/calls/CallsAsk.tsx', 'pages/calls/CallDetail.tsx',
+  'pages/team/Personas.tsx', 'components/team/SellerKeeper.tsx',     // sales personas and the recording notice
   'hooks/useDirectory.ts', 'lib/team.ts',                 // also used by the desktop import wizard (port_import_desktop.mjs)
 ];
 // web file -> the desktop file that stands in for it (relative to raptor-ui/src)

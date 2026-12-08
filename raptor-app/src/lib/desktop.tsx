@@ -21,6 +21,9 @@ export function desktopColumns(_kind: 'contact' | 'company'): UiColumn<any>[] { 
 /** Under the automation rules. */
 export function DesktopAutomationTools(_props: { onChanged: () => void }): ReactNode { return null; }
 
+/** On a person's sales persona: writing like them, from this computer's AI. */
+export function DesktopPersonaTools(_props: { personId: string; shared: boolean }): ReactNode { return null; }
+
 /** On the analytics page. */
 export function DesktopOutreachNumbers(): ReactNode { return null; }
 

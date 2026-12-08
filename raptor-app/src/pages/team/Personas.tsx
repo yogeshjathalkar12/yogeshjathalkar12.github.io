@@ -1,0 +1,228 @@
+// Sales Personas: how each person sells, what the company knows from all of them together, and the handover when someone leaves.
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { loadPersonas, loadPlaybook, rebuild, sellerState, setEnabled, setShared, download, SQL_FILE, type PersonaRow, type SellerState } from '../../lib/personaData';
+import { howTheyHandle, type PersonaCard } from '../../lib/persona/build';
+import { handoverMarkdown, personaMarkdown } from '../../lib/persona/markdown';
+import type { Playbook } from '../../lib/persona/playbook';
+import { OBJECTION_NAMES } from '../../lib/calls/measuresView';
+import { fieldInputStyle } from '../../components/crm/Modal';
+import { Page, Problem, Needs, card, heading, small, body, table, td, th, chip, link } from '../../components/calls/bits';
+import { DesktopPersonaTools } from '../../lib/desktop';
+
+const percent = (v: number | null | undefined) => (v === null || v === undefined ? 'too few to tell' : `${Math.round(v * 100)}%`);
+const day = (iso: string | null | undefined) => (iso ? iso.slice(0, 10) : '');
+const words = (text: string) => text.replace(/_/g, ' ');
+const rowName = (r: PersonaRow) => r.card?.name || (r.email || '').split('@')[0] || r.person_id.slice(0, 8);
+
+function Lines({ items }: { items: string[] }) {
+  if (!items.length) return <div style={small}>Not enough to tell yet.</div>;
+  return <ul style={{ ...body, margin: 0, paddingLeft: 18 }}>{items.map((t, i) => <li key={i}>{t}</li>)}</ul>;
+}
+
+function Persona({ row, state, onChanged }: { row: PersonaRow; state: SellerState; onChanged: () => void }) {
+  const [question, setQuestion] = useState('');
+  const [error, setError] = useState('');
+  const c = row.card as PersonaCard | null;
+  const answers = useMemo(() => (c ? howTheyHandle(c, question) : []), [c, question]);
+  if (!c) return <div style={card}><div style={small}>Nothing has been built for {rowName(row)} yet. Press Rebuild.</div></div>;
+  const w = c.writing;
+  const f = c.talking.figures;
+  return (
+    <>
+      <div style={card}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
+          <div>
+            <div style={{ ...body, fontSize: '1rem' }}>{c.name}{row.status === 'former' && <span style={{ ...small, marginLeft: 8 }}>left {day(row.left_at)}</span>}</div>
+            <div style={small}>Emails sent: {c.counts.emails}. Replies: {c.counts.replies}. Other messages: {c.counts.messages}. Calls: {c.counts.calls}. Deals won: {c.counts.deals_won}, lost: {c.counts.deals_lost}. Built {day(row.built_at)}.</div>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            <button type="button" style={chip()} onClick={() => download(`${c.name}-persona.md`, personaMarkdown(c))}>Export readable file</button>
+            <button type="button" style={chip()} onClick={() => download(`${c.name}-persona.json`, JSON.stringify(c, null, 2), 'application/json')}>Export data file</button>
+            <button type="button" style={chip()} onClick={() => download(`${c.name}-handover.md`, handoverMarkdown(c))}>Handover</button>
+            {state.is_admin && (
+              <button type="button" style={chip(row.shared)} aria-pressed={row.shared} onClick={() => setShared(row.person_id, !row.shared).then(onChanged).catch((e) => setError(e.message))}>
+                {row.shared ? 'Shared with the team' : 'Share with the team'}
+              </button>
+            )}
+          </div>
+        </div>
+        <Problem text={error} />
+        <DesktopPersonaTools personId={row.person_id} shared={row.shared} />
+      </div>
+
+      <div style={card}>
+        <div style={heading}>How would they handle this?</div>
+        <input aria-label="A concern or question" style={fieldInputStyle} placeholder="For example: they say it is too expensive" value={question} onChange={(e) => setQuestion(e.target.value)} />
+        {question.trim() && !answers.length && <div style={small}>Nothing in their calls matches that.</div>}
+        {answers.map((a, i) => (
+          <div key={i} style={{ marginTop: 8 }}>
+            <div style={small}>{a.concern}: {a.answer.company || 'a call'}, {day(a.answer.at)}{a.answer.outcome === 'won' ? ', deal won' : a.answer.outcome === 'lost' ? ', deal lost' : ''}</div>
+            <div style={body}>“{a.answer.quote}”</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={card}>
+        <div style={heading}>How they write</div>
+        <Lines items={[
+          ...(w.median_words ? [`Usual length: about ${w.median_words} words`] : []),
+          ...w.openings.map((t) => `Opens with “${t}”`), ...w.closings.map((t) => `Closes with “${t}”`),
+          ...w.phrases.map((t) => `Often says “${t}”`), ...w.avoids.map((t) => `Takes out of drafts “${t}”`),
+          ...(w.exclamations === 'never' ? ['Never uses exclamation marks'] : []),
+        ]} />
+      </div>
+
+      <div style={card}>
+        <div style={heading}>How they talk on calls</div>
+        <Lines items={[
+          ...(f.talkShare !== null ? [`Talks ${percent(f.talkShare)} of the time`] : []),
+          ...(f.questions !== null ? [`About ${Math.round(f.questions)} questions a call`] : []),
+          ...(f.nextStepRate !== null ? [`A next step comes up on ${percent(f.nextStepRate)} of calls`] : []),
+        ]} />
+        {c.talking.concerns.map((concern) => (
+          <div key={concern.kind} style={{ marginTop: 10 }}>
+            <div style={small}>When they hear “{concern.name}” ({concern.heard})</div>
+            <Lines items={concern.answers.slice(0, 3).map((a) => `“${a.quote}”${a.outcome === 'won' ? ' (deal won)' : ''}`)} />
+          </div>
+        ))}
+      </div>
+
+      <div style={card}>
+        <div style={heading}>How they work, and what got replies</div>
+        <Lines items={[
+          ...c.sold_to.slice(0, 5).map((s) => `${s.industry}: ${s.sends} messages`),
+          ...(c.working.days.length ? [`Sends most on ${c.working.days[0].day}`] : []),
+          ...(c.working.follow_up_days !== null ? [`Follows up after about ${c.working.follow_up_days} days`] : []),
+        ]} />
+        {c.results.length > 0 && (
+          <div style={{ overflowX: 'auto', marginTop: 8 }}>
+            <table style={table}>
+              <thead><tr><th style={th}>Industry</th><th style={th}>Angle</th><th style={th}>Replies</th><th style={th}>Rate</th></tr></thead>
+              <tbody>{c.results.slice(0, 15).map((r) => <tr key={`${r.industry}|${r.angle}`}><td style={td}>{r.industry}</td><td style={td}>{words(r.angle)}</td><td style={td}>{r.replies} of {r.tries}</td><td style={td}>{percent(r.rate)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </div>
+
+      <div style={card}>
+        <div style={heading}>Their customers</div>
+        {!c.customers.length && <div style={small}>No customers recorded.</div>}
+        {c.customers.slice(0, 40).map((x) => (
+          <div key={x.company} style={{ padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>
+            <div style={body}>{x.company}</div>
+            <div style={small}>
+              {x.last_at ? `Last contact ${day(x.last_at)}: ${x.last_what}. ` : ''}
+              {x.open_deals.map((d) => `Open deal: ${d.title} (${d.stage}). `).join('')}
+              {x.open_tasks.map((t) => `To do: ${t.title}. `).join('')}
+              {x.next_step ? `Agreed: ${x.next_step}` : ''}
+            </div>
+            {(x.notes || []).map((n) => <div key={n} style={small}>Note, {n}</div>)}
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function CompanyBook({ book }: { book: Playbook | null }) {
+  if (!book) return <div style={card}><div style={small}>The company playbook is built when an owner or admin presses Rebuild.</div></div>;
+  const concerns = Object.entries(book.concerns).filter(([, list]) => list.length);
+  return (
+    <>
+      <div style={card}>
+        <div style={heading}>What gets replies, by situation</div>
+        <div style={small}>From {book.people} people. A person is named only when they do better than the team; their figure is pulled toward the team’s while they have few sends.</div>
+        {!book.moves.length && <div style={small}>No situation has enough sends yet.</div>}
+        {book.moves.length > 0 && (
+          <div style={{ overflowX: 'auto', marginTop: 8 }}>
+            <table style={table}>
+              <thead><tr><th style={th}>Industry</th><th style={th}>Angle</th><th style={th}>Team</th><th style={th}>Does best</th></tr></thead>
+              <tbody>{book.moves.map((m) => (
+                <tr key={`${m.industry}|${m.angle}`}>
+                  <td style={td}>{m.industry}</td><td style={td}>{words(m.angle)}</td>
+                  <td style={td}>{percent(m.team_rate)} ({m.replies} of {m.tries})</td>
+                  <td style={td}>{m.best ? `${m.best.name}, about ${percent(m.best.estimate)} (${m.best.replies} of ${m.best.tries})` : '—'}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+      </div>
+      <div style={card}>
+        <div style={heading}>What people say to concerns</div>
+        {!concerns.length && <div style={small}>No answers from calls yet.</div>}
+        {concerns.map(([kind, list]) => (
+          <div key={kind} style={{ marginTop: 10 }}>
+            <div style={small}>{OBJECTION_NAMES[kind] || kind}</div>
+            <Lines items={list.slice(0, 4).map((a) => `${a.name}: “${a.quote}”${a.outcome === 'won' ? ' (deal won)' : ''}`)} />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function Personas() {
+  const [state, setState] = useState<SellerState | null | undefined>(undefined);
+  const [rows, setRows] = useState<PersonaRow[]>([]);
+  const [book, setBook] = useState<Playbook | null>(null);
+  const [open, setOpen] = useState('book');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      const s = await sellerState();
+      setState(s);
+      if (!s) return;
+      const [people, playbook] = await Promise.all([loadPersonas(), loadPlaybook()]);
+      setRows(people.sort((a, b) => a.status.localeCompare(b.status) || rowName(a).localeCompare(rowName(b))));
+      setBook(playbook);
+    } catch (e: any) {
+      setError(e.message);
+      setState((s) => s ?? null);
+    }
+  }, []);
+  useEffect(() => { load(); }, [load]);
+
+  const act = async (work: () => Promise<unknown>) => {
+    setBusy(true);
+    setError('');
+    try { await work(); await load(); } catch (e: any) { setError(e.message); }
+    setBusy(false);
+  };
+
+  if (state === undefined) return <Page><div style={small}>Loading…</div></Page>;
+  if (state === null) return <Page><Problem text={error} /><Needs file={SQL_FILE} /></Page>;
+  const shown = rows.find((r) => r.person_id === open);
+
+  return (
+    <Page>
+      <div style={card}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={small}>
+            {state.enabled
+              ? 'On. Work done through Raptor is recorded for the company, tagged with the person. Each person sees a notice before anything of theirs is kept.'
+              : 'Off. Nothing is collected. When on, the text of emails and messages sent through Raptor, and the replies to them, are stored in your company’s cloud data.'}
+          </div>
+          <div style={{ display: 'flex', gap: 6 }}>
+            {state.is_admin && <button type="button" style={chip(state.enabled)} disabled={busy} onClick={() => act(() => setEnabled(state, !state.enabled))}>{state.enabled ? 'Switch off' : 'Switch on'}</button>}
+            <button type="button" style={chip()} disabled={busy} onClick={() => act(() => rebuild(state))}>{busy ? 'Working…' : 'Rebuild'}</button>
+          </div>
+        </div>
+        <Problem text={error} />
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
+        <button type="button" style={chip(open === 'book')} onClick={() => setOpen('book')}>Company playbook</button>
+        {rows.map((r) => (
+          <button key={r.person_id} type="button" style={chip(open === r.person_id)} onClick={() => setOpen(r.person_id)}>
+            {rowName(r)}{r.person_id === state.me ? ' (you)' : ''}{r.status === 'former' ? ' (left)' : ''}
+          </button>
+        ))}
+      </div>
+      {open === 'book' || !shown ? <CompanyBook book={book} /> : <Persona key={shown.person_id} row={shown} state={state} onChanged={load} />}
+      {!rows.length && <button type="button" style={link} onClick={load}>No personas yet. Refresh</button>}
+    </Page>
+  );
+}

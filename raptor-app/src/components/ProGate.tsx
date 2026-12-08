@@ -66,6 +66,17 @@ export default function ProGate({ feature, headline, points, needs = 'automation
 }
 
 export const PRO_COPY = {
+  personas: {
+    needs: 'desktop_engine' as Feature,
+    feature: 'Sales personas',
+    headline: 'keeping how your people sell',
+    points: [
+      'A profile of how each person writes, talks on calls and works, from what they did in Raptor',
+      'Their real answers to concerns, and a handover of their customers when they leave',
+      'A company playbook put together from everyone, showing what gets replies',
+      'Draft in a colleague’s style from the PC app',
+    ],
+  },
   calls: {
     needs: 'desktop_engine' as Feature,
     feature: 'Call analytics',

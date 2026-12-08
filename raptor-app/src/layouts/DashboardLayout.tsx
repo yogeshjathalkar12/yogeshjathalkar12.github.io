@@ -9,6 +9,7 @@ import { PaymentModal } from './PaymentModal';
 import GlobalSearch from '../components/GlobalSearch';
 import { WhatsAppDispatcher } from '../components/crm/WhatsAppDispatcher';
 import { SmsDispatcher } from '../components/crm/SmsDispatcher';
+import SellerKeeper from '../components/team/SellerKeeper';
 import TaskReminders from '../components/crm/TaskReminders';
 import { SECTION_NAME } from '../pages/connections/hub/channels';
 import { isPaid } from '../lib/plans';
@@ -197,6 +198,9 @@ export function DashboardLayout() {
             <NavLink to="/calls" className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
               <span className="dash-sidebar-icon">◉</span><span>Calls</span>
             </NavLink>
+            <NavLink to="/personas" className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
+              <span className="dash-sidebar-icon">◇</span><span>Sales Personas</span>
+            </NavLink>
             <NavLink to="/competitors" className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
               <span className="dash-sidebar-icon">◎</span><span>Competitors</span>
             </NavLink>
@@ -269,6 +273,7 @@ export function DashboardLayout() {
         <main className="dash-main">
           <WhatsAppDispatcher />
           <SmsDispatcher />
+          <SellerKeeper />
           <TaskReminders />
           <Outlet />
         </main>
