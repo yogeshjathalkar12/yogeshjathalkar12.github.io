@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap');
 
 /*
   Single source of truth for design tokens.
@@ -59,7 +59,7 @@ html {
 body {
   background: var(--black);
   color: var(--white);
-  font-family: 'DM Mono', monospace;
+  font-family: 'Jost', sans-serif;
   overflow-x: hidden;
   min-height: 100vh;
 }

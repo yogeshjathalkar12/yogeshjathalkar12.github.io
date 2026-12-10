@@ -4,7 +4,8 @@
 
 /* type inspired by the Raptor site: a tall display face for the big names, an italic serif for the reading text,
    a light monospace for small labels */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('/fonts/jost.css');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap');
 
 html[data-theme="light"] {
   color-scheme: light;
@@ -47,7 +48,7 @@ html[data-theme="light"] .timeline-container::before { background: rgba(0, 0, 0,
 /* Typeface, in the spirit of the Raptor site and without shouting capitals:
      Bebas Neue      the big names (page title, project names, the SHAKTI box)
      Instrument Serif  section titles, the introduction and the descriptions, in sentence case
-     DM Mono          small things: buttons, tags, status lines, tables, numbers (normal case, light weight)
+     Jost          small things: buttons, tags, status lines, tables, numbers (normal case, light weight)
    The Sentinel Systems page keeps its own design (its <html> has class "so-alt"). */
 html:not(.so-alt) .hero h1 {
   font-family: 'Bebas Neue', 'Inter', sans-serif;
@@ -97,7 +98,7 @@ html:not(.so-alt) .pillar .n, html:not(.so-alt) .project-meta, html:not(.so-alt)
 html:not(.so-alt) .flow-step .n, html:not(.so-alt) .flow-branch strong, html:not(.so-alt) .specs-table,
 html:not(.so-alt) .col h3, html:not(.so-alt) .steps li::before, html:not(.so-alt) .status-name,
 html:not(.so-alt) .chip, html:not(.so-alt) .cap-metric, html:not(.so-alt) .impact-label, html:not(.so-alt) .so-theme-toggle {
-  font-family: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-family: 'Jost', system-ui, sans-serif;
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0.04em;
@@ -122,19 +123,19 @@ html:not(.so-alt) footer.so-sfooter {
   margin: 1rem 0 0; max-width: 280px;
   font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.25rem; line-height: 1.4; color: var(--text-muted);
 }
-.so-sf-by { margin: 1rem 0 0; font-family: 'DM Mono', ui-monospace, monospace; font-size: 0.78rem; color: var(--text-muted); }
+.so-sf-by { margin: 1rem 0 0; font-family: 'Jost', sans-serif; font-size: 0.78rem; color: var(--text-muted); }
 .so-sf-col h4 {
-  margin: 0 0 1.1rem; font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
+  margin: 0 0 1.1rem; font-family: 'Jost', sans-serif; font-weight: 500;
   font-size: 0.85rem; letter-spacing: 0.04em; color: var(--text-main);
 }
 .so-sf-col a {
   display: block; margin: 0 0 0.7rem; text-decoration: none; color: var(--text-muted);
-  font-family: 'DM Mono', ui-monospace, monospace; font-size: 0.85rem; line-height: 1.4; transition: color 0.2s ease;
+  font-family: 'Jost', sans-serif; font-size: 0.85rem; line-height: 1.4; transition: color 0.2s ease;
 }
 .so-sf-col a:hover, .so-sf-col a:focus-visible { color: var(--text-main); }
 .so-sf-bottom {
   margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center;
-  font-family: 'DM Mono', ui-monospace, monospace; font-size: 0.78rem; line-height: 1.8; color: var(--text-muted);
+  font-family: 'Jost', sans-serif; font-size: 0.78rem; line-height: 1.8; color: var(--text-muted);
 }
 .so-sf-bottom p { margin: 0 auto; max-width: 760px; }
 @media (max-width: 900px) {

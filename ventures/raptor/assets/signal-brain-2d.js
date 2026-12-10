@@ -131,7 +131,7 @@ export function start({ data, L, stage, canvas, rng }) {
   const CORE = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map((v) => v.map((n) => n * 1.05));
   const CORE_EDGES = [[0, 2], [0, 3], [0, 4], [0, 5], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [2, 5], [3, 4], [3, 5]];
   const text = (s, x, y, size, color, alpha, bold) => {
-    ctx.font = `${bold ? 600 : 400} ${size}px 'DM Mono', ui-monospace, monospace`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    ctx.font = `${bold ? 600 : 400} ${size}px 'Jost', sans-serif`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
     ctx.globalAlpha = alpha * 0.85; ctx.lineWidth = 3.5; ctx.strokeStyle = document.body.classList.contains('dark-mode') ? '#14121a' : '#f2eeea'; ctx.strokeText(s, x, y);   // a halo so a label stays readable over dots
     ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fillText(s, x, y);
   };

@@ -15,7 +15,7 @@ html[data-theme="light"] .so-bar { background: rgba(255, 255, 255, 0.92); }
 .so-bar .brand { color: var(--text-main); text-decoration: none; }
 .so-bar .nav-links { display: flex; gap: 2.2rem; list-style: none; margin: 0; padding: 0; }
 .so-bar .nav-links a {
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.9rem; letter-spacing: 0.06em;
   color: var(--text-muted); text-decoration: none;
   transition: color 0.2s ease;
@@ -52,7 +52,7 @@ html:not(.so-alt) .so-trio h3 {
   font-size: 1.8rem; letter-spacing: 0.03em; line-height: 1.05; margin-bottom: 0.8rem; color: var(--text-main);
 }
 html:not(.so-alt) .so-hero .so-trio p {
-  font-family: 'DM Mono', ui-monospace, monospace; font-style: normal; font-size: 0.88rem; line-height: 1.7; color: var(--text-muted);
+  font-family: 'Jost', sans-serif; font-style: normal; font-size: 0.88rem; line-height: 1.7; color: var(--text-muted);
   max-width: 280px; margin: 0 auto;
 }
 

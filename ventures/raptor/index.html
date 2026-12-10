@@ -108,7 +108,6 @@
   }
 }
 </script>
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -158,7 +157,9 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/jost.css">
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="rx-footer.css">
@@ -177,14 +178,13 @@
 <!-- SB-BG-HEAD:START -->
 <link rel="stylesheet" href="/ventures/raptor/assets/signal-bg.css?v=2">
 <!-- SB-BG-HEAD:END -->
-<link rel="stylesheet" href="/ventures/raptor/buttons.css?v=1">
+<link rel="stylesheet" href="/ventures/raptor/buttons.css?v=2">
 <style>
 .hero-headline{font-size:clamp(7rem,9vw,18rem)}
 /* hero is always a dark photo, so its text must stay light in the light theme too */
 .hero .hero-descriptor{color:#ece9f2;text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8)}
 .hero .hero-descriptor strong{color:#fff;font-weight:500;text-shadow:0 0 18px rgba(168,85,247,.7),0 2px 12px rgba(0,0,0,.9)}
 .hero .hero-tag-item{color:#e6e2ee;text-shadow:0 1px 10px rgba(0,0,0,.95)}
-.hero .hero-tag-item,.hero .arch-more{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-weight:500;letter-spacing:.14em}
 .hero .hero-tag-item::after{background:#e6e2ee}
 /* theme lamp: smaller and tucked into the right edge */
 .lamp-container{right:1.6rem;transform:scale(.62);transform-origin:top center}
@@ -194,20 +194,20 @@ nav::after{display:none}
 nav .nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;background:none;-webkit-text-fill-color:initial;font-size:2.7rem;line-height:1}
 nav .nav-logo img{width:44px;height:44px;border-radius:11px;display:block;box-shadow:0 0 18px rgba(168,85,247,.35)}
 nav .nav-logo-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:'Bebas Neue',sans-serif;letter-spacing:.1em}
-nav .nav-logo-ai{align-self:flex-start;margin-top:.35rem;margin-left:-.35rem;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;color:#e9d5ff;border:1px solid rgba(192,132,252,.7);border-radius:999px;padding:.12rem .45rem;-webkit-text-fill-color:#e9d5ff}
+nav .nav-logo-ai{align-self:flex-start;margin-top:.35rem;margin-left:-.35rem;font-family:'Jost', sans-serif;font-size:.62rem;letter-spacing:.14em;color:#e9d5ff;border:1px solid rgba(192,132,252,.7);border-radius:999px;padding:.12rem .45rem;-webkit-text-fill-color:#e9d5ff}
 @media(max-width:700px){nav .nav-logo{font-size:2rem}nav .nav-logo img{width:34px;height:34px}}
-nav .nav-links a{color:#e9e6f2;font-size:.68rem;opacity:.85;transition:opacity .2s,color .2s}
+nav .nav-links a{color:#e9e6f2;font-size:0.68rem;opacity:.85;transition:opacity .2s,color .2s}
 nav .nav-links a:hover{opacity:1;color:#fff}
-.nav-download{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.7rem;border:0;border-radius:999px;cursor:pointer;background:var(--grad);color:#fff;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 24px rgba(168,85,247,.35);transition:transform .2s,box-shadow .2s}
+.nav-download{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.7rem;border:0;border-radius:999px;cursor:pointer;background:var(--grad);color:#fff;font-family:'Jost', sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 24px rgba(168,85,247,.35);transition:transform .2s,box-shadow .2s}
 .nav-download:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(168,85,247,.5)}
 .nav-download:focus-visible{outline:2px solid #fff;outline-offset:3px}
 nav .nav-auth{gap:1rem}
-nav .nav-login-btn{padding:.78rem 1.4rem;border-radius:999px;color:#e9e6f2;border:1px solid rgba(255,255,255,.28);background:transparent;font-size:.65rem;white-space:nowrap}
+nav .nav-login-btn{padding:.78rem 1.4rem;border-radius:999px;color:#e9e6f2;border:1px solid rgba(255,255,255,.28);background:transparent;font-size:0.65rem;white-space:nowrap}
 nav .nav-login-btn:hover{color:#fff;border-color:#c084fc;background:rgba(168,85,247,.14)}
-@media(max-width:700px){nav .nav-login-btn{padding:.6rem .9rem;font-size:.58rem}}
+@media(max-width:700px){nav .nav-login-btn{padding:.6rem .9rem;font-size:0.58rem}}
 @media(max-width:900px){nav{padding:.9rem 4.5rem .9rem 1.2rem}.nav-download{padding:.7rem 1.1rem}}
 /* DEMO:START */
-nav .nav-demo{padding:.78rem 1.3rem;border-radius:999px;border:1px solid rgba(192,132,252,.7);background:rgba(168,85,247,.12);color:#f3e8ff;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+nav .nav-demo{padding:.78rem 1.3rem;border-radius:999px;border:1px solid rgba(192,132,252,.7);background:rgba(168,85,247,.12);color:#f3e8ff;font-family:'Jost', sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 nav .nav-demo:hover{background:rgba(168,85,247,.28);border-color:#c084fc;transform:translateY(-1px)}
 nav .nav-demo:focus-visible{outline:2px solid #fff;outline-offset:3px}
 nav .nav-auth{gap:.8rem}
@@ -217,21 +217,21 @@ nav .nav-auth{gap:.8rem}
 nav{padding:.7rem 3.4rem .7rem .8rem}
 nav .nav-logo-ai,nav .nav-login-btn .nl-more,.nav-download svg{display:none}
 nav .nav-auth{gap:.45rem}
-nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
-.nav-download{padding:.6rem .85rem;font-size:.56rem}
+nav .nav-login-btn{padding:.55rem .8rem;font-size:0.56rem;letter-spacing:.1em}
+.nav-download{padding:.6rem .85rem;font-size:0.56rem}
 .trust-item{white-space:normal;text-align:center}
 }
 .demo-form{text-align:left;display:grid;gap:1rem;margin-top:.4rem}
-.demo-field label{display:block;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+.demo-field label{display:block;font-family:'Jost', sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
 .demo-field label i{font-style:normal;opacity:.7;text-transform:none;letter-spacing:.04em}
 .demo-field input{width:100%;box-sizing:border-box;padding:.8rem .95rem;border-radius:10px;border:1px solid var(--border,rgba(0,0,0,.18));background:transparent;color:inherit;font:inherit;font-size:.95rem}
 .demo-field input:focus{outline:2px solid #a855f7;outline-offset:1px;border-color:transparent}
 .demo-field input[aria-invalid="true"]{border-color:#ef4444}
 .demo-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
-.demo-submit{margin-top:.4rem;padding:.95rem 1.4rem;border:0;border-radius:999px;cursor:pointer;background:var(--grad);color:#fff;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 24px rgba(168,85,247,.35)}
+.demo-submit{margin-top:.4rem;padding:.95rem 1.4rem;border:0;border-radius:999px;cursor:pointer;background:var(--grad);color:#fff;font-family:'Jost', sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 24px rgba(168,85,247,.35)}
 .demo-submit[disabled]{opacity:.6;cursor:wait}
-.demo-err{min-height:1.2em;margin:0;font-family:'DM Mono',monospace;font-size:.72rem;color:#ef4444;line-height:1.5}
-.demo-note{margin:.2rem 0 0;font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.04em;color:var(--dim);text-align:center}
+.demo-err{min-height:1.2em;margin:0;font-family:'Jost', sans-serif;font-size:.72rem;color:#ef4444;line-height:1.5}
+.demo-note{margin:.2rem 0 0;font-family:'Jost', sans-serif;font-size:.6rem;letter-spacing:.04em;color:var(--dim);text-align:center}
 .demo-note a{color:inherit;text-decoration:underline}
 /* DEMO:END */
 /* EMERGE:START */
@@ -239,7 +239,7 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
 .em-fig{position:absolute;left:0;top:0;opacity:0;transform-origin:50% 100%;will-change:transform,opacity}
 .em-flip{display:block;width:100%;height:100%;transform:scaleX(-1)}
 .emerge.face-left .em-flip{transform:none}
-.em-says{display:none;position:absolute;z-index:3;padding:3px 7px;border:2px solid #a855f7;border-radius:10px;background:#fff;color:#14101c;font:700 10px/1.15 'DM Mono',monospace;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.em-says{display:none;position:absolute;z-index:3;padding:3px 7px;border:2px solid #a855f7;border-radius:10px;background:#fff;color:#14101c;font:700 10px/1.15 'Jost', sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 .em-says::after{content:'';position:absolute;left:12px;bottom:-8px;width:0;height:0;border:5px solid transparent;border-top:7px solid #a855f7}
 .emerge.screams .em-says{display:block}
 .em-says.s1{left:-14px;top:-30px}.em-says.s2{left:30px;top:-54px}.em-says.s3{left:74px;top:-30px}
@@ -274,7 +274,7 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
 /* EMERGE:END */
 /* FEAT:START */
 .feat-list{margin-top:1.6rem;display:grid;gap:1rem;justify-items:start}
-.feat-tag{display:inline-flex;align-items:center;gap:.75rem;font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);
+.feat-tag{display:inline-flex;align-items:center;gap:.75rem;font-family:'Jost', sans-serif;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--purple);
   background:linear-gradient(135deg,rgba(168,85,247,.26),rgba(236,72,153,.22));
   background:linear-gradient(135deg,color-mix(in srgb,var(--purple) 26%,transparent),color-mix(in srgb,var(--pink) 22%,transparent));
   border:1px solid rgba(168,85,247,.30);border:1px solid color-mix(in srgb,var(--purple) 32%,transparent);
@@ -284,18 +284,44 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
 .feat-tag:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:0 10px 24px rgba(168,85,247,.30);box-shadow:0 10px 24px color-mix(in srgb,var(--purple) 28%,transparent)}
 .feat-tag[aria-expanded="true"]{border-color:var(--purple)}
 .feat-tag:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
-.feat-chev{display:inline-block;font-size:.5rem;letter-spacing:0;line-height:1;transition:transform .25s ease}
+.feat-chev{display:inline-block;font-size:0.5rem;letter-spacing:0;line-height:1;transition:transform .25s ease}
 .feat-tag[aria-expanded="true"] .feat-chev{transform:rotate(90deg)}
 .feat-text{margin:.2rem 0 0;max-width:300px;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.05rem;line-height:1.6;color:var(--dim)}
 .feat-text[hidden]{display:none}
 /* FEAT:END */
 .cta-urgency-link{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cta-urgency-link:hover{opacity:.8}
+/* HERO-FEATS:START */
+.hero .hero-feats{display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem;max-width:560px;margin-left:auto}
+.hero .hero-statement{margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.6;color:#ece9f2;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.hero .hero-statement span{background:linear-gradient(135deg,#c084fc,#f472b6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:normal;text-shadow:none}
+.hero .hero-feats .feat-list{margin-top:.2rem}
+.hero .feat-tag{color:#f3e8ff;background:linear-gradient(135deg,rgba(168,85,247,.42),rgba(236,72,153,.32));border-color:rgba(216,180,254,.55);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.hero .feat-tag:hover{border-color:#e9d5ff}
+.hero .feat-text{color:#e6e2ee;text-shadow:0 1px 10px rgba(0,0,0,.95);max-width:460px}
+@media(max-width:900px){.hero .hero-feats{margin-left:0;max-width:none}}
+/* HERO-FEATS:END */
+/* HERO-ALIGN:START */
+.hero .hero-bottom{row-gap:1.6rem}
+.hero .hero-feats{display:contents}
+.hero .hero-statement{grid-column:2;grid-row:1;max-width:560px}
+.hero .hero-descriptor{grid-column:1;grid-row:2;align-self:start}
+.hero .hero-feats .feat-list{grid-column:2;grid-row:2;margin-top:0;align-self:start}
+@media(max-width:900px){.hero .hero-statement,.hero .hero-descriptor,.hero .hero-feats .feat-list{grid-column:1;grid-row:auto}}
+/* HERO-ALIGN:END */
+/* HERO-LAYOUT:START (from the owner's drag-and-drop layout, 2026-12-11) */
+@media(min-width:901px){
+  .hero .hero-content{position:relative}
+  .hero .hero-statement{position:absolute;top:-6.5rem;right:0;max-width:600px;font-size:clamp(1.25rem,2.3vw,1.6rem)}
+  .hero .hero-feats .feat-list{justify-self:end;margin-top:-9.5rem}
+}
+@media(max-width:900px){.hero .hero-statement{font-size:1.2rem}}
+/* HERO-LAYOUT:END */
 /* SEO keyword markup that must not change how the text looks */
 .seo-kw{font-weight:inherit;font-style:inherit}
 /* hybrid LLM + RNN explainer behind a View more button */
 .hero-arch{display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;max-width:380px;margin-left:auto}
-.arch-more{background:none;border:1px solid currentColor;border-radius:999px;padding:.3rem .9rem;font:inherit;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--purple,#a855f7);opacity:.9}
+.arch-more{background:none;border:1px solid currentColor;border-radius:999px;padding:.3rem .9rem;font:inherit;font-size:0.55rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;color:var(--purple,#a855f7);opacity:.9}
 .arch-more:hover{opacity:1}
 .arch-text{margin:0;text-align:right;font-family:'Instrument Serif',serif;font-style:italic;font-size:1rem;line-height:1.6;text-transform:none;letter-spacing:0}
 .arch-text[hidden]{display:none}
@@ -365,10 +391,10 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
 </nav>
 
 <!-- PLATFORM HIGHLIGHTS: we've moved well past 2 tools — this is the real picture now -->
-<section style="padding: 9rem 4rem 6rem; position: relative; overflow: hidden;">
+<section style="padding: 2.7rem 4rem 0.9rem; position: relative; overflow: hidden;">
   <div style="position: absolute; width: 700px; height: 700px; top: -250px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, rgba(168,85,247,0.07) 0%, rgba(236,72,153,0.03) 40%, transparent 70%); pointer-events: none; animation: orbFloat 8s ease-in-out infinite;"></div>
   <div style="max-width: 1100px; margin: 0 auto; position: relative; text-align: center;">
-    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4.5vw, 3.6rem); letter-spacing: 0.02em; color: var(--white); margin-bottom: 1rem;">
+    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.2rem, 4.5vw, 3.6rem); letter-spacing: 0.02em; color: var(--white); margin-top: 0; margin-bottom: 1rem;">
       " One Platform. <span style="background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">FOR ALL YOUR SALES NEEDS. "</span>
     </h2>
 
@@ -383,50 +409,6 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
   </div>
 </section>
 
-
-<!-- STATEMENT -->
-<div class="statement-section reveal">
-  <div class="statement-inner">
-    <div class="statement-left">
-      <div class="label">what we do differently</div>
-      <!-- FEAT:START -->
-      <div class="feat-list">
-        <div class="feat">
-          <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat1"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Custom AI models</button>
-          <p class="feat-text" id="feat1" hidden><strong class="seo-kw">Hyper-customised AI models.</strong> We train AI models on sales and marketing data. We then train that customised sales model further on your own data, on your own PC, so you get a hyper-customised AI model optimised for your sales and marketing needs. We provide custom AI models.</p>
-        </div>
-        <div class="feat">
-          <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat2"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Sales modelling</button>
-          <p class="feat-text" id="feat2" hidden><strong class="seo-kw">Mathematical and logical modelling</strong> of your sales procedures. Raptor learns from all of your data and turns what works into repeatable patterns and solutions. The aim is to optimise for wins and minimise losses, so you can recreate your best results again and again instead of leaving them to chance.</p>
-        </div>
-        <div class="feat">
-          <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat3"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Live call guidance</button>
-          <p class="feat-text" id="feat3" hidden><strong class="seo-kw">Live call intelligence guidance</strong> helps you say the right things at the right time while the conversation is happening, so you give yourself the best chance of the result you want.</p>
-        </div>
-        <div class="feat">
-          <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat4"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Prospect mapping</button>
-          <p class="feat-text" id="feat4" hidden><strong class="seo-kw">Prospect mapping</strong> assigns each prospect a category based on 100+ parameters. Each category then gets a custom approach, so every prospect is handled the way that suits them best.</p>
-        </div>
-        <div class="feat">
-          <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat5"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Continuous learning</button>
-          <p class="feat-text" id="feat5" hidden><strong class="seo-kw">Continuous learning</strong> in a single app for all of your sales needs. We bring in your data and feed it to the maths engine and the LLM, so Raptor keeps learning and every data point is put to use.</p>
-        </div>
-        <div class="feat">
-          <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat6"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Employee personas</button>
-          <p class="feat-text" id="feat6" hidden><strong class="seo-kw">Employee personas</strong> capture how each of your salespeople sells: their writing style, how they answer objections, their follow-up rhythm and which of their habits actually win deals. Your team can learn from your best people, write in their style and follow their approach, and when someone leaves, their know-how stays with your company.</p>
-        </div>
-      </div>
-      <!-- FEAT:END -->
-    </div>
-    <div>
-      <p class="statement-text">
-        Every sales tool in the market is a <span>specialist</span>. One finds leads. Another sends emails. Another tracks calls. None of them talk to each other. None of them learn.
-        <br><br>
-        Raptor is one brain that <span>owns the entire loop</span> — and gets smarter every time it closes a deal.
-      </p>
-    </div>
-  </div>
-</div>
 
 <!-- HERO -->
 <!-- HERO SECTION REFRESHED -->
@@ -446,16 +428,38 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
       Not a sales tool.<br>
       <strong>A self-improving brain</strong> that learns your business, hunts your clients, crafts the perfect pitch — and gets smarter with every single deal it closes.
 
-<div class="hero-tag-list" role="list" aria-label="Key features ">
-      <div class="hero-tag-item" role="listitem">Autonomous Prospecting</div>
-      <div class="hero-tag-item" role="listitem">100+ Parameter Scoring</div>
-      <div class="hero-tag-item" role="listitem">Live Call Intelligence</div>
-      <div class="hero-tag-item" role="listitem">Self-Retuning Engine</div>
-      <div class="hero-tag-item" role="listitem">Hybrid LLM + RNN Architecture</div>
-      <div class="hero-arch">
-        <button type="button" class="arch-more" aria-expanded="false">View more</button>
-        <p class="arch-text" hidden>Raptor pairs a language model with a small recurrent network, and each does the job it's good at. The language model writes your pitches and replies and reads what prospects say back. The recurrent network reads the history of every prospect, who replied, when, on which channel, and learns from your own results which ones are most likely to convert. It trains on your computer, only switches on once it has proven itself on real outcomes, and until then tells you it is still using starting estimates.</p>
-      </div>
+<div class="hero-feats">
+      <p class="hero-statement">Every sales tool in the market is a <span>specialist</span>. One finds leads. Another sends emails. Another tracks calls. None of them talk to each other. None of them learn.
+        <br><br>
+        Raptor is one brain that <span>owns the entire loop</span> — and gets smarter every time it closes a deal.</p>
+        <!-- FEAT:START -->
+        <div class="feat-list">
+          <div class="feat">
+            <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat1"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Custom AI models</button>
+            <p class="feat-text" id="feat1" hidden><strong class="seo-kw">Hyper-customised AI models.</strong> We train AI models on sales and marketing data. We then train that customised sales model further on your own data, on your own PC, so you get a hyper-customised AI model optimised for your sales and marketing needs. We provide custom AI models.</p>
+          </div>
+          <div class="feat">
+            <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat2"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Sales modelling</button>
+            <p class="feat-text" id="feat2" hidden><strong class="seo-kw">Mathematical and logical modelling</strong> of your sales procedures. Raptor learns from all of your data and turns what works into repeatable patterns and solutions. The aim is to optimise for wins and minimise losses, so you can recreate your best results again and again instead of leaving them to chance.</p>
+          </div>
+          <div class="feat">
+            <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat3"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Live call guidance</button>
+            <p class="feat-text" id="feat3" hidden><strong class="seo-kw">Live call intelligence guidance</strong> helps you say the right things at the right time while the conversation is happening, so you give yourself the best chance of the result you want.</p>
+          </div>
+          <div class="feat">
+            <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat4"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Prospect mapping</button>
+            <p class="feat-text" id="feat4" hidden><strong class="seo-kw">Prospect mapping</strong> assigns each prospect a category based on 100+ parameters. Each category then gets a custom approach, so every prospect is handled the way that suits them best.</p>
+          </div>
+          <div class="feat">
+            <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat5"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Continuous learning</button>
+            <p class="feat-text" id="feat5" hidden><strong class="seo-kw">Continuous learning</strong> in a single app for all of your sales needs. We bring in your data and feed it to the maths engine and the LLM, so Raptor keeps learning and every data point is put to use.</p>
+          </div>
+          <div class="feat">
+            <button type="button" class="feat-tag" aria-expanded="false" aria-controls="feat6"><span class="feat-chev" aria-hidden="true">&gt;&gt;</span>Employee personas</button>
+            <p class="feat-text" id="feat6" hidden><strong class="seo-kw">Employee personas</strong> capture how each of your salespeople sells: their writing style, how they answer objections, their follow-up rhythm and which of their habits actually win deals. Your team can learn from your best people, write in their style and follow their approach, and when someone leaves, their know-how stays with your company.</p>
+          </div>
+        </div>
+        <!-- FEAT:END -->
     </div>
     </div>
 
@@ -538,7 +542,6 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:.56rem;letter-spacing:.1em}
   <div class="cap-inner">
     <div class="cap-header cap-header-media">
       <div>
-        <div class="label reveal">Our Capabilities</div>
         <h2 class="big-title reveal">One Unified.<br><em>Brain.</em></h2>
       </div>
       <div class="cap-side">
@@ -675,7 +678,6 @@ if (el) {
   <div class="loop-inner">
     <div class="loop-header">
       <div>
-        <div class="label reveal">The Complete Loop</div>
         <h2 class="big-title reveal">Steps.<br><em>of Effective Sales.</em></h2>
       </div>
       <p class="prose reveal">From knowing nothing about your business — to closing deals on your behalf. The loop never stops. The brain never sleeps.</p>
@@ -740,7 +742,6 @@ if (el) {
 <div class="brain-section" id="brain">
   <div class="brain-inner">
     <div class="brain-text">
-      <div class="label reveal">The Moat</div>
       <h2 class="big-title1 reveal">Your<br><em>Sales</em><br>Brain.</h2>
       <p class="brain-statement reveal">
         After 12 months of using Raptor, your organisation owns something no competitor can buy, replicate or reverse-engineer — a proprietary AI sales brain trained entirely on your clients, your wins, your market.
@@ -768,7 +769,6 @@ if (el) {
 <!-- COMPOUND -->
 <div class="compound-section" id="compound">
   <div class="compound-inner">
-    <div class="label reveal">The Compound Effect</div>
     <h2 class="big-title1 reveal">Gets Sharper<br><em>Every Day.</em></h2>
     <p class="prose reveal" style="margin-top:1.5rem;">Every other sales tool stays static. Raptor compounds. The longer you use it — the more irreplaceable it becomes.</p>
 
@@ -823,7 +823,6 @@ if (el) {
 <!-- WATCH -->
 <div class="yt-section" id="watch" hidden>
   <div class="yt-inner">
-    <div class="label reveal">Watch Raptor</div>
     <h2 class="big-title reveal">See It<br><em>In Action.</em></h2>
     <p class="prose reveal" style="margin-top:1.5rem;">Short clips from our YouTube channel. Press play to watch.</p>
     <div class="yt-viewport" id="ytViewport"><div class="yt-track" id="ytTrack"></div></div>
@@ -953,7 +952,6 @@ if (el) {
   <div class="proof-inner">
     <div class="proof-header">
       <div>
-        <div class="label reveal">Results and video</div>
         <h2 class="big-title reveal">see what people<br><em>say about us</em></h2>
       </div>
     </div>
@@ -964,7 +962,6 @@ if (el) {
 <div class="faq-section" id="faq">
   <div class="faq-inner">
     <div class="faq-header">
-      <div class="label reveal">Common Questions</div>
       <h2 class="big-title reveal">Everything<br><em>You Need to Know.</em></h2>
     </div>
 

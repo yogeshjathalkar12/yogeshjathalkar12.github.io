@@ -13,11 +13,11 @@ nav::after{display:none}
 nav .nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;background:none;-webkit-text-fill-color:initial;font-size:2.7rem;line-height:1}
 nav .nav-logo img{width:44px;height:44px;border-radius:11px;display:block;box-shadow:0 0 18px rgba(168,85,247,.35)}
 nav .nav-logo-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:'Bebas Neue',sans-serif;letter-spacing:.1em}
-nav .nav-logo-ai{align-self:flex-start;margin-top:.35rem;margin-left:-.35rem;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;color:#e9d5ff;border:1px solid rgba(192,132,252,.7);border-radius:999px;padding:.12rem .45rem;-webkit-text-fill-color:#e9d5ff}
+nav .nav-logo-ai{align-self:flex-start;margin-top:.35rem;margin-left:-.35rem;font-family:'Jost', sans-serif;font-size:.62rem;letter-spacing:.14em;color:#e9d5ff;border:1px solid rgba(192,132,252,.7);border-radius:999px;padding:.12rem .45rem;-webkit-text-fill-color:#e9d5ff}
 @media(max-width:700px){nav .nav-logo{font-size:2rem}nav .nav-logo img{width:34px;height:34px}}
 nav .nav-links a{color:#e9e6f2;font-size:.68rem;opacity:.85;transition:opacity .2s,color .2s}
 nav .nav-links a:hover{opacity:1;color:#fff}
-.nav-download{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.7rem;border:0;border-radius:999px;cursor:pointer;background:var(--grad);color:#fff;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 24px rgba(168,85,247,.35);transition:transform .2s,box-shadow .2s}
+.nav-download{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.7rem;border:0;border-radius:999px;cursor:pointer;background:var(--grad);color:#fff;font-family:'Jost', sans-serif;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 24px rgba(168,85,247,.35);transition:transform .2s,box-shadow .2s}
 .nav-download:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(168,85,247,.5)}
 .nav-download:focus-visible{outline:2px solid #fff;outline-offset:3px}
 nav .nav-auth{gap:1rem}
@@ -26,7 +26,7 @@ nav .nav-login-btn:hover{color:#fff;border-color:#c084fc;background:rgba(168,85,
 @media(max-width:700px){nav .nav-login-btn{padding:.6rem .9rem;font-size:.58rem}}
 @media(max-width:900px){nav{padding:.9rem 4.5rem .9rem 1.2rem}.nav-download{padding:.7rem 1.1rem}}
 /* DEMO:START */
-nav .nav-demo{padding:.78rem 1.3rem;border-radius:999px;border:1px solid rgba(192,132,252,.7);background:rgba(168,85,247,.12);color:#f3e8ff;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+nav .nav-demo{padding:.78rem 1.3rem;border-radius:999px;border:1px solid rgba(192,132,252,.7);background:rgba(168,85,247,.12);color:#f3e8ff;font-family:'Jost', sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 nav .nav-demo:hover{background:rgba(168,85,247,.28);border-color:#c084fc;transform:translateY(-1px)}
 nav .nav-demo:focus-visible{outline:2px solid #fff;outline-offset:3px}
 nav .nav-auth{gap:.8rem}

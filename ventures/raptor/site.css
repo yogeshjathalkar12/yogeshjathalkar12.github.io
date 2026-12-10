@@ -39,7 +39,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--black);
   color: var(--white);
-  font-family: 'DM Mono', ui-monospace, monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 15px;
   line-height: 1.6;
   overflow-x: hidden;
@@ -226,7 +226,7 @@ table.tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
 .tbl th, .tbl td { text-align: left; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 .tbl th { font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--purple); font-weight: 500; }
 .tbl td { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.12rem; line-height: 1.5; color: var(--text2); }
-.tbl td:first-child { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--white); letter-spacing: 0.02em; }
+.tbl td:first-child { font-family: 'Jost', sans-serif; font-size: 0.8rem; color: var(--white); letter-spacing: 0.02em; }
 .tbl tr:last-child td { border-bottom: none; }
 .tbl .hl { background: var(--card); color: var(--white); }
 
@@ -279,27 +279,27 @@ table.tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
   background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--purple);
   padding: 1.5rem 1.6rem; margin: 2rem 0 2.5rem;
 }
-.legal .tldr h2, .tldr h2 { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--purple); margin: 0 0 0.8rem; font-weight: 500; }
+.legal .tldr h2, .tldr h2 { font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--purple); margin: 0 0 0.8rem; font-weight: 500; }
 .tldr p, .tldr li { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.2rem; line-height: 1.6; color: var(--text2); }
 .tldr ul { margin: 0 0 0 1.2rem; }
 .toc { margin: 0 0 3rem; padding: 1.4rem 1.6rem; border: 1px solid var(--border); }
-.legal .toc h2, .toc h2 { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--purple); margin: 0 0 0.9rem; font-weight: 500; }
+.legal .toc h2, .toc h2 { font-family: 'Jost', sans-serif; font-size: 0.72rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--purple); margin: 0 0 0.9rem; font-weight: 500; }
 .toc ol { columns: 2; column-gap: 2rem; margin-left: 1.3rem; }
 .toc li { font-size: 0.8rem; margin: 0.3rem 0; break-inside: avoid; }
 .toc a { text-decoration: none; color: var(--dim); }
 .toc a:hover { color: var(--purple); }
 .legal { padding-bottom: 5rem; }
 .legal h2 {
-  font-family: 'DM Mono', monospace; font-size: 1.02rem; font-weight: 500; letter-spacing: 0.04em;
+  font-family: 'Jost', sans-serif; font-size: 1.02rem; font-weight: 500; letter-spacing: 0.04em;
   color: var(--white); margin: 3rem 0 0.9rem; scroll-margin-top: 90px;
 }
-.legal h3 { font-family: 'DM Mono', monospace; font-size: 0.86rem; font-weight: 500; margin: 1.6rem 0 0.4rem; color: var(--white); }
+.legal h3 { font-family: 'Jost', sans-serif; font-size: 0.86rem; font-weight: 500; margin: 1.6rem 0 0.4rem; color: var(--white); }
 .legal p, .legal li { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.2rem; line-height: 1.7; color: var(--text2); }
 .legal p { margin-bottom: 1rem; }
 .legal ul, .legal ol { margin: 0.4rem 0 1.1rem 1.4rem; }
 .legal li { margin: 0.4rem 0; }
 .legal a { color: var(--purple); }
-.legal code { font-family: 'DM Mono', monospace; font-size: 0.85em; background: var(--surface); padding: 0.1em 0.4em; border: 1px solid var(--border); }
+.legal code { font-family: 'Jost', sans-serif; font-size: 0.85em; background: var(--surface); padding: 0.1em 0.4em; border: 1px solid var(--border); }
 .legal strong { color: var(--white); font-weight: 600; }
 .legal .tbl { min-width: 560px; }
 
@@ -353,5 +353,5 @@ table.tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
 .codeblock {
   background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.2rem;
   margin: 1.2rem 0 0; overflow-x: auto; max-width: 760px;
-  font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--white);
+  font-family: 'Jost', sans-serif; font-size: 0.85rem; color: var(--white);
 }

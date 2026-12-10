@@ -14,7 +14,7 @@
   background: var(--rf-bg); color: var(--rf-muted);
   border-top: 1px solid var(--rf-line);
   padding: 4rem 4rem 2rem;
-  font-family: 'DM Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: 'Jost', system-ui, sans-serif;
   text-align: left;
   /* reset anything a host page's bare `footer { ... }` rule may have set */
   display: block; font-size: 16px; line-height: 1.6; letter-spacing: normal;

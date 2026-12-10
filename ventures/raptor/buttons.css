@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap');
+
 /* One shape for every button on the Raptor marketing pages: smooth rounded corners instead of square ones.
    Change --btn-radius to adjust all of them at once. Loaded last on each page (the web app has its own styles and is not touched).
 
@@ -16,3 +18,13 @@ button, input[type="button"], input[type="submit"], input[type="reset"] {
 
 /* The main button has a hover glow layer inside it: keep that clipped to the rounded shape. */
 .btn-main { overflow: hidden; }
+
+/* Button text (chosen 2026-12-11): Archivo, bold, title case, wide spacing. !important so it also beats the
+   font sizes written into some buttons' own style attributes. */
+.btn-main, .btn-ghost {
+  font-family: 'Archivo', sans-serif !important;
+  text-transform: capitalize !important;
+  letter-spacing: 0.2em !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+}
