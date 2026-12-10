@@ -168,7 +168,7 @@ export default function WaBroadcasts() {
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.8rem' }}>Broadcasts</div>
+      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Broadcasts</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {broadcasts.length === 0 ? (
           <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No broadcasts yet.</div>
@@ -186,7 +186,7 @@ export default function WaBroadcasts() {
                 {b.status !== 'done' && (
                   <button
                     onClick={() => handleSend(b.id)}
-                    style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', textTransform: 'uppercase' }}
+                    style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', textTransform: 'capitalize' }}
                   >
                     Send Batch Now
                   </button>

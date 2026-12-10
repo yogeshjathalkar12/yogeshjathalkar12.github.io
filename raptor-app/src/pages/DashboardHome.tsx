@@ -87,7 +87,7 @@ export default function DashboardHome() {
 
       <div style={{ marginBottom: '3rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'capitalize' }}>
             Active Pipeline
           </div>
           <Link to="/crm/pipeline" style={{ backgroundColor: 'var(--accent)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.8rem', textDecoration: 'none' }}>
@@ -127,7 +127,7 @@ export default function DashboardHome() {
                     <td style={{ padding: '1rem' }}>{lead.companies?.name || '—'}</td>
                     <td style={{ padding: '1rem' }}>{lead.contacts?.name || '—'}</td>
                     <td style={{ padding: '1rem' }}>
-                      <span style={{ backgroundColor: 'var(--accent-dim)', color: 'var(--accent)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                      <span style={{ backgroundColor: 'var(--accent-dim)', color: 'var(--accent)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.75rem', textTransform: 'capitalize', letterSpacing: '1px' }}>
                         {stageByKey(stages, lead.stage)?.label || lead.stage}
                       </span>
                     </td>
@@ -145,7 +145,7 @@ export default function DashboardHome() {
         </div>
       </div>
 
-      <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'uppercase', marginBottom: '1rem' }}>
+      <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'capitalize', marginBottom: '1rem' }}>
         Intelligence Suite
       </div>
       <div className="arsenal-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>

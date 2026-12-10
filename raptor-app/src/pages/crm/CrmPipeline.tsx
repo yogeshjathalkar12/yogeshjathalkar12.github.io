@@ -469,7 +469,7 @@ export default function CrmPipeline() {
             background: outreachMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: outreachMode === 'off' ? 'var(--dim)' : 'var(--white)',
             border: `1px solid ${outreachMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           ✉ Email: {MODE_LABEL[outreachMode]}
@@ -481,7 +481,7 @@ export default function CrmPipeline() {
             background: waMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: waMode === 'off' ? 'var(--dim)' : 'var(--white)',
             border: `1px solid ${waMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           ◉ WhatsApp: {MODE_LABEL[waMode]}
@@ -493,7 +493,7 @@ export default function CrmPipeline() {
             background: smsMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: smsMode === 'off' ? 'var(--dim)' : 'var(--white)',
             border: `1px solid ${smsMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           ✆ SMS: {MODE_LABEL[smsMode]}
@@ -503,14 +503,14 @@ export default function CrmPipeline() {
           style={{
             background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           Import
         </button></OwnerOnly>
         <button
             onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
           >
             Import History
           </button>
@@ -519,7 +519,7 @@ export default function CrmPipeline() {
           style={{
             background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           Customize Pipeline
@@ -529,7 +529,7 @@ export default function CrmPipeline() {
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           + New Deal
@@ -587,7 +587,7 @@ export default function CrmPipeline() {
               }}
             >
               <div style={{ padding: '1rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.6rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--white)' }}>
+                <span style={{ fontSize: '0.6rem', letterSpacing: '0.14em', textTransform: 'capitalize', color: 'var(--white)' }}>
                   {stage.label}
                 </span>
                 <span style={{ fontSize: '0.55rem', color: 'var(--dim)', background: 'var(--surface)', padding: '0.2rem 0.5rem', border: '1px solid var(--border)' }}>

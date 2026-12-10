@@ -112,7 +112,7 @@ export default function SyncCompetitors() {
                 style={{
                   fontSize: '0.55rem',
                   letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
+                  textTransform: 'capitalize',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}
@@ -126,7 +126,7 @@ export default function SyncCompetitors() {
                 style={{
                   fontSize: '0.55rem',
                   letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
+                  textTransform: 'capitalize',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}
@@ -140,7 +140,7 @@ export default function SyncCompetitors() {
                 style={{
                   fontSize: '0.55rem',
                   letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
+                  textTransform: 'capitalize',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}
@@ -154,7 +154,7 @@ export default function SyncCompetitors() {
                 style={{
                   fontSize: '0.55rem',
                   letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
+                  textTransform: 'capitalize',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}

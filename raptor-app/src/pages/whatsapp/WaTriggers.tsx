@@ -287,7 +287,7 @@ export default function WaTriggers() {
                   cursor: 'pointer',
                   fontFamily: 'var(--mono)',
                   fontSize: '0.6rem',
-                  textTransform: 'uppercase',
+                  textTransform: 'capitalize',
                 }}
               >
                 {kind === 'text' ? 'Plain text' : kind === 'buttons' ? 'Buttons' : kind === 'list' ? 'List' : kind === 'catalog' ? 'Catalog' : kind === 'product' ? 'Product' : 'Product List'}
@@ -400,7 +400,7 @@ export default function WaTriggers() {
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.8rem' }}>Triggers</div>
+      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Triggers</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {triggers.length === 0 ? (
           <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No triggers yet.</div>
@@ -411,7 +411,7 @@ export default function WaTriggers() {
                 <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>
                   "{t.keyword}" ({t.match_type})
                   {t.reply_kind !== 'text' && (
-                    <span style={{ marginLeft: '0.5rem', fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    <span style={{ marginLeft: '0.5rem', fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'capitalize', letterSpacing: '0.05em' }}>
                       {t.reply_kind}
                     </span>
                   )}

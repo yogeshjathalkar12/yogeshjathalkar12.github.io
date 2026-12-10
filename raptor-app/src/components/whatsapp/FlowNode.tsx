@@ -47,7 +47,7 @@ export default function FlowNode({ data, selected }: NodeProps) {
     >
       {!isStart && <Handle type="target" position={Position.Top} style={{ background: 'var(--dim)' }} />}
 
-      <div style={{ fontSize: '0.55rem', color: KIND_COLORS[data.kind] || 'var(--dim)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+      <div style={{ fontSize: '0.55rem', color: KIND_COLORS[data.kind] || 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.06em' }}>
         {KIND_LABELS[data.kind] || data.kind}
       </div>
       <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginTop: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

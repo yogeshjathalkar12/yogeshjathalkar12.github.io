@@ -21,7 +21,7 @@ const PRESETS: Record<string, { label: string; smtp_host: string; smtp_security:
 const RAMP_STEP_PER_DAY = 5;
 
 const noteStyle = { fontSize: '0.78rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
-const labelStyle = { display: 'block', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
+const labelStyle = { display: 'block', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
 const rowStyle = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.8rem' } as const;
 const ghostBtnStyle = { ...primaryBtnStyle, background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)' } as const;
 
@@ -277,7 +277,7 @@ export default function EmailConnectionSetup() {
 
   const accountList = (
     <>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.8rem' }}>
+      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>
         {hasAccounts ? 'Your connected mailboxes' : 'Connected Accounts'}
       </div>
       {accounts.length === 0 ? (
@@ -292,7 +292,7 @@ export default function EmailConnectionSetup() {
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--white)', overflowWrap: 'anywhere' }}>
                     {a.from_email}{' '}
-                    <span style={{ fontSize: '0.55rem', color: 'var(--purple)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>{a.from_name}</span>
+                    <span style={{ fontSize: '0.55rem', color: 'var(--purple)', letterSpacing: '0.12em', textTransform: 'capitalize' }}>{a.from_name}</span>
                   </div>
                   {stored ? (
                     <div style={{ fontSize: '0.6rem', color: 'var(--dim)', lineHeight: 1.6 }}>

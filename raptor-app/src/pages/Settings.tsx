@@ -55,7 +55,7 @@ function PasswordCard() {
       <button
         type="submit"
         disabled={saving || !password}
-        style={{ padding: '0.65rem 1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+        style={{ padding: '0.65rem 1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'capitalize' }}
       >
         {saving ? 'Saving…' : 'Save password'}
       </button>
@@ -95,7 +95,7 @@ export default function Settings() {
             display: 'block',
             fontSize: '0.55rem',
             letterSpacing: '0.1em',
-            textTransform: 'uppercase',
+            textTransform: 'capitalize',
             color: 'var(--dim)',
             marginBottom: '0.4rem',
           }}

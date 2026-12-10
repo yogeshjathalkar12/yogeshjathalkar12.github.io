@@ -21,7 +21,7 @@ export default function SyncLayout() {
               paddingBottom: '0.8rem',
               fontSize: '0.8rem',
               letterSpacing: '0.1em',
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
               textDecoration: 'none',
               color: isActive ? 'var(--purple)' : 'var(--dim)',
               borderBottom: isActive ? '2px solid var(--purple)' : '2px solid transparent',

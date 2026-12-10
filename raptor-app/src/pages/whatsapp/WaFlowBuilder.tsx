@@ -140,7 +140,7 @@ export default function WaFlowBuilder() {
       <div style={{ display: 'flex', gap: '1rem', flex: 1, minHeight: 0 }}>
         {/* Palette */}
         <div style={{ width: 130, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', marginBottom: '0.2rem' }}>Add Node</div>
+          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.2rem' }}>Add Node</div>
           {PALETTE.map((kind) => (
             <button
               key={kind}
@@ -393,7 +393,7 @@ function Panel({ title, children, onDelete }: { title: string; children: React.R
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: '0.7rem' }}>
-      <label style={{ fontSize: '0.55rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>{label}</label>
+      <label style={{ fontSize: '0.55rem', letterSpacing: '0.06em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>{label}</label>
       {children}
     </div>
   );

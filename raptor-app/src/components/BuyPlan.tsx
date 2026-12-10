@@ -74,7 +74,7 @@ export default function BuyPlan({ onBought }: { onBought?: () => void }) {
 
   return (
     <div style={{ border: '1px solid var(--border)', borderRadius: 8, padding: '1.2rem 1.4rem', background: 'var(--surface)', marginBottom: '1.4rem' }}>
-      <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--purple)', marginBottom: 6 }}>Buy or renew</div>
+      <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'capitalize', color: 'var(--purple)', marginBottom: 6 }}>Buy or renew</div>
       {planChoices(shop).map((offer) => (
         <div key={offer.key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '0.4rem 0', borderTop: '1px solid var(--border)' }}>
           <span style={{ fontSize: '0.7rem', color: 'var(--white)' }}>{offer.label}<span style={{ display: 'block', color: 'var(--dim)', fontSize: '0.62rem' }}>{offer.priceText}</span></span>

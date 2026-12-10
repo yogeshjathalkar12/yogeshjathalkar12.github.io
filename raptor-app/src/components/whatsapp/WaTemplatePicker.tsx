@@ -127,7 +127,7 @@ export default function WaTemplatePicker({ title = 'Start from a template', intr
               const isOpen = preview === t.id;
               return (
                 <div key={t.id} style={{ border: '1px solid var(--border)', borderRadius: 6, padding: '0.8rem', background: 'var(--surface2, transparent)' }}>
-                  <div style={{ fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--purple, #7c3aed)' }}>{t.category}{t.badge ? ` · ${t.badge}` : ''}</div>
+                  <div style={{ fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--purple, #7c3aed)' }}>{t.category}{t.badge ? ` · ${t.badge}` : ''}</div>
                   <strong style={{ color: 'var(--white)', fontSize: '0.85rem' }}>{t.name}</strong>
                   <div style={{ ...noteStyle, margin: '0.25rem 0 0.6rem' }}>{t.when}</div>
                   {isOpen && (

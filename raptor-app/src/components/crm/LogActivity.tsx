@@ -6,7 +6,7 @@ import { selectAll } from '../../lib/selectAll';
 
 export const LOG_TYPES = ['note', 'call', 'meeting', 'email', 'whatsapp'];
 const field = { width: '100%', padding: '0.55rem 0.7rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.7rem', borderRadius: 4 } as const;
-const label = { display: 'block', fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', margin: '0.7rem 0 0.3rem' } as const;
+const label = { display: 'block', fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '0.7rem 0 0.3rem' } as const;
 
 export default function LogActivity({ onLogged, onClose }: { onLogged: () => void; onClose: () => void }) {
   const [contacts, setContacts] = useState<any[]>([]);
@@ -76,8 +76,8 @@ export default function LogActivity({ onLogged, onClose }: { onLogged: () => voi
       <textarea id="log-content" style={field} rows={3} value={content} onChange={(e) => setContent(e.target.value)} required />
       {message && <div role={message.ok ? 'status' : 'alert'} style={{ fontSize: '0.65rem', color: message.ok ? 'var(--green)' : 'var(--red)', marginTop: '0.6rem' }}>{message.text}</div>}
       <div style={{ display: 'flex', gap: '0.6rem', marginTop: '0.8rem' }}>
-        <button type="submit" disabled={busy} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.55rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{busy ? 'Logging…' : 'Log it'}</button>
-        <button type="button" onClick={onClose} style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.55rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Close</button>
+        <button type="submit" disabled={busy} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.55rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', textTransform: 'capitalize', letterSpacing: '0.08em' }}>{busy ? 'Logging…' : 'Log it'}</button>
+        <button type="button" onClick={onClose} style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.55rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', textTransform: 'capitalize', letterSpacing: '0.08em' }}>Close</button>
       </div>
     </form>
   );

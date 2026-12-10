@@ -27,7 +27,7 @@ export function Card({ title, right, children, style }: { title?: ReactNode; rig
     <div style={{ border: '1px solid var(--border)', borderRadius: 10, padding: 16, background: 'var(--surface)', ...style }}>
       {(title || right) && (
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
-          <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--dim)' }}>{title}</div>
+          <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'capitalize', color: 'var(--dim)' }}>{title}</div>
           {right}
         </div>
       )}
@@ -39,7 +39,7 @@ export function Card({ title, right, children, style }: { title?: ReactNode; rig
 export function Tile({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: Tone }) {
   return (
     <div style={{ border: '1px solid var(--border)', borderRadius: 10, padding: '12px 14px', background: 'var(--surface)', minWidth: 130, flex: '1 1 130px' }}>
-      <div style={{ fontSize: 11, color: 'var(--dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{label}</div>
+      <div style={{ fontSize: 11, color: 'var(--dim)', letterSpacing: '0.08em', textTransform: 'capitalize' }}>{label}</div>
       <div style={{ fontSize: 24, margin: '4px 0 2px', color: 'var(--white)' }}>{value}</div>
       {sub ? <div style={{ fontSize: 12, color: tone ? TONE[tone] : 'var(--dim)' }}>{sub}</div> : null}
     </div>
@@ -164,7 +164,7 @@ export function FieldInput({ field, value, onChange }: { field: FieldDef; value:
   const id = `f-${field.name}`;
   return (
     <div style={{ marginBottom: 12 }}>
-      <label htmlFor={id} style={{ display: 'block', fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--dim)', marginBottom: 4 }}>
+      <label htmlFor={id} style={{ display: 'block', fontSize: 11, letterSpacing: '0.08em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: 4 }}>
         {field.label}{field.required ? '' : ' (optional)'}
       </label>
       {field.options ? (

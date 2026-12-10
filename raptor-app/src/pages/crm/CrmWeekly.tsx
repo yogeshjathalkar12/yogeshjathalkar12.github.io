@@ -95,7 +95,7 @@ export default function CrmWeekly() {
           <div style={{ ...small, marginBottom: 10 }}>{day(report.from)} to {day(new Date(report.to.getTime() - 86400000))}</div>
           {report.sections.map((s) => (
             <div key={s.title} style={card}>
-              <div style={{ fontSize: '0.56rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: 8 }}>{s.title}</div>
+              <div style={{ fontSize: '0.56rem', letterSpacing: '0.12em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: 8 }}>{s.title}</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
                 {s.figures.map((f) => (
                   <div key={f.label}>

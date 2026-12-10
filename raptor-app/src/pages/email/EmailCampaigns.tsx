@@ -345,7 +345,7 @@ export default function EmailCampaigns() {
               {variants.map((v, i) => (
                 <div key={i} style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.6rem', color: 'var(--purple)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Variant {v.label}</span>
+                    <span style={{ fontSize: '0.6rem', color: 'var(--purple)', textTransform: 'capitalize', letterSpacing: '0.08em' }}>Variant {v.label}</span>
                     {variants.length > 2 && (
                       <button type="button" onClick={() => removeVariant(i)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.2rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.55rem' }}>
                         Remove
@@ -441,7 +441,7 @@ export default function EmailCampaigns() {
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.8rem' }}>Campaigns</div>
+      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Campaigns</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {campaigns.length === 0 ? (
           <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No campaigns yet.</div>
@@ -469,7 +469,7 @@ export default function EmailCampaigns() {
                   {c.status === 'draft' && (
                     <button
                       onClick={() => handleSend(c.id)}
-                      style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', textTransform: 'uppercase' }}
+                      style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', textTransform: 'capitalize' }}
                     >
                       Send Now
                     </button>
@@ -496,7 +496,7 @@ export default function EmailCampaigns() {
                       <button
                         onClick={() => handleDeclareWinner(c.id)}
                         disabled={decidingWinner === c.id}
-                        style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.58rem', textTransform: 'uppercase' }}
+                        style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.58rem', textTransform: 'capitalize' }}
                       >
                         {decidingWinner === c.id ? 'Deciding…' : 'Declare winner now'}
                       </button>

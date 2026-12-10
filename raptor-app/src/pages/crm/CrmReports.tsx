@@ -22,7 +22,7 @@ function rangeFor(key: RangeKey, customFrom: string, customTo: string): { from: 
 }
 
 const pill = (active: boolean): React.CSSProperties => ({
-  padding: '0.45rem 0.9rem', fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.08em', textTransform: 'uppercase', borderRadius: 4, cursor: 'pointer',
+  padding: '0.45rem 0.9rem', fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.08em', textTransform: 'capitalize', borderRadius: 4, cursor: 'pointer',
   background: active ? 'var(--surface2)' : 'transparent', color: active ? 'var(--white)' : 'var(--dim)', border: `1px solid ${active ? 'var(--purple)' : 'var(--border)'}`,
 });
 

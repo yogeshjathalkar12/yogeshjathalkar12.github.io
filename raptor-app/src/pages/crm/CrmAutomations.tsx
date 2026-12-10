@@ -89,7 +89,7 @@ export default function CrmAutomations() {
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase', flexShrink: 0,
+            letterSpacing: '0.08em', textTransform: 'capitalize', flexShrink: 0,
           }}
         >
           + New Automation
@@ -124,7 +124,7 @@ export default function CrmAutomations() {
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', flexShrink: 0 }}>
                   <span style={{
-                    fontSize: '0.55rem', letterSpacing: '0.08em', textTransform: 'uppercase',
+                    fontSize: '0.55rem', letterSpacing: '0.08em', textTransform: 'capitalize',
                     color: a.enabled === false ? 'var(--dim2)' : 'var(--green)',
                   }}>
                     {a.enabled === false ? 'Paused' : 'Active'}
@@ -151,7 +151,7 @@ export default function CrmAutomations() {
                     style={{
                       background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)',
                       padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer',
-                      fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.06em',
+                      fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.06em',
                     }}
                   >
                     Edit

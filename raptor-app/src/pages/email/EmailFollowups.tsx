@@ -207,7 +207,7 @@ export default function EmailFollowups() {
             </form>
           </div>
 
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.8rem' }}>Follow-ups for this campaign</div>
+          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Follow-ups for this campaign</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
             {followups.length === 0 ? (
               <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No follow-ups yet.</div>

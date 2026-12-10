@@ -15,7 +15,7 @@ export default function EmailLayout() {
   return (
     <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
       <div style={{ marginBottom: '2rem' }}>
-        <div style={{ fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
+        <div style={{ fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
           Bring Your Own Provider
         </div>
         <h1 style={{ margin: '0.3rem 0', color: 'var(--purple)' }}>Email Automation</h1>
@@ -35,7 +35,7 @@ export default function EmailLayout() {
               paddingBottom: '0.8rem',
               fontSize: '0.8rem',
               letterSpacing: '0.1em',
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
               textDecoration: 'none',
               color: isActive ? 'var(--purple)' : 'var(--dim)',
               borderBottom: isActive ? '2px solid var(--purple)' : '2px solid transparent',

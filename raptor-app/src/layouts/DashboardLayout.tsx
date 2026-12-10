@@ -249,7 +249,7 @@ export function DashboardLayout() {
           </div>
 
           <div style={{ padding: '1rem', borderTop: '1px solid var(--border)' }}>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--dim)', marginBottom: '0.6rem' }}>
+            <div style={{ fontSize: '0.65rem', letterSpacing: '0.05em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.6rem' }}>
               {plan} Plan · {totalCredits} Credits/mo
             </div>
             {!isPro && (

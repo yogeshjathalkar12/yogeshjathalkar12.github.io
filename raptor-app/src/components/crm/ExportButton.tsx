@@ -57,7 +57,7 @@ export default function ExportButton({ data, columns, filename, label = 'Export 
         style={{
           background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)',
           padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: ready ? 'pointer' : 'not-allowed',
-          fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase',
+          fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize',
           opacity: ready && !working ? 1 : 0.5,
         }}
       >

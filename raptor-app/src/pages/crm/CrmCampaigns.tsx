@@ -99,7 +99,7 @@ export default function CrmCampaigns() {
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase', flexShrink: 0,
+            letterSpacing: '0.08em', textTransform: 'capitalize', flexShrink: 0,
           }}
         >
           + New Campaign

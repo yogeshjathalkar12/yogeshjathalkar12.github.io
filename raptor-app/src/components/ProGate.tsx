@@ -39,7 +39,7 @@ export default function ProGate({ feature, headline, points, needs = 'automation
   return (
     <div style={{ padding: '2rem' }}>
       <div style={{ maxWidth: 560, border: '1px solid var(--border)', borderRadius: 8, padding: '1.8rem', background: 'var(--surface)' }}>
-        <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--purple)', fontFamily: 'var(--mono)' }}>Paid feature</div>
+        <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'capitalize', color: 'var(--purple)', fontFamily: 'var(--mono)' }}>Paid feature</div>
         <h2 style={{ margin: '0.5rem 0 0.4rem', color: 'var(--white)' }}>A paid plan unlocks {headline}</h2>
         <p style={{ color: 'var(--dim)', fontSize: '0.78rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
           {feature} is part of {needs === 'desktop_engine' ? 'the Core plan and up' : 'the paid plans'}. Here&rsquo;s what you get:
@@ -51,7 +51,7 @@ export default function ProGate({ feature, headline, points, needs = 'automation
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('raptor:open-payment'))}
-            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.75rem 1.5rem', borderRadius: 4, cursor: 'pointer', fontSize: '0.7rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.75rem 1.5rem', borderRadius: 4, cursor: 'pointer', fontSize: '0.7rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
           >
             See plans
           </button>

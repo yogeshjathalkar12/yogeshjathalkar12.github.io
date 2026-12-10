@@ -56,7 +56,7 @@ const noteStyle: React.CSSProperties = {
 };
 const tableWrap: React.CSSProperties = { marginTop: '1rem', overflowX: 'auto', border: '1px solid var(--border)', borderRadius: '4px' };
 const th: React.CSSProperties = {
-  textAlign: 'left', fontSize: '0.6rem', letterSpacing: '0.08em', textTransform: 'uppercase',
+  textAlign: 'left', fontSize: '0.6rem', letterSpacing: '0.08em', textTransform: 'capitalize',
   color: 'var(--purple)', padding: '0.6rem 0.8rem', borderBottom: '1px solid var(--border)', fontFamily: 'var(--mono)',
 };
 const td: React.CSSProperties = { fontSize: '0.68rem', color: 'var(--dim)', padding: '0.6rem 0.8rem', borderBottom: '1px solid var(--border)', verticalAlign: 'top' };
@@ -70,7 +70,7 @@ export default function GuidePanel({ eyebrow, title, intro, sections }: GuidePan
         ))}
       </nav>
       <div style={content}>
-        <div style={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: '0.3rem' }}>
+        <div style={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: '0.3rem' }}>
           {eyebrow}
         </div>
         <h2 style={{ ...headingStyle, fontSize: '1.6rem', marginBottom: '0.6rem' }}>{title}</h2>

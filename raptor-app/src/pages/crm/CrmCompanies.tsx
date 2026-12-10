@@ -256,7 +256,7 @@ export default function CrmCompanies() {
           <OwnerOnly permission="delete">
             <button
               onClick={() => setShowDuplicates(true)}
-              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
             >
               Find Duplicates
             </button>
@@ -264,21 +264,21 @@ export default function CrmCompanies() {
           <OwnerOnly permission="create">
             <button
               onClick={() => setShowImport(true)}
-              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
             >
               Import
             </button>
           </OwnerOnly>
           <button
             onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
           >
             Import History
           </button>
           <OwnerOnly permission="create">
             <button
               onClick={() => setShowNew(true)}
-              style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+              style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
             >
               + New Company
             </button>
@@ -463,14 +463,14 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
 
           <CustomFieldsSection entityType="company" entity={company} onChanged={onChanged} />
 
-          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Contacts ({contacts.length})</div>
+          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Contacts ({contacts.length})</div>
           {contacts.length === 0 ? (
             <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No contacts at this company.</div>
           ) : contacts.map((c) => (
             <div key={c.id} style={{ fontSize: '0.7rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>{c.name}</div>
           ))}
 
-          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Deals ({deals.length})</div>
+          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Deals ({deals.length})</div>
           {deals.length === 0 ? (
             <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No deals for this company.</div>
           ) : deals.map((d) => (

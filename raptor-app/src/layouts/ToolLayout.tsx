@@ -14,7 +14,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
     <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2rem', gap: '1.5rem' }}>
         <div>
-          <div style={{ fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
+          <div style={{ fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
             {tool.eyebrow}
           </div>
           <h1 style={{ margin: '0.3rem 0', color: 'var(--purple)' }}>{tool.title}</h1>
@@ -29,7 +29,7 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
         </div>
 
         <div style={{ textAlign: 'right', flexShrink: 0 }}>
-          <div style={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
+          <div style={{ fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
             Credits
           </div>
           <div style={{ fontSize: '1.1rem', color: 'var(--white)', fontFamily: 'var(--mono)' }}>{credits ?? '—'}</div>

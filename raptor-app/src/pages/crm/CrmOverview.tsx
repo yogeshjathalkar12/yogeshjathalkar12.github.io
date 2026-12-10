@@ -75,7 +75,7 @@ export default function CrmOverview() {
     borderRadius: '6px',
   };
   const kpiLabelStyle: React.CSSProperties = {
-    fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase',
+    fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize',
   };
   const kpiValueStyle: React.CSSProperties = {
     fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', marginTop: '0.4rem',
@@ -93,7 +93,7 @@ export default function CrmOverview() {
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           + New Deal
@@ -125,7 +125,7 @@ export default function CrmOverview() {
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', padding: '1.6rem', borderRadius: '6px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase' }}>Recent Activity</div>
+          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize' }}>Recent Activity</div>
           <Link to="/crm/activity" style={{ fontSize: '0.6rem', color: 'var(--purple)', textDecoration: 'none' }}>View all →</Link>
         </div>
 

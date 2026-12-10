@@ -55,13 +55,13 @@ export default function LeadScoringModal({
     <Modal open={open} onClose={onClose} title={`Lead Assignment: ${contact.name}`} width={440}>
       <form onSubmit={handleSave}>
         <div style={{ marginBottom: '1.2rem', background: 'var(--surface2)', padding: '1rem', borderRadius: '6px' }}>
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim)', textTransform: 'uppercase' }}>Current Lead Score</div>
+          <div style={{ fontSize: '0.6rem', color: 'var(--dim)', textTransform: 'capitalize' }}>Current Lead Score</div>
           <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2rem', color: 'var(--purple)' }}>
             {contact.lead_score || 0} pts
           </div>
         </div>
 
-        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Assign Owner
         </label>
         <select style={fieldInputStyle} value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>
@@ -72,7 +72,7 @@ export default function LeadScoringModal({
           ))}
         </select>
 
-        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Add Score Adjustment (Bonus / Penalty)
         </label>
         <input

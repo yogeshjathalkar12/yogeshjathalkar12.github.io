@@ -36,7 +36,7 @@ interface Props<R> {
 }
 
 const small = { fontSize: '0.6rem', color: 'var(--dim)' } as const;
-const barBtn = { background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.4rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.08em', textTransform: 'uppercase' } as const;
+const barBtn = { background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.4rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.08em', textTransform: 'capitalize' } as const;
 const filterBox = { width: '100%', padding: '0.35rem 0.5rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.65rem', borderRadius: 4 } as const;
 const HINT: Record<string, string> = { text: 'contains…', number: '>=100  or  5..20', date: '>=2026-01-01', select: '' };
 

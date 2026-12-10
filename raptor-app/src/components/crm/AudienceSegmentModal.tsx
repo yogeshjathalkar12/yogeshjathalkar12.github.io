@@ -48,7 +48,7 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
   return (
     <Modal open={open} onClose={onClose} title="Create Audience Segment" width={480}>
       <form onSubmit={handleCreate}>
-        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Segment Name *
         </label>
         <input
@@ -59,7 +59,7 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
           required
         />
 
-        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Description
         </label>
         <input
@@ -71,7 +71,7 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
 
         <div style={{ display: 'flex', gap: '0.8rem' }}>
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
               Contact Status
             </label>
             <select style={fieldInputStyle} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
@@ -83,7 +83,7 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
           </div>
 
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
               Minimum Lead Score
             </label>
             <input

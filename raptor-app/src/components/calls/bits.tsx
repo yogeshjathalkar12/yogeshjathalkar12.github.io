@@ -3,7 +3,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { mmss, type Card } from '../../lib/calls/measuresView';
 
 export const card: CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '1rem', marginBottom: '1rem' };
-export const heading: CSSProperties = { fontSize: '0.56rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: 6 };
+export const heading: CSSProperties = { fontSize: '0.56rem', letterSpacing: '0.12em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: 6 };
 export const small: CSSProperties = { fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 };
 export const body: CSSProperties = { fontSize: '0.74rem', color: 'var(--white)', lineHeight: 1.6 };
 export const table: CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem' };

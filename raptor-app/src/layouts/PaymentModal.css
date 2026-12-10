@@ -52,7 +52,7 @@ body.light-mode .billing-modal-close:hover {
   display: inline-block;
   font-size: 11px;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-transform: capitalize;
   color: #a78bfa;
   background: rgba(124, 58, 237, 0.15);
   padding: 4px 10px;

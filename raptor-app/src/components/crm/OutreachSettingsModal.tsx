@@ -138,7 +138,7 @@ export default function OutreachSettingsModal({ open, onClose, onSaved }: Props)
               )}
 
               <div style={{ border: '1px dashed var(--border)', borderRadius: 4, padding: '0.8rem', marginBottom: '1rem' }}>
-                <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', marginBottom: '0.4rem' }}>Preview</div>
+                <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.4rem' }}>Preview</div>
                 <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '0.4rem' }}>{fill(subject)}</div>
                 <div style={{ fontSize: '0.65rem', color: 'var(--dim)', whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{fill(body)}</div>
               </div>

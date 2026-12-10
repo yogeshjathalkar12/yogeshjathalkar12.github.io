@@ -95,7 +95,7 @@ export default function GlobalSearch() {
 function ResultGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div style={{ marginBottom: '0.4rem' }}>
-      <div style={{ fontSize: '0.55rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--dim2)', margin: '0.4rem 0 0.2rem' }}>{title}</div>
+      <div style={{ fontSize: '0.55rem', textTransform: 'capitalize', letterSpacing: '0.06em', color: 'var(--dim2)', margin: '0.4rem 0 0.2rem' }}>{title}</div>
       {children}
     </div>
   );

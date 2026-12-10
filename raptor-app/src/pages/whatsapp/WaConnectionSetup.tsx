@@ -118,7 +118,7 @@ export default function WaConnectionSetup() {
 
   const accountList = (
     <>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.8rem' }}>
+      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>
         {accounts.length > 0 ? 'Your connected numbers' : 'Connected Numbers'}
       </div>
       {loading ? (

@@ -82,7 +82,7 @@ export default function CrmActivity() {
           <OwnerOnly permission="create"><button
             type="button"
             onClick={() => setLogging(!logging)}
-            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.06em' }}
+            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.06em' }}
           >
             + Log activity
           </button></OwnerOnly>
@@ -99,7 +99,7 @@ export default function CrmActivity() {
                 cursor: 'pointer',
                 fontFamily: 'var(--mono)',
                 fontSize: '0.6rem',
-                textTransform: 'uppercase',
+                textTransform: 'capitalize',
                 letterSpacing: '0.06em',
               }}
             >
@@ -135,7 +135,7 @@ export default function CrmActivity() {
               <OwnerOnly permission="delete"><button
                 type="button"
                 onClick={() => remove(i.id)}
-                style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.55rem', textTransform: 'uppercase' }}
+                style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.55rem', textTransform: 'capitalize' }}
               >
                 Remove
               </button></OwnerOnly>

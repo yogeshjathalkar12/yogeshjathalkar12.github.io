@@ -188,7 +188,7 @@ export default function CrmAnalytics() {
       {/* Metrics Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.2rem' }}>
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
             Win Conversion Rate
           </div>
           <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--green)', marginTop: '0.4rem' }}>
@@ -200,7 +200,7 @@ export default function CrmAnalytics() {
         </div>
 
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
             Average Deal Value
           </div>
           <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--white)', marginTop: '0.4rem' }}>
@@ -212,7 +212,7 @@ export default function CrmAnalytics() {
         </div>
 
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
             Sales Velocity
           </div>
           <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--purple)', marginTop: '0.4rem' }}>
@@ -226,7 +226,7 @@ export default function CrmAnalytics() {
         </div>
 
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
             Total Won Revenue
           </div>
           <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--green)', marginTop: '0.4rem' }}>

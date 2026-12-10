@@ -245,7 +245,7 @@ export default function CrmContacts() {
         id: 'status', label: 'Status', kind: 'select', value: (c) => c.status || 'cold', options: ['new', 'cold', 'active', 'hot'], defaultVisible: true,
         render: (c) => {
           const colors = STATUS_COLORS[c.status || 'cold'] || STATUS_COLORS.cold;
-          return <span style={{ background: colors.bg, color: colors.fg, padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{c.status || 'cold'}</span>;
+          return <span style={{ background: colors.bg, color: colors.fg, padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{c.status || 'cold'}</span>;
         },
       },
       { id: 'assigned', label: 'Assigned', kind: 'text', value: (c) => (c.assignee_id ? shortName(assigneeLabels[c.assignee_id]) : null), defaultVisible: true, dim: true },
@@ -326,7 +326,7 @@ export default function CrmContacts() {
               fontFamily: 'var(--mono)',
               fontSize: '0.65rem',
               letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
             }}
           >
             Find Duplicates
@@ -343,14 +343,14 @@ export default function CrmContacts() {
               fontFamily: 'var(--mono)',
               fontSize: '0.65rem',
               letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
             }}
           >
             Import
           </button></OwnerOnly>
           <button
             onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
           >
             Import History
           </button>
@@ -366,7 +366,7 @@ export default function CrmContacts() {
               fontFamily: 'var(--mono)',
               fontSize: '0.65rem',
               letterSpacing: '0.08em',
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
             }}
           >
             + New Contact

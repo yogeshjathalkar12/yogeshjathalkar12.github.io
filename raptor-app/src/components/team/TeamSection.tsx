@@ -129,13 +129,13 @@ export default function TeamSection() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: '0.72rem', color: 'var(--white)' }}>
               {m.email}{' '}
-              {m.is_admin && !m.is_owner && <span style={{ fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'uppercase', letterSpacing: '0.06em', marginRight: 4 }}>admin</span>}
-              <span style={{ fontSize: '0.55rem', color: STATUS_COLORS[m.status], textTransform: 'uppercase', letterSpacing: '0.06em' }}>{m.status}</span>
+              {m.is_admin && !m.is_owner && <span style={{ fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'capitalize', letterSpacing: '0.06em', marginRight: 4 }}>admin</span>}
+              <span style={{ fontSize: '0.55rem', color: STATUS_COLORS[m.status], textTransform: 'capitalize', letterSpacing: '0.06em' }}>{m.status}</span>
             </div>
             <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginTop: 2 }}>{summarize(m)}</div>
             {!m.is_owner && (isOwner || !m.is_admin) && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.45rem' }}>
-                <span style={{ fontSize: '0.55rem', color: 'var(--dim2)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Reports to</span>
+                <span style={{ fontSize: '0.55rem', color: 'var(--dim2)', letterSpacing: '0.06em', textTransform: 'capitalize' }}>Reports to</span>
                 <select
                   value={m.manager_id || ''}
                   onChange={(e) => handleManager(m, e.target.value)}
@@ -181,7 +181,7 @@ export default function TeamSection() {
 
       {removed.length > 0 && (
         <div style={{ marginTop: '1.2rem', paddingTop: '0.8rem', borderTop: '1px solid var(--border)' }}>
-          <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Removed members</div>
+          <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', letterSpacing: '0.08em', textTransform: 'capitalize', marginBottom: '0.5rem' }}>Removed members</div>
           {removed.map((m) => (
             <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.35rem 0' }}>
               <span style={{ flex: 1, fontSize: '0.65rem', color: 'var(--dim)' }}>{m.email}</span>

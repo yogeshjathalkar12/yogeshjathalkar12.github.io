@@ -15,7 +15,7 @@ interface Props {
 }
 
 const noteStyle = { fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
-const labelStyle = { display: 'block', fontSize: '0.58rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
+const labelStyle = { display: 'block', fontSize: '0.58rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
 const field = { ...fieldInputStyle, marginBottom: '0.7rem' } as const;
 const ghost = { padding: '0.45rem 0.9rem', background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: '0.68rem' } as const;
 

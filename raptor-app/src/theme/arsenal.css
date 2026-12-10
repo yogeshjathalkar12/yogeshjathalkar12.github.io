@@ -5,7 +5,7 @@
   display: flex; align-items: center; padding: 0 2rem; gap: 1.5rem;
 }
 .arsenal-back {
-  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: capitalize;
   color: var(--dim); text-decoration: none; flex-shrink: 0;
 }
 .arsenal-back:hover { color: var(--white); }
@@ -17,17 +17,17 @@
 .arsenal-tool-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 6px rgba(168,85,247,0.6); -webkit-text-fill-color: initial; }
 .arsenal-topbar-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
 .arsenal-credits-pill { background: var(--surface2); border: 1px solid rgba(168,85,247,0.25); padding: 0.4rem 1rem; }
-.arsenal-credits-label { font-size: 0.45rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: uppercase; }
+.arsenal-credits-label { font-size: 0.45rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: capitalize; }
 .arsenal-credits-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
 /* ── MAIN / HERO ── */
 .arsenal-main { max-width: none; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
 .arsenal-hero { margin-bottom: 2rem; }
-.arsenal-hero-eyebrow { font-size: 0.5rem; letter-spacing: 0.35em; color: var(--purple); text-transform: uppercase; margin-bottom: 0.4rem; }
+.arsenal-hero-eyebrow { font-size: 0.5rem; letter-spacing: 0.35em; color: var(--purple); text-transform: capitalize; margin-bottom: 0.4rem; }
 .arsenal-hero-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.6rem; line-height: 1.05; letter-spacing: 0.03em; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.8rem; white-space: pre-line; }
 .arsenal-hero-desc { font-size: 0.7rem; color: var(--dim); line-height: 1.7; max-width: 620px; margin-bottom: 1rem; }
 .arsenal-hero-meta { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-.arsenal-hero-meta-item { font-size: 0.55rem; letter-spacing: 0.1em; color: var(--dim2); text-transform: uppercase; }
+.arsenal-hero-meta-item { font-size: 0.55rem; letter-spacing: 0.1em; color: var(--dim2); text-transform: capitalize; }
 .arsenal-hero-meta-item strong { color: var(--white); font-weight: 400; }
 
 /* ── GRID / CARD ── */
@@ -35,7 +35,7 @@
 @media (max-width: 800px) { .arsenal-grid { grid-template-columns: 1fr; } }
 .arsenal-card { background: var(--surface); border: 1px solid var(--border); position: relative; overflow: hidden; }
 .arsenal-card-header { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--border); }
-.arsenal-card-title { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--dim); text-transform: uppercase; }
+.arsenal-card-title { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--dim); text-transform: capitalize; }
 .arsenal-card-sub { font-size: 0.5rem; letter-spacing: 0.1em; color: var(--dim2); }
 .arsenal-card-body { padding: 1.4rem; }
 
@@ -43,7 +43,7 @@
 .arsenal-field { margin-bottom: 1rem; }
 .arsenal-field-row { display: flex; gap: 1rem; }
 .arsenal-field-row .arsenal-field { flex: 1; }
-.arsenal-label { display: block; font-size: 0.5rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: uppercase; margin-bottom: 0.5rem; }
+.arsenal-label { display: block; font-size: 0.5rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: capitalize; margin-bottom: 0.5rem; }
 .arsenal-input, .arsenal-textarea {
   width: 100%; background: var(--surface2); border: 1px solid var(--border); outline: none;
   color: var(--white); font-family: 'Jost', sans-serif; font-size: 0.7rem; padding: 0.85rem 1.1rem;
@@ -55,7 +55,7 @@
 
 .arsenal-btn {
   width: 100%; padding: 0.95rem; background: var(--grad); color: white; border: none; cursor: pointer;
-  font-family: 'Jost', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: 'Jost', sans-serif; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: capitalize;
   transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
 }
 .arsenal-btn:hover { opacity: 0.85; }
@@ -76,7 +76,7 @@
 /* ── STATS ── */
 .arsenal-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1rem; }
 .arsenal-stat { background: var(--surface2); border: 1px solid var(--border); padding: 1rem; }
-.arsenal-stat-label { font-size: 0.45rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: uppercase; margin-bottom: 0.4rem; }
+.arsenal-stat-label { font-size: 0.45rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: capitalize; margin-bottom: 0.4rem; }
 .arsenal-stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--white); }
 .arsenal-stat-value.accent { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
@@ -87,20 +87,20 @@
 
 /* ── TABLE ── */
 .arsenal-table { width: 100%; border-collapse: collapse; }
-.arsenal-table th { text-align: left; padding: 0.6rem 0.8rem; font-size: 0.45rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: uppercase; border-bottom: 1px solid var(--border); font-weight: 400; }
+.arsenal-table th { text-align: left; padding: 0.6rem 0.8rem; font-size: 0.45rem; letter-spacing: 0.2em; color: var(--dim2); text-transform: capitalize; border-bottom: 1px solid var(--border); font-weight: 400; }
 .arsenal-table td { padding: 0.75rem 0.8rem; font-size: 0.6rem; color: var(--dim); border-bottom: 1px solid var(--border); }
 .arsenal-table tr:last-child td { border-bottom: none; }
 .arsenal-table tr:hover td { background: rgba(168,85,247,0.02); }
 
 /* ── TABS ── */
 .arsenal-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
-.arsenal-tab { padding: 0.8rem 1rem; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); cursor: pointer; border-bottom: 2px solid transparent; }
+.arsenal-tab { padding: 0.8rem 1rem; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: capitalize; color: var(--dim); cursor: pointer; border-bottom: 2px solid transparent; }
 .arsenal-tab.active { color: var(--purple); border-bottom-color: var(--purple); }
 .arsenal-tab-panel { display: none; }
 .arsenal-tab-panel.active { display: block; }
 
 /* ── BADGE ── */
-.arsenal-badge { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.45rem; letter-spacing: 0.1em; padding: 0.2rem 0.5rem; text-transform: uppercase; }
+.arsenal-badge { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.45rem; letter-spacing: 0.1em; padding: 0.2rem 0.5rem; text-transform: capitalize; }
 .arsenal-badge .dot { width: 4px; height: 4px; border-radius: 50%; }
 .arsenal-badge.ok { background: rgba(34,197,94,0.1); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
 .arsenal-badge.ok .dot { background: var(--green); }

@@ -19,7 +19,7 @@ type View = 'list' | 'calendar';
 interface Meeting { id: string; title: string; meeting_at: string }
 
 const pill = (active: boolean): React.CSSProperties => ({
-  padding: '0.45rem 0.9rem', fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.08em', textTransform: 'uppercase', borderRadius: 4, cursor: 'pointer',
+  padding: '0.45rem 0.9rem', fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.08em', textTransform: 'capitalize', borderRadius: 4, cursor: 'pointer',
   background: active ? 'var(--surface2)' : 'transparent', color: active ? 'var(--white)' : 'var(--dim)', border: `1px solid ${active ? 'var(--purple)' : 'var(--border)'}`,
 });
 
@@ -122,7 +122,7 @@ export default function CrmTasks() {
           <TaskDigestToggle />
         </div>
         {can('create') && (
-          <button onClick={() => setShowNew(true)} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          <button onClick={() => setShowNew(true)} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}>
             + New Task
           </button>
         )}
@@ -176,7 +176,7 @@ export default function CrmTasks() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1, background: 'var(--border)', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
-              <div key={d} style={{ background: 'var(--surface2)', padding: '0.5rem', fontSize: '0.55rem', color: 'var(--dim)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>{d}</div>
+              <div key={d} style={{ background: 'var(--surface2)', padding: '0.5rem', fontSize: '0.55rem', color: 'var(--dim)', letterSpacing: '0.08em', textTransform: 'capitalize' }}>{d}</div>
             ))}
             {cells.map((d, i) => {
               if (!d) return <div key={`b${i}`} style={{ background: 'var(--surface)', minHeight: 78 }} />;

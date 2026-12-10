@@ -9,7 +9,7 @@ export default function TabsLayout({ tabs }: { tabs: { name: string; path: strin
           <NavLink
             key={tab.path} to={tab.path} end={tab.end}
             style={({ isActive }) => ({
-              paddingBottom: '0.8rem', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', textDecoration: 'none', fontFamily: 'var(--mono)',
+              paddingBottom: '0.8rem', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'capitalize', textDecoration: 'none', fontFamily: 'var(--mono)',
               color: isActive ? 'var(--purple)' : 'var(--dim)', borderBottom: isActive ? '2px solid var(--purple)' : '2px solid transparent',
             })}
           >

@@ -34,7 +34,7 @@ function RecentSignals({ mayDismiss }: { mayDismiss: boolean }) {
   const dismiss = (id: string) => { Promise.resolve(supabase.from('company_signals').update({ status: 'dismissed' }).eq('id', id)).then(load).catch(() => {}); };
   return (
     <div style={card}>
-      <div style={{ ...small, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>News from companies you watch, last 30 days</div>
+      <div style={{ ...small, textTransform: 'capitalize', letterSpacing: '0.1em', marginBottom: 6 }}>News from companies you watch, last 30 days</div>
       <SignalRows rows={rows} onDismiss={mayDismiss ? dismiss : undefined} withCompany />
     </div>
   );

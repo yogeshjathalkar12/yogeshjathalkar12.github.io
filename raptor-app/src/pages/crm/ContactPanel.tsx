@@ -79,7 +79,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         <div>{contact.phone || '—'}</div>
       </div>
 
-      <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', marginBottom: '0.4rem', display: 'block' }}>
+      <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.4rem', display: 'block' }}>
         Status
       </label>
       <select style={fieldInputStyle} value={status} onChange={(e) => handleStatusChange(e.target.value)}>
@@ -88,7 +88,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         <option value="hot">Hot</option>
       </select>
 
-      <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
+      <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
         Activity
       </div>
       <div style={{ maxHeight: 220, overflowY: 'auto', marginBottom: '1rem', border: '1px solid var(--border)', borderRadius: '4px', padding: contactActivity.length ? '0.4rem 0.9rem' : 0 }}>
@@ -101,7 +101,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
             <div key={i.id} style={{ display: 'flex', gap: '0.7rem', padding: '0.7rem 0', borderBottom: '1px solid var(--border)' }}>
               <div>{TYPE_ICON[i.type] || '•'}</div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.6rem', color: 'var(--dim)', textTransform: 'uppercase' }}>{i.type}</div>
+                <div style={{ fontSize: '0.6rem', color: 'var(--dim)', textTransform: 'capitalize' }}>{i.type}</div>
                 <div style={{ fontSize: '0.7rem', margin: '0.2rem 0' }}>{i.content}</div>
                 <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
               </div>

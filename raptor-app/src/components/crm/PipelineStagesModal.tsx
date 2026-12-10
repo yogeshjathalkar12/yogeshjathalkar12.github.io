@@ -26,7 +26,7 @@ const smallBtnStyle: React.CSSProperties = {
   fontFamily: 'var(--mono)',
   fontSize: '0.58rem',
   letterSpacing: '0.06em',
-  textTransform: 'uppercase',
+  textTransform: 'capitalize',
 };
 
 interface PipelineStagesModalProps {

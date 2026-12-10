@@ -48,10 +48,10 @@ export default function MyAccessCard() {
   return (
     <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.4rem', marginBottom: '2rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.9rem' }}>
-        <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'uppercase' }}>
+        <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'capitalize' }}>
           {wasUpdated ? 'Your access was updated' : 'Your access'}
         </div>
-        <span style={{ fontSize: '0.65rem', color: '#fff', background: 'var(--grad)', padding: '0.25rem 0.7rem', borderRadius: 12, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+        <span style={{ fontSize: '0.65rem', color: '#fff', background: 'var(--grad)', padding: '0.25rem 0.7rem', borderRadius: 12, letterSpacing: '0.08em', textTransform: 'capitalize' }}>
           {preset || 'Team member'}
         </span>
       </div>
@@ -75,7 +75,7 @@ export default function MyAccessCard() {
       <button
         type="button"
         onClick={dismiss}
-        style={{ marginTop: '1rem', padding: '0.5rem 1.1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}
+        style={{ marginTop: '1rem', padding: '0.5rem 1.1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'capitalize' }}
       >
         Got it
       </button>

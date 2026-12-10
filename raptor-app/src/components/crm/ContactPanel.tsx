@@ -360,7 +360,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
                   fontFamily: 'var(--mono)',
                   fontSize: '0.6rem',
                   letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
+                  textTransform: 'capitalize',
                 }}
               >
                 Edit
@@ -377,7 +377,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
                   fontFamily: 'var(--mono)',
                   fontSize: '0.6rem',
                   letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
+                  textTransform: 'capitalize',
                 }}
               >
                 Delete
@@ -396,7 +396,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         style={{
           fontSize: '0.55rem',
           letterSpacing: '0.1em',
-          textTransform: 'uppercase',
+          textTransform: 'capitalize',
           color: 'var(--dim)',
           marginBottom: '0.4rem',
           display: 'block',
@@ -430,7 +430,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         style={{
           fontSize: '0.55rem',
           letterSpacing: '0.1em',
-          textTransform: 'uppercase',
+          textTransform: 'capitalize',
           color: 'var(--dim)',
           margin: '1.2rem 0 0.6rem',
           display: 'flex',
@@ -548,7 +548,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         </>
       )}
 
-      <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
+      <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
         Activity
       </div>
       <div
@@ -570,7 +570,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
             <div key={i.id} style={{ display: 'flex', gap: '0.7rem', padding: '0.7rem 0', borderBottom: '1px solid var(--border)' }}>
               <div>{TYPE_ICON[i.type] || '•'}</div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.6rem', color: 'var(--dim)', textTransform: 'uppercase' }}>{i.type}</div>
+                <div style={{ fontSize: '0.6rem', color: 'var(--dim)', textTransform: 'capitalize' }}>{i.type}</div>
                 <div style={{ fontSize: '0.7rem', margin: '0.2rem 0' }}>{i.content}</div>
                 <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
               </div>

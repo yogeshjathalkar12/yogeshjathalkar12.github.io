@@ -123,7 +123,7 @@ export default function CrmMarketing() {
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
             borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'uppercase',
+            letterSpacing: '0.08em', textTransform: 'capitalize',
           }}
         >
           + New Audience Segment
@@ -175,7 +175,7 @@ export default function CrmMarketing() {
               </div>
             ) : (
               <>
-                <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'uppercase', display: 'block', marginBottom: '0.3rem' }}>
+                <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'capitalize', display: 'block', marginBottom: '0.3rem' }}>
                   Send From
                 </label>
                 <select
@@ -190,7 +190,7 @@ export default function CrmMarketing() {
               </>
             )}
 
-            <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'uppercase', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'capitalize', display: 'block', marginBottom: '0.3rem' }}>
               Target Audience Segment
             </label>
             <select
@@ -207,7 +207,7 @@ export default function CrmMarketing() {
               ))}
             </select>
 
-            <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'uppercase', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'capitalize', display: 'block', marginBottom: '0.3rem' }}>
               Email Subject Line
             </label>
             <input
@@ -218,7 +218,7 @@ export default function CrmMarketing() {
               required
             />
 
-            <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'uppercase', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.55rem', color: 'var(--dim)', textTransform: 'capitalize', display: 'block', marginBottom: '0.3rem' }}>
               Message Template
             </label>
             <textarea
@@ -243,7 +243,7 @@ export default function CrmMarketing() {
             <button
               type="submit"
               disabled={dispatching || accounts.length === 0}
-              style={{ width: '100%', background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.65rem', borderRadius: '4px', cursor: accounts.length === 0 ? 'not-allowed' : 'pointer', opacity: accounts.length === 0 ? 0.5 : 1, fontFamily: 'var(--mono)', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}
+              style={{ width: '100%', background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.65rem', borderRadius: '4px', cursor: accounts.length === 0 ? 'not-allowed' : 'pointer', opacity: accounts.length === 0 ? 0.5 : 1, fontFamily: 'var(--mono)', fontSize: '0.7rem', textTransform: 'capitalize', letterSpacing: '0.08em' }}
             >
               {dispatching ? 'Sending Broadcast…' : '🚀 Send Broadcast'}
             </button>

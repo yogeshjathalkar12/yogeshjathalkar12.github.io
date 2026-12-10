@@ -180,7 +180,7 @@ export default function CrmTickets() {
             style={{
               background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
               borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-              letterSpacing: '0.08em', textTransform: 'uppercase',
+              letterSpacing: '0.08em', textTransform: 'capitalize',
             }}
           >
             Bulk Import
@@ -191,7 +191,7 @@ export default function CrmTickets() {
             style={{
               background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
               borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-              letterSpacing: '0.08em', textTransform: 'uppercase',
+              letterSpacing: '0.08em', textTransform: 'capitalize',
             }}
           >
             + New Ticket
@@ -239,7 +239,7 @@ export default function CrmTickets() {
                       <span
                         style={{
                           background: priorityBadge.bg, color: priorityBadge.fg, padding: '0.2rem 0.6rem',
-                          borderRadius: '12px', fontSize: '0.6rem', textTransform: 'uppercase', letterSpacing: '0.05em',
+                          borderRadius: '12px', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.05em',
                         }}
                       >
                         {t.priority}
@@ -253,7 +253,7 @@ export default function CrmTickets() {
                         style={{
                           background: 'var(--surface2)', color: STATUS_COLORS[t.status] || 'var(--white)',
                           border: '1px solid var(--border)', padding: '0.3rem 0.5rem', borderRadius: '4px',
-                          fontFamily: 'var(--mono)', fontSize: '0.65rem', textTransform: 'uppercase',
+                          fontFamily: 'var(--mono)', fontSize: '0.65rem', textTransform: 'capitalize',
                         }}
                       >
                         <option value="open">Open</option>

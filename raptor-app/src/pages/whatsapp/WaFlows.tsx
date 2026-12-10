@@ -201,7 +201,7 @@ export default function WaFlows() {
       <div style={{ marginBottom: '1.6rem', maxWidth: '100%' }}>
         <button
           onClick={() => setShowAiSettings((v) => !v)}
-          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'uppercase', marginBottom: '0.8rem' }}
+          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize', marginBottom: '0.8rem' }}
         >
           {showAiSettings ? '▾' : '▸'} AI Reply Settings
         </button>
@@ -240,7 +240,7 @@ export default function WaFlows() {
       {/* Flows on the left (moved up), the New Flow card on the right. Narrow windows stack them. */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '2rem', alignItems: 'start' }}>
         <div>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.8rem' }}>Flows</div>
+      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Flows</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {flows.length === 0 ? (
           <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No flows yet.</div>
@@ -285,7 +285,7 @@ export default function WaFlows() {
       </div>
       {can('create') && flows.length > 0 && (
         <div style={{ marginTop: '1rem' }}>
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Share a flow with your team</div>
+          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.5rem' }}>Share a flow with your team</div>
           <select style={{ ...fieldInputStyle, marginBottom: '0.4rem' }} value={flowToSave} onChange={(e) => setFlowToSave(e.target.value)}>
             <option value="">Choose a flow to save as a template…</option>
             {flows.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}

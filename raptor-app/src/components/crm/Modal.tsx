@@ -82,7 +82,7 @@ export const fieldLabelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: '0.55rem',
   letterSpacing: '0.1em',
-  textTransform: 'uppercase',
+  textTransform: 'capitalize',
   color: 'var(--dim)',
   marginBottom: '0.4rem',
 };
@@ -108,7 +108,7 @@ export const primaryBtnStyle: React.CSSProperties = {
   fontFamily: 'var(--mono)',
   fontSize: '0.65rem',
   letterSpacing: '0.1em',
-  textTransform: 'uppercase',
+  textTransform: 'capitalize',
   borderRadius: '4px',
   flex: 1,
 };
@@ -122,7 +122,7 @@ export const ghostBtnStyle: React.CSSProperties = {
   fontFamily: 'var(--mono)',
   fontSize: '0.65rem',
   letterSpacing: '0.1em',
-  textTransform: 'uppercase',
+  textTransform: 'capitalize',
   borderRadius: '4px',
   flex: 1,
 };

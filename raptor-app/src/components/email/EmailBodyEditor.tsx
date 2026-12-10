@@ -147,7 +147,7 @@ ${inner}
 </table>`;
 }
 
-const smallLabel: React.CSSProperties = { fontSize: '0.55rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--dim)' };
+const smallLabel: React.CSSProperties = { fontSize: '0.55rem', letterSpacing: '0.08em', textTransform: 'capitalize', color: 'var(--dim)' };
 const smallInput: React.CSSProperties = { ...fieldInputStyle, marginBottom: '0.5rem', fontSize: '0.68rem', padding: '0.45rem 0.6rem' };
 const mergeBtnStyle: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.2rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.55rem', fontFamily: 'var(--mono)' };
 
@@ -374,7 +374,7 @@ export default function EmailBodyEditor({ initialHtml, initialBlocks, onChange, 
               {blocks.map((b, i) => (
                 <div key={b.id} style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '0.6rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                    <span style={{ fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                    <span style={{ fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'capitalize', letterSpacing: '0.06em' }}>
                       {BLOCK_TYPE_LABELS[b.type] || b.type}
                     </span>
                     <div style={{ display: 'flex', gap: '0.2rem' }}>

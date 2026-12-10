@@ -106,7 +106,7 @@ export default function ConnectionsHub() {
         {tabs.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} type="button" onClick={() => setTab(t.key)}
             style={{
-              padding: '8px 14px', fontSize: 11.5, letterSpacing: '0.07em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: 'inherit', width: 'auto', flex: 'none',
+              padding: '8px 14px', fontSize: 11.5, letterSpacing: '0.07em', textTransform: 'capitalize', cursor: 'pointer', fontFamily: 'inherit', width: 'auto', flex: 'none',
               border: 'none', borderBottom: tab === t.key ? '2px solid #8b5cf6' : '2px solid transparent', borderRadius: '6px 6px 0 0',
               background: tab === t.key ? 'rgba(139,92,246,0.12)' : 'transparent', color: tab === t.key ? 'var(--white)' : 'var(--dim)',
             }}>

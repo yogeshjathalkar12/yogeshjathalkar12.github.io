@@ -85,7 +85,7 @@ export default function RowMenu({ actions }: RowMenuProps) {
                 fontFamily: 'var(--mono)',
                 fontSize: '0.6rem',
                 letterSpacing: '0.05em',
-                textTransform: 'uppercase',
+                textTransform: 'capitalize',
                 color: a.danger ? 'var(--red)' : 'var(--white)',
               }}
             >

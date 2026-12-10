@@ -26,7 +26,7 @@ export default function PlanCard() {
   return (
     <>
     <div style={{ border: '1px solid var(--border)', borderRadius: 8, padding: '1.2rem 1.4rem', background: 'var(--surface)', marginBottom: '1.4rem' }}>
-      <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--purple)' }}>Your plan</div>
+      <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'capitalize', color: 'var(--purple)' }}>Your plan</div>
       <div style={{ fontSize: '1.1rem', color: 'var(--white)', margin: '0.4rem 0' }}>{ent.expired ? `${ent.plan} (ended)` : ent.plan}</div>
       {ends && <div style={{ fontSize: '0.65rem', color: ent.expired ? 'var(--red)' : 'var(--dim)' }}>{ent.expired ? `Ended on ${ends}. Paid features are switched off until it is renewed.` : `Runs until ${ends}`}</div>}
       {lines.map((l) => (

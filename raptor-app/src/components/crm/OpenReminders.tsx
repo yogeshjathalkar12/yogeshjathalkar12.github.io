@@ -26,7 +26,7 @@ export default function OpenReminders() {
   if (!rows.length) return null;
   return (
     <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', padding: '1.6rem', borderRadius: 6, marginBottom: '1.4rem' }}>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase', marginBottom: '0.6rem' }}>Open reminders ({rows.length})</div>
+      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.6rem' }}>Open reminders ({rows.length})</div>
       {error && <div role="alert" style={{ fontSize: '0.65rem', color: 'var(--red)' }}>{error}</div>}
       {rows.map((r) => (
         <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.8rem', padding: '0.6rem 0', borderBottom: '1px solid var(--border)' }}>
@@ -34,7 +34,7 @@ export default function OpenReminders() {
             <div style={{ fontSize: '0.7rem' }}>{r.message}</div>
             <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>{r.contacts?.name || r.deals?.title || ''} · {relativeTime(r.created_at)}</div>
           </div>
-          <button type="button" onClick={() => done(r.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.35rem 0.7rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'uppercase' }}>Done</button>
+          <button type="button" onClick={() => done(r.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.35rem 0.7rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize' }}>Done</button>
         </div>
       ))}
     </div>

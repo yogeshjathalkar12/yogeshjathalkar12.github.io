@@ -189,7 +189,7 @@ export default function WaInbox() {
               cursor: 'pointer',
               fontFamily: 'var(--mono)',
               fontSize: '0.6rem',
-              textTransform: 'uppercase',
+              textTransform: 'capitalize',
               letterSpacing: '0.06em',
             }}
           >
@@ -229,7 +229,7 @@ export default function WaInbox() {
                   {c.last_message_preview || '—'}
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.55rem' }}>
-                  <span style={{ color: STATUS_COLORS[c.status] || 'var(--dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{c.status}</span>
+                  <span style={{ color: STATUS_COLORS[c.status] || 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{c.status}</span>
                   <span style={{ color: 'var(--dim2)' }}>{relativeTime(c.last_message_at)}</span>
                 </div>
               </div>
@@ -319,5 +319,5 @@ const secondaryBtn: React.CSSProperties = {
   cursor: 'pointer',
   fontFamily: 'var(--mono)',
   fontSize: '0.6rem',
-  textTransform: 'uppercase',
+  textTransform: 'capitalize',
 };

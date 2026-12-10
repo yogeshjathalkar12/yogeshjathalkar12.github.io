@@ -141,7 +141,7 @@ export default function EmailAnalytics() {
     background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem',
   };
   const kpiLabelStyle: React.CSSProperties = {
-    fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'uppercase',
+    fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize',
   };
   const kpiValueStyle: React.CSSProperties = {
     fontFamily: 'Bebas Neue, sans-serif', fontSize: '2rem', marginTop: '0.4rem',
@@ -176,7 +176,7 @@ export default function EmailAnalytics() {
                 background: days === d ? 'var(--grad)' : 'transparent',
                 color: days === d ? '#fff' : 'var(--dim)',
                 border: '1px solid var(--border)', borderRadius: '4px', padding: '0.5rem 0.9rem',
-                cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'uppercase',
+                cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize',
               }}
             >
               {d}d
@@ -191,7 +191,7 @@ export default function EmailAnalytics() {
           <button
             onClick={handleRunCheck}
             disabled={runningCheck}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', fontFamily: 'var(--mono)', textTransform: 'uppercase' }}
+            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', fontFamily: 'var(--mono)', textTransform: 'capitalize' }}
           >
             {runningCheck ? 'Checking…' : 'Run check now'}
           </button>
