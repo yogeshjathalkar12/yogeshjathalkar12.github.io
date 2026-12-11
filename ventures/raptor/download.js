@@ -78,7 +78,8 @@
       '<div class="dl-ok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
       '<h3>Download started</h3>' +
       '<p id="dlMsg">Your download should begin in a moment. If nothing happens, <button type="button" class="dl-retry" id="dlRetry">try again</button>.</p>' +
-      '<div id="dlAndroidNote" hidden><p>Open the downloaded file on your phone. If Android asks, allow your browser to install apps, then tap Install. Sign in with your Raptor account.</p></div>' +
+      '<div id="dlAndroidNote" hidden><p>Nothing downloading? <a href="' + LINKS.android + '" rel="noopener" data-dl-start>Tap here to download the app</a> (86 MB).</p>' +
+      '<p>Then open the downloaded file on your phone. If Android asks, allow your browser to install apps, then tap Install. Sign in with your Raptor account.</p></div>' +
       '<div id="dlMacNote" hidden>' +
       '<p>New to Mac installs? Read the <a href="/ventures/raptor/install-mac.html">install guide</a>.</p>' +
       '<div class="dl-fix"><b>Error -10661, &ldquo;The application can&rsquo;t be opened&rdquo;?</b><ol>' +
@@ -122,6 +123,17 @@
 
   function start(os) {
     last = os;
+    if (os === 'android') {
+      // Phone browsers often ignore a scripted click on a link to another site (the file is on github.com), so go straight to the file:
+      // GitHub answers it as a download and the page stays. The note below also carries a plain link to tap if nothing started.
+      window.location.href = LINKS.android;
+      overlay.querySelector('#dlMacNote').hidden = true;
+      overlay.querySelector('#dlAndroidNote').hidden = false;
+      step1.hidden = true;
+      step2.hidden = false;
+      overlay.querySelector('#dlClose').focus();
+      return;
+    }
     var a = document.createElement('a');
     a.href = LINKS[os];
     a.download = '';
