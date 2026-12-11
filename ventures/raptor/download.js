@@ -1,7 +1,7 @@
 /* Raptor download chooser.
  *
  * EVERY download button on every Raptor page (the header's, the big buttons in the page, the ones in the footer) opens this same window,
- * "Choose your device": Windows or Mac. Picking one starts that download; the Mac choice also shows the install help. Nothing else on a
+ * "Choose your device": Windows, Mac or Android (the phone app). Picking one starts that download; the Mac choice also shows the install help. Nothing else on a
  * page needs to know about it: any link to an installer, and any element marked data-download, opens the chooser instead of going straight
  * to a file. (Without JavaScript the links still work: they keep their addresses and download the file directly.)
  *
@@ -14,7 +14,9 @@
   // The version fallback is the ONE variable in release.js (window.RAPTOR_RELEASE); nothing here carries a version number.
   var LINKS = {
     windows: 'https://raptor-download.yogeshjathalkar.workers.dev/windows',
-    mac: 'https://raptor-download.yogeshjathalkar.workers.dev/mac'
+    mac: 'https://raptor-download.yogeshjathalkar.workers.dev/mac',
+    // The phone app (Android). A fixed file in its own GitHub release, so it never changes with a desktop release.
+    android: 'https://github.com/yogeshjathalkar12/raptor-dist/releases/download/mobile-v0.2.0/Raptor-0.2.0-android.apk'
   };
 
   // The newest versions, read from the download server (its /version page) so the window never shows an old number. release.js (loaded just before this file) already
@@ -68,11 +70,15 @@
       '<button type="button" class="dl-option" data-os="mac">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>' +
       '<b>Mac</b><small>Apple Silicon &middot; v' + ver('mac') + '</small></button>' +
+      '<button type="button" class="dl-option" data-os="android">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>' +
+      '<b>Android</b><small>Phone app &middot; v0.2.0</small></button>' +
       '</div></div>' +
       '<div class="dl-step" id="dlStep2" hidden>' +
       '<div class="dl-ok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
       '<h3>Download started</h3>' +
       '<p id="dlMsg">Your download should begin in a moment. If nothing happens, <button type="button" class="dl-retry" id="dlRetry">try again</button>.</p>' +
+      '<div id="dlAndroidNote" hidden><p>Open the downloaded file on your phone. If Android asks, allow your browser to install apps, then tap Install. Sign in with your Raptor account.</p></div>' +
       '<div id="dlMacNote" hidden>' +
       '<p>New to Mac installs? Read the <a href="/ventures/raptor/install-mac.html">install guide</a>.</p>' +
       '<div class="dl-fix"><b>Error -10661, &ldquo;The application can&rsquo;t be opened&rdquo;?</b><ol>' +
@@ -125,6 +131,7 @@
     a.click();
     a.remove();
     overlay.querySelector('#dlMacNote').hidden = (os !== 'mac');
+    overlay.querySelector('#dlAndroidNote').hidden = (os !== 'android');
     step1.hidden = true;
     step2.hidden = false;
     overlay.querySelector('#dlClose').focus();
