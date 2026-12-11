@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RTA.OS — Site Intelligence Toolkit</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         /* =========================================
@@ -104,7 +104,7 @@
         }
 
         .sys-header {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: bold;
+            font-family: 'Jost', sans-serif; font-size: 0.7rem; font-weight: bold;
             color: var(--text-light); border-bottom: 1px solid var(--glass-border);
             padding-bottom: 1rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between;
             margin-top: 1.5rem;
@@ -116,7 +116,7 @@
         .sys-item {
             padding: 0.6rem 0.8rem; margin-bottom: 0.3rem; border-radius: 4px;
             cursor: pointer; transition: 0.2s; font-size: 0.75rem;
-            color: var(--panel-text); font-family: 'JetBrains Mono', monospace;
+            color: var(--panel-text); font-family: 'Jost', sans-serif;
             text-decoration: none; display: block; border: 1px solid transparent;
         }
         .sys-item:hover { background: rgba(0,0,0,0.05); color: var(--safety-yellow); }
@@ -126,8 +126,8 @@
             margin-top: auto; background: rgba(0,0,0,0.03);
             border-radius: 8px; padding: 1.2rem; border: 1px solid var(--glass-border);
         }
-        .detail-label { font-family: 'JetBrains Mono'; font-size: 0.6rem; color: var(--text-light); display: block; margin-bottom: 5px; text-transform: uppercase; }
-        .detail-value { font-size: 0.8rem; font-weight: 800; color: var(--concrete-grey); margin-bottom: 0.8rem; font-family: 'JetBrains Mono'; }
+        .detail-label { font-family: 'Jost'; font-size: 0.6rem; color: var(--text-light); display: block; margin-bottom: 5px; text-transform: uppercase; }
+        .detail-value { font-size: 0.8rem; font-weight: 800; color: var(--concrete-grey); margin-bottom: 0.8rem; font-family: 'Jost'; }
 
         /* =========================================
            3. MAIN LAYOUT
@@ -135,7 +135,7 @@
         .main-content { margin-left: 20%; padding-top: 120px; max-width: 1400px; }
 
         .hero { padding: 4rem 10% 6rem; text-align: left; }
-        .hero-sys { font-family: 'JetBrains Mono'; font-size: 0.7rem; color: var(--safety-yellow); letter-spacing: 2px; margin-bottom: 1rem; text-transform: uppercase; }
+        .hero-sys { font-family: 'Jost'; font-size: 0.7rem; color: var(--safety-yellow); letter-spacing: 2px; margin-bottom: 1rem; text-transform: uppercase; }
         h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 800; color: var(--text-dark); margin-bottom: 1.5rem; text-transform: uppercase; }
         h1 em { font-style: normal; color: var(--safety-yellow); }
         .hero-sub { font-size: 1.1rem; color: var(--text-light); max-width: 700px; line-height: 1.6; margin-bottom: 3rem; }
@@ -161,17 +161,17 @@
             text-decoration: none; transition: 0.3s;
         }
         .tool-card:hover { transform: translateY(-5px); border-left-color: var(--safety-yellow); }
-        .tc-id { font-family: 'JetBrains Mono'; font-size: 0.65rem; color: var(--text-light); margin-bottom: 1rem; display: block; }
+        .tc-id { font-family: 'Jost'; font-size: 0.65rem; color: var(--text-light); margin-bottom: 1rem; display: block; }
         .tc-title { font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.5rem; text-transform: uppercase; }
         .tc-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; margin-bottom: 1rem; }
-        .tc-status { font-family: 'JetBrains Mono'; font-size: 0.65rem; color: var(--accent-green); font-weight: bold; }
+        .tc-status { font-family: 'Jost'; font-size: 0.65rem; color: var(--accent-green); font-weight: bold; }
 
         .tool-block { padding: 6rem 10%; border-top: 1px solid var(--glass-border); }
         .tool-header { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; margin-bottom: 3rem; }
         .th-title { font-size: 2.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; text-transform: uppercase; }
         .th-desc { color: var(--text-light); line-height: 1.6; }
         .th-specs { 
-            background: rgba(0,0,0,0.03); padding: 1.5rem; border-radius: 8px; font-family: 'JetBrains Mono';
+            background: rgba(0,0,0,0.03); padding: 1.5rem; border-radius: 8px; font-family: 'Jost';
             font-size: 0.75rem; color: var(--text-light); line-height: 2;
         }
         body.dark-mode .th-specs { background: rgba(255,255,255,0.03); }
@@ -183,7 +183,7 @@
         }
         .calc-topbar {
             background: var(--concrete-grey); color: white; padding: 1rem 1.5rem;
-            display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.7rem;
+            display: flex; justify-content: space-between; font-family: 'Jost'; font-size: 0.7rem;
         }
         .calc-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 400px; }
         .calc-inputs { padding: 2.5rem; border-right: 1px solid var(--glass-border); }
@@ -213,13 +213,13 @@
             box-shadow: var(--shadow);
         }
         .out-label { font-size: 0.65rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 1px; }
-        .out-val { font-size: 2.2rem; font-weight: 800; color: var(--concrete-grey); font-family: 'JetBrains Mono', monospace; }
+        .out-val { font-size: 2.2rem; font-weight: 800; color: var(--concrete-grey); font-family: 'Jost', sans-serif; }
         .out-panel.green { border-left-color: var(--accent-green); }
         .out-panel.red { border-left-color: var(--accent-red); }
         .out-panel.cyan { border-left-color: #06b6d4; }
 
         .risk-badge {
-            display: inline-block; padding: 0.4rem 1rem; border-radius: 4px; font-family: 'JetBrains Mono';
+            display: inline-block; padding: 0.4rem 1rem; border-radius: 4px; font-family: 'Jost';
             font-size: 0.7rem; font-weight: bold; margin-bottom: 1rem; text-transform: uppercase;
         }
         .risk-badge.high { background: rgba(239, 68, 68, 0.1); color: var(--accent-red); }
@@ -233,14 +233,14 @@
 
         /* DATA TABLES */
         .data-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.85rem; }
-        .data-table th { text-align: left; padding: 1rem; color: var(--text-light); border-bottom: 2px solid var(--glass-border); font-family: 'JetBrains Mono'; font-size: 0.7rem; }
+        .data-table th { text-align: left; padding: 1rem; color: var(--text-light); border-bottom: 2px solid var(--glass-border); font-family: 'Jost'; font-size: 0.7rem; }
         .data-table td { padding: 1rem; border-bottom: 1px solid var(--glass-border); color: var(--text-dark); }
 
         /* SIG ROW (FOR GREEN MODULE) */
         .sig-row { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 0; border-bottom: 1px solid var(--glass-border); }
         .sig-label { font-size: 0.85rem; color: var(--text-dark); flex: 1; }
         .sig-btns { display: flex; gap: 8px; }
-        .sig-btn { padding: 0.4rem 0.8rem; border-radius: 4px; border: 1px solid #ddd; background: white; cursor: pointer; font-family: 'JetBrains Mono'; font-size: 0.7rem; }
+        .sig-btn { padding: 0.4rem 0.8rem; border-radius: 4px; border: 1px solid #ddd; background: white; cursor: pointer; font-family: 'Jost'; font-size: 0.7rem; }
         .sig-btn.yes { border-color: var(--accent-green); color: var(--accent-green); }
         .sig-btn.no { border-color: var(--accent-red); color: var(--accent-red); }
 
@@ -253,6 +253,7 @@
         }
     </style>
     <link rel="stylesheet" href="../rta-footer.css">
+<link rel="stylesheet" href="/fonts/jost.css">
 </head>
 <body>
 
@@ -407,7 +408,7 @@
                     <button class="calc-btn" onclick="calcOverrun()">Run Risk Analysis</button>
                 </div>
                 <div class="calc-outputs" id="or-out">
-                    <div style="text-align:center; padding-top:100px; color:var(--text-light); font-size:0.8rem; font-family:'JetBrains Mono'">[ STANDBY: DATA_ENTRY_REQUIRED ]</div>
+                    <div style="text-align:center; padding-top:100px; color:var(--text-light); font-size:0.8rem; font-family:'Jost'">[ STANDBY: DATA_ENTRY_REQUIRED ]</div>
                 </div>
             </div>
         </div>
@@ -457,7 +458,7 @@
                     <button class="calc-btn" onclick="calcSafety()">Calculate True Cost</button>
                 </div>
                 <div class="calc-outputs" id="si-out">
-                    <div style="text-align:center; padding-top:100px; color:var(--text-light); font-size:0.8rem; font-family:'JetBrains Mono'">[ AWAITING_INCIDENT_PARAMS ]</div>
+                    <div style="text-align:center; padding-top:100px; color:var(--text-light); font-size:0.8rem; font-family:'Jost'">[ AWAITING_INCIDENT_PARAMS ]</div>
                 </div>
             </div>
         </div>

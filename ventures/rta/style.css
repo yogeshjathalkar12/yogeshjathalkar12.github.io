@@ -101,7 +101,7 @@
         .auth-trigger-btn {
             position: fixed; top: 2.2rem; right: 90px;
             z-index: 100;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Jost', sans-serif;
             font-size: 0.7rem; letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--text-dark);
@@ -175,7 +175,7 @@
         .sidebar-toggle:hover { border-color: var(--safety-yellow); box-shadow: 0 4px 16px rgba(251,191,36,0.2); }
         .sidebar-toggle .hamburger-icon { width: 20px; height: 20px; object-fit: contain; }
         .sidebar-toggle .toggle-label {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Jost', sans-serif;
             font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase;
             color: var(--text-light);
             white-space: nowrap;
@@ -214,7 +214,7 @@
         .sidebar-toggle:hover ~ .brand { left: 135px; }
 
         .sys-header {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Jost', sans-serif;
             font-size: 0.8rem; font-weight: bold;
             color: var(--text-light);
             border-bottom: 1px solid var(--glass-border);
@@ -247,12 +247,12 @@
             padding: 1.5rem;
             border: 1px solid var(--glass-border);
         }
-        .detail-label { font-family: 'JetBrains Mono'; font-size: 0.65rem; color: var(--text-light); display: block; margin-bottom: 5px; }
+        .detail-label { font-family: 'Jost'; font-size: 0.65rem; color: var(--text-light); display: block; margin-bottom: 5px; }
         .detail-value { font-size: 1.1rem; font-weight: 800; color: var(--concrete-grey); margin-bottom: 1rem; }
         
         .tech-specs-list {
             list-style: none; padding: 0;
-            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-light);
+            font-family: 'Jost', sans-serif; font-size: 0.75rem; color: var(--text-light);
         }
         .tech-specs-list li { margin-bottom: 5px; display: flex; }
         .tech-specs-list li::before { content: '>'; color: var(--safety-yellow); margin-right: 8px; }
@@ -372,7 +372,7 @@
         body.dark-mode .module-card:hover { background: rgba(30, 41, 59, 0.98); }
 
         .module-id { 
-            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; 
+            font-family: 'Jost', sans-serif; font-size: 0.7rem; 
             color: var(--text-light); display: block; margin-bottom: 0.8rem; 
             border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 0.5rem;
         }
@@ -434,7 +434,7 @@ body.dark-mode .main-footer { background: rgba(15, 23, 42, 0.5); }
 }
 
 .main-footer .footer-brand {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: 18px;
     font-weight: 700;
     color: var(--concrete-grey);
@@ -468,7 +468,7 @@ body.dark-mode .main-footer { background: rgba(15, 23, 42, 0.5); }
     width: 100%;
 }
 .main-footer .footer-meta p {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: 10px;
     color: var(--text-light);
     letter-spacing: 1px;
@@ -523,7 +523,7 @@ body.dark-mode .main-footer { background: rgba(15, 23, 42, 0.5); }
 }
 
 .cl-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: 0.7rem; letter-spacing: 0.3em;
     color: var(--text-light); text-transform: uppercase;
     margin-bottom: 1.5rem;
@@ -576,7 +576,7 @@ body.dark-mode .cl-title {
     box-shadow: 0 8px 32px var(--card-glow);
 }
 .cl-num {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 700; line-height: 1;
     color: var(--safety-yellow);
@@ -589,12 +589,12 @@ body.dark-mode .cl-title {
     100% { transform: translateY(0);   opacity: 1; }
 }
 .cl-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: 0.55rem; letter-spacing: 0.2em;
     color: var(--text-light); text-transform: uppercase; margin-top: 0.4rem;
 }
 .cl-sep {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: 2.5rem; font-weight: 700;
     color: var(--safety-yellow); opacity: 0.3;
     padding: 0 0.4rem; align-self: flex-start; margin-top: 1rem;
@@ -617,7 +617,7 @@ body.dark-mode .cl-title {
     position: relative; z-index: 1;
 }
 .cl-badge {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: 1.4rem; font-weight: 700;
     color: var(--safety-yellow); white-space: nowrap;
     text-transform: uppercase; letter-spacing: 2px;
@@ -634,7 +634,7 @@ body.dark-mode .cl-title {
 
 /* Target date */
 .cl-target {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Jost', sans-serif;
     font-size: 0.65rem; letter-spacing: 0.25em;
     color: var(--text-light); text-transform: uppercase;
     display: flex; align-items: center; gap: 1rem;
@@ -710,7 +710,7 @@ body.dark-mode .cl-title {
 .auth-view.active { display: block; animation: fadeInAuth 0.3s ease forwards; }
 
 .auth-eyebrow {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.65rem;
   letter-spacing: 0.2em;
   color: var(--safety-yellow);
@@ -738,7 +738,7 @@ body.dark-mode .cl-title {
 .auth-form { display: flex; flex-direction: column; gap: 1.1rem; }
 .auth-field { display: flex; flex-direction: column; gap: 0.5rem; }
 .auth-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.6rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -770,7 +770,7 @@ body.dark-mode .auth-input { background: rgba(15, 23, 42, 0.5); border-color: #3
   background: rgba(255,255,255,0.8);
   border: 1px solid #ddd;
   color: var(--text-dark);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   outline: none;
   border-radius: 6px;
   transition: border-color 0.3s ease;
@@ -786,7 +786,7 @@ body.dark-mode .otp-box { background: rgba(15, 23, 42, 0.5); border-color: #3341
   background: none;
   border: none;
   cursor: pointer;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.62rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -816,7 +816,7 @@ body.dark-mode .otp-box { background: rgba(15, 23, 42, 0.5); border-color: #3341
 .auth-divider {
   display: flex; align-items: center; gap: 1rem;
   margin: 1.6rem 0;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.55rem; letter-spacing: 0.2em;
   color: var(--text-light); text-transform: uppercase;
 }
@@ -872,7 +872,7 @@ body.dark-mode .otp-box { background: rgba(15, 23, 42, 0.5); border-color: #3341
 
 .auth-back-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; cursor: pointer; }
 .auth-back-row span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.6rem; letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-light);

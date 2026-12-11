@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RTA Dashboard — Site Command Center</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -41,7 +41,7 @@ body.dashboard-body {
 
 .db-nav-group { margin-bottom: 2rem; }
 .db-nav-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.6rem;
   letter-spacing: 0.2em;
   color: var(--text-light);
@@ -70,7 +70,7 @@ body.dashboard-body {
   font-size: 0.7rem;
 }
 .db-plan-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.6rem;
   color: var(--text-light);
   text-transform: uppercase;
@@ -97,7 +97,7 @@ body.dashboard-body {
   margin-bottom: 2.5rem;
 }
 .db-greeting-eyebrow {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.65rem; letter-spacing: 0.2em;
   color: var(--safety-yellow); text-transform: uppercase;
   margin-bottom: 0.4rem;
@@ -109,7 +109,7 @@ body.dashboard-body {
   padding: 0.6rem 1.2rem;
   border: 1px solid var(--glass-border);
   border-radius: 30px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.75rem;
 }
 .db-credit-pill .num { font-weight: 800; color: var(--safety-yellow); font-size: 1rem; }
@@ -127,7 +127,7 @@ body.dashboard-body {
   padding: 1.4rem;
 }
 .db-stat-label {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.6rem; letter-spacing: 0.15em;
   color: var(--text-light); text-transform: uppercase;
   margin-bottom: 0.6rem;
@@ -148,7 +148,7 @@ body.dashboard-body {
 .db-tool-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.8rem; }
 .db-tool-title { font-size: 1.1rem; font-weight: 800; color: var(--text-dark); }
 .db-tool-cost {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.6rem;
   color: var(--safety-yellow);
   border: 1px solid rgba(251,191,36,0.3);
@@ -219,7 +219,7 @@ body.dark-mode .db-tool-input { background: rgba(15,23,42,0.5); border-color: #3
   position: fixed; top: 0; left: 0; right: 0; z-index: 500;
   background: #7f1d1d; color: #fff;
   padding: 1rem 2rem;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Jost', sans-serif;
   font-size: 0.75rem; letter-spacing: 0.05em;
   text-align: center;
 }
@@ -231,6 +231,7 @@ body.dark-mode .db-tool-input { background: rgba(15,23,42,0.5); border-color: #3
   .db-tools-grid { grid-template-columns: 1fr; }
 }
 </style>
+<link rel="stylesheet" href="/fonts/jost.css">
 </head>
 <body class="dashboard-body">
 
