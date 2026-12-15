@@ -104,6 +104,7 @@
   .au-table.wide { min-width: 1100px; }
   .au-table th:first-child, .au-table td:first-child { min-width: 200px; overflow-wrap: break-word; }
   .au-table td.c { text-align: center; }
+  @media print { .au-table.wide { min-width: 0 !important; font-size: .6rem; } .au-table th, .au-table td { padding: .4rem .45rem; min-width: 0 !important; } .au-table-wrap { overflow: visible; } }
   .au-rownote { display: block; font-size: .66rem; color: var(--dim); font-weight: 400; margin-top: .2rem; }
   .au-table tr.me td:first-child { font-weight: 500; }
   .au-sym { font-weight: 500; }
@@ -569,6 +570,10 @@
       var ok = section('The biggest findings'); ok.appendChild(el('p', 'au-legend', 'No problems were found in the checks we could make.')); root.appendChild(ok);
     }
 
+    // the market around the company comes first: it is what the person came to see, and the checks follow as the detail
+    var ms = marketSection(r.market); if (ms) root.appendChild(ms);
+    var ct = competitorTable(r.competitors); if (ct) root.appendChild(ct);
+
     (r.sections || []).forEach(function (sec) {
       var s = section(sec.title);
       sec.checks.forEach(function (c) { s.appendChild(checkRow(c)); });
@@ -576,8 +581,6 @@
       root.appendChild(s);
     });
 
-    var ms = marketSection(r.market); if (ms) root.appendChild(ms);
-    var ct = competitorTable(r.competitors); if (ct) root.appendChild(ct);
 
     var fx = section('What to fix first');
     if (r.fixes && r.fixes.length) {
