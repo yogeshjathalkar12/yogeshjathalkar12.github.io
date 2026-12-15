@@ -1,5 +1,18 @@
 import GuidePanel, { type GuideSection } from '../../components/guide/GuidePanel';
 
+// A link shown as a button under a step title, for the pages people must open (Google's account pages, Raptor's setup form).
+function LinkButton({ href, children, external = true }: { href: string; children: React.ReactNode; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      style={{ display: 'inline-block', margin: '0.1rem 0 0.6rem', padding: '0.5rem 0.9rem', background: 'var(--grad)', color: '#fff', borderRadius: 4, textDecoration: 'none', fontSize: '0.7rem', fontWeight: 600 }}
+    >
+      {children} →
+    </a>
+  );
+}
+
 const SECTIONS: GuideSection[] = [
   {
     id: 'overview',
@@ -73,15 +86,15 @@ const SECTIONS: GuideSection[] = [
       </>
     ),
     steps: [
-      { title: 'Part A. Sign in to the right Google account', body: <>Go to <a href="https://myaccount.google.com" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--purple)' }}>myaccount.google.com</a>. Check the picture or initial at the top right is the account you want Raptor to send from. If not, click it and switch account.</> },
-      { title: 'Open the Security page', body: <>Open <a href="https://myaccount.google.com/security" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--purple)' }}>myaccount.google.com/security</a>, or click <strong>Security</strong> in the left menu.</> },
+      { title: 'Part A. Sign in to the right Google account', body: <><LinkButton href="https://myaccount.google.com">Open your Google Account</LinkButton><br />Check the picture or initial at the top right is the account you want Raptor to send from. If not, click it and switch account.</> },
+      { title: 'Open the Security page', body: <><LinkButton href="https://myaccount.google.com/security">Open Google's Security page</LinkButton><br />Or click <strong>Security</strong> in the left menu of your Google Account.</> },
       { title: 'Find 2-Step Verification', body: 'Under "How you sign in to Google" (some versions say "Signing in to Google"), click 2-Step Verification. If it already says On, skip to Part B.' },
       { title: 'Press Get started and follow the screens', body: 'Google asks for your password, then asks you to add a second step. The simplest is your phone: Google prompts you on your phone, or sends a code by text or call. Use a phone number you always have with you. Google may take up to 7 days to fully trust a new phone number.' },
       { title: 'Turn it on, and save your backup codes', body: <>Finish with <strong>Turn on</strong>. Then, in the same 2-Step Verification page, create <strong>backup codes</strong> and keep them somewhere safe. They are the only way back in if you lose your phone. Google's own help is here: <a href="https://support.google.com/accounts/answer/185839" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--purple)' }}>Turn on 2-Step Verification</a>.</> },
-      { title: 'Part B. Open the App passwords page', body: <>Go to <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--purple)' }}>myaccount.google.com/apppasswords</a> and sign in again if Google asks. If the page says app passwords are not available, see the table below.</> },
+      { title: 'Part B. Open the App passwords page', body: <><LinkButton href="https://myaccount.google.com/apppasswords">Open Google's App passwords page</LinkButton><br />Sign in again if Google asks. The address is myaccount.google.com/apppasswords. If the page says app passwords are not available, see the table below.</> },
       { title: 'Name it and press Create', body: 'In "App name" type Raptor and press Create.' },
       { title: 'Copy the 16-character code', body: <>Google shows the code in a box, in four groups of four letters. <strong>Copy it straight away: Google shows it only once.</strong> Then press Done. If you lose it, delete that app password and make a new one.</> },
-      { title: 'Paste it into Raptor', body: <>On <a href="https://shoonyaorigins.com/ventures/raptor/app/#/email/setup" style={{ color: 'var(--purple)' }}>Email → Setup</a>, choose <strong>Gmail / Google Workspace</strong>, type your Gmail address, and paste the code into <strong>App password</strong>. Remove the spaces to be safe. Leave Username empty. The servers fill in by themselves: smtp.gmail.com, port 587, STARTTLS, and imap.gmail.com.</> },
+      { title: 'Paste it into Raptor', body: <><LinkButton href="https://shoonyaorigins.com/ventures/raptor/app/#/email/setup" external={false}>Open Email → Setup</LinkButton><br />Choose <strong>Gmail / Google Workspace</strong>, type your Gmail address, and paste the code into <strong>App password</strong>. Remove the spaces to be safe. Leave Username empty. The servers fill in by themselves: smtp.gmail.com, port 587, STARTTLS, and imap.gmail.com.</> },
       { title: 'Make sure IMAP is on', body: 'In Gmail, click the gear icon, choose See all settings, then the Forwarding and POP/IMAP tab. If you see "IMAP access", choose Enable IMAP and press Save changes. Raptor needs it to see replies and bounces.' },
     ],
     table: {
