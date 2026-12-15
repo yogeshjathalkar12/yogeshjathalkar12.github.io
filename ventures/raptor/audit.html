@@ -281,13 +281,15 @@
   var API = null;
   try { API = localStorage.getItem('raptor_api_url'); } catch (e) { /* storage blocked */ }
   API = (API || 'https://websites-api-5wmu.onrender.com').replace(/\/+$/, '') + '/api/raptor/audit';
-  var sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY) : null;
+  var LOCAL = !!window.RAPTOR_AUDIT_LOCAL;      // set only by the audit tool that runs on one PC: no sign-in, same-origin API
+  if (LOCAL) API = location.origin + '/api/raptor/audit';
+  var sb = (!LOCAL && window.supabase) ? window.supabase.createClient(SB_URL, SB_KEY) : null;
 
   var $ = function (id) { return document.getElementById(id); };
   var STATUS_LABEL = { pass: 'Good', warn: 'Could be better', issue: 'Problem', info: 'Fact', unknown: "Couldn't check" };
   var SYMBOL = { pass: '✓', warn: '~', issue: '✗', info: '–', unknown: '?' };
   var STEPS = [['website', 'Reading the website and its security'], ['domain_email', 'Checking the domain and email set-up'], ['funnel', 'Looking for ways customers can reach the company'],
-               ['visibility', 'Searching Google, reviews and news'], ['history', 'Reading the site history'], ['competitors', 'Comparing with competitors']];
+               ['visibility', 'Searching Google, reviews and news'], ['history', 'Reading the site history'], ['market', 'Reading the market around the company'], ['competitors', 'Comparing with competitors']];
   var token = null, polling = null;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = String(text); return n; }
@@ -301,7 +303,8 @@
     show($('gate'), !token); show($('auditForm'), !!token);
     if (token) showLast();
   }
-  if (sb) {
+  if (LOCAL) { gate({ access_token: 'local' }); }
+  else if (sb) {
     sb.auth.getSession().then(function (r) { gate(r.data && r.data.session); });
     sb.auth.onAuthStateChange(function (_e, session) { gate(session); });
   } else { gate(null); say($('gateError'), 'Sign-in is not available right now. Please try again later.'); }
@@ -319,6 +322,7 @@
 
   // ---------- running ----------
   function fresh() {
+    if (LOCAL) return Promise.resolve('local');
     return sb.auth.getSession().then(function (r) { var s = r.data && r.data.session; if (s) token = s.access_token; return token; });
   }
   function call(method, path, body) {
@@ -364,7 +368,7 @@
   function markSteps(job) {
     var done = job.sections_done || {}, firstOpen = true;
     Array.prototype.forEach.call($('steps').children, function (li) {
-      var id = li.dataset.id, finished = (done[id] && done[id].done) || (id === 'competitors' && job.status === 'done');
+      var id = li.dataset.id, finished = (done[id] && done[id].done) || ((id === 'competitors' || id === 'market') && job.status === 'done');
       li.className = finished ? 'done' : (firstOpen ? 'run' : '');
       if (!finished) firstOpen = false;
     });
@@ -436,6 +440,43 @@
     t.appendChild(tb); wrap.appendChild(t); return wrap;
   }
 
+
+  function marketSection(m) {
+    if (!m) return null;
+    var s = section('Market snapshot');
+    if (!m.available) { s.appendChild(el('p', 'au-legend', m.reason || 'No market picture could be made.')); return s; }
+    s.appendChild(el('p', '', m.headline));
+    if (m.note) s.appendChild(el('p', 'au-legend', m.note));
+    var wrap = el('div', 'au-table-wrap'), t = el('table', 'au-table'), thead = el('thead'), hr = el('tr');
+    ['Business', 'Search visibility', 'Found in', 'Best position', 'Map rating', 'Pays for ads'].forEach(function (h) { hr.appendChild(el('th', '', h)); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el('tbody');
+    (m.players || []).forEach(function (p) {
+      var tr = el('tr', p.is_company ? 'me' : '');
+      var nm = el('td', '', p.name + (p.is_company ? ' (this company)' : '') + (p.entered ? ' (competitor you entered)' : '')); nm.appendChild(el('span', 'au-rownote', p.host)); tr.appendChild(nm);
+      tr.appendChild(el('td', '', p.visibility + '%'));
+      tr.appendChild(el('td', '', p.found_in + ' of ' + p.of));
+      tr.appendChild(el('td', '', p.best ? '#' + p.best : 'not in the top 20'));
+      tr.appendChild(el('td', '', p.rating !== null && p.rating !== undefined ? p.rating + ' stars' + (p.reviews ? ' (' + p.reviews + ' reviews)' : '') : '–'));
+      tr.appendChild(el('td', '', p.ads ? p.ads + ' of ' + p.of : '–'));
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t); s.appendChild(wrap);
+    var b = m.benchmark;
+    if (b) s.appendChild(el('p', '', 'On Google Maps, the ' + b.businesses + ' businesses seen have a median rating of ' + b.median_rating + ' stars from ' + b.median_reviews + ' reviews (the most: ' + b.most_reviews + '). ' +
+      (b.company_rating !== null && b.company_rating !== undefined ? 'This company: ' + b.company_rating + ' stars from ' + (b.company_reviews || 0) + ' reviews.' : 'No Google listing could be matched to this company with confidence.')));
+    if (m.gaps && m.gaps.length) {
+      s.appendChild(el('p', '', 'Searches where this company is not on the first page:'));
+      var ul = el('ul', 'au-gaps');
+      m.gaps.forEach(function (g) { ul.appendChild(el('li', '', "'" + g.query + "': " + (g.position ? '#' + g.position : 'not in the top 20') + (g.leader ? '. Customers find ' + g.leader + ' first.' : ''))); });
+      s.appendChild(ul);
+    }
+    if (m.ads && m.ads.of) s.appendChild(el('p', '', 'Paid ads appeared on ' + m.ads.searches_with_ads + ' of ' + m.ads.of + ' searches' + (m.ads.advertisers.length ? ': ' + m.ads.advertisers.join(', ') + '.' : '.')));
+    if (m.directories && m.directories.length) s.appendChild(el('p', 'au-legend', 'Also on the first page, but not competitors (directories, social and news sites): ' + m.directories.map(function (d) { return d.host; }).join(', ') + '.'));
+    s.appendChild(el('p', 'au-legend', (m.how || '') + (m.searched_from ? ' Searched from ' + m.searched_from : '') + (m.date ? ' on ' + m.date : '') + '.'));
+    return s;
+  }
+
   function competitorTable(comp) {
     if (!comp || !comp.rows || comp.rows.length < 2) return null;
     var s = section('Competitor comparison');
@@ -447,7 +488,7 @@
     var tb = el('tbody');
     comp.rows.forEach(function (row) {
       var tr = el('tr', row.is_company ? 'me' : '');
-      var nameCell = el('td', '', row.name + (row.is_company ? ' (this company)' : ''));
+      var nameCell = el('td', '', row.name + (row.is_company ? ' (this company)' : '') + (row.auto ? ' (found by Raptor)' : ''));
       if (row.note) nameCell.appendChild(el('span', 'au-rownote', row.note));
       tr.appendChild(nameCell);
       comp.columns.forEach(function (c) {
@@ -471,6 +512,7 @@
   function summaryText(r) {
     var out = ['Company audit: ' + r.company + ' (' + r.website + ')', 'Score: ' + (r.score.value === null ? 'not enough measured checks' : r.score.value + '/100 (' + r.score.label + '), based on ' + r.score.based_on + ' measured checks'), ''];
     if (r.top_findings.length) { out.push('Biggest findings:'); r.top_findings.forEach(function (f) { out.push('- ' + f.title + (f.value ? ': ' + f.value : '')); }); out.push(''); }
+    if (r.market && r.market.available) { out.push('Market: ' + r.market.headline); out.push(''); }
     if (r.fixes.length) { out.push('Fix first:'); r.fixes.forEach(function (f, i) { out.push((i + 1) + '. ' + f.title + ': ' + f.fix); }); }
     return out.join('\n');
   }
@@ -534,6 +576,7 @@
       root.appendChild(s);
     });
 
+    var ms = marketSection(r.market); if (ms) root.appendChild(ms);
     var ct = competitorTable(r.competitors); if (ct) root.appendChild(ct);
 
     var fx = section('What to fix first');
@@ -559,6 +602,12 @@
     root.appendChild(how);
 
     show(root, true); root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // local tool only: open a saved report from the reports folder (?report=file.json)
+  if (LOCAL) {
+    var want = new URLSearchParams(location.search).get('report');
+    if (want) fetch('/api/local/reports/' + encodeURIComponent(want)).then(function (r) { return r.json(); }).then(function (rep) { render(rep); }, function () {});
   }
 })();
 </script>
