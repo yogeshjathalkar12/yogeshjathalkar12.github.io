@@ -161,7 +161,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/jost.css">
 
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261219">
 <link rel="stylesheet" href="rx-footer.css">
 
 <!-- ═══════════════════════════════════════════════════
@@ -220,6 +220,17 @@ nav .nav-auth{gap:.45rem}
 nav .nav-login-btn{padding:.55rem .8rem;font-size:0.56rem;letter-spacing:.1em}
 .nav-download{padding:.6rem .85rem;font-size:0.56rem}
 .trust-item{white-space:normal;text-align:center}
+}
+/* Top bar on wide screens: the links sit on the right in plain type, and the three buttons are sized to match them */
+@media(min-width:901px){
+nav .nav-links{margin:0 2.2rem 0 auto;gap:2.2rem}
+nav .nav-links a{font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:400;opacity:.9}
+nav .nav-demo,nav .nav-login-btn,nav .nav-download{font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:500;padding:.42rem 1.05rem;border-width:1.5px;border-style:solid;border-radius:50px}
+nav .nav-demo{background:transparent;border-color:#c084fc;color:#c084fc}
+nav .nav-demo:hover{background:#c084fc;color:#14031f;transform:translateY(-2px)}
+nav .nav-login-btn{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 24px rgba(168,85,247,.35)}
+nav .nav-login-btn:hover{background:var(--grad);border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(168,85,247,.5)}
+nav .nav-download{border-color:transparent}
 }
 .demo-form{text-align:left;display:grid;gap:1rem;margin-top:.4rem}
 .demo-field label{display:block;font-family:'Jost', sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
@@ -347,10 +358,6 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:0.56rem;letter-spacing:.1em}
 </head>
 <body>
 <script>try{if(localStorage.getItem('raptor-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<!-- SB-BG:START -->
-<canvas class="sb-bg" id="sb-bg-canvas" aria-hidden="true"></canvas>
-<button type="button" class="sb-bg-toggle" id="sb-bg-toggle" aria-pressed="true" title="Show or hide the slowly turning 3D backdrop"><i></i><span>3D backdrop: on</span></button>
-<!-- SB-BG:END -->
 
 <!-- TRUST BAR: crawlable, conversion-boosting signal -->
 <div class="trust-bar">
@@ -376,9 +383,6 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:0.56rem;letter-spacing:.1em}
   <ul class="nav-links">
     <li><a href="/ventures/raptor/features/">Features</a></li>
     <li><a href="/ventures/raptor/pricing/">Pricing</a></li>
-    <li><a href="/ventures/raptor/tools/">Tools</a></li>
-    <li><a href="/about/blogs/">Blog</a></li>
-    <li><a href="/about/">About</a></li>
   </ul>
   <div class="nav-auth">
     <button type="button" class="nav-demo" id="navDemo" aria-haspopup="dialog">Book demo</button>
@@ -474,7 +478,13 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:0.56rem;letter-spacing:.1em}
                 <button id="pro-send-btn">&uarr;</button>
             </div>
         </div>
-        <img src="raptor-agent.webp" id="pro-agent-avatar" alt="Raptor AI sales assistant mascot: ask about free AI sales automation" width="80" height="80">
+        <div class="pro-greeting" id="proGreeting" role="status" hidden>
+            <button type="button" class="pg-x" aria-label="Close">&times;</button>
+            <span>Hi, I&rsquo;m <b>Raptor</b>. Ask me how I find your next client.</span>
+        </div>
+        <div class="pro-launch" id="proLaunch">
+            <img src="raptor-agent.webp" id="pro-agent-avatar" alt="Raptor AI sales assistant mascot: ask about free AI sales automation" width="80" height="80">
+        </div>
     </div>
 </div>
 </div>
@@ -505,7 +515,7 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:0.56rem;letter-spacing:.1em}
         </a>
       </div>
       <p style="color: var(--dim2); font-size: 0.55rem; letter-spacing: 0.3em; margin-top: 1.5rem; text-transform: uppercase;">
-        Windows x64 · Version <span data-raptor-version="windows">0.1.23</span> · Free to Start · <a href="/ventures/raptor/install-mac.html" style="color:inherit;text-decoration:underline;">Mac (Apple Silicon) beta install guide</a>
+        <a href="/ventures/raptor/install-mac.html" style="color:inherit;text-decoration:underline;">Mac (Apple Silicon) beta install guide</a>
       </p>
     </div>
 
@@ -515,25 +525,10 @@ nav .nav-login-btn{padding:.55rem .8rem;font-size:0.56rem;letter-spacing:.1em}
 </div>
 <br> 
 
-<!-- TICKER -->
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker-track">
-    <div class="ticker-item"><span class="ticker-word accent">Hunt</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Identify Every Prospect</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word accent">Capture</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Craft the Perfect Pitch</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word accent">Scale</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Learn · Retune · Improve</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word accent">Your Sales Brain</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Competitive Intelligence</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word accent">Hunt</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Identify Every Prospect</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word accent">Capture</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Craft the Perfect Pitch</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word accent">Scale</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Learn · Retune · Improve</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word accent">Your Sales Brain</span><span class="ticker-dot"></span></div>
-    <div class="ticker-item"><span class="ticker-word">Competitive Intelligence</span><span class="ticker-dot"></span></div>
+<!-- TICKER: the moving words are removed on purpose; this empty strip keeps the same space -->
+<div class="ticker-wrap" aria-hidden="true" style="border-color:transparent;background:transparent;">
+  <div class="ticker-track" style="animation:none">
+    <div class="ticker-item"><span class="ticker-word">&nbsp;</span></div>
   </div>
 </div>
 
@@ -1276,8 +1271,41 @@ if (el) {
 </div>
 
 <script src="script.js"></script>
+<script>
+// Chat icon: a slow pulse ring, and one friendly greeting per visit (after 8 seconds or 40% of the way down the page).
+(function () {
+  var g = document.getElementById('proGreeting'), launch = document.getElementById('proLaunch'), av = document.getElementById('pro-agent-avatar');
+  if (!g || !launch || !av) return;
+  var KEY = 'raptor-greeted', shown = false, tries = 0;
+  function seen() { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function mark() { try { sessionStorage.setItem(KEY, '1'); } catch (e) {} }
+  function blocked() {
+    var chat = document.getElementById('pro-speech-bubble');
+    if (chat && chat.style.display === 'flex') return true;
+    var ids = ['demoOverlay', 'authOverlay'];
+    for (var i = 0; i < ids.length; i++) { var o = document.getElementById(ids[i]); if (o && o.offsetParent !== null) return true; }
+    return !!document.querySelector('.dl-overlay.open');
+  }
+  function hide() { g.classList.remove('on'); setTimeout(function () { g.hidden = true; }, 350); }
+  function show() {
+    if (shown || seen()) return;
+    if (blocked()) { if (tries++ < 10) setTimeout(show, 3000); return; }
+    shown = true; mark(); g.hidden = false;
+    setTimeout(function () { g.classList.add('on'); }, 60);
+  }
+  if (!seen()) {
+    setTimeout(show, 8000);
+    window.addEventListener('scroll', function onS() {
+      var d = (window.scrollY + innerHeight) / document.documentElement.scrollHeight;
+      if (d >= 0.4) { window.removeEventListener('scroll', onS); show(); }
+    }, { passive: true });
+  }
+  g.querySelector('.pg-x').addEventListener('click', function (e) { e.stopPropagation(); mark(); hide(); });
+  g.addEventListener('click', function () { hide(); av.click(); });
+  av.addEventListener('click', function () { mark(); shown = true; if (!g.hidden) hide(); launch.classList.add('quiet'); });
+})();
+</script>
 <!-- SB-BG-SCRIPT:START -->
-<script type="module" src="/ventures/raptor/assets/signal-bg.js?v=8"></script>
 <!-- SB-BG-SCRIPT:END -->
 <script>
 document.querySelectorAll('.arch-more').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.querySelector('.arch-text');var open=b.getAttribute('aria-expanded')==='true';t.hidden=open;b.setAttribute('aria-expanded',open?'false':'true');b.textContent=open?'View more':'View less';});});

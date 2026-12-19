@@ -1761,3 +1761,16 @@ a.cap-item { display: block; text-decoration: none; color: inherit; }
   .yt-card[aria-hidden="true"] { display: none; }
   .yt-viewport { -webkit-mask-image: none; mask-image: none; }
 }
+
+/* Chat icon: slow pulse ring, and one greeting bubble per visit */
+.pro-launch { position: relative; width: 80px; height: 80px; }
+.pro-launch::before, .pro-launch::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--purple); pointer-events: none; animation: pro-ring 2.6s ease-out infinite; }
+.pro-launch::after { animation-delay: 1.3s; }
+.pro-launch.quiet::before, .pro-launch.quiet::after { display: none; }
+@keyframes pro-ring { from { transform: scale(1); opacity: .65; } to { transform: scale(1.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pro-launch::before, .pro-launch::after { display: none; } }
+.pro-greeting { position: relative; max-width: 240px; margin-bottom: .9rem; padding: .75rem 1rem; border-radius: 14px 14px 4px 14px; background: #fff; color: #17151f; font-size: .95rem; line-height: 1.4; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom right; transition: opacity .35s, transform .35s; }
+.pro-greeting.on { opacity: 1; transform: none; }
+.pro-greeting[hidden] { display: none; }
+.pro-greeting b { color: #6d28d9; }
+.pro-greeting .pg-x { position: absolute; top: -9px; left: -9px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #2a2a36; color: #fff; font-size: .8rem; line-height: 1; cursor: pointer; padding: 0; }
