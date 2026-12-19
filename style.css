@@ -2530,3 +2530,23 @@ body.dark-mode .notif-dot { border-color: #1a1d29; }
 #pro-agent-avatar { box-shadow: 0 10px 24px rgba(124, 58, 237, .28); background: #fff; }
 #pro-agent-avatar { box-shadow: 0 10px 24px rgba(90, 70, 190, .3); background: #fff; }
 body.dark-mode #pro-agent-avatar { box-shadow: 0 10px 24px rgba(0, 0, 0, .55); background: #1a1d3a; }
+
+/* Top bar: the links sit on the right in plain sentence-case type, and Book Demo / Log in are sized to match them */
+.header-nav { margin: 0 2.2rem 0 auto; gap: 2.2rem; }
+.header-nav a { font-size: 0.92rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.header-actions .demo-btn, .header-actions .login-btn { font-size: 0.92rem; font-weight: 500; padding: 0.42rem 1.05rem; line-height: 1.4; }
+
+/* Chat launcher: the favicon, with "Ask Shoonya" under it */
+.pro-launch { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#pro-agent-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; background: #1e282a; box-shadow: 0 8px 20px rgba(20, 30, 40, .35); }
+body.dark-mode #pro-agent-avatar { background: #1e282a; box-shadow: 0 8px 20px rgba(0, 0, 0, .55); }
+.pro-agent-label { border: 0; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .01em; color: var(--text-dark); background: var(--header-bg); padding: .2rem .6rem; border-radius: 999px; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); white-space: nowrap; }
+.pro-agent-label:hover { color: var(--primary); }
+
+/* Chat launcher: a solid black disc with the star, a thin outer ring, and a soft glow around it (it sits on the page and glows) */
+.pro-launch { gap: 10px; }
+#pro-agent-avatar { width: 58px; height: 58px; margin: 6px; outline: 1.5px solid var(--primary); outline-offset: 5px; background: #0b0f12;
+  box-shadow: 0 0 16px 3px var(--accent-glow), 0 0 42px 10px var(--accent-glow); animation: launch-glow 4.5s ease-in-out infinite alternate; }
+body.dark-mode #pro-agent-avatar { background: #0b0f12; box-shadow: 0 0 16px 3px var(--accent-glow), 0 0 42px 10px var(--accent-glow); }
+@keyframes launch-glow { from { box-shadow: 0 0 14px 2px var(--accent-glow), 0 0 34px 6px var(--accent-glow); } to { box-shadow: 0 0 20px 5px var(--accent-glow), 0 0 54px 14px var(--accent-glow); } }
+@media (prefers-reduced-motion: reduce) { #pro-agent-avatar { animation: none; } }

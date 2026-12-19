@@ -47,10 +47,10 @@
 <link rel="stylesheet" href="/fonts/jost.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="ventures/vapus/assets/aura-bg.css?v=bc342c8f">
-    <link rel="stylesheet" href="style.css?v=67">
+    <link rel="stylesheet" href="style.css?v=73">
     <!-- The 3D body is Vapus's own script, pointed at from here instead of copied -->
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
-    <script>window.AURA_BG_OPTIONS = { extraLayers: ['muscular'], spin: 0.00008, overlay: 'images/cosmos-overlay.png' };</script>
+    <script>window.AURA_BG_OPTIONS = { extraLayers: ['muscular'], spin: 0.0001, overlay: 'images/cosmos-overlay.png' };</script>
 </head>
 <body>
     <div class="lamp-container" id="lightSwitch" title="Pull to toggle">
@@ -431,7 +431,10 @@
                 <button id="pro-send-btn">&uarr;</button>
             </div>
         </div>
-        <img src="images/chat-profile-light.svg" id="pro-agent-avatar" alt="Shoonya AI Assistant" width="72" height="72">
+        <div class="pro-launch">
+            <img src="images/chat-star.svg" id="pro-agent-avatar" alt="Shoonya AI Assistant" width="60" height="60">
+            <button type="button" class="pro-agent-label" onclick="document.getElementById('pro-agent-avatar').click()">Ask Shoonya</button>
+        </div>
     </div>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -968,16 +971,6 @@
             addEventListener('scroll', check, { passive: true });
             setTimeout(function () { refreshDot(); check(); }, 900);
             setTimeout(refreshDot, 3000);   // after updates.json has replaced the fallback cards
-        })();
-    </script>
-    <script>
-        // The chat icon follows the page theme: the pale dissolving profile on the light theme, the dusk one on the dark theme.
-        (function () {
-            var img = document.getElementById('pro-agent-avatar');
-            if (!img) return;
-            function sync() { var want = document.body.classList.contains('dark-mode') ? 'images/chat-profile-dark.svg' : 'images/chat-profile-light.svg'; if (img.getAttribute('src') !== want) img.setAttribute('src', want); }
-            new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-            sync();
         })();
     </script>
     <script>
