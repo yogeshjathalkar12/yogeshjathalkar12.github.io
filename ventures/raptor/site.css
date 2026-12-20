@@ -355,3 +355,24 @@ table.tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
   margin: 1.2rem 0 0; overflow-x: auto; max-width: 760px;
   font-family: 'Jost', sans-serif; font-size: 0.85rem; color: var(--white);
 }
+
+/* ── TOP BAR (same look as the Raptor home page): Features and Pricing on the right in plain type, then the buttons ── */
+.rx-demo { display: none; }
+@media (min-width: 1001px) {
+  .rx-nav { justify-content: flex-start; }
+  .rx-links { margin: 0 2.2rem 0 auto; gap: 2.2rem; }
+  .rx-links a { font-size: 0.92rem; letter-spacing: 0; text-transform: none; font-weight: 400; }
+  .rx-actions { gap: 0.8rem; }
+  .rx-toggle, .rx-demo, .rx-login, .rx-actions .btn-main {
+    display: inline-flex; align-items: center;
+    font-family: inherit !important; font-size: 0.92rem !important; letter-spacing: 0 !important; text-transform: none !important; font-weight: 500 !important;
+    padding: 0.42rem 1.05rem; border: 1.5px solid transparent; border-radius: 50px; line-height: 1.4;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .rx-toggle { background: transparent; color: var(--dim); border-color: var(--border); }
+  .rx-toggle:hover { color: var(--white); border-color: var(--purple); }
+  .rx-demo { background: transparent; color: var(--purple); border-color: var(--purple); }
+  .rx-demo:hover { background: var(--purple); color: #14031f; transform: translateY(-2px); }
+  .rx-login, .rx-actions .btn-main { background: var(--grad); color: #fff; box-shadow: 0 6px 24px rgba(168, 85, 247, 0.35); }
+  .rx-login:hover, .rx-actions .btn-main:hover { color: #fff; border-color: transparent; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.5); }
+}

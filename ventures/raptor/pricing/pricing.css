@@ -142,3 +142,15 @@ table.tbl { width: 100%; border-collapse: collapse; min-width: 640px; }
 }
 @media (max-width: 768px) {
   }
+
+/* Top bar on wide screens, same as the Raptor home page: links on the right in plain type, buttons sized to match */
+@media(min-width:901px){
+nav .nav-links{margin:0 2.2rem 0 auto;gap:2.2rem}
+nav .nav-links a{font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:400;opacity:.9}
+nav .nav-demo,nav .nav-login-btn,nav .nav-download{font-size:.92rem;letter-spacing:0;text-transform:none;font-weight:500;padding:.42rem 1.05rem;border-width:1.5px;border-style:solid;border-radius:50px}
+nav .nav-demo{background:transparent;border-color:#c084fc;color:#c084fc}
+nav .nav-demo:hover{background:#c084fc;color:#14031f;transform:translateY(-2px)}
+nav .nav-login-btn{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 24px rgba(168,85,247,.35)}
+nav .nav-login-btn:hover{background:var(--grad);border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(168,85,247,.5)}
+nav .nav-download{border-color:transparent}
+}
