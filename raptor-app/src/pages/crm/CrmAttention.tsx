@@ -15,8 +15,8 @@ import AssigneeFilter, { applyAssigneeFilter, useAssigneeFilter } from '../../co
 // CRM > Needs attention: open deals with something overdue, quiet or unanswered (lib/dealWarnings.ts).
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.8rem 1rem', marginBottom: 8 };
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 };
-const button: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: 4, padding: '0.3rem 0.7rem', fontSize: '0.62rem', cursor: 'pointer', whiteSpace: 'nowrap' };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
+const button: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: 4, padding: '0.3rem 0.7rem', fontSize: '0.74rem', cursor: 'pointer', whiteSpace: 'nowrap' };
 const COLOURS = { 3: 'var(--red)', 2: 'var(--amber, #f59e0b)', 1: 'var(--dim)' } as const;
 const FILTERS: Array<[WarningKind | '', string]> = [['', 'Everything'], ['quiet', 'Gone quiet'], ['no_next_step', 'No next step'], ['concern', 'Unanswered concerns'], ['competitor', 'Competitor mentioned'], ['task_overdue', 'Overdue tasks'], ['close_passed', 'Close date passed']];
 const SHOWN = 50;
@@ -34,7 +34,7 @@ function RecentSignals({ mayDismiss }: { mayDismiss: boolean }) {
   const dismiss = (id: string) => { Promise.resolve(supabase.from('company_signals').update({ status: 'dismissed' }).eq('id', id)).then(load).catch(() => {}); };
   return (
     <div style={card}>
-      <div style={{ ...small, textTransform: 'capitalize', letterSpacing: '0.1em', marginBottom: 6 }}>News from companies you watch, last 30 days</div>
+      <div style={{ ...small, textTransform: 'none', letterSpacing: 0, marginBottom: 6 }}>News from companies you watch, last 30 days</div>
       <SignalRows rows={rows} onDismiss={mayDismiss ? dismiss : undefined} withCompany />
     </div>
   );
@@ -100,7 +100,7 @@ export default function CrmAttention() {
               <div style={{ color: 'var(--white)', fontSize: '0.78rem' }}>{row.deal.title}</div>
               <div style={small}>{(row.deal as any).companies?.name ? `${(row.deal as any).companies.name} · ` : ''}{formatCurrency(row.deal.value || 0)}</div>
               {row.warnings.map((w, i) => (
-                <div key={i} style={{ fontSize: '0.68rem', lineHeight: 1.7, color: COLOURS[w.level] }}>
+                <div key={i} style={{ fontSize: '0.78rem', lineHeight: 1.7, color: COLOURS[w.level] }}>
                   {w.text}{w.callId && <> <Link to={`/calls/${w.callId}${w.line === undefined ? '' : `?line=${w.line}`}`} style={{ color: 'var(--purple)' }}>See the call</Link></>}
                 </div>
               ))}

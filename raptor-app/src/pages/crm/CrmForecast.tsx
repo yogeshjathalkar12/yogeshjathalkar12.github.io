@@ -12,7 +12,7 @@ import AssigneeFilter, { applyAssigneeFilter, useAssigneeFilter } from '../../co
 // CRM > Forecast: what is likely to close, month by month (lib/forecast.ts; db/migrations/2026-11-28_b_forecast.sql).
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.3rem' };
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
 const cell: React.CSSProperties = { padding: '0.55rem 0.7rem', textAlign: 'right', whiteSpace: 'nowrap' };
 
 const monthName = (key: string) => new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
@@ -53,7 +53,7 @@ export default function CrmForecast() {
 
   return (
     <div style={{ overflowY: 'auto' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
         <div style={{ ...small, maxWidth: 560 }}>
           <b>Likely</b> is each open deal's value times its chance of closing. <b>If all close</b> is the full value. <b>Won</b> is what has already closed that month.
         </div>
@@ -61,7 +61,7 @@ export default function CrmForecast() {
       </div>
 
       <div style={{ ...card, overflowX: 'auto', marginBottom: '1.2rem' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.72rem' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
           <thead>
             <tr style={{ color: 'var(--dim)' }}>
               <th style={{ ...cell, textAlign: 'left' }}>Month</th><th style={cell}>Open deals</th><th style={cell}>If all close</th><th style={cell}>Likely</th><th style={cell}>Won</th><th style={{ ...cell, width: '30%' }} aria-label="Likely and won, compared" />
@@ -91,9 +91,9 @@ export default function CrmForecast() {
 
       {needDates.length > 0 && (
         <div style={card}>
-          <div style={{ fontSize: '0.72rem', color: 'var(--white)', marginBottom: 8 }}>Open deals that need a close date ({needDates.length})</div>
+          <div style={{ fontSize: '0.82rem', color: 'var(--white)', marginBottom: 8 }}>Open deals that need a close date ({needDates.length})</div>
           {needDates.slice(0, 50).map((d: any) => (
-            <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, borderTop: '1px solid var(--border)', padding: '0.45rem 0', fontSize: '0.68rem' }}>
+            <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, borderTop: '1px solid var(--border)', padding: '0.45rem 0', fontSize: '0.78rem' }}>
               <Link style={{ color: 'var(--purple)' }} to={`/crm/pipeline?open=${d.id}`}>{d.title}</Link>
               <span style={{ color: 'var(--dim)' }}>{d.companies?.name || ''}{d.expected_close ? ` · was ${new Date(`${d.expected_close}T00:00:00`).toLocaleDateString()}` : ''} · {formatCurrency(d.value)} · {dealProbability(d, stages)}%</span>
             </div>

@@ -54,7 +54,7 @@ export default function NewTicketModal({ open, contacts, onClose, onCreated }: N
   return (
     <Modal open={open} onClose={onClose} title="Create Support Ticket" width={500}>
       <form onSubmit={handleSubmit}>
-        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Subject / Title *
         </label>
         <input
@@ -67,7 +67,7 @@ export default function NewTicketModal({ open, contacts, onClose, onCreated }: N
 
         <div style={{ display: 'flex', gap: '0.8rem' }}>
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
               Priority
             </label>
             <select style={fieldInputStyle} value={priority} onChange={(e) => setPriority(e.target.value)}>
@@ -79,7 +79,7 @@ export default function NewTicketModal({ open, contacts, onClose, onCreated }: N
           </div>
 
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
               Category
             </label>
             <select style={fieldInputStyle} value={category} onChange={(e) => setCategory(e.target.value)}>
@@ -91,7 +91,7 @@ export default function NewTicketModal({ open, contacts, onClose, onCreated }: N
           </div>
         </div>
 
-        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Associated Contact
         </label>
         <select style={fieldInputStyle} value={contactId} onChange={(e) => setContactId(e.target.value)}>
@@ -103,7 +103,7 @@ export default function NewTicketModal({ open, contacts, onClose, onCreated }: N
           ))}
         </select>
 
-        <label style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Description / Issue Details
         </label>
         <textarea
@@ -113,13 +113,13 @@ export default function NewTicketModal({ open, contacts, onClose, onCreated }: N
           placeholder="Describe the customer's issue..."
         />
 
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '0.8rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.8rem' }}>{error}</div>}
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.6rem', marginTop: '1rem' }}>
           <button
             type="button"
             onClick={onClose}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem' }}
+            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem' }}
           >
             Cancel
           </button>

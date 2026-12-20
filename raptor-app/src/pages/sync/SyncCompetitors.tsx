@@ -22,7 +22,7 @@ function ChipList({ items }: { items: string[] | null }) {
   return (
     <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
       {items.map((item, i) => (
-        <li key={i} style={{ fontSize: '0.75rem', marginBottom: '0.3rem', color: 'var(--white)' }}>
+        <li key={i} style={{ fontSize: '0.84rem', marginBottom: '0.3rem', color: 'var(--white)' }}>
           {item}
         </li>
       ))}
@@ -103,30 +103,30 @@ export default function SyncCompetitors() {
         {active && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
             {active.url && (
-              <a href={active.url} target="_blank" rel="noreferrer" style={{ color: 'var(--purple)', fontSize: '0.7rem' }}>
+              <a href={active.url} target="_blank" rel="noreferrer" style={{ color: 'var(--purple)', fontSize: '0.8rem' }}>
                 {active.url}
               </a>
             )}
             <div>
               <div
                 style={{
-                  fontSize: '0.55rem',
-                  letterSpacing: '0.1em',
-                  textTransform: 'capitalize',
+                  fontSize: '0.68rem',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}
               >
                 Positioning
               </div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{active.positioning || '—'}</div>
+              <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{active.positioning || '—'}</div>
             </div>
             <div>
               <div
                 style={{
-                  fontSize: '0.55rem',
-                  letterSpacing: '0.1em',
-                  textTransform: 'capitalize',
+                  fontSize: '0.68rem',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}
@@ -138,9 +138,9 @@ export default function SyncCompetitors() {
             <div>
               <div
                 style={{
-                  fontSize: '0.55rem',
-                  letterSpacing: '0.1em',
-                  textTransform: 'capitalize',
+                  fontSize: '0.68rem',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}
@@ -152,9 +152,9 @@ export default function SyncCompetitors() {
             <div>
               <div
                 style={{
-                  fontSize: '0.55rem',
-                  letterSpacing: '0.1em',
-                  textTransform: 'capitalize',
+                  fontSize: '0.68rem',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}

@@ -41,16 +41,16 @@ export default function FlowNode({ data, selected }: NodeProps) {
         padding: '0.6rem 0.9rem',
         minWidth: 170,
         maxWidth: 220,
-        fontFamily: 'var(--mono)',
+        fontFamily: 'inherit',
         boxShadow: selected ? '0 0 0 2px rgba(255,255,255,0.15)' : 'none',
       }}
     >
       {!isStart && <Handle type="target" position={Position.Top} style={{ background: 'var(--dim)' }} />}
 
-      <div style={{ fontSize: '0.55rem', color: KIND_COLORS[data.kind] || 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.06em' }}>
+      <div style={{ fontSize: '0.68rem', color: KIND_COLORS[data.kind] || 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
         {KIND_LABELS[data.kind] || data.kind}
       </div>
-      <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginTop: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginTop: '0.25rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
         {data.label || <span style={{ color: 'var(--dim2)' }}>(not configured)</span>}
       </div>
 
@@ -61,7 +61,7 @@ export default function FlowNode({ data, selected }: NodeProps) {
       {branches.length > 0 && (
         <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '0.5rem', gap: '0.3rem', flexWrap: 'wrap' }}>
           {branches.map((b) => (
-            <div key={b} style={{ position: 'relative', fontSize: '0.5rem', color: 'var(--dim)', border: '1px solid var(--border)', borderRadius: 3, padding: '0.1rem 0.3rem', maxWidth: 60, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div key={b} style={{ position: 'relative', fontSize: '0.65rem', color: 'var(--dim)', border: '1px solid var(--border)', borderRadius: 3, padding: '0.1rem 0.3rem', maxWidth: 60, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {b}
               <Handle type="source" position={Position.Bottom} id={b} style={{ background: KIND_COLORS[data.kind], position: 'absolute', left: '50%' }} />
             </div>

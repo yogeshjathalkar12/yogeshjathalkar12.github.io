@@ -162,7 +162,7 @@ export default function WaInbox() {
 
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a WhatsApp number first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a WhatsApp number first.</div>;
   }
 
   return (
@@ -187,10 +187,10 @@ export default function WaInbox() {
               padding: '0.5rem 0.8rem',
               borderRadius: '4px',
               cursor: 'pointer',
-              fontFamily: 'var(--mono)',
-              fontSize: '0.6rem',
-              textTransform: 'capitalize',
-              letterSpacing: '0.06em',
+              fontFamily: 'inherit',
+              fontSize: '0.72rem',
+              textTransform: 'none',
+              letterSpacing: 0,
             }}
           >
             {f.label}
@@ -202,7 +202,7 @@ export default function WaInbox() {
         {/* Conversation list */}
         <div style={{ width: 300, flexShrink: 0, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: '6px', background: 'var(--surface)' }}>
           {filtered.length === 0 ? (
-            <div style={{ color: 'var(--dim2)', fontSize: '0.65rem', padding: '1.5rem', textAlign: 'center' }}>No conversations here.</div>
+            <div style={{ color: 'var(--dim2)', fontSize: '0.76rem', padding: '1.5rem', textAlign: 'center' }}>No conversations here.</div>
           ) : (
             filtered.map((c) => (
               <div
@@ -216,20 +216,20 @@ export default function WaInbox() {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--white)', fontWeight: c.unread_count > 0 ? 'bold' : 'normal' }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--white)', fontWeight: c.unread_count > 0 ? 'bold' : 'normal' }}>
                     {c.contacts?.name || c.contact_phone}
                   </div>
                   {c.unread_count > 0 && (
-                    <span style={{ background: 'var(--red)', color: '#fff', borderRadius: 999, fontSize: '0.55rem', padding: '0.1rem 0.4rem' }}>
+                    <span style={{ background: 'var(--red)', color: '#fff', borderRadius: 999, fontSize: '0.68rem', padding: '0.1rem 0.4rem' }}>
                       {c.unread_count}
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: '0.62rem', color: 'var(--dim)', margin: '0.2rem 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <div style={{ fontSize: '0.74rem', color: 'var(--dim)', margin: '0.2rem 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {c.last_message_preview || '—'}
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.55rem' }}>
-                  <span style={{ color: STATUS_COLORS[c.status] || 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{c.status}</span>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem' }}>
+                  <span style={{ color: STATUS_COLORS[c.status] || 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>{c.status}</span>
                   <span style={{ color: 'var(--dim2)' }}>{relativeTime(c.last_message_at)}</span>
                 </div>
               </div>
@@ -240,7 +240,7 @@ export default function WaInbox() {
         {/* Thread pane */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: '1px solid var(--border)', borderRadius: '6px', background: 'var(--surface)', minWidth: 0 }}>
           {!active ? (
-            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--dim2)', fontSize: '0.7rem' }}>
+            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--dim2)', fontSize: '0.8rem' }}>
               Select a conversation.
             </div>
           ) : (
@@ -248,7 +248,7 @@ export default function WaInbox() {
               <div style={{ padding: '1rem 1.2rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexShrink: 0 }}>
                 <div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>{active.contacts?.name || active.contact_phone}</div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>{active.contact_phone}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>{active.contact_phone}</div>
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   {active.status !== 'resolved' ? (
@@ -266,9 +266,9 @@ export default function WaInbox() {
 
               <div style={{ flex: 1, overflowY: 'auto', padding: '1rem 1.2rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 {msgLoading ? (
-                  <div style={{ color: 'var(--dim2)', fontSize: '0.65rem', textAlign: 'center' }}>Loading…</div>
+                  <div style={{ color: 'var(--dim2)', fontSize: '0.76rem', textAlign: 'center' }}>Loading…</div>
                 ) : messages.filter((m) => m.event_type === 'sent' || m.event_type === 'received').length === 0 ? (
-                  <div style={{ color: 'var(--dim2)', fontSize: '0.65rem', textAlign: 'center' }}>No messages yet.</div>
+                  <div style={{ color: 'var(--dim2)', fontSize: '0.76rem', textAlign: 'center' }}>No messages yet.</div>
                 ) : (
                   messages
                     .filter((m) => m.event_type === 'sent' || m.event_type === 'received')
@@ -280,7 +280,7 @@ export default function WaInbox() {
                           color: m.direction === 'inbound' ? 'var(--white)' : '#fff',
                           borderRadius: '10px',
                           padding: '0.5rem 0.7rem',
-                          fontSize: '0.7rem',
+                          fontSize: '0.8rem',
                         }}>
                           <div>{m.body_text || <em style={{ opacity: 0.7 }}>[template message]</em>}</div>
                           <div style={{ fontSize: '0.52rem', opacity: 0.65, marginTop: '0.2rem', textAlign: 'right' }}>{relativeTime(m.created_at)}</div>
@@ -301,7 +301,7 @@ export default function WaInbox() {
                   {sending ? '…' : 'Send'}
                 </button>
               </form>
-              {error && <div style={{ color: 'var(--red)', fontSize: '0.6rem', padding: '0 1.2rem 0.8rem' }}>{error}</div>}
+              {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem', padding: '0 1.2rem 0.8rem' }}>{error}</div>}
             </>
           )}
         </div>
@@ -317,7 +317,7 @@ const secondaryBtn: React.CSSProperties = {
   padding: '0.4rem 0.8rem',
   borderRadius: '4px',
   cursor: 'pointer',
-  fontFamily: 'var(--mono)',
-  fontSize: '0.6rem',
-  textTransform: 'capitalize',
+  fontFamily: 'inherit',
+  fontSize: '0.72rem',
+  textTransform: 'none',
 };

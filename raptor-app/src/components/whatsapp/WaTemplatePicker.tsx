@@ -29,10 +29,10 @@ export interface PickerEditor {
 
 const noteStyle = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
 const chipStyle = (on: boolean) => ({
-  padding: '0.3rem 0.7rem', borderRadius: 999, cursor: 'pointer', fontSize: '0.68rem',
+  padding: '0.3rem 0.7rem', borderRadius: 999, cursor: 'pointer', fontSize: '0.78rem',
   border: `1px solid ${on ? 'var(--purple, #7c3aed)' : 'var(--border)'}`, background: on ? 'rgba(124,58,237,0.15)' : 'transparent', color: 'var(--white)',
 }) as const;
-const ghostSmall = { padding: '0.4rem 0.8rem', background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: '0.68rem' } as const;
+const ghostSmall = { padding: '0.4rem 0.8rem', background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: '0.78rem' } as const;
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -127,7 +127,7 @@ export default function WaTemplatePicker({ title = 'Start from a template', intr
               const isOpen = preview === t.id;
               return (
                 <div key={t.id} style={{ border: '1px solid var(--border)', borderRadius: 6, padding: '0.8rem', background: 'var(--surface2, transparent)' }}>
-                  <div style={{ fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--purple, #7c3aed)' }}>{t.category}{t.badge ? ` · ${t.badge}` : ''}</div>
+                  <div style={{ fontSize: '0.72rem', letterSpacing: 0, textTransform: 'none', color: 'var(--purple, #7c3aed)' }}>{t.category}{t.badge ? ` · ${t.badge}` : ''}</div>
                   <strong style={{ color: 'var(--white)', fontSize: '0.85rem' }}>{t.name}</strong>
                   <div style={{ ...noteStyle, margin: '0.25rem 0 0.6rem' }}>{t.when}</div>
                   {isOpen && (

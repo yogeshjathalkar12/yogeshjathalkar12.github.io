@@ -114,8 +114,8 @@ export default function CallDetail() {
                 return (
                   <div key={key} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginBottom: 6 }}>
                     <button type="button" aria-pressed={selected.key === key} onClick={() => pick(key, [item.line])} style={{ flex: 1, textAlign: 'left', ...chip(selected.key === key), borderRadius: 6, padding: '0.45rem 0.6rem' }}>
-                      <span dir="auto" style={{ display: 'block', fontSize: '0.72rem' }}>{section.key === 'promises' && item.by ? `${BY_LABELS[item.by]}: ` : ''}{item.text}</span>
-                      <span dir="auto" style={{ display: 'block', color: 'var(--dim)', fontSize: '0.62rem' }}>“{item.quote}”</span>
+                      <span dir="auto" style={{ display: 'block', fontSize: '0.82rem' }}>{section.key === 'promises' && item.by ? `${BY_LABELS[item.by]}: ` : ''}{item.text}</span>
+                      <span dir="auto" style={{ display: 'block', color: 'var(--dim)', fontSize: '0.74rem' }}>“{item.quote}”</span>
                     </button>
                   </div>
                 );

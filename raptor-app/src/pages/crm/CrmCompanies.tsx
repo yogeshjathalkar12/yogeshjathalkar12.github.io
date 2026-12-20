@@ -244,19 +244,19 @@ export default function CrmCompanies() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search companies…"
-          style={{ flex: 1, maxWidth: 320, padding: '0.6rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.7rem', borderRadius: '4px' }}
+          style={{ flex: 1, maxWidth: 320, padding: '0.6rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: '4px' }}
         />
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
           <ExportButton data={exportFile.data} columns={exportFile.columns} filename="companies" label="Export CSV (all columns)" load={size === 'large' ? exportAll : undefined} />
           <OwnerOnly permission="delete">
             <button
               onClick={() => setShowDuplicates(true)}
-              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
+              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
             >
               Find Duplicates
             </button>
@@ -264,21 +264,21 @@ export default function CrmCompanies() {
           <OwnerOnly permission="create">
             <button
               onClick={() => setShowImport(true)}
-              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
+              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
             >
               Import
             </button>
           </OwnerOnly>
           <button
             onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
+            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
           >
             Import History
           </button>
           <OwnerOnly permission="create">
             <button
               onClick={() => setShowNew(true)}
-              style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
+              style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
             >
               + New Company
             </button>
@@ -286,9 +286,9 @@ export default function CrmCompanies() {
         </div>
       </div>
 
-      {bulkNote && <div role="status" style={{ fontSize: '0.65rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
-      {size === 'large' && <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time.</div>}
-      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.65rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
+      {bulkNote && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
+      {size === 'large' && <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time.</div>}
+      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
       <ViewTable
         columns={columns}
         rows={filtered}
@@ -370,7 +370,7 @@ function NewCompanyModal({ open, onClose, onCreated }: { open: boolean; onClose:
       <form onSubmit={handleCreate}>
         <CompanyFormBoxes form={form} onChange={setForm} />
         <CustomFieldsInputs entityType="company" values={custom} onChange={(id, v) => setCustom((c) => ({ ...c, [id]: v }))} />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
         <div style={{ display: 'flex', gap: '0.7rem' }}>
           <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
           <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
@@ -438,7 +438,7 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
       {editing ? (
         <form onSubmit={handleSaveEdit}>
           <CompanyFormBoxes form={editForm} onChange={setEditForm} />
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
           <div style={{ display: 'flex', gap: '0.7rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={() => setEditing(false)} disabled={saving}>Cancel</button>
             <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
@@ -446,12 +446,12 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
         </form>
       ) : (
         <>
-          <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
+          <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
             {company.website_url || '— no website on file'} · added {new Date(company.created_at).toLocaleDateString()}{importLabel ? ` · imported from ${importLabel}` : ''}
           </div>
 
           {filledCompanyDetails(company).map((d) => (
-            <div key={d.key} style={{ display: 'flex', gap: '1rem', fontSize: '0.7rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)', alignItems: 'flex-start' }}>
+            <div key={d.key} style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)', alignItems: 'flex-start' }}>
               <span style={{ flex: '0 0 110px', color: 'var(--dim)' }}>{d.label}</span>
               <span style={{ flex: 1, whiteSpace: d.multiline ? 'pre-wrap' : 'normal', wordBreak: 'break-word' }}>{d.value}</span>
             </div>
@@ -463,18 +463,18 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
 
           <CustomFieldsSection entityType="company" entity={company} onChanged={onChanged} />
 
-          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Contacts ({contacts.length})</div>
+          <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Contacts ({contacts.length})</div>
           {contacts.length === 0 ? (
-            <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No contacts at this company.</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No contacts at this company.</div>
           ) : contacts.map((c) => (
-            <div key={c.id} style={{ fontSize: '0.7rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>{c.name}</div>
+            <div key={c.id} style={{ fontSize: '0.8rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>{c.name}</div>
           ))}
 
-          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Deals ({deals.length})</div>
+          <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Deals ({deals.length})</div>
           {deals.length === 0 ? (
-            <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No deals for this company.</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No deals for this company.</div>
           ) : deals.map((d) => (
-            <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>
+            <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>
               <span>{d.title}</span><span style={{ color: 'var(--purple)' }}>{formatCurrency(d.value)}</span>
             </div>
           ))}
@@ -485,7 +485,7 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
 
           <RecordHistory table="companies" recordId={company.id} refreshKey={[company.name, company.website_url, company.phone, company.email, company.address, company.city, company.industry, company.description].join('|')} />
 
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', margin: '1rem 0' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', margin: '1rem 0' }}>{error}</div>}
 
           <div style={{ display: 'flex', gap: '0.7rem', marginTop: '1.2rem' }}>
             <OwnerOnly permission="edit"><button type="button" style={ghostBtnStyle} onClick={() => { setEditForm(companyToForm(company)); setEditing(true); }}>Edit</button></OwnerOnly>

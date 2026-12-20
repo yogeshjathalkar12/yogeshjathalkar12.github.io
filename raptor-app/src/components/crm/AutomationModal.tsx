@@ -18,7 +18,7 @@ interface AutomationModalProps {
   onSaved: () => void;
 }
 
-const noteStyle: React.CSSProperties = { fontSize: '0.6rem', color: 'var(--dim)', margin: '-0.5rem 0 0.9rem' };
+const noteStyle: React.CSSProperties = { fontSize: '0.72rem', color: 'var(--dim)', margin: '-0.5rem 0 0.9rem' };
 
 export default function AutomationModal({ open, automation, installed, scoring, stages, people, onClose, onSaved }: AutomationModalProps) {
   const [draft, setDraft] = useState<RuleDraft>(emptyDraft);
@@ -175,12 +175,12 @@ export default function AutomationModal({ open, automation, installed, scoring, 
 
         <div style={{
           background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '4px',
-          padding: '0.8rem 1rem', fontSize: '0.65rem', color: 'var(--dim)', margin: '0.4rem 0 1.1rem', overflowWrap: 'anywhere',
+          padding: '0.8rem 1rem', fontSize: '0.76rem', color: 'var(--dim)', margin: '0.4rem 0 1.1rem', overflowWrap: 'anywhere',
         }}>
           When <strong style={{ color: 'var(--white)' }}>{preview.when}</strong>, {preview.then}.
         </div>
 
-        {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
 
         <div style={{ display: 'flex', gap: '0.7rem', marginTop: '0.4rem' }}>
           {automation?.id && (

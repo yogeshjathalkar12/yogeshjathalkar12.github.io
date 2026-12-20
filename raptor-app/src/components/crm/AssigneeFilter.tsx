@@ -48,7 +48,7 @@ export default function AssigneeFilter({ value, onChange }: AssigneeFilterProps)
       title="Whose records to show"
       style={{
         padding: '0.6rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)',
-        fontFamily: 'var(--mono)', fontSize: '0.65rem', borderRadius: '4px', letterSpacing: '0.04em',
+        fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: '4px', letterSpacing: 0,
       }}
     >
       <option value="all">{seesAll ? 'Everyone' : 'My team'}</option>

@@ -10,7 +10,7 @@ import WeeklyEmailSwitch from '../../components/crm/WeeklyEmailSwitch';
 // CRM > Weekly results: one week against the week before, to print or paste for a client (lib/weeklyReport.ts).
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.9rem 1.1rem', marginBottom: 10 };
-const small: React.CSSProperties = { fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 };
+const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
 const button: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: 4, padding: '0.35rem 0.8rem', fontSize: '0.64rem', cursor: 'pointer' };
 const PRINT = `@media print {
   body * { visibility: hidden; }
@@ -95,7 +95,7 @@ export default function CrmWeekly() {
           <div style={{ ...small, marginBottom: 10 }}>{day(report.from)} to {day(new Date(report.to.getTime() - 86400000))}</div>
           {report.sections.map((s) => (
             <div key={s.title} style={card}>
-              <div style={{ fontSize: '0.56rem', letterSpacing: '0.12em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: 8 }}>{s.title}</div>
+              <div style={{ fontSize: '0.56rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', fontFamily: 'inherit', marginBottom: 8 }}>{s.title}</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
                 {s.figures.map((f) => (
                   <div key={f.label}>

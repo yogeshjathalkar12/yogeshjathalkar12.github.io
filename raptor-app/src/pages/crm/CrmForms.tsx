@@ -13,8 +13,8 @@ import { type LeadForm, type LeadFormDraft, NEW_FORM, embedCode, formLink, formP
 interface Submission { id: string; form_id: string; contact_id: string | null; data: Record<string, string>; problem: string | null; created_at: string; }
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.3rem' };
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 };
-const check: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.7rem', marginBottom: 8 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
+const check: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.8rem', marginBottom: 8 };
 
 export default function CrmForms() {
   const { isOwner, can } = useOrg();
@@ -90,7 +90,7 @@ export default function CrmForms() {
 
   return (
     <div style={{ overflowY: 'auto' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.2rem' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.2rem' }}>
         <div style={{ ...small, maxWidth: 560 }}>
           Put a form on your website. Each message becomes a contact (or a note on the one with that email) and a follow-up task.
           No deal is created and nothing is sent to the visitor.
@@ -121,7 +121,7 @@ export default function CrmForms() {
       {received.length > 0 && (
         <div style={{ ...card, marginTop: '1.2rem', overflowX: 'auto' }}>
           <div style={{ ...fieldLabelStyle, marginBottom: 10 }}>Latest messages</div>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
             <tbody>
               {received.map((s) => (
                 <tr key={s.id} style={{ borderTop: '1px solid var(--border)' }}>

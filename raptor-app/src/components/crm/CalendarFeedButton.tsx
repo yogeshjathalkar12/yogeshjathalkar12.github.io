@@ -8,7 +8,7 @@ import Modal, { fieldInputStyle, toolBtnStyle, toolPrimaryStyle, ghostBtnStyle }
 // "Calendar link": see your Raptor meetings and tasks in Google Calendar or Outlook. Shows nothing until
 // 2026-11-28_m_calendar_feed.sql has been run.
 
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: 12 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: 12 };
 
 export default function CalendarFeedButton() {
   const [installed, setInstalled] = useState(false);

@@ -96,14 +96,14 @@ export default function WaConnectionSetup() {
 
   const formCard = (
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>{accounts.length > 0 ? 'Add another WhatsApp number' : 'Connect a WhatsApp number'}</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>{accounts.length > 0 ? 'Add another WhatsApp number' : 'Connect a WhatsApp number'}</div>
         <form onSubmit={handleConnect} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Label (e.g. Raptor outreach)" value={label} onChange={(e) => setLabel(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Phone Number ID" value={phoneNumberId} onChange={(e) => setPhoneNumberId(e.target.value)} />
           <input style={fieldInputStyle} placeholder="WhatsApp Business Account ID" value={wabaId} onChange={(e) => setWabaId(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Access Token" type="password" value={accessToken} onChange={(e) => setAccessToken(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Commerce Catalog ID (optional — enables product messages)" value={catalogId} onChange={(e) => setCatalogId(e.target.value)} />
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={saving}>
             {saving ? 'Connecting…' : 'Connect'}
           </button>
@@ -118,39 +118,39 @@ export default function WaConnectionSetup() {
 
   const accountList = (
     <>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>
         {accounts.length > 0 ? 'Your connected numbers' : 'Connected Numbers'}
       </div>
       {loading ? (
-        <div style={{ color: 'var(--dim)', fontSize: '0.7rem' }}>Loading…</div>
+        <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>Loading…</div>
       ) : accounts.length === 0 ? (
-        <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No numbers connected yet.</div>
+        <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No numbers connected yet.</div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
           {accounts.map((a) => (
             <div key={a.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.7rem' }}>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{a.label}</div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>cap {a.daily_cap}/day, ramping to {a.warmup_target}</div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{a.label}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>cap {a.daily_cap}/day, ramping to {a.warmup_target}</div>
                 </div>
                 <button
                   onClick={() => handleRemove(a.id)}
-                  style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                  style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
                 >
                   Remove
                 </button>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                 <input
-                  style={{ ...fieldInputStyle, marginBottom: 0, flex: 1, fontSize: '0.6rem' }}
+                  style={{ ...fieldInputStyle, marginBottom: 0, flex: 1, fontSize: '0.72rem' }}
                   placeholder="Commerce Catalog ID (optional)"
                   value={editingCatalogId[a.id] ?? a.catalog_id ?? ''}
                   onChange={(e) => setEditingCatalogId((prev) => ({ ...prev, [a.id]: e.target.value }))}
                 />
                 <button
                   onClick={() => handleSaveCatalogId(a.id)}
-                  style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', flexShrink: 0 }}
+                  style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', flexShrink: 0 }}
                 >
                   Save
                 </button>
@@ -164,12 +164,12 @@ export default function WaConnectionSetup() {
 
   return (
     <div>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
         Connect your own Meta WhatsApp Cloud API app — phone_number_id, WABA ID, and access token from your own Meta Business Manager. Your token is encrypted before it's stored. No shared number, no shared reputation.
       </div>
 
       {loading ? (
-        <div style={{ color: 'var(--dim)', fontSize: '0.7rem' }}>Loading…</div>
+        <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>Loading…</div>
       ) : accounts.length > 0 ? (
         <>
           {accountList}

@@ -13,6 +13,7 @@ export interface Measures {
   weak: { count: number; lines: number[] } | null;
   fillers: number | null;
   objections: Array<{ line: number; at: number | null; kind: string; phrase: string; acknowledged: boolean | null }>;
+  possible_concerns?: Array<{ line: number; at: number | null; kind: string }>;     // found by meaning: worth a look, never counted
   buying_signals: Array<{ line: number; at: number | null; phrase: string }>;
   first_price: { line: number; at: number | null; who: string } | null;
   next_step: { mentioned: boolean; line: number | null; at: number | null } | null;
@@ -56,6 +57,9 @@ export function measureCards(m: Measures | null | undefined): Card[] {
     add('monologue', 'Longest stretch without a reply', mmss(long), long > 90 ? 'Long stretches lose people.' : '', long > 90 ? 'watch' : 'plain', [m.longest_monologue.line]);
   }
   if (m.questions) add('questions', 'Questions we asked', String(m.questions.count), m.questions.count < 3 ? 'Few questions were asked.' : '', m.questions.count < 3 ? 'watch' : 'good', m.questions.lines);
+  if (m.possible_concerns?.length) {
+    add('possible', 'Possible concerns', String(m.possible_concerns.length), 'Not counted: check them', 'plain', m.possible_concerns.map((p) => p.line));
+  }
   if (m.objections.length) {
     const judged = m.objections.filter((o) => o.acknowledged !== null);
     const answered = judged.filter((o) => o.acknowledged).length;

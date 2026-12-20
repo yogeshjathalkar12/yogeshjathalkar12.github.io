@@ -217,6 +217,9 @@ export function PaymentModal({ plan, onClose }: PaymentModalProps) {
             <p className="billing-modal-desc">
               Online upgrade is closed while we move to new plans. See the plans, or email us and we will set you up.
             </p>
+            <a className="billing-modal-pay-btn" style={{ display: 'block', textAlign: 'center', textDecoration: 'none', marginBottom: '0.5rem' }} href="#/settings" onClick={onClose}>
+              Upgrade
+            </a>
             <a className="billing-modal-pay-btn" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }} href={PRICING_URL} target="_blank" rel="noopener noreferrer">
               See plans
             </a>

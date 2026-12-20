@@ -5,8 +5,8 @@ import { setRequireMfa } from '../../lib/team';
 import { fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from '../crm/Modal';
 
 const cardStyle: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.6rem' };
-const headStyle: React.CSSProperties = { fontSize: '0.7rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '0.4rem' };
-const subStyle: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 };
+const headStyle: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '0.4rem' };
+const subStyle: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 };
 
 // "Two-step sign-in": an authenticator-app code on top of the password /
 // Google / email link. Anyone can turn it on for themselves; the owner can
@@ -77,12 +77,12 @@ export default function SecurityCard() {
         <form onSubmit={finish}>
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap' }}>
             <img src={enrollment.qrCode} alt="Scan with your authenticator app" width={150} height={150} style={{ background: '#fff', padding: 6, borderRadius: 4 }} />
-            <div style={{ fontSize: '0.6rem', color: 'var(--dim)', lineHeight: 1.6, flex: 1, minWidth: 160 }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.6, flex: 1, minWidth: 160 }}>
               1. Scan the picture with your authenticator app.<br />2. Enter the 6-digit code it shows.<br />
               <span style={{ wordBreak: 'break-all' }}>Can&rsquo;t scan? Key: <span style={{ color: 'var(--white)' }}>{enrollment.secret}</span></span>
             </div>
           </div>
-          <input style={{ ...fieldInputStyle, letterSpacing: '0.4em', textAlign: 'center', fontSize: '1rem' }} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="••••••" />
+          <input style={{ ...fieldInputStyle, letterSpacing: 0, textAlign: 'center', fontSize: '1rem' }} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="••••••" />
           <div style={{ display: 'flex', gap: '0.7rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={() => setEnrollment(null)}>Cancel</button>
             <button type="submit" style={primaryBtnStyle} disabled={busy || code.length !== 6}>{busy ? 'Checking…' : 'Turn on'}</button>
@@ -90,8 +90,8 @@ export default function SecurityCard() {
         </form>
       ) : enabled ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.65rem', color: 'var(--green)' }}>✓ On{secured ? '' : ' (not yet confirmed in this session)'}</span>
-          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.58rem' }} onClick={() => turnOff(factors![0])}>Turn off</button>
+          <span style={{ fontSize: '0.76rem', color: 'var(--green)' }}>✓ On{secured ? '' : ' (not yet confirmed in this session)'}</span>
+          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.7rem' }} onClick={() => turnOff(factors![0])}>Turn off</button>
         </div>
       ) : (
         <button type="button" style={{ ...primaryBtnStyle, flex: 'none' }} onClick={begin}>Set up</button>
@@ -99,19 +99,19 @@ export default function SecurityCard() {
 
       {isOwner && (
         <div style={{ marginTop: '1.4rem', paddingTop: '1.2rem', borderTop: '1px solid var(--border)' }}>
-          <div style={{ fontSize: '0.65rem', color: 'var(--white)', marginBottom: '0.3rem' }}>Require it for everyone</div>
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '0.8rem', lineHeight: 1.6 }}>
+          <div style={{ fontSize: '0.76rem', color: 'var(--white)', marginBottom: '0.3rem' }}>Require it for everyone</div>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '0.8rem', lineHeight: 1.6 }}>
             Members and admins will have to set it up before they can see any data. {enabled ? '' : 'Turn it on for your own account first.'}
           </div>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.65rem', color: 'var(--white)', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.76rem', color: 'var(--white)', cursor: 'pointer' }}>
             <input type="checkbox" checked={requireMfa} disabled={busy || (!enabled && !requireMfa)} onChange={(e) => toggleOrg(e.target.checked)} />
             Everyone in my organization must use two-step sign-in
           </label>
         </div>
       )}
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.62rem', marginTop: '0.8rem' }}>{error}</div>}
-      {notice && <div style={{ color: 'var(--green)', fontSize: '0.62rem', marginTop: '0.8rem' }}>{notice}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.74rem', marginTop: '0.8rem' }}>{error}</div>}
+      {notice && <div style={{ color: 'var(--green)', fontSize: '0.74rem', marginTop: '0.8rem' }}>{notice}</div>}
     </div>
   );
 }

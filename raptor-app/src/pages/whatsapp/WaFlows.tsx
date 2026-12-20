@@ -172,7 +172,7 @@ export default function WaFlows() {
 
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a WhatsApp number first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a WhatsApp number first.</div>;
   }
 
   return (
@@ -183,7 +183,7 @@ export default function WaFlows() {
         </select>
       </div>
 
-      <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '1.2rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '1.2rem', maxWidth: 900 }}>
         A flow starts when an inbound message matches its entry keyword and no other flow is already active for that contact. Flows are checked before plain keyword triggers — if a message matches both, the flow wins.
       </div>
 
@@ -196,21 +196,21 @@ export default function WaFlows() {
         actionLabel="Create this flow"
         onUse={applyFlow}
       />
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem', maxWidth: '100%' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem', maxWidth: '100%' }}>{error}</div>}
 
       <div style={{ marginBottom: '1.6rem', maxWidth: '100%' }}>
         <button
           onClick={() => setShowAiSettings((v) => !v)}
-          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize', marginBottom: '0.8rem' }}
+          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.72rem', textTransform: 'none', marginBottom: '0.8rem' }}
         >
           {showAiSettings ? '▾' : '▸'} AI Reply Settings
         </button>
         {showAiSettings && (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.2rem' }}>
-            <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '0.8rem' }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '0.8rem' }}>
               Used by any "AI Reply" node in your flows. Needs an Anthropic key already saved under your AI Content Suite settings — this doesn't ask for a new one.
             </div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.65rem', marginBottom: '0.8rem', cursor: 'pointer' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.76rem', marginBottom: '0.8rem', cursor: 'pointer' }}>
               <input type="checkbox" checked={aiEnabled} onChange={(e) => setAiEnabled(e.target.checked)} />
               Enable AI Reply nodes for this number
             </label>
@@ -230,7 +230,7 @@ export default function WaFlows() {
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
             />
-            {aiError && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '0.6rem' }}>{aiError}</div>}
+            {aiError && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.6rem' }}>{aiError}</div>}
             {can('create') && <SaveAsTemplate label="Save these instructions as team template" onSave={saveAiAsTemplate} disabledReason={aiPrompt.trim().length < 20 ? 'Write the instructions first.' : undefined} />}
             <button onClick={handleSaveAiSettings} style={primaryBtnStyle} disabled={savingAi}>{savingAi ? 'Saving…' : 'Save AI Settings'}</button>
           </div>
@@ -240,27 +240,27 @@ export default function WaFlows() {
       {/* Flows on the left (moved up), the New Flow card on the right. Narrow windows stack them. */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '2rem', alignItems: 'start' }}>
         <div>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Flows</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Flows</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {flows.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No flows yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No flows yet.</div>
         ) : (
           flows.map((f) => (
             <div key={f.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ cursor: 'pointer', flex: 1 }} onClick={() => navigate(`/whatsapp/flows/${f.id}`)}>
-                <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{f.name}</div>
-                <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{f.name}</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                   entry: "{f.entry_keyword}" ({f.match_type}) · {(f.definition?.nodes || []).length} nodes
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <button onClick={() => toggleActive(f)} style={{ background: 'transparent', border: '1px solid var(--border)', color: f.is_active ? 'var(--accent)' : 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}>
+                <button onClick={() => toggleActive(f)} style={{ background: 'transparent', border: '1px solid var(--border)', color: f.is_active ? 'var(--accent)' : 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
                   {f.is_active ? 'Active' : 'Paused'}
                 </button>
-                <button onClick={() => navigate(`/whatsapp/flows/${f.id}`)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}>
+                <button onClick={() => navigate(`/whatsapp/flows/${f.id}`)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
                   Edit
                 </button>
-                <button onClick={() => handleRemove(f.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}>
+                <button onClick={() => handleRemove(f.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
                   Delete
                 </button>
               </div>
@@ -271,7 +271,7 @@ export default function WaFlows() {
         </div>
         <div>
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: 0 }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Flow</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Flow</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Flow name (e.g. Lead Qualification)" value={name} onChange={(e) => setName(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Entry keyword (e.g. hi, hello, start)" value={entryKeyword} onChange={(e) => setEntryKeyword(e.target.value)} />
@@ -279,13 +279,13 @@ export default function WaFlows() {
             <option value="contains">Message contains this word</option>
             <option value="exact">Message is exactly this</option>
           </select>
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>{creating ? 'Creating…' : 'Create & Open Builder'}</button>
         </form>
       </div>
       {can('create') && flows.length > 0 && (
         <div style={{ marginTop: '1rem' }}>
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.5rem' }}>Share a flow with your team</div>
+          <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.5rem' }}>Share a flow with your team</div>
           <select style={{ ...fieldInputStyle, marginBottom: '0.4rem' }} value={flowToSave} onChange={(e) => setFlowToSave(e.target.value)}>
             <option value="">Choose a flow to save as a template…</option>
             {flows.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}

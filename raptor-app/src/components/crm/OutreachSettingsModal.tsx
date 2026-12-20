@@ -88,7 +88,7 @@ export default function OutreachSettingsModal({ open, onClose, onSaved }: Props)
   return (
     <Modal open={open} onClose={onClose} title="Email automation" width={560}>
       {loading ? (
-        <div style={{ color: 'var(--dim)', fontSize: '0.7rem' }}>Loading…</div>
+        <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>Loading…</div>
       ) : (
         <>
           <label style={fieldLabelStyle}>Mode</label>
@@ -104,8 +104,8 @@ export default function OutreachSettingsModal({ open, onClose, onSaved }: Props)
               >
                 <input type="radio" name="outreach-mode" checked={mode === m.value} onChange={() => setMode(m.value)} style={{ marginTop: 3 }} />
                 <span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{m.title}</span>
-                  <span style={{ display: 'block', fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 }}>{m.text}</span>
+                  <span style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{m.title}</span>
+                  <span style={{ display: 'block', fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 }}>{m.text}</span>
                 </span>
               </label>
             ))}
@@ -119,18 +119,18 @@ export default function OutreachSettingsModal({ open, onClose, onSaved }: Props)
               <label style={fieldLabelStyle}>Message</label>
               <textarea ref={bodyRef} style={{ ...fieldInputStyle, minHeight: 150, resize: 'vertical' }} value={body} maxLength={5000} onChange={(e) => setBody(e.target.value)} />
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', margin: '-0.5rem 0 1rem' }}>
-                <span style={{ fontSize: '0.58rem', color: 'var(--dim)' }}>Insert:</span>
+                <span style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>Insert:</span>
                 {TAGS.map((t) => (
-                  <button key={t} type="button" onClick={() => insertTag(t)} style={{ ...ghostBtnStyle, flex: 'none', padding: '0.2rem 0.5rem', fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0 }}>
+                  <button key={t} type="button" onClick={() => insertTag(t)} style={{ ...ghostBtnStyle, flex: 'none', padding: '0.2rem 0.5rem', fontSize: '0.7rem', textTransform: 'none', letterSpacing: 0 }}>
                     {`{{${t}}}`}
                   </button>
                 ))}
               </div>
               {customList.length > 0 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', alignItems: 'center', margin: '-0.5rem 0 1rem' }}>
-                  <span style={{ fontSize: '0.58rem', color: 'var(--dim)' }}>Your fields:</span>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>Your fields:</span>
                   {customList.map((t) => (
-                    <button key={t.tag} type="button" title={t.label} onClick={() => insertTag(t.tag)} style={{ ...ghostBtnStyle, flex: 'none', padding: '0.2rem 0.5rem', fontSize: '0.58rem', textTransform: 'none', letterSpacing: 0 }}>
+                    <button key={t.tag} type="button" title={t.label} onClick={() => insertTag(t.tag)} style={{ ...ghostBtnStyle, flex: 'none', padding: '0.2rem 0.5rem', fontSize: '0.7rem', textTransform: 'none', letterSpacing: 0 }}>
                       {`{{${t.tag}}}`}
                     </button>
                   ))}
@@ -138,12 +138,12 @@ export default function OutreachSettingsModal({ open, onClose, onSaved }: Props)
               )}
 
               <div style={{ border: '1px dashed var(--border)', borderRadius: 4, padding: '0.8rem', marginBottom: '1rem' }}>
-                <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.4rem' }}>Preview</div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '0.4rem' }}>{fill(subject)}</div>
-                <div style={{ fontSize: '0.65rem', color: 'var(--dim)', whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{fill(body)}</div>
+                <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.4rem' }}>Preview</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '0.4rem' }}>{fill(subject)}</div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--dim)', whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{fill(body)}</div>
               </div>
 
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: '1rem' }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: '1rem' }}>
                 Your Raptor desktop app sends it from the mailbox connected there, at that mailbox's own daily limit and opening hours. Keep the app open and signed in: mail not sent within 48 hours expires instead of going out late.
                 Nobody is emailed twice within 30 days.
               </div>
@@ -151,13 +151,13 @@ export default function OutreachSettingsModal({ open, onClose, onSaved }: Props)
           )}
 
           {mode === 'auto' && (
-            <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: '1rem', cursor: 'pointer' }}>
+            <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: '1rem', cursor: 'pointer' }}>
               <input type="checkbox" checked={understood} onChange={(e) => setUnderstood(e.target.checked)} style={{ marginTop: 2 }} />
               <span>I understand that every new deal with a contact email will be emailed automatically from my mailbox, and that I am responsible for who I email.</span>
             </label>
           )}
 
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '0.8rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.8rem' }}>{error}</div>}
           <div style={{ display: 'flex', gap: '0.6rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={onClose}>Cancel</button>
             <button type="button" style={primaryBtnStyle} disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save'}</button>

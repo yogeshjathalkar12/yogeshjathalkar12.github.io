@@ -5,14 +5,15 @@
 // expiry applied.
 
 export type Feature = 'crm' | 'automation' | 'desktop_send' | 'desktop_engine' | 'ai_sdr' | 'brain';
-export type PlanKey = 'free' | 'reach' | 'core' | 'sdr' | 'brain' | 'full';
+export type PlanKey = 'free' | 'reach' | 'core' | 'sdr' | 'brain';
 
 const ALL: Feature[] = ['crm', 'automation', 'desktop_send', 'desktop_engine', 'ai_sdr', 'brain'];
 export const PLAN_FEATURES: Record<PlanKey, Feature[]> = {
-  free: ['crm'], reach: ALL.slice(0, 3), core: ALL.slice(0, 4), sdr: ALL.slice(0, 5), brain: ALL, full: ALL,
+  free: ['crm'], reach: ALL.slice(0, 3), core: ALL.slice(0, 4), sdr: ALL.slice(0, 5), brain: ALL,
 };
 
-const KEYS: Record<string, PlanKey> = { reach: 'reach', core: 'core', sdr: 'sdr', brain: 'brain', pro: 'full', prime: 'full', enterprise: 'full' };
+// the five plans of the pricing page; any other name (the old Pro, Prime, Enterprise too) counts as Free
+const KEYS: Record<string, PlanKey> = { reach: 'reach', core: 'core', sdr: 'sdr', brain: 'brain' };
 export const planKey = (plan: string | null | undefined): PlanKey => KEYS[String(plan ?? '').trim().toLowerCase()] ?? 'free';
 export const hasFeature = (plan: string | null | undefined, feature: Feature): boolean => PLAN_FEATURES[planKey(plan)].includes(feature);
 export const isPaid = (plan: string | null | undefined): boolean => planKey(plan) !== 'free';

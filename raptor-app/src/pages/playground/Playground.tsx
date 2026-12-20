@@ -323,7 +323,7 @@ export default function Playground() {
   return (
     <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
       <div style={{ marginBottom: '2rem' }}>
-        <div style={{ fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
+        <div style={{ fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
           Practice Space
         </div>
         <h1 style={{ margin: '0.3rem 0', color: 'var(--purple)' }}>AI Playground</h1>
@@ -353,7 +353,7 @@ export default function Playground() {
                   {keys.map((k) => <option key={k.provider} value={k.provider}>{k.provider}</option>)}
                 </select>
                 {keys.length === 0 && (
-                  <div style={{ fontSize: '0.7rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
                     No saved key yet — add one under AI Content Suite first.
                   </div>
                 )}
@@ -404,7 +404,7 @@ export default function Playground() {
           <div className="arsenal-card">
             <div className="arsenal-card-header"><span className="arsenal-card-title">History</span></div>
             <div className="arsenal-card-body" style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-              {sessions.length === 0 && <div style={{ color: 'var(--dim2)', fontSize: '0.7rem' }}>No sessions yet.</div>}
+              {sessions.length === 0 && <div style={{ color: 'var(--dim2)', fontSize: '0.8rem' }}>No sessions yet.</div>}
               {sessions.map((s) => (
                 <div
                   key={s.id}
@@ -414,7 +414,7 @@ export default function Playground() {
                     borderRadius: '6px',
                     cursor: 'pointer',
                     background: activeSessionId === s.id ? 'var(--accent-dim)' : 'transparent',
-                    fontSize: '0.7rem',
+                    fontSize: '0.8rem',
                     color: 'var(--white)',
                   }}
                 >
@@ -448,7 +448,7 @@ export default function Playground() {
                     }}
                   >
                     {files.map((f, k) => (
-                      <div key={k} style={{ display: 'inline-block', marginBottom: '0.4rem', marginRight: '0.4rem', padding: '0.15rem 0.5rem', borderRadius: 4, background: 'rgba(255,255,255,0.18)', fontSize: '0.65rem' }}>
+                      <div key={k} style={{ display: 'inline-block', marginBottom: '0.4rem', marginRight: '0.4rem', padding: '0.15rem 0.5rem', borderRadius: 4, background: 'rgba(255,255,255,0.18)', fontSize: '0.76rem' }}>
                         📎 {f.name}
                       </div>
                     ))}
@@ -459,7 +459,7 @@ export default function Playground() {
                     <button
                       type="button"
                       onClick={() => speak(m.content)}
-                      style={{ background: 'none', border: 'none', color: 'var(--dim)', fontSize: '0.6rem', cursor: 'pointer', padding: '0.2rem 0.3rem' }}
+                      style={{ background: 'none', border: 'none', color: 'var(--dim)', fontSize: '0.72rem', cursor: 'pointer', padding: '0.2rem 0.3rem' }}
                     >
                       ▶ Listen
                     </button>
@@ -468,19 +468,19 @@ export default function Playground() {
               );
             })}
             {sending && (
-              <div style={{ alignSelf: 'flex-start', color: 'var(--dim)', fontSize: '0.7rem', padding: '0 0.4rem' }}>Thinking…</div>
+              <div style={{ alignSelf: 'flex-start', color: 'var(--dim)', fontSize: '0.8rem', padding: '0 0.4rem' }}>Thinking…</div>
             )}
           </div>
           <div style={{ borderTop: '1px solid var(--border)', padding: '0.8rem' }}>
             {voiceMode && (
-              <div style={{ marginBottom: '0.6rem', padding: '0.45rem 0.7rem', borderRadius: 6, background: 'rgba(168,85,247,0.12)', color: 'var(--white)', fontSize: '0.7rem' }}>
+              <div style={{ marginBottom: '0.6rem', padding: '0.45rem 0.7rem', borderRadius: 6, background: 'rgba(168,85,247,0.12)', color: 'var(--white)', fontSize: '0.8rem' }}>
                 🎙 Voice chat is on — {speaking ? 'the AI is speaking…' : sending ? 'thinking…' : listening ? 'listening, just talk' : 'starting…'}
               </div>
             )}
             {attachments.length > 0 && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.6rem' }}>
                 {attachments.map((a, i) => (
-                  <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.25rem 0.6rem', borderRadius: 999, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontSize: '0.65rem' }}>
+                  <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.25rem 0.6rem', borderRadius: 999, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontSize: '0.76rem' }}>
                     📎 {a.name}
                     <button
                       type="button"

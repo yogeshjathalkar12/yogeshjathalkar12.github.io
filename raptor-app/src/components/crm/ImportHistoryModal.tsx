@@ -36,25 +36,25 @@ export default function ImportHistoryModal({ open, onClose, onChanged, client }:
 
   return (
     <Modal open={open} onClose={onClose} title="Import history" width={680}>
-      {note && <div style={{ fontSize: '0.7rem', color: 'var(--green)', marginBottom: '1rem' }}>{note}</div>}
-      {error && <div style={{ fontSize: '0.7rem', color: 'var(--red)', marginBottom: '1rem' }}>Could not load the history: {error}. If this is the first time, the database update for imports may not be installed yet.</div>}
+      {note && <div style={{ fontSize: '0.8rem', color: 'var(--green)', marginBottom: '1rem' }}>{note}</div>}
+      {error && <div style={{ fontSize: '0.8rem', color: 'var(--red)', marginBottom: '1rem' }}>Could not load the history: {error}. If this is the first time, the database update for imports may not be installed yet.</div>}
       {undoing ? (
         <ImportUndoPanel batchId={undoing} client={client} onCancel={() => setUndoing(null)} onDone={(r) => { setNote(describeUndoReport(r)); setUndoing(null); load(); onChanged?.(); }} />
       ) : (
         <>
-          {rows && rows.length === 0 && <div style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>No imports yet. Everything you import from now on is listed here, and each one can be undone.</div>}
-          {!rows && !error && <div style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>Loading…</div>}
+          {rows && rows.length === 0 && <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>No imports yet. Everything you import from now on is listed here, and each one can be undone.</div>}
+          {!rows && !error && <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>Loading…</div>}
           {(rows || []).map((r) => {
             const st = STATUS[r.status] || STATUS.committed;
             const canUndo = r.status !== 'undone';
             return (
               <div key={r.id} style={{ border: '1px solid var(--border)', borderRadius: 4, padding: '0.8rem 1rem', marginBottom: '0.7rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: '0.75rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.source_name || r.file_name || 'Import'}</div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginTop: 4 }}>
+                  <div style={{ fontSize: '0.84rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.source_name || r.file_name || 'Import'}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 4 }}>
                     {new Date(r.started_at).toLocaleString()} · <span style={{ color: st.color }}>{st.label}</span>{r.counts?.stopped ? ' · stopped early' : ''}
                   </div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginTop: 2 }}>{r.status === 'undone' || r.status === 'undone_partial' ? describeUndoReport(r.undo_report) : summary(r.counts)}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 2 }}>{r.status === 'undone' || r.status === 'undone_partial' ? describeUndoReport(r.undo_report) : summary(r.counts)}</div>
                 </div>
                 {canUndo && <button type="button" style={{ ...ghostBtnStyle, flex: 'none' }} onClick={() => { setNote(null); setUndoing(r.id); }}>Undo…</button>}
               </div>

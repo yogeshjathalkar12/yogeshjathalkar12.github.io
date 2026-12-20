@@ -133,10 +133,10 @@ export default function ReportBuilder({ config, onChange, rows, context, loading
       )}
 
       <div style={{ border: '1px solid var(--border)', borderRadius: 6, padding: '0.6rem 0.8rem', marginBottom: 14 }}>
-        {loading ? <div style={{ fontSize: '0.7rem', color: 'var(--dim)', padding: '2rem 0', textAlign: 'center' }}>Loading records…</div> : (
+        {loading ? <div style={{ fontSize: '0.8rem', color: 'var(--dim)', padding: '2rem 0', textAlign: 'center' }}>Loading records…</div> : (
           <>
             <ReportView result={result} chart={config.chart} />
-            <div style={{ fontSize: '0.58rem', color: 'var(--dim)' }}>{result.count.toLocaleString()} record{result.count === 1 ? '' : 's'} counted.</div>
+            <div style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>{result.count.toLocaleString()} record{result.count === 1 ? '' : 's'} counted.</div>
           </>
         )}
       </div>

@@ -47,7 +47,7 @@ export default function DealMoneyFields({ money, onMoney, value, onValue, requir
         )}
       </div>
       {money.currency && (
-        <div style={{ fontSize: '0.6rem', color: 'var(--dim)', margin: '-0.5rem 0 0.9rem' }}>
+        <div style={{ fontSize: '0.72rem', color: 'var(--dim)', margin: '-0.5rem 0 0.9rem' }}>
           {result === null ? 'Totals and reports use the value in your own currency: type the amount and the rate.' : `Counts as ${formatCurrency(result)} in totals and reports.`}
         </div>
       )}

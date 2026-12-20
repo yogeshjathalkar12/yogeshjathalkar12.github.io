@@ -104,7 +104,7 @@ export default function SyncPitches() {
       <Modal open={!!activePitch} onClose={() => setActivePitch(null)} title={activePitch?.subject || 'Pitch'} width={600}>
         {activePitch && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-            <div style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>
+            <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
               To {activePitch.contacts?.name || 'Unknown'} · via {activePitch.channel} · angle:{' '}
               {activePitch.angle_used || '—'}
             </div>

@@ -44,6 +44,24 @@ export function personaMarkdown(card: PersonaCard): string {
   return `${parts.join('\n\n')}\n\n${handoverMarkdown(card)}`;
 }
 
+const daysBetween = (from: string, to: Date) => Math.max(0, Math.round((to.getTime() - Date.parse(from)) / 86400000));
+
+/** The accounts that cannot wait: open money or an open promise, biggest first, one line each. */
+export function startHere(card: PersonaCard, now = new Date(card.built_at), limit = 10): string[] {
+  return card.customers.filter((c) => c.open_deals.length || c.open_tasks.length)
+    .map((c) => ({ c, value: c.open_deals.reduce((a, d) => a + (d.value || 0), 0) }))
+    .sort((a, b) => b.value - a.value || b.c.open_tasks.length - a.c.open_tasks.length)
+    .slice(0, limit)
+    .map(({ c, value }) => {
+      const parts = [
+        ...(c.open_deals.length ? [`${c.open_deals.length === 1 ? `a deal at ${c.open_deals[0].stage}` : `${c.open_deals.length} open deals`}${value ? ` worth ${Math.round(value)}` : ''}`] : []),
+        ...(c.open_tasks.length ? [`${c.open_tasks.length} ${c.open_tasks.length === 1 ? 'thing' : 'things'} promised`] : []),
+        c.last_at ? `last contact ${daysBetween(c.last_at, now)} days ago` : 'no contact recorded',
+      ];
+      return `${c.company}: ${parts.join(', ')}${c.next_step ? `. Agreed: ${c.next_step}` : ''}`;
+    });
+}
+
 /** What whoever takes over needs: each customer, where they stand, what was promised. */
 export function handoverMarkdown(card: PersonaCard): string {
   const blocks = card.customers.map((c) => [
@@ -56,5 +74,6 @@ export function handoverMarkdown(card: PersonaCard): string {
       ...c.notes.map((n) => `Their note, ${n}`),
     ]),
   ].join('\n'));
-  return [`## Handover: ${card.name}'s customers`, ...(blocks.length ? blocks : ['No customers recorded.'])].join('\n\n');
+  const first = startHere(card);
+  return [`## Handover: ${card.name}'s customers`, ...(first.length ? [`### Start here\n${list(first)}`] : []), ...(blocks.length ? blocks : ['No customers recorded.'])].join('\n\n');
 }

@@ -10,8 +10,8 @@ interface Props {
   label?: string;
 }
 
-const noteStyle = { fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
-const ghost = { padding: '0.45rem 0.9rem', background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: '0.68rem' } as const;
+const noteStyle = { fontSize: '0.82rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
+const ghost = { padding: '0.45rem 0.9rem', background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: '0.78rem' } as const;
 
 // "Save as team template": asks for a name and a one-line description, then saves what is on screen so everyone in the
 // organization finds it under "My templates". Shown only to people who may create records.

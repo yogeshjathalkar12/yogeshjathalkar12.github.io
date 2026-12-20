@@ -9,8 +9,8 @@ import { fieldLabelStyle, fieldInputStyle, toolBtnStyle, toolPrimaryStyle } from
 // CRM > API: keys that let other programs read and write the CRM (db/migrations/2026-11-28_n_api_keys.sql).
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.3rem', marginBottom: '1rem' };
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.7 };
-const code: React.CSSProperties = { display: 'block', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 4, padding: '0.6rem 0.8rem', fontFamily: 'var(--mono)', fontSize: '0.62rem', color: 'var(--white)', overflowX: 'auto', whiteSpace: 'pre', marginTop: 4 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.7 };
+const code: React.CSSProperties = { display: 'block', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 4, padding: '0.6rem 0.8rem', fontFamily: 'inherit', fontSize: '0.74rem', color: 'var(--white)', overflowX: 'auto', whiteSpace: 'pre', marginTop: 4 };
 
 export default function CrmApi() {
   const { isOwner, isAdmin, loading: orgLoading } = useOrg();
@@ -76,7 +76,7 @@ export default function CrmApi() {
         </div>
         <form onSubmit={create} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
           <input style={{ ...fieldInputStyle, marginBottom: 0, flex: '1 1 200px', width: 'auto' }} aria-label="Key name" placeholder="What will use it? e.g. Website" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} />
-          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.7rem' }}><input type="checkbox" checked={canWrite} onChange={(e) => setCanWrite(e.target.checked)} /> May add and change records</label>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem' }}><input type="checkbox" checked={canWrite} onChange={(e) => setCanWrite(e.target.checked)} /> May add and change records</label>
           <button type="submit" style={toolPrimaryStyle} disabled={busy || !name.trim()}>Make key</button>
         </form>
         {made && (
@@ -92,11 +92,11 @@ export default function CrmApi() {
       {keys.length > 0 && (
         <div style={{ ...card, overflowX: 'auto' }}>
           <div style={{ ...fieldLabelStyle, marginBottom: 10 }}>Keys</div>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
             <tbody>
               {keys.map((k) => (
                 <tr key={k.id} style={{ borderTop: '1px solid var(--border)', opacity: k.revoked_at ? 0.5 : 1 }}>
-                  <td style={{ padding: '0.5rem 0.4rem' }}>{k.name}<div style={{ color: 'var(--dim)', fontFamily: 'var(--mono)' }}>{k.prefix}…</div></td>
+                  <td style={{ padding: '0.5rem 0.4rem' }}>{k.name}<div style={{ color: 'var(--dim)', fontFamily: 'inherit' }}>{k.prefix}…</div></td>
                   <td style={{ padding: '0.5rem 0.4rem', color: 'var(--dim)' }}>{k.can_write ? 'Read and write' : 'Read only'}</td>
                   <td style={{ padding: '0.5rem 0.4rem', color: 'var(--dim)' }}>Made {date(k.created_at)}<div>{k.last_used_at ? `Last used ${date(k.last_used_at)}` : 'Never used'}</div></td>
                   <td style={{ padding: '0.5rem 0.4rem', textAlign: 'right' }}>

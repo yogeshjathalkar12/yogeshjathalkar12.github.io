@@ -90,16 +90,16 @@ export default function CrmCampaigns() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.4rem' }}>
-        <div style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.4rem' }}>
+        <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
           Group deals under a shared push and track progress against a target.
         </div>
         <button
           onClick={openNew}
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize', flexShrink: 0,
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none', flexShrink: 0,
           }}
         >
           + New Campaign
@@ -109,7 +109,7 @@ export default function CrmCampaigns() {
       {campaigns.length === 0 ? (
         <div style={{
           background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px',
-          padding: '3rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.7rem',
+          padding: '3rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.8rem',
         }}>
           No campaigns yet. Create one to start tracking sales toward a target.
         </div>
@@ -126,8 +126,8 @@ export default function CrmCampaigns() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.8rem' }}>
                   <div>
-                    <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem' }}>{c.name}</div>
-                    <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                    <div style={{ fontWeight: 650, fontSize: '1.1rem' }}>{c.name}</div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                       {c.product_name || 'No product set'}
                       {c.product_price ? ` · ${formatCurrency(c.product_price)}` : ''}
                     </div>
@@ -140,7 +140,7 @@ export default function CrmCampaigns() {
                   />
                 </div>
 
-                <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '0.35rem' }}>
+                <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '0.35rem' }}>
                   {wonCount} / {target || '—'} sold
                   {totalDeals > wonCount && <span> · {totalDeals - wonCount} in progress</span>}
                 </div>
@@ -151,7 +151,7 @@ export default function CrmCampaigns() {
                   <div style={{ width: `${pct}%`, height: '100%', background: 'var(--grad)' }} />
                 </div>
 
-                <div style={{ fontSize: '0.6rem', color: 'var(--dim2)' }}>
+                <div style={{ fontSize: '0.72rem', color: 'var(--dim2)' }}>
                   {formatCurrency(wonValue)} won
                   {(c.start_date || c.end_date) && (
                     <span> · {c.start_date || '—'} → {c.end_date || '—'}</span>

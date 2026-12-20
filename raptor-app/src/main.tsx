@@ -4,6 +4,7 @@ import App from './App.tsx'
 import './theme/theme.css'
 import './theme/arsenal.css'
 import './theme/dashboard.css'
+import './theme/calm.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

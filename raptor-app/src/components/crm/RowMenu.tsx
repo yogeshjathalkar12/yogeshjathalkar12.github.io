@@ -82,10 +82,10 @@ export default function RowMenu({ actions }: RowMenuProps) {
                 border: 'none',
                 borderBottom: i < actions.length - 1 ? '1px solid var(--border)' : 'none',
                 cursor: 'pointer',
-                fontFamily: 'var(--mono)',
-                fontSize: '0.6rem',
-                letterSpacing: '0.05em',
-                textTransform: 'capitalize',
+                fontFamily: 'inherit',
+                fontSize: '0.72rem',
+                letterSpacing: 0,
+                textTransform: 'none',
                 color: a.danger ? 'var(--red)' : 'var(--white)',
               }}
             >

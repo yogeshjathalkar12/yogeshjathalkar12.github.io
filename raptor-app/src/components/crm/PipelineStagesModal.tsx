@@ -23,10 +23,10 @@ const smallBtnStyle: React.CSSProperties = {
   padding: '0.35rem 0.7rem',
   borderRadius: '4px',
   cursor: 'pointer',
-  fontFamily: 'var(--mono)',
-  fontSize: '0.58rem',
-  letterSpacing: '0.06em',
-  textTransform: 'capitalize',
+  fontFamily: 'inherit',
+  fontSize: '0.7rem',
+  letterSpacing: 0,
+  textTransform: 'none',
 };
 
 interface PipelineStagesModalProps {
@@ -133,11 +133,11 @@ export default function PipelineStagesModal({ open, onClose, stages, dealCountBy
 
   return (
     <Modal open={open} onClose={onClose} title="Customize Pipeline" width={520}>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
         Drag to reorder, rename anything, add stages that match how your team actually sells, or remove ones you
         don't use. The default pipeline is just your starting point — nothing here is fixed.
       </div>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
 
       <div style={{ marginBottom: '1.4rem' }}>
         {stages.map((s) => (
@@ -173,14 +173,14 @@ export default function PipelineStagesModal({ open, onClose, stages, dealCountBy
               </>
             ) : (
               <>
-                <span style={{ flex: 1, fontSize: '0.72rem' }}>
+                <span style={{ flex: 1, fontSize: '0.82rem' }}>
                   {s.label}{' '}
-                  <span style={{ fontSize: '0.58rem', color: 'var(--dim2)' }}>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--dim2)' }}>
                     · {TYPE_LABELS[s.type]}{dealCountByStage[s.key] ? ` · ${dealCountByStage[s.key]} deal(s)` : ''}
                   </span>
                 </span>
                 {forecast && s.type === 'open' && (
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.58rem', color: 'var(--dim)' }} title="Chance of closing for deals in this stage, used by the forecast">
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.7rem', color: 'var(--dim)' }} title="Chance of closing for deals in this stage, used by the forecast">
                     <input
                       key={`${s.id}:${s.probability ?? ''}`} type="number" min="0" max="100" aria-label={`Chance of closing in ${s.label}`}
                       defaultValue={s.probability ?? ''} placeholder={String(stageProbability(s, stages))}
@@ -209,7 +209,7 @@ export default function PipelineStagesModal({ open, onClose, stages, dealCountBy
             marginBottom: '1.4rem',
           }}
         >
-          <div style={{ fontSize: '0.65rem', marginBottom: '0.8rem' }}>
+          <div style={{ fontSize: '0.76rem', marginBottom: '0.8rem' }}>
             "{deletingStage.label}" has {dealCountByStage[deletingStage.key]} deal(s) on it. Move them to:
           </div>
           <select

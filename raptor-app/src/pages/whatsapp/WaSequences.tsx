@@ -121,7 +121,7 @@ export default function WaSequences() {
 
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a WhatsApp number first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a WhatsApp number first.</div>;
   }
 
   return (
@@ -144,34 +144,34 @@ export default function WaSequences() {
           note: 'Sequence messages cannot contain variables such as a name, so these are written without them. Only message people who agreed to hear from you.',
         }}
       />
-      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.68rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
+      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.78rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Drip Sequence</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Drip Sequence</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Sequence name" value={name} onChange={(e) => setName(e.target.value)} />
           {steps.map((step, idx) => (
             <div key={idx} style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.6rem', color: 'var(--dim)', width: 50 }}>Step {idx + 1}</span>
+              <span style={{ fontSize: '0.72rem', color: 'var(--dim)', width: 50 }}>Step {idx + 1}</span>
               <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Template name" value={step.template_name} onChange={(e) => updateStep(idx, { template_name: e.target.value })} />
               {idx > 0 && (
                 <input style={{ ...fieldInputStyle, marginBottom: 0, width: 100 }} type="number" placeholder="hrs wait" value={step.delay_hours} onChange={(e) => updateStep(idx, { delay_hours: Number(e.target.value) })} />
               )}
-              {steps.length > 1 && <button type="button" onClick={() => removeStep(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.3rem 0.5rem' }}>✕</button>}
+              {steps.length > 1 && <button type="button" onClick={() => removeStep(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.3rem 0.5rem' }}>✕</button>}
             </div>
           ))}
-          <button type="button" onClick={addStep} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
+          <button type="button" onClick={addStep} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
             + Add step
           </button>
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>{creating ? 'Creating…' : 'Create Sequence'}</button>
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Sequences</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Sequences</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {sequences.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No sequences yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No sequences yet.</div>
         ) : (
           sequences.map((s) => {
             const active = (s.whatsapp_sequence_enrollments || []).filter((e: any) => e.status === 'active').length;
@@ -179,8 +179,8 @@ export default function WaSequences() {
               <div key={s.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem' }}>
                   <div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{s.name}</div>
-                    <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>{(s.whatsapp_sequence_steps || []).length} steps · {active} active enrollments</div>
+                    <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{s.name}</div>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>{(s.whatsapp_sequence_steps || []).length} steps · {active} active enrollments</div>
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: '0.6rem' }}>
@@ -193,7 +193,7 @@ export default function WaSequences() {
                   <button
                     onClick={() => handleEnroll(s.id)}
                     disabled={enrolling === s.id}
-                    style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', textTransform: 'capitalize' }}
+                    style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', textTransform: 'none' }}
                   >
                     {enrolling === s.id ? 'Enrolling…' : 'Enroll'}
                   </button>

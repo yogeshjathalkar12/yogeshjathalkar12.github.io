@@ -45,7 +45,7 @@ export default function InviteMemberModal({ open, onClose, onInvited }: InviteMe
         <label style={fieldLabelStyle}>Work email</label>
         <input style={fieldInputStyle} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="teammate@company.com" required />
         <PermissionEditor permissions={permissions} preset={preset} onChange={(p, name) => { setPermissions(p); setPreset(name); }} />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', margin: '1rem 0' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', margin: '1rem 0' }}>{error}</div>}
         <div style={{ display: 'flex', gap: '0.7rem', marginTop: '1.2rem' }}>
           <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
           <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Sending…' : 'Send invitation'}</button>

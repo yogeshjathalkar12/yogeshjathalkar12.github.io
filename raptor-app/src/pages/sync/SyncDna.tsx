@@ -27,7 +27,7 @@ function renderValue(value: any): ReactNode {
               border: '1px solid var(--border)',
               borderRadius: '4px',
               padding: '0.2rem 0.6rem',
-              fontSize: '0.65rem',
+              fontSize: '0.76rem',
               color: 'var(--white)',
             }}
           >
@@ -41,7 +41,7 @@ function renderValue(value: any): ReactNode {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
         {Object.entries(value).map(([k, v]) => (
-          <div key={k} style={{ fontSize: '0.7rem' }}>
+          <div key={k} style={{ fontSize: '0.8rem' }}>
             <span style={{ color: 'var(--dim)' }}>{k.replace(/_/g, ' ')}: </span>
             <span style={{ color: 'var(--white)' }}>{v === '' || v == null ? '—' : String(v)}</span>
           </div>
@@ -104,20 +104,20 @@ export default function SyncDna() {
       <div className="arsenal-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
         <span className="arsenal-card-title">Company DNA</span>
         {updatedAt && (
-          <span style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>Updated {relativeTime(updatedAt)}</span>
+          <span style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>Updated {relativeTime(updatedAt)}</span>
         )}
       </div>
       <div className="arsenal-card-body" style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
         {entries.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.75rem' }}>DNA record exists but has no fields set yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.84rem' }}>DNA record exists but has no fields set yet.</div>
         ) : (
           entries.map(([key, value]) => (
             <div key={key}>
               <div
                 style={{
-                  fontSize: '0.55rem',
-                  letterSpacing: '0.1em',
-                  textTransform: 'capitalize',
+                  fontSize: '0.68rem',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                   color: 'var(--dim)',
                   marginBottom: '0.4rem',
                 }}

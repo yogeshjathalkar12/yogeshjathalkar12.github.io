@@ -10,8 +10,8 @@ import { fieldInputStyle, toolBtnStyle } from '../../components/crm/Modal';
 // CRM > Team inbox: replies to outreach, shared by the PC app of whoever switched it on.
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.8rem 1rem', marginBottom: 8 };
-const small: React.CSSProperties = { fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 };
-const text: React.CSSProperties = { fontSize: '0.72rem', color: 'var(--white)', lineHeight: 1.7, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
+const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
+const text: React.CSSProperties = { fontSize: '0.82rem', color: 'var(--white)', lineHeight: 1.7, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
 const VIEWS: Array<[InboxView, string]> = [['open', 'Open'], ['mine', 'Mine'], ['unassigned', 'Unassigned'], ['done', 'Done']];
 const SHOWN = 50;
 

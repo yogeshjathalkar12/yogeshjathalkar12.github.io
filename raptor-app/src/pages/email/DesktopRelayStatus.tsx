@@ -101,7 +101,7 @@ export default function DesktopRelayStatus() {
   if (!loaded) return null;
   if (failed) {
     return (
-      <div style={{ fontSize: '0.62rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.74rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
         Desktop sending status isn't available yet. The database part of this feature still has to be installed.
       </div>
     );
@@ -142,9 +142,9 @@ export default function DesktopRelayStatus() {
         <span style={{ width: 9, height: 9, borderRadius: '50%', background: color, display: 'inline-block' }} />
         <span style={{ fontSize: '0.8rem', color: 'var(--white)' }}>{headline}</span>
       </div>
-      <div style={{ fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.7 }}>{detail}</div>
+      <div style={{ fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.7 }}>{detail}</div>
       {waiting.length > 0 && (
-        <div style={{ fontSize: '0.62rem', color: 'var(--dim)', marginTop: '0.5rem', lineHeight: 1.7 }}>
+        <div style={{ fontSize: '0.74rem', color: 'var(--dim)', marginTop: '0.5rem', lineHeight: 1.7 }}>
           {waiting.length} email{waiting.length === 1 ? '' : 's'} waiting.
           {oldestExpiry ? ` Anything not sent within ${until(oldestExpiry)} expires and is never sent late.` : ''}
         </div>
@@ -152,7 +152,7 @@ export default function DesktopRelayStatus() {
 
       {rows.length > 0 && (
         <div style={{ marginTop: '1rem', maxHeight: 280, overflowY: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.62rem' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
             <tbody>
               {rows.map((r) => {
                 const s = STATUS_LABEL[r.status] || { text: r.status, color: 'var(--dim)' };
@@ -171,7 +171,7 @@ export default function DesktopRelayStatus() {
                       {r.status === 'queued' && (
                         <button
                           onClick={() => cancel(r.id)}
-                          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: 4, padding: '0.25rem 0.6rem', cursor: 'pointer', fontSize: '0.58rem' }}
+                          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: 4, padding: '0.25rem 0.6rem', cursor: 'pointer', fontSize: '0.7rem' }}
                         >
                           Cancel
                         </button>

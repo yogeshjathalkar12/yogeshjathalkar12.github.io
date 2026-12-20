@@ -68,21 +68,21 @@ export default function CrmActivity() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search activity, contacts, companies…"
           style={{
             flex: 1, minWidth: 220, maxWidth: 320, padding: '0.6rem 0.9rem', background: 'var(--surface2)',
-            border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.7rem', borderRadius: '4px',
+            border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: '4px',
           }}
         />
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           <OwnerOnly permission="create"><button
             type="button"
             onClick={() => setLogging(!logging)}
-            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.06em' }}
+            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0 }}
           >
             + Log activity
           </button></OwnerOnly>
@@ -97,10 +97,10 @@ export default function CrmActivity() {
                 padding: '0.5rem 0.8rem',
                 borderRadius: '4px',
                 cursor: 'pointer',
-                fontFamily: 'var(--mono)',
-                fontSize: '0.6rem',
-                textTransform: 'capitalize',
-                letterSpacing: '0.06em',
+                fontFamily: 'inherit',
+                fontSize: '0.72rem',
+                textTransform: 'none',
+                letterSpacing: 0,
               }}
             >
               {t}
@@ -110,11 +110,11 @@ export default function CrmActivity() {
       </div>
 
       {logging && <LogActivity onLogged={fetchAll} onClose={() => setLogging(false)} />}
-      {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: 8 }}>{error}</div>}
+      {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: 8 }}>{error}</div>}
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', overflow: 'hidden' }}>
         {filtered.length === 0 ? (
-          <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.7rem' }}>
+          <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.8rem' }}>
             {interactions.length === 0 ? 'No activity logged yet.' : 'Nothing matches your filters.'}
           </div>
         ) : (
@@ -125,17 +125,17 @@ export default function CrmActivity() {
             >
               <div style={{ fontSize: '0.9rem' }}>{TYPE_ICON[i.type] || '•'}</div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.7rem', color: 'var(--white)' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>
                   {i.contacts?.name || 'Unknown contact'}
                   <span style={{ color: 'var(--dim)' }}> · {i.contacts?.companies?.name || 'No company'} · {i.type}</span>
                 </div>
-                <div style={{ fontSize: '0.75rem', margin: '0.3rem 0' }}>{i.content}</div>
-                <div style={{ fontSize: '0.58rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
+                <div style={{ fontSize: '0.84rem', margin: '0.3rem 0' }}>{i.content}</div>
+                <div style={{ fontSize: '0.7rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
               </div>
               <OwnerOnly permission="delete"><button
                 type="button"
                 onClick={() => remove(i.id)}
-                style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.55rem', textTransform: 'capitalize' }}
+                style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.68rem', textTransform: 'none' }}
               >
                 Remove
               </button></OwnerOnly>

@@ -142,11 +142,14 @@ export default function CrmPipeline() {
   const topBarRef = useRef<HTMLDivElement>(null);
   const [boardScrollWidth, setBoardScrollWidth] = useState(0);
   const syncing = useRef(false);
+  // The two scroll bars follow each other. Nothing is set when they already agree, and the other one's echo is ignored for two frames, so a
+  // small difference in their widths can never make them push each other back and forth (that showed as a shaking board).
   const mirrorScroll = (from: HTMLDivElement | null, to: HTMLDivElement | null) => {
     if (!from || !to || syncing.current) return;
+    if (Math.abs(to.scrollLeft - from.scrollLeft) < 1) return;
     syncing.current = true;
     to.scrollLeft = from.scrollLeft;
-    requestAnimationFrame(() => { syncing.current = false; });
+    requestAnimationFrame(() => requestAnimationFrame(() => { syncing.current = false; }));
   };
   useEffect(() => {
     const board = boardRef.current;
@@ -434,10 +437,10 @@ export default function CrmPipeline() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.6rem', marginBottom: '1rem', flexShrink: 0, flexWrap: 'wrap' }}>
+      <div className="crm-toolbar" style={{ marginBottom: '1rem', flexShrink: 0 }}>
         {pipelines.length > 0 && (
           <select aria-label="Pipeline" value={pipelineId} onChange={(e) => choosePipeline(e.target.value)}
-            style={{ background: 'var(--surface)', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, padding: '0.45rem 0.6rem', fontFamily: 'var(--mono)', fontSize: '0.65rem' }}>
+            style={{ background: 'var(--surface)', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, padding: '0.45rem 0.6rem', fontFamily: 'inherit', fontSize: '0.76rem' }}>
             <option value={MAIN}>{MAIN_NAME}</option>
             {pipelines.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
@@ -468,8 +471,8 @@ export default function CrmPipeline() {
           style={{
             background: outreachMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: outreachMode === 'off' ? 'var(--dim)' : 'var(--white)',
             border: `1px solid ${outreachMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize',
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none',
           }}
         >
           ✉ Email: {MODE_LABEL[outreachMode]}
@@ -480,8 +483,8 @@ export default function CrmPipeline() {
           style={{
             background: waMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: waMode === 'off' ? 'var(--dim)' : 'var(--white)',
             border: `1px solid ${waMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize',
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none',
           }}
         >
           ◉ WhatsApp: {MODE_LABEL[waMode]}
@@ -492,8 +495,8 @@ export default function CrmPipeline() {
           style={{
             background: smsMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: smsMode === 'off' ? 'var(--dim)' : 'var(--white)',
             border: `1px solid ${smsMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize',
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none',
           }}
         >
           ✆ SMS: {MODE_LABEL[smsMode]}
@@ -502,15 +505,15 @@ export default function CrmPipeline() {
           onClick={() => setShowImport(true)}
           style={{
             background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize',
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none',
           }}
         >
           Import
         </button></OwnerOnly>
         <button
             onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
+            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
           >
             Import History
           </button>
@@ -518,8 +521,8 @@ export default function CrmPipeline() {
           onClick={() => setShowStageManager(true)}
           style={{
             background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize',
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none',
           }}
         >
           Customize Pipeline
@@ -528,8 +531,8 @@ export default function CrmPipeline() {
           onClick={() => setShowNewDeal(true)}
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize',
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none',
           }}
         >
           + New Deal
@@ -537,8 +540,8 @@ export default function CrmPipeline() {
       </div>
 
       <LoadingMore count={partial} />
-      {bulkNote && <div role="status" style={{ fontSize: '0.65rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
-      {picking && picked.size === 0 && <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: 8 }}>Click deals to select them.</div>}
+      {bulkNote && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
+      {picking && picked.size === 0 && <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: 8 }}>Click deals to select them.</div>}
       {picked.size > 0 && (
         <BulkBar table="deals" ids={shownDeals.filter((d) => picked.has(d.id)).map((d) => d.id)} assign
           choices={[{
@@ -566,7 +569,7 @@ export default function CrmPipeline() {
       >
         <div style={{ width: boardScrollWidth, height: 1 }} />
       </div>
-      <div ref={boardRef} onScroll={() => mirrorScroll(boardRef.current, topBarRef.current)} className="pipeline-board pipeline-board-main" style={{ display: 'flex', gap: '1.4rem', overflowX: 'auto', paddingBottom: '1rem', flex: 1, minHeight: 0, minWidth: 0 }}>
+      <div ref={boardRef} onScroll={() => mirrorScroll(boardRef.current, topBarRef.current)} className="pipeline-board pipeline-board-main" style={{ display: 'flex', gap: '1rem', overflowX: 'auto', paddingBottom: '1rem', flex: 1, minHeight: 0, minWidth: 0 }}>
         {boardStages.map(stage => {
           const stageDeals = shownDeals.filter(d => d.stage === stage.key);
           const stageValue = stageDeals.reduce((sum, d) => sum + (Number(d.value) || 0), 0);
@@ -579,29 +582,30 @@ export default function CrmPipeline() {
               style={{
                 background: 'var(--surface2)',
                 border: '1px solid var(--border)',
-                minWidth: '280px',
+                minWidth: '270px',
                 flex: 1,
                 display: 'flex',
                 flexDirection: 'column',
-                borderRadius: '6px'
+                borderRadius: '10px'
               }}
             >
-              <div style={{ padding: '1rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.6rem', letterSpacing: '0.14em', textTransform: 'capitalize', color: 'var(--white)' }}>
+              <div style={{ padding: '0.8rem 1rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--white)' }}>
                   {stage.label}
                 </span>
-                <span style={{ fontSize: '0.55rem', color: 'var(--dim)', background: 'var(--surface)', padding: '0.2rem 0.5rem', border: '1px solid var(--border)' }}>
+                <span style={{ fontSize: '0.76rem', color: 'var(--dim)', background: 'var(--surface)', padding: '0.15rem 0.55rem', border: '1px solid var(--border)', borderRadius: 999 }}>
                   {stageDeals.length} · {formatCurrency(stageValue)}
                 </span>
               </div>
 
-              <div style={{ padding: '1rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div style={{ padding: '0.7rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 {stageDeals.length === 0 ? (
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>No deals here</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>No deals here</div>
                 ) : (
                   stageDeals.slice(0, columnLimit[stage.key] || COLUMN_STEP).map(deal => (
                     <div
                       key={deal.id}
+                      className="deal-card"
                       draggable
                       onDragStart={(e) => handleDragStart(e, deal.id)}
                       onClick={() => {
@@ -612,28 +616,29 @@ export default function CrmPipeline() {
                       style={{
                         background: 'var(--surface)',
                         border: picked.has(deal.id) ? '2px solid var(--purple)' : '1px solid var(--border)',
-                        padding: '1.1rem',
+                        padding: '0.85rem',
+                        borderRadius: 8,
                         cursor: picking ? 'pointer' : 'grab',
                         position: 'relative'
                       }}
                     >
-                      <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.5rem', color: stage.type === 'won' ? 'var(--green)' : 'inherit' }}>
+                      <div style={{ fontSize: '1.1rem', fontWeight: 650, color: stage.type === 'won' ? 'var(--green)' : 'inherit' }}>
                         {formatCurrency(deal.value)}
                       </div>
-                      {deal.currency && <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>{moneyIn(deal.amount, deal.currency)}</div>}
-                      <div style={{ fontSize: '0.7rem', color: 'var(--white)', margin: '0.3rem 0' }}>{deal.title}</div>
+                      {deal.currency && <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>{moneyIn(deal.amount, deal.currency)}</div>}
+                      <div style={{ fontSize: '0.92rem', fontWeight: 500, color: 'var(--white)', margin: '0.25rem 0 0.2rem', lineHeight: 1.35 }}>{deal.title}</div>
                       {deal.expected_close && stage.type === 'open' && (
-                        <div style={{ fontSize: '0.55rem', marginBottom: '0.35rem', color: deal.expected_close < new Date().toISOString().slice(0, 10) ? 'var(--red)' : 'var(--dim2)' }}>
+                        <div style={{ fontSize: '0.76rem', marginBottom: '0.35rem', color: deal.expected_close < new Date().toISOString().slice(0, 10) ? 'var(--red)' : 'var(--dim)' }}>
                           Closes {new Date(`${deal.expected_close}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
                         </div>
                       )}
-                      <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '0.5rem' }}>{deal.companies?.name || '—'}</div>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--dim)', marginBottom: '0.35rem' }}>{deal.companies?.name || '—'}</div>
                       {deal.tags?.length > 0 && <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: '0.45rem' }}>{deal.tags.map((t: string) => <span key={t} style={chipStyle}>{t}</span>)}</div>}
-                      <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', marginBottom: deal.contacts?.id ? '0.5rem' : 0 }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--dim)', marginBottom: deal.contacts?.id ? '0.5rem' : 0 }}>
                         {deal.contacts?.name || 'No contact'}
                       </div>
                       {deal.assignee_id && (
-                        <div style={{ fontSize: '0.5rem', color: 'var(--purple)', margin: '0 0 0.4rem' }}>&rarr; {shortName(assigneeLabels[deal.assignee_id])}</div>
+                        <div style={{ fontSize: '0.76rem', color: 'var(--purple)', margin: '0 0 0.4rem' }}>&rarr; {shortName(assigneeLabels[deal.assignee_id])}</div>
                       )}
                       {deal.contacts?.id && (() => {
                         const email = dealEmail[deal.id];
@@ -649,11 +654,11 @@ export default function CrmPipeline() {
                         const smsInfo = sms ? SMS_STATUS[sms.status] : null;
                         return (
                           <>
-                            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                            <div className="deal-actions" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                               <button
                                 onClick={(e) => handleCall(e, deal)}
                                 disabled={callingDealId === deal.id}
-                                style={{ fontSize: '0.55rem', padding: '0.3rem 0.6rem', flex: 1 }}
+                                style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
                               >
                                 {callingDealId === deal.id ? 'Connecting…' : 'Call'}
                               </button>
@@ -662,7 +667,7 @@ export default function CrmPipeline() {
                                   onClick={(e) => handleEmail(e, deal)}
                                   disabled={emailingDealId === deal.id || !hasAddress}
                                   title={hasAddress ? 'Send your email template to this contact' : 'This contact has no email address'}
-                                  style={{ fontSize: '0.55rem', padding: '0.3rem 0.6rem', flex: 1 }}
+                                  style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
                                 >
                                   {emailingDealId === deal.id ? 'Queuing…' : email ? 'Retry email' : 'Email'}
                                 </button>
@@ -672,7 +677,7 @@ export default function CrmPipeline() {
                                   onClick={(e) => handleWhatsApp(e, deal)}
                                   disabled={wasendingDealId === deal.id || !hasPhone}
                                   title={hasPhone ? 'Send your WhatsApp template to this contact' : 'This contact has no phone number'}
-                                  style={{ fontSize: '0.55rem', padding: '0.3rem 0.6rem', flex: 1 }}
+                                  style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
                                 >
                                   {wasendingDealId === deal.id ? 'Queuing…' : wa ? 'Retry WhatsApp' : 'WhatsApp'}
                                 </button>
@@ -682,25 +687,25 @@ export default function CrmPipeline() {
                                   onClick={(e) => handleSms(e, deal)}
                                   disabled={smsSendingDealId === deal.id || !hasPhone}
                                   title={hasPhone ? 'Send your text message to this contact' : 'This contact has no phone number'}
-                                  style={{ fontSize: '0.55rem', padding: '0.3rem 0.6rem', flex: 1 }}
+                                  style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
                                 >
                                   {smsSendingDealId === deal.id ? 'Queuing…' : sms ? 'Retry SMS' : 'SMS'}
                                 </button>
                               )}
                             </div>
                             {info && (
-                              <div style={{ fontSize: '0.52rem', color: info.color, marginTop: '0.45rem', lineHeight: 1.5 }}>
+                              <div style={{ fontSize: '0.74rem', color: info.color, marginTop: '0.45rem', lineHeight: 1.5 }}>
                                 ✉ {info.text}{email.error && !['sent', 'replied', 'queued', 'accepted'].includes(email.status) ? `: ${email.error}` : ''}
                               </div>
                             )}
                             {smsInfo && sms && (
-                              <div style={{ fontSize: '0.52rem', color: smsInfo.color, marginTop: '0.35rem', lineHeight: 1.5 }}>
+                              <div style={{ fontSize: '0.74rem', color: smsInfo.color, marginTop: '0.35rem', lineHeight: 1.5 }}>
                                 ✆ {sms.status === 'pending' && sms.error ? `Waiting: ${sms.error}` : smsInfo.text}
                                 {sms.error && !['pending', 'sent', 'delivered', 'replied'].includes(sms.status) ? `: ${sms.error}` : ''}
                               </div>
                             )}
                             {waInfo && (
-                              <div style={{ fontSize: '0.52rem', color: waInfo.color, marginTop: '0.35rem', lineHeight: 1.5 }}>
+                              <div style={{ fontSize: '0.74rem', color: waInfo.color, marginTop: '0.35rem', lineHeight: 1.5 }}>
                                 ◉ {wa.status === 'pending' && wa.error ? `Waiting: ${wa.error}` : waInfo.text}
                                 {wa.error && !['pending', 'sent', 'delivered', 'read', 'replied'].includes(wa.status) ? `: ${wa.error}` : ''}
                               </div>
@@ -723,7 +728,7 @@ export default function CrmPipeline() {
       </div>
 
       {callError && (
-        <div style={{ position: 'fixed', bottom: '1rem', right: '1rem', background: '#2d0d0d', border: '1px solid #4d1a1a', color: '#ff8888', padding: '0.8rem 1rem', borderRadius: '4px', fontSize: '0.65rem', zIndex: 1000 }}>
+        <div style={{ position: 'fixed', bottom: '1rem', right: '1rem', background: '#2d0d0d', border: '1px solid #4d1a1a', color: '#ff8888', padding: '0.8rem 1rem', borderRadius: '4px', fontSize: '0.76rem', zIndex: 1000 }}>
           {callError}
         </div>
       )}

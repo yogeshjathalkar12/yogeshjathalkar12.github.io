@@ -98,7 +98,7 @@ export default function RecordHistory({ table, recordId, refreshKey }: RecordHis
         <button
           type="button"
           onClick={() => setShowAll((v) => !v)}
-          style={{ marginTop: '0.5rem', background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.58rem', padding: 0 }}
+          style={{ marginTop: '0.5rem', background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.7rem', padding: 0 }}
         >
           {showAll ? 'Show less' : `Show all ${entries.length}`}
         </button>

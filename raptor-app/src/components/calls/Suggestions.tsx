@@ -78,7 +78,7 @@ export function Suggestions({ call, onShow }: { call: CallRow; onShow: (line: nu
       {list.map((s) => (
         <div key={s.key} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 10 }}>
           <div style={{ flex: '1 1 200px' }}>
-            <div dir="auto" style={{ fontSize: '0.72rem', color: 'var(--white)' }}>{s.label}</div>
+            <div dir="auto" style={{ fontSize: '0.82rem', color: 'var(--white)' }}>{s.label}</div>
             <div style={small}>{s.why}{s.line === null ? '' : <> <button type="button" style={link} onClick={() => onShow(s.line as number)}>Show the words</button></>}</div>
           </div>
           {done[s.key] ? <span role="status" style={{ ...small, color: 'var(--green, #22c55e)' }}>{done[s.key]}</span> : (

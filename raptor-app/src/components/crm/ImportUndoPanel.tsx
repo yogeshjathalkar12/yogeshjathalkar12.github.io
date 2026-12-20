@@ -7,7 +7,7 @@ import type { DbClient } from '../../lib/import/run';
 // then removes it in rounds until the database says it is done. Used by the import history and by the wizard's last step.
 
 const LABEL: Record<string, string> = { companies: 'companies', contacts: 'contacts', deals: 'deals', prospect_dossiers: 'prospects' };
-const small = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
+const small = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
 
 function counts(o: Record<string, number> | undefined) {
   const parts = Object.entries(o || {}).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${LABEL[k] || k}`);
@@ -41,7 +41,7 @@ export default function ImportUndoPanel({ batchId, onDone, onCancel, client }: {
     }
   }
 
-  if (error && !preview) return <div style={{ color: 'var(--red)', fontSize: '0.7rem' }}>{error}<div style={{ marginTop: '0.8rem' }}><button type="button" style={ghostBtnStyle} onClick={onCancel}>Close</button></div></div>;
+  if (error && !preview) return <div style={{ color: 'var(--red)', fontSize: '0.8rem' }}>{error}<div style={{ marginTop: '0.8rem' }}><button type="button" style={ghostBtnStyle} onClick={onCancel}>Close</button></div></div>;
   if (!preview) return <div style={small}>Checking what Undo would do…</div>;
   if (preview.status === 'undone') return <div style={small}>This import was already undone.<div style={{ marginTop: '0.8rem' }}><button type="button" style={ghostBtnStyle} onClick={onCancel}>Close</button></div></div>;
 
@@ -53,7 +53,7 @@ export default function ImportUndoPanel({ batchId, onDone, onCancel, client }: {
 
   return (
     <div>
-      <div style={{ fontSize: '0.75rem', marginBottom: '0.7rem' }}>
+      <div style={{ fontSize: '0.84rem', marginBottom: '0.7rem' }}>
         Undo will remove <strong>{counts(includeEdited ? all.deleted : now.deleted)}</strong>
         {preview.updates_to_restore > 0 && <> and put back the {now.fields_restored ?? 0} field{now.fields_restored === 1 ? '' : 's'} this import filled on existing records</>}.
       </div>
@@ -73,7 +73,7 @@ export default function ImportUndoPanel({ batchId, onDone, onCancel, client }: {
       )}
       <div style={{ ...small, marginBottom: '1rem' }}>Every removed record is first copied to a safe archive, so support can bring it back.</div>
       {busy && <div style={{ ...small, marginBottom: '0.8rem' }}>Removing… {removed} so far. Keep this window open.</div>}
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '0.8rem' }}>{error} You can press Undo again; nothing is lost.</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.8rem' }}>{error} You can press Undo again; nothing is lost.</div>}
       <div style={{ display: 'flex', gap: '0.7rem' }}>
         <button type="button" style={ghostBtnStyle} onClick={onCancel} disabled={busy}>Keep the import</button>
         <button type="button" style={{ ...primaryBtnStyle, background: 'var(--red)' }} onClick={go} disabled={busy}>{busy ? 'Undoing…' : 'Undo this import'}</button>

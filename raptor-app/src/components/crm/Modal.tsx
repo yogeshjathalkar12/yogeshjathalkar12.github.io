@@ -20,8 +20,7 @@ export default function Modal({ open, onClose, title, children, width = 440 }: M
         position: 'fixed',
         inset: 0,
         zIndex: 3000,
-        background: 'rgba(3,3,3,0.75)',
-        backdropFilter: 'blur(6px)',
+        background: 'rgba(15,12,25,0.5)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -30,16 +29,19 @@ export default function Modal({ open, onClose, title, children, width = 440 }: M
     >
       <div
         className="crm-modal-box"
+        role="dialog"
+        aria-label={title || 'Dialog'}
         style={{
           background: 'var(--surface)',
           border: '1px solid var(--border)',
           maxWidth: width,
           width: '100%',
-          padding: '2rem',
+          padding: '1.5rem 1.6rem',
           maxHeight: '90vh',
           overflowY: 'auto',
           position: 'relative',
-          borderRadius: '6px',
+          borderRadius: '12px',
+          boxShadow: '0 24px 60px rgba(0,0,0,0.3)',
         }}
       >
         <button
@@ -47,13 +49,19 @@ export default function Modal({ open, onClose, title, children, width = 440 }: M
           aria-label="Close"
           style={{
             position: 'absolute',
-            top: '1.1rem',
-            right: '1.1rem',
-            background: 'none',
+            top: '0.9rem',
+            right: '0.9rem',
+            width: 30,
+            height: 30,
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'transparent',
             border: 'none',
+            borderRadius: 8,
             color: 'var(--dim)',
             cursor: 'pointer',
-            fontSize: '1rem',
+            fontSize: '1.05rem',
             lineHeight: 1,
           }}
         >
@@ -62,10 +70,11 @@ export default function Modal({ open, onClose, title, children, width = 440 }: M
         {title && (
           <div
             style={{
-              fontFamily: 'Bebas Neue, sans-serif',
-              fontSize: '1.5rem',
-              letterSpacing: '0.03em',
-              marginBottom: '1.4rem',
+              fontSize: '1.15rem',
+              fontWeight: 650,
+              letterSpacing: '-0.005em',
+              color: 'var(--white)',
+              margin: '0 2rem 1.2rem 0',
             }}
           >
             {title}
@@ -80,50 +89,47 @@ export default function Modal({ open, onClose, title, children, width = 440 }: M
 // Shared field styles so every form across the CRM looks the same.
 export const fieldLabelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: '0.55rem',
-  letterSpacing: '0.1em',
-  textTransform: 'capitalize',
-  color: 'var(--dim)',
-  marginBottom: '0.4rem',
+  fontSize: '0.82rem',
+  fontWeight: 500,
+  color: 'var(--white)',
+  marginBottom: '0.35rem',
 };
 
 export const fieldInputStyle: React.CSSProperties = {
   width: '100%',
-  padding: '0.65rem 0.8rem',
+  padding: '0.6rem 0.8rem',
   background: 'var(--surface2)',
   border: '1px solid var(--border)',
   color: 'var(--white)',
-  fontFamily: 'var(--mono)',
-  fontSize: '0.75rem',
-  borderRadius: '4px',
+  fontFamily: 'inherit',
+  fontSize: '0.9rem',
+  borderRadius: '6px',
   marginBottom: '1.1rem',
 };
 
 export const primaryBtnStyle: React.CSSProperties = {
-  padding: '0.7rem 1rem',
-  background: 'var(--grad)',
+  padding: '0.65rem 1rem',
+  background: '#7c3aed',
   color: '#fff',
   border: 'none',
   cursor: 'pointer',
-  fontFamily: 'var(--mono)',
-  fontSize: '0.65rem',
-  letterSpacing: '0.1em',
-  textTransform: 'capitalize',
-  borderRadius: '4px',
+  fontFamily: 'inherit',
+  fontSize: '0.88rem',
+  fontWeight: 500,
+  borderRadius: '6px',
   flex: 1,
 };
 
 export const ghostBtnStyle: React.CSSProperties = {
-  padding: '0.7rem 1rem',
+  padding: '0.65rem 1rem',
   background: 'transparent',
-  color: 'var(--dim)',
+  color: 'var(--white)',
   border: '1px solid var(--border)',
   cursor: 'pointer',
-  fontFamily: 'var(--mono)',
-  fontSize: '0.65rem',
-  letterSpacing: '0.1em',
-  textTransform: 'capitalize',
-  borderRadius: '4px',
+  fontFamily: 'inherit',
+  fontSize: '0.88rem',
+  fontWeight: 500,
+  borderRadius: '6px',
   flex: 1,
 };
 

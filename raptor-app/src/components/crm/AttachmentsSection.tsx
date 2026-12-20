@@ -75,19 +75,19 @@ export default function AttachmentsSection({ entityType, entityId }: Attachments
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <label style={{ ...fieldLabelStyle, marginBottom: 0 }}>Attachments</label>
         <OwnerOnly permission="create">
-          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.5rem', padding: '0.2rem 0.6rem' }} onClick={() => fileRef.current?.click()} disabled={busy}>
+          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.65rem', padding: '0.2rem 0.6rem' }} onClick={() => fileRef.current?.click()} disabled={busy}>
             + Upload
           </button>
         </OwnerOnly>
         <input type="file" ref={fileRef} onChange={handleUpload} style={{ display: 'none' }} />
       </div>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.6rem', marginTop: '0.4rem' }}>{error}</div>}
-      {files.length === 0 && <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.4rem' }}>No files attached.</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem', marginTop: '0.4rem' }}>{error}</div>}
+      {files.length === 0 && <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.4rem' }}>No files attached.</div>}
       {files.map((att) => (
         <div key={att.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.5rem 0', borderTop: '1px solid var(--border)' }}>
-          <span style={{ fontSize: '0.68rem', flex: 1, cursor: 'pointer', color: 'var(--purple)' }} onClick={() => handleDownload(att)}>{att.file_name}</span>
-          <span style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>{formatSize(att.file_size)}</span>
-          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.5rem', padding: '0.2rem 0.5rem' }} onClick={() => handleDelete(att)} disabled={busy}>✕</button>
+          <span style={{ fontSize: '0.78rem', flex: 1, cursor: 'pointer', color: 'var(--purple)' }} onClick={() => handleDownload(att)}>{att.file_name}</span>
+          <span style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>{formatSize(att.file_size)}</span>
+          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.65rem', padding: '0.2rem 0.5rem' }} onClick={() => handleDelete(att)} disabled={busy}>✕</button>
         </div>
       ))}
     </div>

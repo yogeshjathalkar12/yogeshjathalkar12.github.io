@@ -1,5 +1,4 @@
-import type React from 'react';
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
 import { formatCurrency, relativeTime, TYPE_ICON } from '../../lib/crmHelpers';
@@ -8,7 +7,8 @@ import { type PipelineStage, loadPipelineStages } from '../../lib/pipelineStages
 import { selectAll } from '../../lib/selectAll';
 import OpenReminders from '../../components/crm/OpenReminders';
 
-export default function CrmOverview() {
+// The top of CRM > Dashboard: the figures, the open reminders and the latest activity. (It used to be its own tab, Overview.)
+export default function CrmOverview({ actions }: { actions?: ReactNode }) {
   const [deals, setDeals] = useState<any[]>([]);
   const [contactsCount, setContactsCount] = useState(0);
   const [interactions, setInteractions] = useState<any[]>([]);
@@ -68,83 +68,53 @@ export default function CrmOverview() {
   );
   const wonValue = wonThisMonth.reduce((sum, d) => sum + (Number(d.value) || 0), 0);
 
-  const kpiCardStyle: React.CSSProperties = {
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    padding: '1.6rem',
-    borderRadius: '6px',
-  };
-  const kpiLabelStyle: React.CSSProperties = {
-    fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize',
-  };
-  const kpiValueStyle: React.CSSProperties = {
-    fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', marginTop: '0.4rem',
-  };
-
   if (loading) {
     return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading overview…</div>;
   }
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1.4rem' }}>
-        <button
-          onClick={() => setShowNewDeal(true)}
-          style={{
-            background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize',
-          }}
-        >
-          + New Deal
-        </button>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1.2rem', flexWrap: 'wrap' }}>
+        <p className="ui-sub" style={{ margin: 0 }}>Where your deals stand and what happened last.</p>
+        <div className="no-print" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {actions}
+          <button onClick={() => setShowNewDeal(true)} style={{ background: '#7c3aed', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '6px', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 500, whiteSpace: 'nowrap' }}>
+            + New deal
+          </button>
+        </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1.4rem', marginBottom: '2rem' }}>
-        <div style={kpiCardStyle}>
-          <div style={kpiLabelStyle}>Pipeline Value</div>
-          <div style={{ ...kpiValueStyle, background: 'var(--grad)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-            {formatCurrency(openValue)}
+      <section className="ui-panel tight" style={{ marginBottom: '1.25rem' }}>
+        <div className="ui-figs" style={{ margin: '0.2rem 0 0.1rem', gap: '2.8rem' }}>
+          <div><div className="n">{formatCurrency(openValue)}</div><div className="l">in open deals</div></div>
+          <div><div className="n">{openDeals.length}</div><div className="l">open deals</div></div>
+          <div><div className="n">{formatCurrency(wonValue)}</div><div className="l">won this month{wonThisMonth.length ? ` (${wonThisMonth.length})` : ''}</div></div>
+          <div><div className="n">{contactsCount}</div><div className="l">contacts</div></div>
+        </div>
+      </section>
+
+      <div className="ui-two">
+        <OpenReminders />
+        <section className="ui-panel tight">
+          <div className="ui-ph">
+            <h3>Recent activity</h3>
+            <Link className="ui-link" to="/crm/activity">View all</Link>
           </div>
-        </div>
-        <div style={kpiCardStyle}>
-          <div style={kpiLabelStyle}>Active Deals</div>
-          <div style={kpiValueStyle}>{openDeals.length}</div>
-        </div>
-        <div style={kpiCardStyle}>
-          <div style={kpiLabelStyle}>Won This Month</div>
-          <div style={kpiValueStyle}>{formatCurrency(wonValue)}</div>
-        </div>
-        <div style={kpiCardStyle}>
-          <div style={kpiLabelStyle}>Contacts</div>
-          <div style={kpiValueStyle}>{contactsCount}</div>
-        </div>
-      </div>
-
-      <OpenReminders />
-
-      <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', padding: '1.6rem', borderRadius: '6px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize' }}>Recent Activity</div>
-          <Link to="/crm/activity" style={{ fontSize: '0.6rem', color: 'var(--purple)', textDecoration: 'none' }}>View all →</Link>
-        </div>
-
-        {interactions.length === 0 ? (
-          <div style={{ fontSize: '0.65rem', color: 'var(--dim2)', textAlign: 'center', padding: '1.5rem 0' }}>No activity logged yet</div>
-        ) : (
-          interactions.map((i) => (
-            <div key={i.id} style={{ display: 'flex', gap: '0.9rem', padding: '0.9rem 0', borderBottom: '1px solid var(--border)' }}>
-              <div>{TYPE_ICON[i.type] || '•'}</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.65rem', color: 'var(--white)' }}>
-                  {i.contacts?.name || 'Unknown contact'} <span style={{ color: 'var(--dim)' }}>· {i.type}</span>
+          {interactions.length === 0 ? (
+            <div className="ui-empty">No activity logged yet.</div>
+          ) : (
+            interactions.map((i) => (
+              <div key={i.id} className="ui-row" style={{ alignItems: 'flex-start' }}>
+                <div style={{ width: 20, textAlign: 'center' }}>{TYPE_ICON[i.type] || '•'}</div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="t">{i.contacts?.name || 'Unknown contact'} <span style={{ color: 'var(--dim)' }}>· {i.type}</span></div>
+                  <div className="d" style={{ color: 'var(--white)' }}>{i.content}</div>
                 </div>
-                <div style={{ fontSize: '0.7rem', margin: '0.25rem 0' }}>{i.content}</div>
-                <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
+                <span style={{ fontSize: '0.75rem', color: 'var(--dim)', whiteSpace: 'nowrap' }}>{relativeTime(i.created_at)}</span>
               </div>
-            </div>
-          ))
-        )}
+            ))
+          )}
+        </section>
       </div>
 
       <NewDealModal open={showNewDeal} onClose={() => setShowNewDeal(false)} onCreated={fetchAll} />

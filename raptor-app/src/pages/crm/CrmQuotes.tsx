@@ -15,7 +15,7 @@ import { emailQuote } from '../../lib/quoteMail';
 // CRM > Quotes (db/migrations/2026-11-29_f_quotes.sql): quotes made from the price list, shared by a private link.
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1rem 1.2rem' };
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
 const COLORS: Record<string, string> = { accepted: 'var(--green)', declined: 'var(--red)', sent: 'var(--amber)', draft: 'var(--dim)', cancelled: 'var(--dim2)' };
 
 export default function CrmQuotes() {
@@ -177,7 +177,7 @@ export default function CrmQuotes() {
 
   return (
     <div style={{ overflowY: 'auto', height: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.2rem' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.2rem' }}>
         <div style={{ ...small, maxWidth: 560 }}>Make a quote, mark it sent, and send the customer its private link: they can read, print, accept or decline it. Raptor does not email it for you.</div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignSelf: 'flex-start' }}>
           <button type="button" style={toolBtnStyle} onClick={() => setShowProducts(true)}>Products</button>
@@ -189,11 +189,11 @@ export default function CrmQuotes() {
 
       {quotes.length === 0 ? <div style={{ ...card, textAlign: 'center' }}><div style={small}>No quotes yet.</div></div> : (
         <div style={{ ...card, overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.7rem' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
             <tbody>
               {quotes.slice(0, limit).map((row) => (
                 <tr key={row.id} style={{ borderTop: '1px solid var(--border)' }}>
-                  <td style={{ padding: '0.55rem 0.4rem', whiteSpace: 'nowrap', fontFamily: 'var(--mono)' }}>{row.number}</td>
+                  <td style={{ padding: '0.55rem 0.4rem', whiteSpace: 'nowrap', fontFamily: 'inherit' }}>{row.number}</td>
                   <td style={{ padding: '0.55rem 0.4rem' }}>{row.title || 'Quote'}<div style={{ color: 'var(--dim)' }}>{row.buyer_name}</div></td>
                   <td style={{ padding: '0.55rem 0.4rem', textAlign: 'right', whiteSpace: 'nowrap' }}>{money(row.total, row.currency)}</td>
                   <td style={{ padding: '0.55rem 0.4rem', color: COLORS[row.status], whiteSpace: 'nowrap' }}>{statusText(row)}{row.answered_by && <div style={{ color: 'var(--dim)' }}>by {row.answered_by}</div>}</td>
@@ -223,7 +223,7 @@ export default function CrmQuotes() {
             )}
             {locked ? (
               <div style={{ marginBottom: 14 }}>
-                {q!.items.map((i: any, n: number) => <div key={n} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, borderTop: '1px solid var(--border)', padding: '0.4rem 0', fontSize: '0.7rem' }}><span>{i.name} × {i.quantity}</span><span>{money(i.amount, q!.currency)}</span></div>)}
+                {q!.items.map((i: any, n: number) => <div key={n} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, borderTop: '1px solid var(--border)', padding: '0.4rem 0', fontSize: '0.8rem' }}><span>{i.name} × {i.quantity}</span><span>{money(i.amount, q!.currency)}</span></div>)}
                 <div style={{ textAlign: 'right', marginTop: 8, fontSize: '0.9rem' }}>Total {money(q!.total, q!.currency)}</div>
                 <div style={{ ...small, marginTop: 8 }}>An answered or cancelled quote cannot be changed. Copy it to make a new one.</div>
               </div>

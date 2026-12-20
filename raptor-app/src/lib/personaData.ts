@@ -6,6 +6,7 @@ import { isNotInstalled } from './dbMissing';
 import { loadPipelineStages } from './pipelineStages';
 import { buildCard, type Held, type PersonaCard, type SellerCall, type SellerDeal, type SellerRecord, type SellerTask, type Sources } from './persona/build';
 import { buildPlaybook, type Playbook } from './persona/playbook';
+import type { Learned, Recipe } from './persona/learned';
 
 export const SQL_FILE = '2026-12-08_a_seller_personas.sql';
 const HISTORY_DAYS = 365;
@@ -13,7 +14,8 @@ const HISTORY_DAYS = 365;
 export interface SellerState { org_id: string; me: string; enabled: boolean; is_admin: boolean; notice_at: string | null }
 export interface PersonaRow {
   person_id: string; email: string | null; status: 'current' | 'former'; left_at: string | null; shared: boolean;
-  card: PersonaCard | null; built_at: string | null; held?: Held | null;
+  card: PersonaCard | null; built_at: string | null; held?: Held | null; handover_to?: string | null;
+  learned?: Learned | null; learned_at?: string | null;
 }
 
 /** null when the database file has not been run (or there is no organization): nothing about personas is shown or collected. */
@@ -37,7 +39,10 @@ export async function acknowledgeNotice(): Promise<void> {
 }
 
 export async function loadPersonas(): Promise<PersonaRow[]> {
-  const { data, error } = await supabase.from('seller_personas').select('person_id, email, status, left_at, shared, card, built_at, held');
+  const columns = 'person_id, email, status, left_at, shared, card, built_at, held';
+  let { data, error } = await supabase.from('seller_personas').select(`${columns}, handover_to, learned, learned_at`) as any;
+  if (error && isNotInstalled(error)) ({ data, error } = await supabase.from('seller_personas').select(`${columns}, handover_to`) as any);   // 2026-12-10_b not run
+  if (error && isNotInstalled(error)) ({ data, error } = await supabase.from('seller_personas').select(columns) as any);      // 2026-12-08_b not run
   fail(error);
   return (data || []) as PersonaRow[];
 }
@@ -47,6 +52,16 @@ export async function loadPlaybook(): Promise<Playbook | null> {
   fail(error);
   const doc = (data as any)?.doc;
   return doc && doc.version ? (doc as Playbook) : null;
+}
+
+/** The team's win recipes, saved by an owner/admin's desktop app. [] when 2026-12-10_b has not been run or nothing is saved yet. */
+export async function loadRecipes(): Promise<Recipe[]> {
+  const { data, error } = await supabase.from('team_recipes').select('doc, built_at').maybeSingle();
+  if (error) {
+    if (isNotInstalled(error)) return [];
+    throw new Error(error.message);
+  }
+  return ((data as any)?.doc?.recipes || []) as Recipe[];
 }
 
 export async function loadSources(now = new Date()): Promise<Sources> {
@@ -117,6 +132,12 @@ export async function rebuild(state: SellerState): Promise<number> {
     fail((await supabase.from('seller_playbook').upsert({ owner_id: state.org_id, doc: book, built_by: state.me, built_at: book.built_at }, { onConflict: 'owner_id' })).error);
   }
   return cards.length;
+}
+
+/** Right after someone is removed: their persona and handover are built at once, so whoever takes over finds them waiting. */
+export async function rebuildAfterRemoval(): Promise<void> {
+  const state = await sellerState();
+  if (state?.is_admin && state.enabled) await rebuild(state);
 }
 
 export async function setShared(personId: string, shared: boolean): Promise<void> {

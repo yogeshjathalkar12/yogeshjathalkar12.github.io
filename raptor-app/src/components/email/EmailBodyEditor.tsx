@@ -147,9 +147,9 @@ ${inner}
 </table>`;
 }
 
-const smallLabel: React.CSSProperties = { fontSize: '0.55rem', letterSpacing: '0.08em', textTransform: 'capitalize', color: 'var(--dim)' };
-const smallInput: React.CSSProperties = { ...fieldInputStyle, marginBottom: '0.5rem', fontSize: '0.68rem', padding: '0.45rem 0.6rem' };
-const mergeBtnStyle: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.2rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.55rem', fontFamily: 'var(--mono)' };
+const smallLabel: React.CSSProperties = { fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)' };
+const smallInput: React.CSSProperties = { ...fieldInputStyle, marginBottom: '0.5rem', fontSize: '0.78rem', padding: '0.45rem 0.6rem' };
+const mergeBtnStyle: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.2rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.68rem', fontFamily: 'inherit' };
 
 function MergeFieldRow({ onInsert }: { onInsert: (tag: string) => void }) {
   return (
@@ -239,20 +239,20 @@ function BlockFields({ block, onChange }: { block: any; onChange: (patch: any) =
       return (
         <div>
           <input style={smallInput} placeholder="Footer text before the link" value={block.content} onChange={(e) => onChange({ content: e.target.value })} />
-          <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>Always ends with an "Unsubscribe" link using {'{{unsubscribe_url}}'}.</div>
+          <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>Always ends with an "Unsubscribe" link using {'{{unsubscribe_url}}'}.</div>
         </div>
       );
     case 'raw_html':
       return (
         <textarea
-          style={{ ...smallInput, minHeight: 100, fontFamily: 'var(--mono)', resize: 'vertical' }}
+          style={{ ...smallInput, minHeight: 100, fontFamily: 'inherit', resize: 'vertical' }}
           placeholder="Raw HTML…"
           value={block.html}
           onChange={(e) => onChange({ html: e.target.value })}
         />
       );
     case 'divider':
-      return <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>A plain horizontal rule — nothing to configure.</div>;
+      return <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>A plain horizontal rule — nothing to configure.</div>;
     default:
       return null;
   }
@@ -351,12 +351,12 @@ export default function EmailBodyEditor({ initialHtml, initialBlocks, onChange, 
             HTML
           </button>
         </div>
-        {missingUnsub && <span style={{ fontSize: '0.55rem', color: 'var(--red)' }}>Missing {'{{unsubscribe_url}}'}</span>}
+        {missingUnsub && <span style={{ fontSize: '0.68rem', color: 'var(--red)' }}>Missing {'{{unsubscribe_url}}'}</span>}
       </div>
 
       {mode === 'html' ? (
         <textarea
-          style={{ width: '100%', minHeight: 220, padding: '0.8rem', background: 'var(--surface)', border: 'none', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.65rem', resize: 'vertical', boxSizing: 'border-box' }}
+          style={{ width: '100%', minHeight: 220, padding: '0.8rem', background: 'var(--surface)', border: 'none', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.76rem', resize: 'vertical', boxSizing: 'border-box' }}
           value={htmlDraft}
           onChange={(e) => handleHtmlDraftChange(e.target.value)}
         />
@@ -374,7 +374,7 @@ export default function EmailBodyEditor({ initialHtml, initialBlocks, onChange, 
               {blocks.map((b, i) => (
                 <div key={b.id} style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '0.6rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
-                    <span style={{ fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'capitalize', letterSpacing: '0.06em' }}>
+                    <span style={{ fontSize: '0.68rem', color: 'var(--purple)', textTransform: 'none', letterSpacing: 0 }}>
                       {BLOCK_TYPE_LABELS[b.type] || b.type}
                     </span>
                     <div style={{ display: 'flex', gap: '0.2rem' }}>

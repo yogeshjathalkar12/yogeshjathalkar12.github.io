@@ -36,7 +36,7 @@ export default function PermissionEditor({ permissions, preset, onChange }: Perm
             type="button"
             onClick={() => applyPreset(p.name)}
             style={{
-              ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.6rem',
+              ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.72rem',
               color: preset === p.name ? '#fff' : 'var(--dim)',
               background: preset === p.name ? 'var(--grad)' : 'transparent',
             }}
@@ -44,7 +44,7 @@ export default function PermissionEditor({ permissions, preset, onChange }: Perm
             {p.name}
           </button>
         ))}
-        {preset === 'Custom' && <span style={{ fontSize: '0.6rem', color: 'var(--dim)', alignSelf: 'center' }}>Custom</span>}
+        {preset === 'Custom' && <span style={{ fontSize: '0.72rem', color: 'var(--dim)', alignSelf: 'center' }}>Custom</span>}
       </div>
 
       <label style={fieldLabelStyle}>Permissions</label>
@@ -52,12 +52,12 @@ export default function PermissionEditor({ permissions, preset, onChange }: Perm
         <label key={p.key} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', padding: '0.4rem 0', cursor: 'pointer' }}>
           <input type="checkbox" checked={!!permissions[p.key]} onChange={() => toggle(p.key)} style={{ marginTop: 3 }} />
           <span>
-            <span style={{ fontSize: '0.7rem', color: 'var(--white)', display: 'block' }}>{p.label}</span>
-            <span style={{ fontSize: '0.58rem', color: 'var(--dim)' }}>{p.hint}</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--white)', display: 'block' }}>{p.label}</span>
+            <span style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>{p.hint}</span>
           </span>
         </label>
       ))}
-      <div style={{ fontSize: '0.58rem', color: 'var(--dim2)', marginTop: '0.6rem' }}>
+      <div style={{ fontSize: '0.7rem', color: 'var(--dim2)', marginTop: '0.6rem' }}>
         Importing/exporting data and managing the team are always owner-only.
       </div>
     </div>

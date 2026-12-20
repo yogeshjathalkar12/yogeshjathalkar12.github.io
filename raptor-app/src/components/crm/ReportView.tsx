@@ -10,13 +10,13 @@ const tip = { background: '#111', border: '1px solid #333', fontSize: 12, color:
 export const shownValue = (result: ReportResult, value: number): string => (result.money ? formatCurrency(value) : value.toLocaleString());
 
 export default function ReportView({ result, chart }: { result: ReportResult; chart: Chart }) {
-  const empty = <div style={{ fontSize: '0.7rem', color: 'var(--dim)', padding: '2rem 0', textAlign: 'center' }}>No records match.</div>;
+  const empty = <div style={{ fontSize: '0.8rem', color: 'var(--dim)', padding: '2rem 0', textAlign: 'center' }}>No records match.</div>;
   if (chart === 'number' || result.points.length === 0) {
     if (result.count === 0) return empty;
     return (
       <div style={{ padding: '1.4rem 0', textAlign: 'center' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.6rem', letterSpacing: '0.03em' }} data-testid="report-number">{shownValue(result, result.total)}</div>
-        <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>{result.measureName}</div>
+        <div style={{ fontWeight: 650, fontSize: '1.8rem', letterSpacing: 0 }} data-testid="report-number">{shownValue(result, result.total)}</div>
+        <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>{result.measureName}</div>
       </div>
     );
   }
@@ -24,7 +24,7 @@ export default function ReportView({ result, chart }: { result: ReportResult; ch
   if (chart === 'table') {
     return (
       <div style={{ maxHeight: 260, overflow: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
           <thead>
             <tr style={{ color: 'var(--dim)', textAlign: 'left' }}>
               <th style={{ padding: '0.3rem' }}>Group</th>

@@ -14,10 +14,10 @@ interface Props {
   onSend: (body: SendNowBody) => Promise<void>;
 }
 
-const noteStyle = { fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
-const labelStyle = { display: 'block', fontSize: '0.58rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
+const noteStyle = { fontSize: '0.82rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
+const labelStyle = { display: 'block', fontSize: '0.7rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
 const field = { ...fieldInputStyle, marginBottom: '0.7rem' } as const;
-const ghost = { padding: '0.45rem 0.9rem', background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: '0.68rem' } as const;
+const ghost = { padding: '0.45rem 0.9rem', background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, cursor: 'pointer', fontSize: '0.78rem' } as const;
 
 // "Send a message now": one WhatsApp message, delivered immediately to any number. Nothing is queued and nothing waits for a schedule.
 // Free text works only if the person wrote to you in the last 24 hours (Meta's rule); an approved template works at any time.
@@ -54,7 +54,7 @@ export default function SendNow({ accountId, onSend }: Props) {
 
   return (
     <div style={{ marginBottom: '1rem', flexShrink: 0 }}>
-      <button type="button" style={{ ...ghost, fontSize: '0.7rem' }} onClick={() => { setOpen((o) => !o); setMessage(null); }}>{open ? 'Close' : 'Send a message now'}</button>
+      <button type="button" style={{ ...ghost, fontSize: '0.8rem' }} onClick={() => { setOpen((o) => !o); setMessage(null); }}>{open ? 'Close' : 'Send a message now'}</button>
       {open && (
         <form onSubmit={submit} style={{ border: '1px solid var(--border)', borderRadius: 8, padding: '1rem', marginTop: '0.7rem', background: 'var(--surface)', maxWidth: 640 }}>
           <div style={{ ...noteStyle, marginBottom: '0.8rem' }}>

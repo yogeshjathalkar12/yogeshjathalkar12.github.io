@@ -41,7 +41,7 @@ export default function DealCompetitionFields({ value, onChange, stageType }: { 
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 6 }}>
           {value.competitors.map((name) => (
             <button key={name} type="button" aria-label={`Remove ${name}`} onClick={() => onChange({ ...value, competitors: value.competitors.filter((n) => n !== name) })}
-              style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: 14, padding: '0.2rem 0.6rem', fontSize: '0.62rem', cursor: 'pointer' }}>
+              style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: 14, padding: '0.2rem 0.6rem', fontSize: '0.74rem', cursor: 'pointer' }}>
               {name} ×
             </button>
           ))}

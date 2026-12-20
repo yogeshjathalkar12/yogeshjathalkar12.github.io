@@ -4,7 +4,7 @@ import { isNotInstalled } from '../../lib/dbMissing';
 import { useOrg } from '../../hooks/OrgContext';
 import { useAuth } from '../../hooks/AuthContext';
 
-const small: React.CSSProperties = { fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 };
+const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
 
 /** "Email me this every Monday", for people who may see the whole organization (db/migrations/2026-12-02_a_weekly_report.sql). */
 export default function WeeklyEmailSwitch() {

@@ -49,7 +49,7 @@ export default function GlobalSearch() {
         onFocus={() => results && setOpen(true)}
         style={{
           width: '100%', padding: '0.5rem 0.8rem', background: 'var(--surface2)', border: '1px solid var(--border)',
-          color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.65rem', borderRadius: '4px',
+          color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: '4px',
         }}
       />
       {open && results && (
@@ -59,7 +59,7 @@ export default function GlobalSearch() {
             background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '0.6rem',
           }}
         >
-          {!hasResults && <div style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>No matches.</div>}
+          {!hasResults && <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>No matches.</div>}
           {results.contacts.length > 0 && (
             <ResultGroup title="Contacts">
               {results.contacts.map((c) => <ResultRow key={c.id} title={c.name} sub={c.email || undefined} onClick={() => goTo('/crm/contacts', c.id)} />)}
@@ -86,7 +86,7 @@ export default function GlobalSearch() {
       )}
 
       <Modal open={!!previewCall} onClose={() => setPreviewCall(null)} title={previewCall?.company_name || 'Call'}>
-        <div style={{ fontSize: '0.7rem', color: 'var(--white)', whiteSpace: 'pre-wrap' }}>{previewCall?.summary || 'No summary available.'}</div>
+        <div style={{ fontSize: '0.8rem', color: 'var(--white)', whiteSpace: 'pre-wrap' }}>{previewCall?.summary || 'No summary available.'}</div>
       </Modal>
     </div>
   );
@@ -95,7 +95,7 @@ export default function GlobalSearch() {
 function ResultGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div style={{ marginBottom: '0.4rem' }}>
-      <div style={{ fontSize: '0.55rem', textTransform: 'capitalize', letterSpacing: '0.06em', color: 'var(--dim2)', margin: '0.4rem 0 0.2rem' }}>{title}</div>
+      <div style={{ fontSize: '0.68rem', textTransform: 'none', letterSpacing: 0, color: 'var(--dim2)', margin: '0.4rem 0 0.2rem' }}>{title}</div>
       {children}
     </div>
   );
@@ -103,8 +103,8 @@ function ResultGroup({ title, children }: { title: string; children: ReactNode }
 
 function ResultRow({ title, sub, onClick }: { title: string; sub?: string; onClick: () => void }) {
   return (
-    <div style={{ padding: '0.3rem 0', cursor: 'pointer', fontSize: '0.7rem' }} onClick={onClick}>
-      {title} {sub && <span style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>· {sub}</span>}
+    <div style={{ padding: '0.3rem 0', cursor: 'pointer', fontSize: '0.8rem' }} onClick={onClick}>
+      {title} {sub && <span style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>· {sub}</span>}
     </div>
   );
 }

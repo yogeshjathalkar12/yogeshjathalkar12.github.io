@@ -69,7 +69,7 @@ export default function NewContactModal({ open, onClose, onCreated }: NewContact
     <Modal open={open} onClose={handleClose} title={matchedExisting ? 'Already on File' : 'New Contact'}>
       {matchedExisting ? (
         <div>
-          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
             <strong style={{ color: 'var(--white)' }}>{matchedExisting.name}</strong> already exists as a
             contact — we linked to that record instead of creating a duplicate.
           </div>
@@ -108,7 +108,7 @@ export default function NewContactModal({ open, onClose, onCreated }: NewContact
             ))}
           </select>
 
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
 
           <div style={{ display: 'flex', gap: '0.7rem', marginTop: '0.4rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={handleClose} disabled={saving}>Cancel</button>

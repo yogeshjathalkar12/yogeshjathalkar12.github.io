@@ -34,7 +34,7 @@ export default function MailboxApproval({ approval, onChange }: { approval: Appr
   if (approval.status === 'active') return null;
   return (
     <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.2rem', marginBottom: '1.4rem', maxWidth: 640, display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
-      <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.1rem' }}>Several mailboxes</div>
+      <div style={{ fontWeight: 650, fontSize: '1.05rem' }}>Several mailboxes</div>
       {approval.status === 'pending' && <div style={note}>Your request is waiting for approval.</div>}
       {approval.status === 'approved' && (
         <>

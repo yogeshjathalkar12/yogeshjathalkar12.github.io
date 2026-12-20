@@ -8,7 +8,7 @@ import { fieldInputStyle, fieldLabelStyle, toolBtnStyle } from './Modal';
 
 // The tags of one record. Each change is saved at once. Shows nothing until 2026-11-28_h_tags.sql has been run.
 
-export const chipStyle: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 4, border: '1px solid var(--purple)', borderRadius: 999, padding: '0.1rem 0.55rem', fontSize: '0.6rem', color: 'var(--white)', overflowWrap: 'anywhere' };
+export const chipStyle: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 4, border: '1px solid var(--purple)', borderRadius: 999, padding: '0.1rem 0.55rem', fontSize: '0.72rem', color: 'var(--white)', overflowWrap: 'anywhere' };
 
 export default function TagsEditor({ table, recordId, tags, suggestions = [], onChanged }: {
   table: RecordKind;
@@ -59,10 +59,10 @@ export default function TagsEditor({ table, recordId, tags, suggestions = [], on
         {shown.map((t) => (
           <span key={t} style={chipStyle}>
             {t}
-            {can('edit') && <button type="button" aria-label={`Remove the tag ${t}`} onClick={() => save(withoutTag(shown, t))} style={{ background: 'none', border: 'none', color: 'var(--dim)', cursor: 'pointer', padding: 0, fontSize: '0.7rem' }}>✕</button>}
+            {can('edit') && <button type="button" aria-label={`Remove the tag ${t}`} onClick={() => save(withoutTag(shown, t))} style={{ background: 'none', border: 'none', color: 'var(--dim)', cursor: 'pointer', padding: 0, fontSize: '0.8rem' }}>✕</button>}
           </span>
         ))}
-        {shown.length === 0 && !can('edit') && <span style={{ fontSize: '0.6rem', color: 'var(--dim2)' }}>None</span>}
+        {shown.length === 0 && !can('edit') && <span style={{ fontSize: '0.72rem', color: 'var(--dim2)' }}>None</span>}
         {can('edit') && (
           <>
             <input list={listId} aria-label="New tag" placeholder="Add a tag" value={text} maxLength={40}
@@ -73,7 +73,7 @@ export default function TagsEditor({ table, recordId, tags, suggestions = [], on
           </>
         )}
       </div>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.6rem', marginTop: 6 }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem', marginTop: 6 }}>{error}</div>}
     </div>
   );
 }

@@ -71,11 +71,11 @@ export default function QuoteEditor({ draft, onChange, picks, products }: { draf
           <input style={{ ...cell, marginBottom: 6 }} aria-label={`Line ${i + 1} description`} placeholder="Description (optional)" value={line.description} maxLength={1000} onChange={(e) => setLine(i, { description: e.target.value })} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: 8, alignItems: 'end' }}>
             {([['quantity', 'Quantity'], ['unit_price', 'Price'], ['discount_percent', 'Discount %'], ['tax_percent', 'Tax %']] as const).map(([key, label]) => (
-              <label key={key} style={{ fontSize: '0.55rem', color: 'var(--dim)' }}>{label}
+              <label key={key} style={{ fontSize: '0.68rem', color: 'var(--dim)' }}>{label}
                 <input style={cell} inputMode="decimal" aria-label={`Line ${i + 1} ${label}`} value={line[key]} onChange={(e) => setLine(i, { [key]: e.target.value })} />
               </label>
             ))}
-            <div style={{ fontSize: '0.75rem', textAlign: 'right', paddingBottom: 8 }}>{money(totals.amounts[i], draft.currency)}</div>
+            <div style={{ fontSize: '0.84rem', textAlign: 'right', paddingBottom: 8 }}>{money(totals.amounts[i], draft.currency)}</div>
           </div>
         </div>
       ))}
@@ -94,7 +94,7 @@ export default function QuoteEditor({ draft, onChange, picks, products }: { draf
           </select>
         )}
       </div>
-      <div style={{ textAlign: 'right', fontSize: '0.75rem', lineHeight: 1.9, marginBottom: 12 }} data-testid="quote-totals">
+      <div style={{ textAlign: 'right', fontSize: '0.84rem', lineHeight: 1.9, marginBottom: 12 }} data-testid="quote-totals">
         <div>Subtotal {money(totals.subtotal, draft.currency)}</div>
         {totals.discount > 0 && <div>Discount −{money(totals.discount, draft.currency)}</div>}
         {totals.tax > 0 && <div>Tax {money(totals.tax, draft.currency)}</div>}

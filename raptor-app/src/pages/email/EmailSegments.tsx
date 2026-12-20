@@ -146,7 +146,7 @@ export default function EmailSegments() {
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
 
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a sending account first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a sending account first.</div>;
   }
 
   return (
@@ -159,19 +159,19 @@ export default function EmailSegments() {
         </select>
       </div>
 
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
         A segment combines tag and engagement conditions to target a campaign more precisely than a single tag —
         e.g. "has tag 'customer' AND didn't open the last campaign." Pick a segment instead of a plain audience
         tag when creating a campaign.
       </div>
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Segment</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Segment</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Segment name (e.g. Engaged customers)" value={name} onChange={(e) => setName(e.target.value)} />
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <span style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>Match</span>
+            <span style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>Match</span>
             <select style={{ ...fieldInputStyle, marginBottom: 0, width: 140 }} value={match} onChange={(e) => setMatch(e.target.value as 'all' | 'any')}>
               <option value="all">ALL conditions</option>
               <option value="any">ANY condition</option>
@@ -216,7 +216,7 @@ export default function EmailSegments() {
                     <button
                       type="button"
                       onClick={() => removeCondition(i)}
-                      style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', flexShrink: 0 }}
+                      style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', flexShrink: 0 }}
                     >
                       ✕
                     </button>
@@ -227,35 +227,35 @@ export default function EmailSegments() {
             <button
               type="button"
               onClick={addCondition}
-              style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', alignSelf: 'flex-start' }}
+              style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', alignSelf: 'flex-start' }}
             >
               + Add condition
             </button>
           </div>
 
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Segment'}
           </button>
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Segments</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Segments</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {segments.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No segments yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No segments yet.</div>
         ) : (
           segments.map((s) => (
             <div key={s.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{s.name}</div>
-                <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{s.name}</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                   Match {s.rules?.match?.toUpperCase() || 'ALL'} of: {(s.rules?.conditions || []).map(describeCondition).join(' · ')}
                 </div>
               </div>
               <button
                 onClick={() => handleDelete(s.id)}
-                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
               >
                 Delete
               </button>

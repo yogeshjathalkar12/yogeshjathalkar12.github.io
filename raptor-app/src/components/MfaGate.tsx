@@ -6,9 +6,9 @@ import { fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from './crm/Modal';
 
 const shell: React.CSSProperties = { display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '1.5rem' };
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '2rem', maxWidth: 400, width: '100%' };
-const title: React.CSSProperties = { fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', marginBottom: '0.6rem', textAlign: 'center' };
-const text: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6, textAlign: 'center' };
-const codeInput: React.CSSProperties = { ...fieldInputStyle, letterSpacing: '0.4em', textAlign: 'center', fontSize: '1rem' };
+const title: React.CSSProperties = { fontWeight: 650, fontSize: '1.2rem', letterSpacing: '0.03em', marginBottom: '0.6rem', textAlign: 'center' };
+const text: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6, textAlign: 'center' };
+const codeInput: React.CSSProperties = { ...fieldInputStyle, letterSpacing: 0, textAlign: 'center', fontSize: '1rem' };
 
 type Step = { kind: 'loading' } | { kind: 'ok' } | { kind: 'challenge'; factorId: string } | { kind: 'enroll' };
 
@@ -77,7 +77,7 @@ function Challenge({ factorId, onPassed, onSignOut }: { factorId: string; onPass
         <div style={title}>Two-step sign-in</div>
         <div style={text}>Open your authenticator app and enter the 6-digit code for Raptor.</div>
         <input style={codeInput} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="••••••" autoFocus />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
         <button type="submit" style={{ ...primaryBtnStyle, width: '100%', marginBottom: '0.7rem' }} disabled={busy || code.length !== 6}>{busy ? 'Checking…' : 'Continue'}</button>
         <button type="button" style={{ ...ghostBtnStyle, width: '100%' }} onClick={onSignOut}>Sign out</button>
         <div style={{ ...text, marginTop: '1rem', marginBottom: 0 }}>Lost your phone? Ask your organization&rsquo;s owner or admin to reset your two-step sign-in.</div>
@@ -126,7 +126,7 @@ function ForcedEnroll({ onPassed, onSignOut }: { onPassed: () => void; onSignOut
           </>
         ) : !error && <div style={text}>Preparing…</div>}
         <input style={codeInput} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="one-time-code" placeholder="••••••" disabled={!enrollment} />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem', textAlign: 'center' }}>{error}</div>}
         <button type="submit" style={{ ...primaryBtnStyle, width: '100%', marginBottom: '0.7rem' }} disabled={busy || code.length !== 6}>{busy ? 'Checking…' : 'Turn on and continue'}</button>
         <button type="button" style={{ ...ghostBtnStyle, width: '100%' }} onClick={onSignOut}>Sign out</button>
       </form>

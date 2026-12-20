@@ -40,22 +40,22 @@ function PasswordCard() {
 
   const inputStyle: React.CSSProperties = {
     width: '100%', padding: '0.65rem 0.8rem', background: 'var(--surface2)', border: '1px solid var(--border)',
-    color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.75rem', borderRadius: '4px', marginBottom: '0.8rem',
+    color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.84rem', borderRadius: '4px', marginBottom: '0.8rem',
   };
 
   return (
     <form style={cardStyle} onSubmit={handleSave}>
-      <div style={{ fontSize: '0.7rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '0.4rem' }}>Sign-in password</div>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '0.4rem' }}>Sign-in password</div>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
         Optional. If you usually sign in with Google or an emailed link, set a password here to also sign in with your email and password, which the Raptor desktop app needs.
       </div>
       <input style={inputStyle} type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
       <input style={inputStyle} type="password" placeholder="Confirm new password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
-      {message && <div style={{ fontSize: '0.62rem', color: message.ok ? 'var(--green)' : 'var(--red)', marginBottom: '0.8rem' }}>{message.text}</div>}
+      {message && <div style={{ fontSize: '0.74rem', color: message.ok ? 'var(--green)' : 'var(--red)', marginBottom: '0.8rem' }}>{message.text}</div>}
       <button
         type="submit"
         disabled={saving || !password}
-        style={{ padding: '0.65rem 1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'capitalize' }}
+        style={{ padding: '0.65rem 1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
       >
         {saving ? 'Saving…' : 'Save password'}
       </button>
@@ -76,26 +76,26 @@ export default function Settings() {
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 440px), 1fr))', gap: '1.6rem', alignItems: 'start' }}>
-      <div style={{ gridColumn: '1 / -1', fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.5rem', letterSpacing: '0.05em' }}>
+      <div style={{ gridColumn: '1 / -1', fontWeight: 650, fontSize: '1.2rem', letterSpacing: 0 }}>
         Settings
       </div>
 
       <div style={{ gridColumn: '1 / -1' }}><PlanCard /></div>
 
       <div style={cardStyle}>
-        <div style={{ fontSize: '0.7rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '0.4rem' }}>
+        <div style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '0.4rem' }}>
           Region & Currency
         </div>
-        <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
+        <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
           Every deal value, pipeline total, and report across Raptor is shown in this currency.
         </div>
 
         <label
           style={{
             display: 'block',
-            fontSize: '0.55rem',
-            letterSpacing: '0.1em',
-            textTransform: 'capitalize',
+            fontSize: '0.68rem',
+            letterSpacing: 0,
+            textTransform: 'none',
             color: 'var(--dim)',
             marginBottom: '0.4rem',
           }}
@@ -112,8 +112,8 @@ export default function Settings() {
             background: 'var(--surface2)',
             border: '1px solid var(--border)',
             color: 'var(--white)',
-            fontFamily: 'var(--mono)',
-            fontSize: '0.75rem',
+            fontFamily: 'inherit',
+            fontSize: '0.84rem',
             borderRadius: '4px',
           }}
         >
@@ -125,12 +125,12 @@ export default function Settings() {
         </select>
 
         {(saving || justSaved) && (
-          <div style={{ fontSize: '0.6rem', color: saving ? 'var(--dim)' : 'var(--green)', marginTop: '0.8rem' }}>
+          <div style={{ fontSize: '0.72rem', color: saving ? 'var(--dim)' : 'var(--green)', marginTop: '0.8rem' }}>
             {saving ? 'Saving…' : '✓ Saved'}
           </div>
         )}
         {!isOwner && (
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginTop: '0.8rem' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: '0.8rem' }}>
             Set by your organization&rsquo;s owner.
           </div>
         )}

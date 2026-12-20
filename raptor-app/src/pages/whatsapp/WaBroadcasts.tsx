@@ -122,7 +122,7 @@ export default function WaBroadcasts() {
 
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a WhatsApp number first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a WhatsApp number first.</div>;
   }
 
   return (
@@ -145,11 +145,11 @@ export default function WaBroadcasts() {
           note: 'Only message people who agreed to hear from you on WhatsApp. Anyone who replies STOP is removed automatically.',
         }}
       />
-      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.68rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
+      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.78rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Broadcast</div>
-        <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '0.8rem' }}>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Broadcast</div>
+        <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '0.8rem' }}>
           Template must already be approved in Meta Business Manager — free-form text isn't allowed for a cold broadcast.
         </div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
@@ -157,36 +157,36 @@ export default function WaBroadcasts() {
           <input style={fieldInputStyle} placeholder="Approved template name" value={templateName} onChange={(e) => setTemplateName(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Template language (default en_US)" value={templateLanguage} onChange={(e) => setTemplateLanguage(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Audience tag (optional — blank = everyone)" value={audienceTag} onChange={(e) => setAudienceTag(e.target.value)} />
-          <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.65rem', color: 'var(--dim)', cursor: 'pointer' }}>
+          <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.76rem', color: 'var(--dim)', cursor: 'pointer' }}>
             <input type="checkbox" checked={usesName} onChange={(e) => setUsesName(e.target.checked)} />
             This template has one variable, {'{{1}}'}, to be filled with each contact&rsquo;s first name
           </label>
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Broadcast'}
           </button>
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Broadcasts</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Broadcasts</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {broadcasts.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No broadcasts yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No broadcasts yet.</div>
         ) : (
           broadcasts.map((b) => {
             const { total, sent, failed } = stats(b);
             return (
               <div key={b.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{b.name}</div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{b.name}</div>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                     {b.status} {total > 0 && `· ${sent}/${total} sent${failed ? `, ${failed} failed` : ''}`}
                   </div>
                 </div>
                 {b.status !== 'done' && (
                   <button
                     onClick={() => handleSend(b.id)}
-                    style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', textTransform: 'capitalize' }}
+                    style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', textTransform: 'none' }}
                   >
                     Send Batch Now
                   </button>
@@ -196,7 +196,7 @@ export default function WaBroadcasts() {
           })
         )}
       </div>
-      <div style={{ fontSize: '0.58rem', color: 'var(--dim2)', marginTop: '0.8rem' }}>
+      <div style={{ fontSize: '0.7rem', color: 'var(--dim2)', marginTop: '0.8rem' }}>
         "Send Batch Now" sends one small batch immediately — the rest sends automatically via the scheduled tick every few minutes.
       </div>
     </div>

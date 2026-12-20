@@ -49,19 +49,19 @@ export default function TransferOwnershipModal({ open, members, onClose, onDone 
       <Modal open={open && !needCode} onClose={onClose} title="Transfer ownership" width={460}>
         {done ? (
           <>
-            <div style={{ fontSize: '0.7rem', color: 'var(--green)', marginBottom: '0.8rem' }}>{done} is now the owner.</div>
-            <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1rem', lineHeight: 1.6 }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--green)', marginBottom: '0.8rem' }}>{done} is now the owner.</div>
+            <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1rem', lineHeight: 1.6 }}>
               You&rsquo;re now an admin, so you keep running the team. The organization&rsquo;s plan and credits moved with it.
             </div>
             <button type="button" style={ghostBtnStyle} onClick={onClose}>Close</button>
           </>
         ) : candidates.length === 0 ? (
-          <div style={{ fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 }}>
+          <div style={{ fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 }}>
             Ownership can only go to someone who has joined your team. Invite them first and wait until they accept.
           </div>
         ) : (
           <>
-            <div style={{ fontSize: '0.62rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 }}>
+            <div style={{ fontSize: '0.74rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 }}>
               The new owner controls billing, bulk export, the two-step sign-in policy and who can be an admin. You become an admin. Nothing is deleted or moved.
             </div>
             <label style={fieldLabelStyle}>New owner</label>
@@ -70,7 +70,7 @@ export default function TransferOwnershipModal({ open, members, onClose, onDone 
             </select>
             <label style={fieldLabelStyle}>Type their email to confirm</label>
             <input style={fieldInputStyle} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={chosen?.email || ''} autoComplete="off" />
-            {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+            {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
             <div style={{ display: 'flex', gap: '0.7rem' }}>
               <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
               <button

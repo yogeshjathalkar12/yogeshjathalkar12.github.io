@@ -46,12 +46,12 @@ export default function PipelinesModal({ open, pipelines, onClose, onChanged }: 
 
   return (
     <Modal open={open} onClose={onClose} title="Pipelines" width={480}>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1rem' }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1rem' }}>
         Each pipeline has its own stages, for example one for new sales and one for renewals. "Main pipeline" is the one you already have.
       </div>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '0.8rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.8rem' }}>{error}</div>}
       {pipelines.map((p) => (
-        <div key={p.id} style={{ display: 'flex', gap: 8, alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.5rem 0', fontSize: '0.72rem' }}>
+        <div key={p.id} style={{ display: 'flex', gap: 8, alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.5rem 0', fontSize: '0.82rem' }}>
           <span style={{ flex: 1 }}>{p.name}</span>
           <button type="button" style={toolBtnStyle} disabled={busy} onClick={() => rename(p)}>Rename</button>
           <button type="button" style={{ ...toolBtnStyle, color: 'var(--red)' }} disabled={busy} onClick={() => remove(p)}>Delete</button>

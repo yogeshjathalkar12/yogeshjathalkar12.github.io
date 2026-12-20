@@ -23,14 +23,14 @@ export function NotificationOverlay() {
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9999,
           background: current.type === 'alert' ? 'var(--red)' : 'var(--grad)',
           color: '#fff', padding: '0.7rem 1.2rem', display: 'flex',
-          alignItems: 'center', justifyContent: 'center', gap: '1rem', fontSize: '0.75rem',
+          alignItems: 'center', justifyContent: 'center', gap: '1rem', fontSize: '0.84rem',
         }}
       >
         <span><strong>{current.title}</strong>{current.body ? ` — ${current.body}` : ''}</span>
         {current.action_label && current.action_url && (
           <button
             onClick={handleAction}
-            style={{ background: 'rgba(255,255,255,0.2)', border: 'none', color: '#fff', padding: '0.3rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.7rem' }}
+            style={{ background: 'rgba(255,255,255,0.2)', border: 'none', color: '#fff', padding: '0.3rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.8rem' }}
           >
             {current.action_label}
           </button>
@@ -52,18 +52,18 @@ export function NotificationOverlay() {
         <h2 style={{ color: 'var(--white)', fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.6rem', marginBottom: '0.8rem' }}>
           {current.title}
         </h2>
-        {current.body && <p style={{ color: 'var(--dim)', fontSize: '0.75rem', lineHeight: 1.7, marginBottom: '1.6rem' }}>{current.body}</p>}
+        {current.body && <p style={{ color: 'var(--dim)', fontSize: '0.84rem', lineHeight: 1.7, marginBottom: '1.6rem' }}>{current.body}</p>}
         <div style={{ display: 'flex', gap: '0.7rem', justifyContent: 'center' }}>
           <button
             onClick={() => markAsRead(current.id)}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontSize: '0.7rem' }}
+            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem' }}
           >
             Dismiss
           </button>
           {current.action_label && current.action_url && (
             <button
               onClick={handleAction}
-              style={{ background: 'var(--grad)', border: 'none', color: '#fff', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontSize: '0.7rem' }}
+              style={{ background: 'var(--grad)', border: 'none', color: '#fff', padding: '0.6rem 1.2rem', borderRadius: '6px', cursor: 'pointer', fontSize: '0.8rem' }}
             >
               {current.action_label}
             </button>

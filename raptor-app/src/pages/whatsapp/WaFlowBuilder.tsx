@@ -121,7 +121,7 @@ export default function WaFlowBuilder() {
       {/* Top bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flex: 1, minWidth: 0 }}>
-          <button onClick={() => navigate('/whatsapp/flows')} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}>← Back</button>
+          <button onClick={() => navigate('/whatsapp/flows')} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>← Back</button>
           <input style={{ ...fieldInputStyle, marginBottom: 0, width: 200 }} value={meta.name} onChange={(e) => setMeta((m) => ({ ...m, name: e.target.value }))} placeholder="Flow name" />
           <input style={{ ...fieldInputStyle, marginBottom: 0, width: 160 }} value={meta.entry_keyword} onChange={(e) => setMeta((m) => ({ ...m, entry_keyword: e.target.value }))} placeholder="Entry keyword" />
           <select style={{ ...fieldInputStyle, marginBottom: 0, width: 130 }} value={meta.match_type} onChange={(e) => setMeta((m) => ({ ...m, match_type: e.target.value as 'contains' | 'exact' }))}>
@@ -140,14 +140,14 @@ export default function WaFlowBuilder() {
       <div style={{ display: 'flex', gap: '1rem', flex: 1, minHeight: 0 }}>
         {/* Palette */}
         <div style={{ width: 130, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.2rem' }}>Add Node</div>
+          <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.2rem' }}>Add Node</div>
           {PALETTE.map((kind) => (
             <button
               key={kind}
               onClick={() => addNode(kind)}
               style={{
                 background: 'var(--surface)', border: `1px solid ${KIND_COLORS[kind]}`, color: KIND_COLORS[kind],
-                borderRadius: '4px', padding: '0.5rem', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.62rem',
+                borderRadius: '4px', padding: '0.5rem', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.74rem',
                 textAlign: 'left',
               }}
             >
@@ -181,7 +181,7 @@ export default function WaFlowBuilder() {
         {/* Properties panel */}
         <div style={{ width: 280, flexShrink: 0, overflowY: 'auto' }}>
           {!selectedNode ? (
-            <div style={{ color: 'var(--dim2)', fontSize: '0.65rem', padding: '1rem', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
+            <div style={{ color: 'var(--dim2)', fontSize: '0.76rem', padding: '1rem', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
               Select a node to edit it, or add one from the palette.
             </div>
           ) : (
@@ -204,7 +204,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
   if (kind === 'start') {
     return (
       <Panel title="Start" onDelete={undefined}>
-        <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>Every flow begins here. Connect it to your first real step.</div>
+        <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Every flow begins here. Connect it to your first real step.</div>
       </Panel>
     );
   }
@@ -228,7 +228,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
         <Field label="Store reply as variable">
           <input style={fieldInputStyle} placeholder="e.g. customer_name" value={data.variable_name || ''} onChange={(e) => onChange({ variable_name: e.target.value })} />
         </Field>
-        <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>The contact's free-text reply is saved here and can be used later by a Condition node.</div>
+        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>The contact's free-text reply is saved here and can be used later by a Condition node.</div>
       </Panel>
     );
   }
@@ -262,7 +262,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
         {buttons.length < 3 && (
           <button onClick={() => setButtons([...buttons, { id: '', title: '' }])} style={smallAddBtn}>+ Add button</button>
         )}
-        <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', marginTop: '0.5rem' }}>Drag a connection from each button's dot on the canvas to what happens next.</div>
+        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)', marginTop: '0.5rem' }}>Drag a connection from each button's dot on the canvas to what happens next.</div>
       </Panel>
     );
   }
@@ -321,7 +321,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
         <Field label="Check this variable">
           <input style={fieldInputStyle} placeholder="e.g. customer_name" value={data.variable_name || ''} onChange={(e) => onChange({ variable_name: e.target.value })} />
         </Field>
-        <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', marginBottom: '0.5rem' }}>Branches if the variable's value contains the text below (case-insensitive).</div>
+        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)', marginBottom: '0.5rem' }}>Branches if the variable's value contains the text below (case-insensitive).</div>
         {cases.map((c, i) => (
           <div key={i} style={{ display: 'flex', gap: '0.4rem', marginBottom: '0.4rem' }}>
             <input
@@ -334,7 +334,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
           </div>
         ))}
         <button onClick={() => setCases([...cases, { value: '' }])} style={smallAddBtn}>+ Add case</button>
-        <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', marginTop: '0.5rem' }}>A "default" branch always exists too, for anything that doesn't match.</div>
+        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)', marginTop: '0.5rem' }}>A "default" branch always exists too, for anything that doesn't match.</div>
       </Panel>
     );
   }
@@ -358,7 +358,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
         <Field label="Note shown to the agent (optional)">
           <textarea style={{ ...fieldInputStyle, minHeight: 70 }} value={data.note || ''} onChange={(e) => onChange({ note: e.target.value })} />
         </Field>
-        <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>Marks this conversation "Waiting" in the shared Inbox and ends the flow. Terminal — no outgoing connection.</div>
+        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>Marks this conversation "Waiting" in the shared Inbox and ends the flow. Terminal — no outgoing connection.</div>
       </Panel>
     );
   }
@@ -366,7 +366,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
   if (kind === 'end') {
     return (
       <Panel title="End" onDelete={onDelete}>
-        <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>Ends the flow cleanly. Terminal — no outgoing connection.</div>
+        <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Ends the flow cleanly. Terminal — no outgoing connection.</div>
       </Panel>
     );
   }
@@ -378,9 +378,9 @@ function Panel({ title, children, onDelete }: { title: string; children: React.R
   return (
     <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.8rem' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1rem' }}>{title}</div>
+        <div style={{ fontWeight: 650, fontSize: '1rem' }}>{title}</div>
         {onDelete && (
-          <button onClick={onDelete} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.55rem', padding: '0.3rem 0.5rem', cursor: 'pointer' }}>
+          <button onClick={onDelete} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.68rem', padding: '0.3rem 0.5rem', cursor: 'pointer' }}>
             Delete node
           </button>
         )}
@@ -393,7 +393,7 @@ function Panel({ title, children, onDelete }: { title: string; children: React.R
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: '0.7rem' }}>
-      <label style={{ fontSize: '0.55rem', letterSpacing: '0.06em', textTransform: 'capitalize', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>{label}</label>
+      <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>{label}</label>
       {children}
     </div>
   );
@@ -401,9 +401,9 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 const smallAddBtn: React.CSSProperties = {
   background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)',
-  borderRadius: '4px', fontSize: '0.58rem', padding: '0.35rem 0.6rem', cursor: 'pointer',
+  borderRadius: '4px', fontSize: '0.7rem', padding: '0.35rem 0.6rem', cursor: 'pointer',
 };
 const smallDangerBtn: React.CSSProperties = {
   background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)',
-  borderRadius: '4px', fontSize: '0.6rem', padding: '0.3rem 0.5rem', cursor: 'pointer', flexShrink: 0,
+  borderRadius: '4px', fontSize: '0.72rem', padding: '0.3rem 0.5rem', cursor: 'pointer', flexShrink: 0,
 };

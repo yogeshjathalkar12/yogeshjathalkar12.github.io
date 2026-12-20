@@ -9,10 +9,10 @@ import { PaymentModal } from './PaymentModal';
 import GlobalSearch from '../components/GlobalSearch';
 import { WhatsAppDispatcher } from '../components/crm/WhatsAppDispatcher';
 import { SmsDispatcher } from '../components/crm/SmsDispatcher';
-import SellerKeeper from '../components/team/SellerKeeper';
 import TaskReminders from '../components/crm/TaskReminders';
 import { SECTION_NAME } from '../pages/connections/hub/channels';
-import { isPaid } from '../lib/plans';
+import { hasFeature, isPaid, planKey } from '../lib/plans';
+import GoToBox from '../components/GoToBox';
 
 // Profile photo from the sign-in provider (Google sends `picture`/`avatar_url`).
 // Password-only accounts have none, so they keep the initial-letter circle.
@@ -81,7 +81,9 @@ export function DashboardLayout() {
   const initial = displayName[0]?.toUpperCase() ?? '';
   const isPro = isPaid(plan);
   // A small "PRO" tag on the locked sections for Free accounts (hidden until the plan is known).
-  const proTag = !isPro && planLoaded ? <span style={{ marginLeft: 'auto', fontSize: '0.5rem', letterSpacing: '0.1em', padding: '0.1rem 0.35rem', borderRadius: 3, border: '1px solid var(--purple)', color: 'var(--purple)' }}>PRO</span> : null;
+  const coreTag = planLoaded && !hasFeature(plan, 'desktop_engine') ? <span style={{ marginLeft: 'auto', fontSize: '0.65rem', letterSpacing: 0, padding: '0.1rem 0.35rem', borderRadius: 3, border: '1px solid var(--purple)', color: 'var(--purple)' }}>CORE</span> : null;
+  const proTag = !isPro && planLoaded ? <span style={{ marginLeft: 'auto', fontSize: '0.65rem', letterSpacing: 0, padding: '0.1rem 0.35rem', borderRadius: 3, border: '1px solid var(--purple)', color: 'var(--purple)' }}>PRO</span> : null;
+  const reachTag = proTag;   // the intelligence tools are part of Reach and up, like the rest of the paid web features
 
   // "Intelligence Suite" tools vs "automation" tools
   const intelligenceTools = TOOLS.filter((t) => (t.category ?? 'intelligence') === 'intelligence');
@@ -137,22 +139,22 @@ export function DashboardLayout() {
                     <div style={{ color: 'var(--white)', fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {fullName}
                     </div>
-                    <div style={{ color: 'var(--dim)', fontSize: '0.65rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <div style={{ color: 'var(--dim)', fontSize: '0.76rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {user?.email}
                     </div>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span style={{ color: 'var(--dim)' }}>Plan</span>
                   <strong style={{ color: 'var(--white)' }}>{plan}</strong>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span style={{ color: 'var(--dim)' }}>Credits</span>
                   <strong style={{ color: 'var(--white)' }}>{credits ?? '—'} / {totalCredits}</strong>
                 </div>
                 {memberSince && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.65rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                     <span style={{ color: 'var(--dim)' }}>Member since</span>
                     <strong style={{ color: 'var(--white)' }}>{memberSince}</strong>
                   </div>
@@ -196,16 +198,13 @@ export function DashboardLayout() {
               <span className="dash-sidebar-icon">◫</span><span>Automated CRM</span>
             </NavLink>
             <NavLink to="/calls" className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
-              <span className="dash-sidebar-icon">◉</span><span>Calls</span>
-            </NavLink>
-            <NavLink to="/personas" className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
-              <span className="dash-sidebar-icon">◇</span><span>Sales Personas</span>
+              <span className="dash-sidebar-icon">◉</span><span>Calls</span>{coreTag}
             </NavLink>
             <NavLink to="/competitors" className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
-              <span className="dash-sidebar-icon">◎</span><span>Competitors</span>
+              <span className="dash-sidebar-icon">◎</span><span>Competitors</span>{coreTag}
             </NavLink>
             <NavLink to="/sync" className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
-              <span className="dash-sidebar-icon">⇄</span><span>Desktop Sync</span>
+              <span className="dash-sidebar-icon">⇄</span><span>Desktop Sync</span>{coreTag}
             </NavLink>
 
             <div className="dash-sidebar-section-label">Automation</div>
@@ -235,7 +234,7 @@ export function DashboardLayout() {
             <div className="dash-sidebar-section-label">Intelligence Suite</div>
             {intelligenceTools.map((tool) => (
               <NavLink key={tool.slug} to={tool.route} className={({ isActive }) => `dash-sidebar-item${isActive ? ' active' : ''}`}>
-                <span className="dash-sidebar-icon">{tool.icon}</span><span>{tool.navLabel}</span>
+                <span className="dash-sidebar-icon">{tool.icon}</span><span>{tool.navLabel}</span>{reachTag}
               </NavLink>
             ))}
 
@@ -249,12 +248,17 @@ export function DashboardLayout() {
           </div>
 
           <div style={{ padding: '1rem', borderTop: '1px solid var(--border)' }}>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.05em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.6rem' }}>
+            <div style={{ fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.6rem' }}>
               {plan} Plan · {totalCredits} Credits/mo
             </div>
+            {planKey(plan) !== 'brain' && (
+              <NavLink to="/settings" className="dash-billing-btn-primary" style={{ display: 'block', width: '100%', textAlign: 'center', textDecoration: 'none', marginBottom: '0.4rem' }}>
+                Upgrade
+              </NavLink>
+            )}
             {!isPro && (
               <button
-                className="dash-billing-btn-primary"
+                className="dash-billing-btn"
                 style={{ width: '100%' }}
                 onClick={() => setShowPayment(true)}
               >
@@ -273,8 +277,8 @@ export function DashboardLayout() {
         <main className="dash-main">
           <WhatsAppDispatcher />
           <SmsDispatcher />
-          <SellerKeeper />
           <TaskReminders />
+          <GoToBox />
           <Outlet />
         </main>
       </div>

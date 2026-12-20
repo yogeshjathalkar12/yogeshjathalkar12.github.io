@@ -5,7 +5,7 @@ import { SURVEY_REASONS, surveyDraft, surveyLink, surveyState, type Survey } fro
 import { useOrg } from '../../hooks/OrgContext';
 import { fieldInputStyle, fieldLabelStyle, toolBtnStyle } from './Modal';
 
-const small: React.CSSProperties = { fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: 6 };
+const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: 6 };
 
 /** On a won or lost deal: ask the buyer why, and show what they answered. */
 export default function DealSurvey({ dealId, contactId }: { dealId: string; contactId: string | null }) {
@@ -61,7 +61,7 @@ export default function DealSurvey({ dealId, contactId }: { dealId: string; cont
       <label style={fieldLabelStyle}>Ask the buyer why</label>
       {error && <div role="alert" style={{ ...small, color: 'var(--red)' }}>{error}</div>}
       {answered.map((r) => (
-        <div key={r.id} style={{ fontSize: '0.68rem', color: 'var(--white)', lineHeight: 1.7, border: '1px solid var(--border)', borderRadius: 6, padding: '0.5rem 0.7rem', marginBottom: 6 }}>
+        <div key={r.id} style={{ fontSize: '0.78rem', color: 'var(--white)', lineHeight: 1.7, border: '1px solid var(--border)', borderRadius: 6, padding: '0.5rem 0.7rem', marginBottom: 6 }}>
           <div>Answered {new Date(r.answered_at as string).toLocaleDateString()}: <strong>{SURVEY_REASONS[r.reason || ''] || r.reason}</strong>{r.chose ? `, chose ${r.chose}` : ''}{r.rating ? `, rated us ${r.rating} of 5` : ''}</div>
           {r.better && <div dir="auto" style={{ color: 'var(--dim)' }}>“{r.better}”</div>}
         </div>

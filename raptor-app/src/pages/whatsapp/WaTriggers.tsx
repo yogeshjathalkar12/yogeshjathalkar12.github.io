@@ -235,7 +235,7 @@ export default function WaTriggers() {
 
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a WhatsApp number first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a WhatsApp number first.</div>;
   }
 
   return (
@@ -246,7 +246,7 @@ export default function WaTriggers() {
         </select>
       </div>
 
-      <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '1.2rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '1.2rem', maxWidth: 900 }}>
         Fires only on an inbound message — free-form replies, buttons, and lists are only allowed within Meta's 24-hour session window, which an inbound message always satisfies. "STOP"/"unsubscribe" are handled automatically as opt-outs. Tapping a button or list option counts as an inbound message too, so its id can match another trigger's keyword — useful for building simple multi-step flows.
       </div>
 
@@ -259,10 +259,10 @@ export default function WaTriggers() {
         actionLabel="Use this template"
         onUse={(id) => (id.startsWith('set-') ? applyReplySet(id) : applyReply(id))}
       />
-      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.68rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
+      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.78rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Trigger</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Trigger</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Keyword (e.g. pricing, or a button id like opt_pricing)" value={keyword} onChange={(e) => setKeyword(e.target.value)} />
           <select style={fieldInputStyle} value={matchType} onChange={(e) => setMatchType(e.target.value as 'contains' | 'exact')}>
@@ -285,9 +285,9 @@ export default function WaTriggers() {
                   borderRadius: '4px',
                   padding: '0.5rem',
                   cursor: 'pointer',
-                  fontFamily: 'var(--mono)',
-                  fontSize: '0.6rem',
-                  textTransform: 'capitalize',
+                  fontFamily: 'inherit',
+                  fontSize: '0.72rem',
+                  textTransform: 'none',
                 }}
               >
                 {kind === 'text' ? 'Plain text' : kind === 'buttons' ? 'Buttons' : kind === 'list' ? 'List' : kind === 'catalog' ? 'Catalog' : kind === 'product' ? 'Product' : 'Product List'}
@@ -296,7 +296,7 @@ export default function WaTriggers() {
           </div>
 
           {['catalog', 'product', 'product_list'].includes(replyKind) && !catalogConnected && (
-            <div style={{ fontSize: '0.6rem', color: 'var(--red)' }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--red)' }}>
               This account has no Commerce Catalog ID set — add one under WhatsApp → Connection before using catalog replies.
             </div>
           )}
@@ -310,15 +310,15 @@ export default function WaTriggers() {
               <textarea style={{ ...fieldInputStyle, minHeight: 70, resize: 'vertical' }} placeholder="Message body shown above the buttons" value={bodyText} onChange={(e) => setBodyText(e.target.value)} />
               {buttons.map((b, idx) => (
                 <div key={idx} style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.6rem', color: 'var(--dim)', width: 20 }}>{idx + 1}</span>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--dim)', width: 20 }}>{idx + 1}</span>
                   <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Button label (e.g. Pricing)" maxLength={20} value={b.title} onChange={(e) => updateButton(idx, e.target.value)} />
                   {buttons.length > 1 && (
-                    <button type="button" onClick={() => removeButton(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.3rem 0.5rem' }}>✕</button>
+                    <button type="button" onClick={() => removeButton(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.3rem 0.5rem' }}>✕</button>
                   )}
                 </div>
               ))}
               {buttons.length < MAX_BUTTONS && (
-                <button type="button" onClick={addButton} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
+                <button type="button" onClick={addButton} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
                   + Add button (max {MAX_BUTTONS})
                 </button>
               )}
@@ -331,16 +331,16 @@ export default function WaTriggers() {
               <input style={fieldInputStyle} placeholder="List button label (e.g. View options)" maxLength={20} value={listButtonLabel} onChange={(e) => setListButtonLabel(e.target.value)} />
               {listRows.map((r, idx) => (
                 <div key={idx} style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.6rem', color: 'var(--dim)', width: 20 }}>{idx + 1}</span>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--dim)', width: 20 }}>{idx + 1}</span>
                   <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Option title" maxLength={24} value={r.title} onChange={(e) => updateListRow(idx, { title: e.target.value })} />
                   <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Description (optional)" maxLength={72} value={r.description} onChange={(e) => updateListRow(idx, { description: e.target.value })} />
                   {listRows.length > 1 && (
-                    <button type="button" onClick={() => removeListRow(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.3rem 0.5rem' }}>✕</button>
+                    <button type="button" onClick={() => removeListRow(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.3rem 0.5rem' }}>✕</button>
                   )}
                 </div>
               ))}
               {listRows.length < MAX_LIST_ROWS && (
-                <button type="button" onClick={addListRow} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
+                <button type="button" onClick={addListRow} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
                   + Add option (max {MAX_LIST_ROWS})
                 </button>
               )}
@@ -351,7 +351,7 @@ export default function WaTriggers() {
             <>
               <textarea style={{ ...fieldInputStyle, minHeight: 70, resize: 'vertical' }} placeholder="Message body shown above the catalog link" value={bodyText} onChange={(e) => setBodyText(e.target.value)} />
               <input style={fieldInputStyle} placeholder="Thumbnail product retailer ID (optional — shows as the preview image)" value={thumbnailProductId} onChange={(e) => setThumbnailProductId(e.target.value)} />
-              <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>
+              <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>
                 Sends your whole connected Commerce Catalog with a "View catalog" button. The customer browses everything in it.
               </div>
             </>
@@ -360,7 +360,7 @@ export default function WaTriggers() {
           {replyKind === 'product' && (
             <>
               <input style={fieldInputStyle} placeholder="Product retailer ID (SKU from your catalog)" value={singleProductId} onChange={(e) => setSingleProductId(e.target.value)} />
-              <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>
+              <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>
                 Sends a single product card — image, name, and price pulled live from your catalog. No body text field; Meta renders the product info itself.
               </div>
             </>
@@ -374,21 +374,21 @@ export default function WaTriggers() {
                   <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
                     <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Section title (e.g. Best sellers)" value={s.title} onChange={(e) => updateSection(idx, { title: e.target.value })} />
                     {productSections.length > 1 && (
-                      <button type="button" onClick={() => removeSection(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.3rem 0.5rem' }}>✕</button>
+                      <button type="button" onClick={() => removeSection(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.3rem 0.5rem' }}>✕</button>
                     )}
                   </div>
                   <input style={{ ...fieldInputStyle, marginBottom: 0 }} placeholder="Product retailer IDs, comma-separated (e.g. SKU1, SKU2, SKU3)" value={s.product_retailer_ids} onChange={(e) => updateSection(idx, { product_retailer_ids: e.target.value })} />
                 </div>
               ))}
               {productSections.length < MAX_SECTIONS && (
-                <button type="button" onClick={addSection} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.6rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
+                <button type="button" onClick={addSection} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
                   + Add section (max {MAX_SECTIONS})
                 </button>
               )}
             </>
           )}
 
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           {can('create') && (
             <SaveAsTemplate
               onSave={saveReplyAsTemplate}
@@ -400,29 +400,29 @@ export default function WaTriggers() {
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Triggers</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Triggers</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {triggers.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No triggers yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No triggers yet.</div>
         ) : (
           triggers.map((t) => (
             <div key={t.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
               <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>
+                <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>
                   "{t.keyword}" ({t.match_type})
                   {t.reply_kind !== 'text' && (
-                    <span style={{ marginLeft: '0.5rem', fontSize: '0.55rem', color: 'var(--purple)', textTransform: 'capitalize', letterSpacing: '0.05em' }}>
+                    <span style={{ marginLeft: '0.5rem', fontSize: '0.68rem', color: 'var(--purple)', textTransform: 'none', letterSpacing: 0 }}>
                       {t.reply_kind}
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: '0.6rem', color: 'var(--dim)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{describeReply(t)}</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--dim)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{describeReply(t)}</div>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                <button onClick={() => toggleActive(t)} style={{ background: 'transparent', border: '1px solid var(--border)', color: t.is_active ? 'var(--accent)' : 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}>
+                <button onClick={() => toggleActive(t)} style={{ background: 'transparent', border: '1px solid var(--border)', color: t.is_active ? 'var(--accent)' : 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
                   {t.is_active ? 'Active' : 'Paused'}
                 </button>
-                <button onClick={() => handleRemove(t.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}>
+                <button onClick={() => handleRemove(t.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
                   Remove
                 </button>
               </div>

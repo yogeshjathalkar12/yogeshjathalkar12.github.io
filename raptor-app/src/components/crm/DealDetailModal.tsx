@@ -161,7 +161,7 @@ export default function DealDetailModal({ deal, onClose, onSaved }: DealDetailMo
 
   return (
     <Modal open={!!deal} onClose={onClose} title={deal.title}>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
         {deal.companies?.name || '—'} · {deal.contacts?.name || 'No contact yet'}
       </div>
 
@@ -212,7 +212,7 @@ export default function DealDetailModal({ deal, onClose, onSaved }: DealDetailMo
           <input style={fieldInputStyle} value={newContactName} onChange={(e) => setNewContactName(e.target.value)} placeholder="e.g. Jane Doe" />
           <label style={fieldLabelStyle}>Email</label>
           <input style={{ ...fieldInputStyle, marginBottom: '0.6rem' }} value={newContactEmail} onChange={(e) => setNewContactEmail(e.target.value)} placeholder="jane@acme.com" />
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>
             If this person already exists (matched by email or name), we'll link to them instead of creating a duplicate.
           </div>
           <button type="button" style={ghostBtnStyle} onClick={() => setAddingContact(false)}>Cancel</button>
@@ -227,7 +227,7 @@ export default function DealDetailModal({ deal, onClose, onSaved }: DealDetailMo
       {['won', 'lost'].includes(stageByKey(stages, deal.stage)?.type || '') && <DealSurvey dealId={deal.id} contactId={deal.contact_id} />}
 
       {quotes && (
-        <Link to={`/crm/quotes?deal=${deal.id}`} onClick={onClose} style={{ display: 'inline-block', marginBottom: 12, fontSize: '0.65rem', color: 'var(--purple)' }}>Make a quote for this deal</Link>
+        <Link to={`/crm/quotes?deal=${deal.id}`} onClick={onClose} style={{ display: 'inline-block', marginBottom: 12, fontSize: '0.76rem', color: 'var(--purple)' }}>Make a quote for this deal</Link>
       )}
       <ActivityTimeline dealId={deal.id} contactId={deal.contact_id} />
 
@@ -239,7 +239,7 @@ export default function DealDetailModal({ deal, onClose, onSaved }: DealDetailMo
         refreshKey={[deal.updated_at, deal.assignee_id, deal.stage, deal.value, deal.title].join('|')}
       />
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
 
       <div style={{ display: 'flex', gap: '0.7rem', marginTop: '0.4rem' }}>
         <OwnerOnly permission="delete">

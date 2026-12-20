@@ -3,17 +3,17 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { mmss, type Card } from '../../lib/calls/measuresView';
 
 export const card: CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '1rem', marginBottom: '1rem' };
-export const heading: CSSProperties = { fontSize: '0.56rem', letterSpacing: '0.12em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)', marginBottom: 6 };
-export const small: CSSProperties = { fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 };
+export const heading: CSSProperties = { fontSize: '0.56rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', fontFamily: 'inherit', marginBottom: 6 };
+export const small: CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
 export const body: CSSProperties = { fontSize: '0.74rem', color: 'var(--white)', lineHeight: 1.6 };
-export const table: CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem' };
+export const table: CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' };
 export const th: CSSProperties = { textAlign: 'left', padding: '0.5rem', borderBottom: '1px solid var(--border)', color: 'var(--dim)', fontWeight: 500, whiteSpace: 'nowrap' };
 export const td: CSSProperties = { padding: '0.5rem', borderBottom: '1px solid var(--border)', color: 'var(--white)', verticalAlign: 'top' };
 export const chip = (on = false): CSSProperties => ({
   background: on ? 'rgba(168,85,247,0.18)' : 'transparent', border: `1px solid ${on ? 'var(--purple)' : 'var(--border)'}`, color: 'var(--white)',
-  borderRadius: 14, padding: '0.25rem 0.7rem', fontSize: '0.62rem', cursor: 'pointer',
+  borderRadius: 14, padding: '0.25rem 0.7rem', fontSize: '0.74rem', cursor: 'pointer',
 });
-export const link: CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.62rem', padding: 0 };
+export const link: CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.74rem', padding: 0 };
 
 const TONES = { good: 'var(--green, #22c55e)', watch: 'var(--amber, #f59e0b)', plain: 'var(--white)' };
 
@@ -81,7 +81,7 @@ export function Transcript({ lines, marked, onLine }: { lines: ShownLine[]; mark
       {lines.map((l, i) => (
         <div
           key={i} data-line={i} data-marked={marked.includes(i) ? 'yes' : undefined} onClick={onLine ? () => onLine(i) : undefined}
-          style={{ display: 'flex', gap: 8, fontSize: '0.7rem', lineHeight: 1.7, borderRadius: 4, cursor: onLine ? 'pointer' : 'default', background: marked.includes(i) ? 'rgba(168,85,247,0.18)' : undefined }}
+          style={{ display: 'flex', gap: 8, fontSize: '0.8rem', lineHeight: 1.7, borderRadius: 4, cursor: onLine ? 'pointer' : 'default', background: marked.includes(i) ? 'rgba(168,85,247,0.18)' : undefined }}
         >
           <span style={{ color: 'var(--dim2)', minWidth: 34, fontVariantNumeric: 'tabular-nums' }}>{mmss(l.at)}</span>
           <span style={{ color: 'var(--dim)' }}>

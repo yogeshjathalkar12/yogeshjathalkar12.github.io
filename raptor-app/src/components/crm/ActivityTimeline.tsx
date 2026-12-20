@@ -92,9 +92,9 @@ export default function ActivityTimeline({ dealId, contactId, companyId }: Props
           <button type="button" style={toolPrimaryStyle} disabled={saving || !content.trim()} onClick={add}>{saving ? 'Adding…' : 'Add'}</button>
         </div>
       )}
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.62rem', marginBottom: 8 }}>{error}</div>}
-      {lines === null && !error && <div style={{ fontSize: '0.62rem', color: 'var(--dim)' }}>Loading…</div>}
-      {lines?.length === 0 && <div style={{ fontSize: '0.62rem', color: 'var(--dim2)' }}>Nothing recorded yet.</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.74rem', marginBottom: 8 }}>{error}</div>}
+      {lines === null && !error && <div style={{ fontSize: '0.74rem', color: 'var(--dim)' }}>Loading…</div>}
+      {lines?.length === 0 && <div style={{ fontSize: '0.74rem', color: 'var(--dim2)' }}>Nothing recorded yet.</div>}
       {shown.map((line) => {
         const from = whereFrom(line, { dealId, companyId }, names);
         return (
@@ -102,13 +102,13 @@ export default function ActivityTimeline({ dealId, contactId, companyId }: Props
             <span aria-hidden="true">{TYPE_ICON[line.type] || '•'}</span>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }} dir="auto">{line.content}</div>
-              {callOf(line) && <a href={`#/calls/${callOf(line)}`} style={{ color: 'var(--purple)', fontSize: '0.58rem' }}>Open the call</a>}
+              {callOf(line) && <a href={`#/calls/${callOf(line)}`} style={{ color: 'var(--purple)', fontSize: '0.7rem' }}>Open the call</a>}
               <div style={{ color: 'var(--dim2)', fontSize: '0.56rem' }}>{line.type}{from ? ` · ${from}` : ''} · {relativeTime(line.created_at)}</div>
             </div>
           </div>
         );
       })}
-      {!all && (lines?.length || 0) > SHOW_AT_FIRST && <button type="button" style={{ background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.62rem', padding: 0, marginTop: 6 }} onClick={() => setAll(true)}>Show all {lines?.length}</button>}
+      {!all && (lines?.length || 0) > SHOW_AT_FIRST && <button type="button" style={{ background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.74rem', padding: 0, marginTop: 6 }} onClick={() => setAll(true)}>Show all {lines?.length}</button>}
     </div>
   );
 }

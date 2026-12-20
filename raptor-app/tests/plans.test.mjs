@@ -3,14 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { hasFeature, isPaid, planKey, usageLines } from '../src/lib/plans.ts';
 
-test('each plan has exactly its features; the earlier plans keep everything; unknown names are free', () => {
+test('each plan has exactly its features; the earlier plan names and unknown names are free', () => {
   const row = (p) => ['automation', 'desktop_engine', 'ai_sdr', 'brain'].map((f) => hasFeature(p, f));
   assert.deepEqual(row('Free'), [false, false, false, false]);
   assert.deepEqual(row('Reach'), [true, false, false, false]);
   assert.deepEqual(row('Core'), [true, true, false, false]);
   assert.deepEqual(row('SDR'), [true, true, true, false]);
   assert.deepEqual(row('Brain'), [true, true, true, true]);
-  for (const old of ['Pro', 'prime', 'Enterprise']) assert.deepEqual(row(old), [true, true, true, true]);
+  for (const old of ['Pro', 'prime', 'Enterprise']) assert.deepEqual(row(old), [false, false, false, false]);   // only the five plans of the pricing page open anything
   assert.deepEqual(row('Platinum'), [false, false, false, false]);
   assert.equal(planKey(' sdr '), 'sdr');
   assert.equal(isPaid('Free'), false);

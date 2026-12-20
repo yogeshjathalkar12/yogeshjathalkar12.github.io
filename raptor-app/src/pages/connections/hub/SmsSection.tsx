@@ -38,10 +38,6 @@ export default function SmsSection() {
   const props: PageProps = { data, providers, reload, canManage, goTo: () => {} };
   return (
     <div style={{ padding: '2rem', maxWidth: 1200 }}>
-      <div style={{ fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
-        Bring your own Twilio number
-      </div>
-      <h1 style={{ margin: '0.3rem 0 1rem', color: 'var(--purple)' }}>SMS</h1>
       {error ? <Notice tone="warn">{error}</Notice> : null}
       {ready ? <SmsPage {...props} /> : <div style={{ color: 'var(--dim)', fontSize: 13 }}>Loading…</div>}
     </div>

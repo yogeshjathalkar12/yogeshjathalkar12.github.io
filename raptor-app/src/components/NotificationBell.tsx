@@ -44,8 +44,8 @@ export function NotificationBell() {
           <span
             style={{
               position: 'absolute', top: -3, right: -5, background: '#e5303a', color: '#fff',
-              borderRadius: '999px', fontSize: '0.62rem', fontWeight: 700, minWidth: 18, height: 18, display: 'flex',
-              alignItems: 'center', justifyContent: 'center', padding: '0 4px', fontFamily: 'var(--mono)', lineHeight: 1,
+              borderRadius: '999px', fontSize: '0.74rem', fontWeight: 700, minWidth: 18, height: 18, display: 'flex',
+              alignItems: 'center', justifyContent: 'center', padding: '0 4px', fontFamily: 'inherit', lineHeight: 1,
               boxShadow: '0 0 0 2px var(--black)',
             }}
           >
@@ -60,11 +60,11 @@ export function NotificationBell() {
           style={{ minWidth: 340, maxWidth: 340, padding: 0, right: 0 }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.9rem 1rem', borderBottom: '1px solid var(--border)' }}>
-            <span style={{ color: 'var(--white)', fontSize: '0.75rem', fontWeight: 600 }}>Notifications</span>
+            <span style={{ color: 'var(--white)', fontSize: '0.84rem', fontWeight: 600 }}>Notifications</span>
             {unreadCount > 0 && (
               <span
                 onClick={markAllAsRead}
-                style={{ color: 'var(--purple)', fontSize: '0.6rem', cursor: 'pointer' }}
+                style={{ color: 'var(--purple)', fontSize: '0.72rem', cursor: 'pointer' }}
               >
                 Mark all read
               </span>
@@ -73,7 +73,7 @@ export function NotificationBell() {
 
           <div style={{ maxHeight: 360, overflowY: 'auto' }}>
             {notifications.length === 0 ? (
-              <div style={{ padding: '2rem 1rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.65rem' }}>
+              <div style={{ padding: '2rem 1rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.76rem' }}>
                 Nothing yet.
               </div>
             ) : (
@@ -88,9 +88,9 @@ export function NotificationBell() {
                 >
                   <div style={{ width: 6, height: 6, borderRadius: '50%', background: TYPE_COLOR[n.type], marginTop: 5, flexShrink: 0 }} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ color: 'var(--white)', fontSize: '0.7rem', fontWeight: n.is_read ? 400 : 600 }}>{n.title}</div>
-                    {n.body && <div style={{ color: 'var(--dim)', fontSize: '0.65rem', marginTop: '0.2rem', lineHeight: 1.5 }}>{n.body}</div>}
-                    <div style={{ color: 'var(--dim2)', fontSize: '0.58rem', marginTop: '0.3rem' }}>{relativeTime(n.created_at)}</div>
+                    <div style={{ color: 'var(--white)', fontSize: '0.8rem', fontWeight: n.is_read ? 400 : 600 }}>{n.title}</div>
+                    {n.body && <div style={{ color: 'var(--dim)', fontSize: '0.76rem', marginTop: '0.2rem', lineHeight: 1.5 }}>{n.body}</div>}
+                    <div style={{ color: 'var(--dim2)', fontSize: '0.7rem', marginTop: '0.3rem' }}>{relativeTime(n.created_at)}</div>
                   </div>
                 </div>
               ))

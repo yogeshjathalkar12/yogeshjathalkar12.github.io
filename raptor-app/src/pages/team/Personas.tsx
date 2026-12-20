@@ -1,13 +1,15 @@
 // Sales Personas: how each person sells, what the company knows from all of them together, and the handover when someone leaves.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { loadPersonas, loadPlaybook, rebuild, sellerState, setEnabled, setShared, download, SQL_FILE, type PersonaRow, type SellerState } from '../../lib/personaData';
+import { loadPersonas, loadPlaybook, loadRecipes, rebuild, sellerState, setEnabled, setShared, download, SQL_FILE, type PersonaRow, type SellerState } from '../../lib/personaData';
 import { howTheyHandle, type PersonaCard } from '../../lib/persona/build';
-import { handoverMarkdown, personaMarkdown } from '../../lib/persona/markdown';
+import { handoverMarkdown, personaMarkdown, startHere } from '../../lib/persona/markdown';
 import type { Playbook } from '../../lib/persona/playbook';
+import { concernLine, driverLine, gapLine, habitsLine, NOT_YET, recipeLine, type Recipe } from '../../lib/persona/learned';
 import { OBJECTION_NAMES } from '../../lib/calls/measuresView';
 import { fieldInputStyle } from '../../components/crm/Modal';
 import { Page, Problem, Needs, card, heading, small, body, table, td, th, chip, link } from '../../components/calls/bits';
 import { DesktopPersonaTools } from '../../lib/desktop';
+import Practice from '../../components/team/Practice';
 
 const percent = (v: number | null | undefined) => (v === null || v === undefined ? 'too few to tell' : `${Math.round(v * 100)}%`);
 const day = (iso: string | null | undefined) => (iso ? iso.slice(0, 10) : '');
@@ -49,6 +51,13 @@ function Persona({ row, state, onChanged }: { row: PersonaRow; state: SellerStat
         <Problem text={error} />
         <DesktopPersonaTools personId={row.person_id} shared={row.shared} />
       </div>
+
+      {row.status === 'former' && (
+        <div style={card}>
+          <div style={heading}>{row.handover_to === state.me ? 'Handed over to you: start here' : 'Handover: start here'}</div>
+          <Lines items={startHere(c, new Date())} />
+        </div>
+      )}
 
       <div style={card}>
         <div style={heading}>How would they handle this?</div>
@@ -104,6 +113,23 @@ function Persona({ row, state, onChanged }: { row: PersonaRow; state: SellerStat
         )}
       </div>
 
+      {row.learned && (
+        <div style={card}>
+          <div style={heading}>What the company model found</div>
+          <div style={small}>Estimates from your company's own trained model on the desktop app{row.learned_at ? `, ${day(row.learned_at)}` : ''}. Work data only.</div>
+          <div style={{ ...body, marginTop: 6 }}>{habitsLine(row.learned.habits)}</div>
+          <div style={{ ...small, marginTop: 8 }}>Which habits carry their results</div>
+          {row.learned.drivers.ready
+            ? <Lines items={(row.learned.drivers.drivers || []).map(driverLine)} />
+            : <div style={small}>{NOT_YET[row.learned.drivers.reason] || ''}</div>}
+          <div style={{ ...small, marginTop: 8 }}>Where they differ from the people who do best</div>
+          {row.learned.coaching.ready
+            ? <Lines items={[...(row.learned.coaching.gaps || []).map(gapLine), ...(row.learned.coaching.example ? [`An opening ${row.learned.coaching.example.name} uses: “${row.learned.coaching.example.opening}”`] : [])]} />
+            : <div style={small}>{NOT_YET[row.learned.coaching.reason] || ''}</div>}
+          {row.learned.in_model && <div style={small}>Their approach is part of the company model and stays there if they leave.</div>}
+        </div>
+      )}
+
       <div style={card}>
         <div style={heading}>Their customers</div>
         {!c.customers.length && <div style={small}>No customers recorded.</div>}
@@ -124,11 +150,29 @@ function Persona({ row, state, onChanged }: { row: PersonaRow; state: SellerStat
   );
 }
 
-function CompanyBook({ book }: { book: Playbook | null }) {
-  if (!book) return <div style={card}><div style={small}>The company playbook is built when an owner or admin presses Rebuild.</div></div>;
+function Recipes({ recipes }: { recipes: Recipe[] }) {
+  return (
+    <div style={card}>
+      <div style={heading}>What worked, to do again</div>
+      <div style={small}>Paths that led to interested answers, meetings and wins, from your company’s own model on the desktop app. “Worked 3 of 5” means 5 prospects got these steps and 3 answered with interest at the end. Follow one from the desktop app’s Patterns page.</div>
+      {!recipes.length && <div style={small}>No path has worked twice yet, or no owner or admin has opened the desktop app since.</div>}
+      {recipes.slice(0, 12).map((r) => (
+        <div key={r.id} style={{ padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>
+          <div style={body}>{r.text}</div>
+          <div style={small}>{recipeLine(r)}</div>
+          {(r.calls?.concerns || []).map((c) => <div key={c.kind} style={small}>{concernLine(c, OBJECTION_NAMES)}</div>)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CompanyBook({ book, recipes }: { book: Playbook | null; recipes: Recipe[] }) {
+  if (!book) return <><Recipes recipes={recipes} /><div style={card}><div style={small}>The company playbook is built when an owner or admin presses Rebuild.</div></div></>;
   const concerns = Object.entries(book.concerns).filter(([, list]) => list.length);
   return (
     <>
+      <Recipes recipes={recipes} />
       <div style={card}>
         <div style={heading}>What gets replies, by situation</div>
         <div style={small}>From {book.people} people. A person is named only when they do better than the team; their figure is pulled toward the team’s while they have few sends.</div>
@@ -166,6 +210,7 @@ export default function Personas() {
   const [state, setState] = useState<SellerState | null | undefined>(undefined);
   const [rows, setRows] = useState<PersonaRow[]>([]);
   const [book, setBook] = useState<Playbook | null>(null);
+  const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [open, setOpen] = useState('book');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -175,9 +220,10 @@ export default function Personas() {
       const s = await sellerState();
       setState(s);
       if (!s) return;
-      const [people, playbook] = await Promise.all([loadPersonas(), loadPlaybook()]);
+      const [people, playbook, paths] = await Promise.all([loadPersonas(), loadPlaybook(), loadRecipes().catch(() => [])]);
       setRows(people.sort((a, b) => a.status.localeCompare(b.status) || rowName(a).localeCompare(rowName(b))));
       setBook(playbook);
+      setRecipes(paths);
     } catch (e: any) {
       setError(e.message);
       setState((s) => s ?? null);
@@ -198,6 +244,8 @@ export default function Personas() {
 
   return (
     <Page>
+      <h1 className="ui-title">Sales Personas</h1>
+      <p className="ui-sub">How each person sells for the company, from what they did in Raptor. It stays with the company when they leave.</p>
       <div style={card}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={small}>
@@ -215,13 +263,14 @@ export default function Personas() {
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
         <button type="button" style={chip(open === 'book')} onClick={() => setOpen('book')}>Company playbook</button>
+        <button type="button" style={chip(open === 'practice')} onClick={() => setOpen('practice')}>Practice</button>
         {rows.map((r) => (
           <button key={r.person_id} type="button" style={chip(open === r.person_id)} onClick={() => setOpen(r.person_id)}>
             {rowName(r)}{r.person_id === state.me ? ' (you)' : ''}{r.status === 'former' ? ' (left)' : ''}
           </button>
         ))}
       </div>
-      {open === 'book' || !shown ? <CompanyBook book={book} /> : <Persona key={shown.person_id} row={shown} state={state} onChanged={load} />}
+      {open === 'practice' ? <Practice book={book} /> : open === 'book' || !shown ? <CompanyBook book={book} recipes={recipes} /> : <Persona key={shown.person_id} row={shown} state={state} onChanged={load} />}
       {!rows.length && <button type="button" style={link} onClick={load}>No personas yet. Refresh</button>}
     </Page>
   );

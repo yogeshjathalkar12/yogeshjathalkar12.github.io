@@ -55,8 +55,8 @@ export default function ProductsModal({ open, onClose, products, currency, canEd
           <input id="p-price" style={fieldInputStyle} inputMode="decimal" value={editing.unit_price} onChange={(e) => set({ unit_price: e.target.value })} />
           <label style={fieldLabelStyle} htmlFor="p-tax">Tax percent</label>
           <input id="p-tax" style={fieldInputStyle} inputMode="decimal" value={editing.tax_percent} onChange={(e) => set({ tax_percent: e.target.value })} />
-          <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: '0.7rem', marginBottom: 12 }}><input type="checkbox" checked={editing.active} onChange={(e) => set({ active: e.target.checked })} /> Offered when making quotes</label>
-          {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: 10 }}>{error}</div>}
+          <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: '0.8rem', marginBottom: 12 }}><input type="checkbox" checked={editing.active} onChange={(e) => set({ active: e.target.checked })} /> Offered when making quotes</label>
+          {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: 10 }}>{error}</div>}
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
             {editing.id && <button type="button" style={{ ...ghostBtnStyle, color: 'var(--red)', marginRight: 'auto' }} onClick={() => remove(editing.id)}>Delete</button>}
             <button type="button" style={ghostBtnStyle} onClick={() => setEditing(null)}>Back</button>
@@ -66,12 +66,12 @@ export default function ProductsModal({ open, onClose, products, currency, canEd
       ) : (
         <div>
           {canEdit && <button type="button" style={{ ...toolPrimaryStyle, marginBottom: 12 }} onClick={() => { setError(''); setEditing({ ...blank }); }}>+ New product</button>}
-          {!canEdit && <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: 10 }}>The price list is changed by people who manage the pipeline.</div>}
-          {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: 10 }}>{error}</div>}
-          {products.length === 0 && <div style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>No products yet. Quote lines can also be typed by hand.</div>}
+          {!canEdit && <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: 10 }}>The price list is changed by people who manage the pipeline.</div>}
+          {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: 10 }}>{error}</div>}
+          {products.length === 0 && <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>No products yet. Quote lines can also be typed by hand.</div>}
           {products.map((p) => (
-            <div key={p.id} style={{ display: 'flex', gap: 10, alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.6rem 0', fontSize: '0.7rem', opacity: p.active ? 1 : 0.5 }}>
-              <div style={{ flex: 1, minWidth: 0 }}>{p.name}<div style={{ color: 'var(--dim)', fontSize: '0.6rem' }}>{p.sku ? `${p.sku} · ` : ''}{money(p.unit_price, currency)}{Number(p.tax_percent) ? ` + ${Number(p.tax_percent)}% tax` : ''}</div></div>
+            <div key={p.id} style={{ display: 'flex', gap: 10, alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.6rem 0', fontSize: '0.8rem', opacity: p.active ? 1 : 0.5 }}>
+              <div style={{ flex: 1, minWidth: 0 }}>{p.name}<div style={{ color: 'var(--dim)', fontSize: '0.72rem' }}>{p.sku ? `${p.sku} · ` : ''}{money(p.unit_price, currency)}{Number(p.tax_percent) ? ` + ${Number(p.tax_percent)}% tax` : ''}</div></div>
               {canEdit && <button type="button" style={toolBtnStyle} onClick={() => { setError(''); setEditing({ ...p, unit_price: String(p.unit_price), tax_percent: String(p.tax_percent) }); }}>Edit</button>}
             </div>
           ))}

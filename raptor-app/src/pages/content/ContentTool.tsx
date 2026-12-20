@@ -337,7 +337,7 @@ export default function ContentTool() {
               {keys.map((k) => (
                 <div key={k.provider} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.5rem 0', borderBottom: '1px solid var(--border)' }}>
                   <span style={{ color: 'var(--white)' }}>{PROVIDER_LABEL[k.provider]}</span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--dim)' }}>
+                  <span style={{ fontSize: '0.84rem', color: 'var(--dim)' }}>
                     {(['text', 'image', 'video'] as Modality[]).filter((m) => k.capabilities?.[m]).join(' · ') || 'no confirmed capabilities'}
                   </span>
                   <button className="arsenal-copy-btn" onClick={() => removeKey(k.provider)}>Remove</button>
@@ -428,7 +428,7 @@ export default function ContentTool() {
                           {step.files.map((f) => (
                             <span
                               key={f.filename}
-                              style={{ fontSize: '0.75rem', color: 'var(--dim)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.2rem 0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+                              style={{ fontSize: '0.84rem', color: 'var(--dim)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.2rem 0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}
                             >
                               {f.filename}
                               <button
@@ -458,7 +458,7 @@ export default function ContentTool() {
                           ))}
                         </select>
                         {draftProviders.length === 0 && (
-                          <div style={{ fontSize: '0.75rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
+                          <div style={{ fontSize: '0.84rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
                             No saved key can draft yet — add one above.
                           </div>
                         )}
@@ -498,7 +498,7 @@ export default function ContentTool() {
                         ))}
                       </div>
                       {execProviders.length === 0 && (
-                        <div style={{ fontSize: '0.75rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
+                        <div style={{ fontSize: '0.84rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
                           No saved key supports {step.modality} yet — add one above.
                         </div>
                       )}
@@ -541,7 +541,7 @@ export default function ContentTool() {
                             ))}
                           </select>
                           {providersFor(stepTemplate.modality).length === 0 && (
-                            <div style={{ fontSize: '0.75rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
+                            <div style={{ fontSize: '0.84rem', color: 'var(--dim)', marginTop: '0.3rem' }}>
                               No saved key supports this yet — add one above.
                             </div>
                           )}

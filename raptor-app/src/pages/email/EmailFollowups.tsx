@@ -137,7 +137,7 @@ export default function EmailFollowups() {
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
 
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a sending account first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a sending account first.</div>;
   }
 
   return (
@@ -157,18 +157,18 @@ export default function EmailFollowups() {
         )}
       </div>
 
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
         A follow-up checks each recipient of the selected campaign once, a set number of hours after
         their original send, and sends different content depending on whether they opened or clicked —
         exactly once per recipient, never repeated.
       </div>
 
       {campaigns.length === 0 ? (
-        <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>Create a campaign on this account first — follow-ups branch off an existing campaign's send.</div>
+        <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>Create a campaign on this account first — follow-ups branch off an existing campaign's send.</div>
       ) : (
         <>
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-            <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Follow-up</div>
+            <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Follow-up</div>
             <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               <input style={fieldInputStyle} placeholder="Follow-up name (e.g. Re-engage non-openers)" value={name} onChange={(e) => setName(e.target.value)} />
               <div style={{ display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
@@ -177,7 +177,7 @@ export default function EmailFollowups() {
                     <option key={c.value} value={c.value}>{c.label}</option>
                   ))}
                 </select>
-                <label style={{ fontSize: '0.65rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap' }}>
+                <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem', whiteSpace: 'nowrap' }}>
                   wait
                   <input
                     type="number"
@@ -196,21 +196,21 @@ export default function EmailFollowups() {
                 onChange={setBodyHtml}
                 requireUnsubscribe={!isTransactional}
               />
-              <label style={{ fontSize: '0.65rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <input type="checkbox" checked={isTransactional} onChange={(e) => setIsTransactional(e.target.checked)} />
                 Transactional (skips warmup cap, business hours, and the unsubscribe-link requirement)
               </label>
-              {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+              {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
               <button type="submit" style={primaryBtnStyle} disabled={creating}>
                 {creating ? 'Creating…' : 'Create Follow-up'}
               </button>
             </form>
           </div>
 
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Follow-ups for this campaign</div>
+          <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Follow-ups for this campaign</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
             {followups.length === 0 ? (
-              <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No follow-ups yet.</div>
+              <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No follow-ups yet.</div>
             ) : (
               followups.map((f) => {
                 const { total, sent, notApplicable, failed, skipped } = followupStats(f);
@@ -218,11 +218,11 @@ export default function EmailFollowups() {
                 return (
                   <div key={f.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>
+                      <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>
                         {f.name}
-                        {f.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.55rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
+                        {f.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
                       </div>
-                      <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                         {f.is_active ? 'active' : 'paused'} · {conditionLabel} · {f.wait_hours}h wait
                         {total > 0 && ` · ${sent} sent, ${notApplicable} n/a${skipped ? `, ${skipped} skipped` : ''}${failed ? `, ${failed} failed` : ''}`}
                       </div>
@@ -230,13 +230,13 @@ export default function EmailFollowups() {
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                       <button
                         onClick={() => handleToggleActive(f)}
-                        style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                        style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
                       >
                         {f.is_active ? 'Pause' : 'Activate'}
                       </button>
                       <button
                         onClick={() => handleDelete(f.id)}
-                        style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                        style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
                       >
                         Delete
                       </button>

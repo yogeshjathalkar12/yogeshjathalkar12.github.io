@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { useCredits } from '../hooks/CreditsContext';
 import { useOrg } from '../hooks/OrgContext';
 import { SECTION_NAME } from '../pages/connections/hub/channels';
@@ -32,14 +33,14 @@ export default function ProGate({ feature, headline, points, needs = 'automation
   const { isOwner } = useOrg();
 
   if (!planLoaded) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.75rem' }}>Loading…</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.84rem' }}>Loading…</div>;
   }
   if (isPro) return <>{children}</>;
 
   return (
     <div style={{ padding: '2rem' }}>
       <div style={{ maxWidth: 560, border: '1px solid var(--border)', borderRadius: 8, padding: '1.8rem', background: 'var(--surface)' }}>
-        <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'capitalize', color: 'var(--purple)', fontFamily: 'var(--mono)' }}>Paid feature</div>
+        <div style={{ fontSize: '0.72rem', letterSpacing: 0, textTransform: 'none', color: 'var(--purple)', fontFamily: 'inherit' }}>Paid feature</div>
         <h2 style={{ margin: '0.5rem 0 0.4rem', color: 'var(--white)' }}>A paid plan unlocks {headline}</h2>
         <p style={{ color: 'var(--dim)', fontSize: '0.78rem', lineHeight: 1.6, margin: '0 0 1rem' }}>
           {feature} is part of {needs === 'desktop_engine' ? 'the Core plan and up' : 'the paid plans'}. Here&rsquo;s what you get:
@@ -48,15 +49,18 @@ export default function ProGate({ feature, headline, points, needs = 'automation
           {points.map((p) => <li key={p}>{p}</li>)}
         </ul>
         {isOwner ? (
+          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+            <Link to="/settings" style={{ background: 'var(--grad)', color: '#fff', textDecoration: 'none', padding: '0.75rem 1.5rem', borderRadius: 4, fontSize: '0.8rem', letterSpacing: 0, textTransform: 'none' }}>Upgrade</Link>
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('raptor:open-payment'))}
-            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.75rem 1.5rem', borderRadius: 4, cursor: 'pointer', fontSize: '0.7rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
+            style={{ background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', padding: '0.75rem 1.5rem', borderRadius: 4, cursor: 'pointer', fontSize: '0.8rem', letterSpacing: 0, textTransform: 'none' }}
           >
             See plans
           </button>
+          </div>
         ) : (
-          <div style={{ color: 'var(--dim)', fontSize: '0.72rem', lineHeight: 1.6 }}>
+          <div style={{ color: 'var(--dim)', fontSize: '0.82rem', lineHeight: 1.6 }}>
             Your organization&rsquo;s plan does not include this. Ask your organization&rsquo;s owner to upgrade, and it will unlock for everyone on the team.
           </div>
         )}
@@ -66,17 +70,6 @@ export default function ProGate({ feature, headline, points, needs = 'automation
 }
 
 export const PRO_COPY = {
-  personas: {
-    needs: 'desktop_engine' as Feature,
-    feature: 'Sales personas',
-    headline: 'keeping how your people sell',
-    points: [
-      'A profile of how each person writes, talks on calls and works, from what they did in Raptor',
-      'Their real answers to concerns, and a handover of their customers when they leave',
-      'A company playbook put together from everyone, showing what gets replies',
-      'Draft in a colleague’s style from the PC app',
-    ],
-  },
   calls: {
     needs: 'desktop_engine' as Feature,
     feature: 'Call analytics',
@@ -145,6 +138,24 @@ export const PRO_COPY = {
       'Draft sales emails, social posts and campaign copy in seconds',
       'Use your own OpenAI, Google or Anthropic account — no markup',
       'Multi-step pipelines that draft, then refine, then polish',
+    ],
+  },
+  tools: {
+    feature: 'The Intelligence tools',
+    headline: 'the intelligence tools',
+    points: [
+      'Diagnostics, email threading, spintax, timing, voice and clustering tools for your outreach',
+      'Each run uses your monthly tool credits (500 on Reach, more on Core and up)',
+      'Results stay with your organization',
+    ],
+  },
+  sync: {
+    needs: 'desktop_engine' as Feature,
+    feature: 'Desktop Sync',
+    headline: 'seeing what the PC app researched, on the web',
+    points: [
+      'The prospects, company profile, pitch drafts and competitors the desktop app builds, shown here',
+      'Part of the Core plan and up, because it comes from the desktop sales engine',
     ],
   },
   playground: {

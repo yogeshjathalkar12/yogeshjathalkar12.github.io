@@ -25,16 +25,16 @@ export default function TasksSection({ contactId, dealId }: { contactId?: string
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
         <label style={{ ...fieldLabelStyle, marginBottom: 0 }}>Tasks</label>
         {can('create') && (
-          <button type="button" onClick={() => setShowNew(true)} style={{ background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem' }}>+ Add task</button>
+          <button type="button" onClick={() => setShowNew(true)} style={{ background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.72rem' }}>+ Add task</button>
         )}
       </div>
       {tasks.length === 0 ? (
-        <div style={{ fontSize: '0.62rem', color: 'var(--dim2)' }}>No tasks yet.</div>
+        <div style={{ fontSize: '0.74rem', color: 'var(--dim2)' }}>No tasks yet.</div>
       ) : tasks.map((t) => (
         <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.35rem 0' }}>
           <input type="checkbox" checked={!!t.done_at} onChange={() => toggle(t)} disabled={!can('edit')} />
-          <span onClick={() => setEditing(t)} style={{ flex: 1, fontSize: '0.68rem', cursor: 'pointer', color: t.done_at ? 'var(--dim2)' : 'var(--white)', textDecoration: t.done_at ? 'line-through' : 'none' }}>{t.title}</span>
-          <span style={{ fontSize: '0.55rem', color: isOverdue(t) ? 'var(--red)' : 'var(--dim)' }}>{formatDue(t.due_at)}</span>
+          <span onClick={() => setEditing(t)} style={{ flex: 1, fontSize: '0.78rem', cursor: 'pointer', color: t.done_at ? 'var(--dim2)' : 'var(--white)', textDecoration: t.done_at ? 'line-through' : 'none' }}>{t.title}</span>
+          <span style={{ fontSize: '0.68rem', color: isOverdue(t) ? 'var(--red)' : 'var(--dim)' }}>{formatDue(t.due_at)}</span>
         </div>
       ))}
       <TaskModal open={showNew || !!editing} task={editing} defaults={{ contact_id: contactId, deal_id: dealId }} onClose={() => { setShowNew(false); setEditing(null); }} onSaved={load} />

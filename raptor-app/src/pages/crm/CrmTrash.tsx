@@ -12,7 +12,7 @@ import { TABLE_PAGE } from '../../lib/paging';
 interface Item { kind: 'contacts' | 'companies' | 'deals'; id: string; label: string; detail: string; deleted_at: string; deleted_by: string | null }
 
 const KIND = { contacts: 'Contact', companies: 'Company', deals: 'Deal' } as const;
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
 
 export const daysLeft = (deletedAt: string, now = Date.now()) => Math.max(0, Math.ceil(30 - (now - Date.parse(deletedAt)) / 86_400_000));
 
@@ -59,11 +59,11 @@ export default function CrmTrash() {
       {message && <div role="status" style={{ ...small, color: 'var(--green)', marginBottom: 8 }}>{message}</div>}
       {error && <div style={{ ...small, color: 'var(--red)', marginBottom: 8 }}>{error}</div>}
       {items.length === 0 ? <div style={small}>The bin is empty.</div> : items.slice(0, limit).map((i) => (
-        <div key={i.id} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.7rem 0', fontSize: '0.7rem' }}>
+        <div key={i.id} style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.7rem 0', fontSize: '0.8rem' }}>
           <span style={{ width: 70, color: 'var(--dim)' }}>{KIND[i.kind]}</span>
           <div style={{ flex: '1 1 220px', minWidth: 0 }}>
             <div style={{ color: 'var(--white)', overflowWrap: 'anywhere' }}>{i.label}</div>
-            <div style={{ ...small, fontSize: '0.58rem' }}>
+            <div style={{ ...small, fontSize: '0.7rem' }}>
               {i.detail ? `${i.detail} · ` : ''}deleted {new Date(i.deleted_at).toLocaleDateString()}{i.deleted_by ? ` by ${shortName(labels[i.deleted_by])}` : ''} · {daysLeft(i.deleted_at)} day{daysLeft(i.deleted_at) === 1 ? '' : 's'} left
             </div>
           </div>

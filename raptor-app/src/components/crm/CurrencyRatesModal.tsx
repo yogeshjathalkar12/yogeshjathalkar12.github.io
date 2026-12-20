@@ -55,11 +55,11 @@ export default function CurrencyRatesModal({ open, onClose, onChanged }: { open:
 
   return (
     <Modal open={open} onClose={onClose} title="Currencies" width={520}>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: 12, lineHeight: 1.6 }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: 12, lineHeight: 1.6 }}>
         Totals are in <b>{own}</b>, your organization’s currency (Settings → region). Type the rates yourself: Raptor does not fetch them.
       </div>
       {rates.map((r) => (
-        <div key={r.code} style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', borderTop: '1px solid var(--border)', padding: '0.55rem 0', fontSize: '0.72rem' }}>
+        <div key={r.code} style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', borderTop: '1px solid var(--border)', padding: '0.55rem 0', fontSize: '0.82rem' }}>
           <span style={{ flex: 1 }}>1 {r.code} = {Number(r.rate)} {own}{r.updated_at && <span style={{ color: 'var(--dim)' }}> · {new Date(r.updated_at).toLocaleDateString()}</span>}</span>
           <button type="button" style={toolBtnStyle} onClick={() => { setCode(r.code); setRate(String(Number(r.rate))); }}>Change</button>
           <button type="button" style={toolBtnStyle} onClick={() => apply(r)}>Apply to open deals</button>
@@ -74,8 +74,8 @@ export default function CurrencyRatesModal({ open, onClose, onChanged }: { open:
         <input style={{ ...fieldInputStyle, marginBottom: 0, flex: '1 1 140px', width: 'auto' }} type="number" min="0" step="any" aria-label="Rate" placeholder={`1 unit in ${own}`} value={rate} onChange={(e) => setRate(e.target.value)} />
         <button type="submit" style={toolPrimaryStyle}>Save rate</button>
       </form>
-      {message && <div role="status" style={{ fontSize: '0.65rem', color: 'var(--green)', marginTop: 10 }}>{message}</div>}
-      {error && <div role="alert" style={{ fontSize: '0.65rem', color: 'var(--red)', marginTop: 10 }}>{error}</div>}
+      {message && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginTop: 10 }}>{message}</div>}
+      {error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginTop: 10 }}>{error}</div>}
     </Modal>
   );
 }

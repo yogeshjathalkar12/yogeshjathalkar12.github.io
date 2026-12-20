@@ -48,9 +48,9 @@ interface Props {
 }
 
 const KIND_LABEL: Record<RowKind, string> = { company: 'a company', contact: 'a person (contact)', deal: 'a deal' };
-const small = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
-const cell = { padding: '0.5rem 0.6rem', borderBottom: '1px solid var(--border)', fontSize: '0.65rem', verticalAlign: 'top' } as const;
-const selectStyle = { width: '100%', padding: '0.45rem 0.5rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.65rem', borderRadius: 4 } as const;
+const small = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
+const cell = { padding: '0.5rem 0.6rem', borderBottom: '1px solid var(--border)', fontSize: '0.76rem', verticalAlign: 'top' } as const;
+const selectStyle = { width: '100%', padding: '0.45rem 0.5rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: 4 } as const;
 const CONF_COLOR = { high: 'var(--green)', medium: 'var(--dim)', low: 'var(--red)' } as const;
 const GROUPS: { label: string; entity: 'company' | 'contact' | 'deal' | 'other' }[] = [
   { label: 'Company', entity: 'company' }, { label: 'Person (contact)', entity: 'contact' }, { label: 'Deal', entity: 'deal' }, { label: 'Other', entity: 'other' },
@@ -298,16 +298,16 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
             Choose Excel (.xlsx) or CSV files. One file can hold several sheets, and you can add several files: they are read together, and the same company appearing twice becomes one.
             Nothing is written until you press Import at the end, and the whole import can be undone afterwards from <strong>Import history</strong>.
           </div>
-          <input type="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.txt,text/csv" onChange={onFiles} disabled={reading} style={{ marginBottom: '1rem', fontSize: '0.7rem', color: 'var(--white)' }} />
+          <input type="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.txt,text/csv" onChange={onFiles} disabled={reading} style={{ marginBottom: '1rem', fontSize: '0.8rem', color: 'var(--white)' }} />
           {reading && <div style={small}>Reading…</div>}
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.7rem', marginBottom: '0.8rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '0.8rem' }}>{error}</div>}
           {tabs.length > 0 && (
             <div style={{ border: '1px solid var(--border)', borderRadius: 4, marginBottom: '1rem' }}>
               {tabs.map((t) => (
                 <label key={t.id} style={{ display: 'flex', gap: '0.7rem', padding: '0.7rem 0.9rem', borderBottom: '1px solid var(--border)', cursor: 'pointer', alignItems: 'flex-start' }}>
                   <input type="checkbox" checked={t.selected} onChange={(e) => updateTab(t.id, (x) => ({ ...x, selected: e.target.checked }))} disabled={t.table.verdict === 'not_a_table'} style={{ marginTop: 3 }} />
                   <span style={{ flex: 1 }}>
-                    <span style={{ fontSize: '0.75rem' }}>{t.table.name}</span> <span style={small}>({t.fileName})</span>
+                    <span style={{ fontSize: '0.84rem' }}>{t.table.name}</span> <span style={small}>({t.fileName})</span>
                     <div style={{ ...small, color: t.table.verdict === 'list' ? 'var(--green)' : 'var(--dim)' }}>
                       {t.table.verdict === 'list' ? `${t.table.rows.length} rows, ${t.table.columns.length} columns` : t.table.verdictWhy}{t.table.hidden ? ' · hidden sheet' : ''}{t.table.headerRow > 1 ? ` · headers found on row ${t.table.headerRow}` : ''}
                     </div>
@@ -347,7 +347,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
           </div>
 
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', marginBottom: '0.8rem', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.7rem' }}>Each row of <strong>{tab.table.name}</strong> is</span>
+            <span style={{ fontSize: '0.8rem' }}>Each row of <strong>{tab.table.name}</strong> is</span>
             <select style={{ ...selectStyle, width: 'auto' }} value={tab.rowKind} onChange={(e) => {
               const kind = e.target.value as RowKind;
               updateTab(tab.id, (x) => { const hasPerson = x.choices.some((c) => c.field === 'contact.name' || c.field === 'contact.first_name' || c.field === 'contact.last_name'); return { ...x, rowKind: kind, choices: x.choices.map((c, i) => ({ ...c, field: retargetField(kind, c.field, x.table.columns[i].header, hasPerson) })) }; });
@@ -362,7 +362,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
               <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.7rem' }} onClick={() => updateTab(tab.id, (x) => ({ ...x, rowKind: x.guessed.rowKind, choices: x.guessed.choices, savedNote: null }))}>Start over</button>
             </div>
           )}
-          {mandatory(tab) && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '0.6rem' }}>{mandatory(tab)}</div>}
+          {mandatory(tab) && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.6rem' }}>{mandatory(tab)}</div>}
 
           <div style={{ maxHeight: 360, overflow: 'auto', border: '1px solid var(--border)', borderRadius: 4, marginBottom: '1rem' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -376,7 +376,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
                   return (
                     <tr key={col.index}>
                       <td style={{ ...cell, width: '24%' }}>
-                        <div style={{ fontSize: '0.7rem' }}>{col.header}</div>
+                        <div style={{ fontSize: '0.8rem' }}>{col.header}</div>
                         <div style={small}>{col.letter} · {col.filled} of {tab.table.rows.length} filled</div>
                       </td>
                       <td style={{ ...cell, width: '30%', color: 'var(--dim)' }}>
@@ -438,7 +438,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
               <label style={fieldLabelStyle}>Match the stages in your file to your pipeline</label>
               {stageValues.map((v) => (
                 <div key={v.value} style={{ display: 'flex', gap: '0.7rem', alignItems: 'center', marginBottom: 6 }}>
-                  <div style={{ width: '35%', fontSize: '0.7rem' }}>{v.value} <span style={small}>×{v.count}</span></div>
+                  <div style={{ width: '35%', fontSize: '0.8rem' }}>{v.value} <span style={small}>×{v.count}</span></div>
                   <select style={{ ...selectStyle, width: '65%' }} value={stageMap[v.value.toLowerCase()] || ''} onChange={(e) => setStageMap((m) => ({ ...m, [v.value.toLowerCase()]: e.target.value }))}>
                     <option value="">Put in “{stages.find((s) => s.key === defaultStage)?.label || defaultStage}”</option>
                     {stages.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
@@ -448,8 +448,8 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
             </div>
           )}
 
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.7rem', marginBottom: '0.8rem' }}>{error}</div>}
-          {mapProblem && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '0.8rem' }}>{mapProblem}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '0.8rem' }}>{error}</div>}
+          {mapProblem && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.8rem' }}>{mapProblem}</div>}
           <div style={{ display: 'flex', gap: '0.7rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={() => setStep('file')}>Back</button>
             <button type="button" style={primaryBtnStyle} disabled={!!mapProblem || loadingExisting} onClick={toCheck}>{loadingExisting ? 'Comparing with your CRM…' : 'Next: check what will happen'}</button>
@@ -499,7 +499,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
                   {showChanges && (
                     <div style={{ maxHeight: 220, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 4, marginTop: 8 }}>
                       {changeRows.filter((c) => c.kind === 'overwrite').slice(0, 100).map((c, i) => (
-                        <div key={i} style={{ padding: '0.45rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.6rem' }}>
+                        <div key={i} style={{ padding: '0.45rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.72rem' }}>
                           <strong>{c.name}</strong> · {c.label}: <span style={{ color: 'var(--red)' }}>{c.before}</span> → <span style={{ color: 'var(--white)' }}>{c.after}</span>
                         </div>
                       ))}
@@ -566,7 +566,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
               {showLeftOut && (
                 <div style={{ maxHeight: 200, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 4, marginTop: 8 }}>
                   {plan.outcomes.slice(0, 200).map((o, i) => (
-                    <div key={i} style={{ padding: '0.45rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.6rem', color: o.status === 'skipped' ? 'var(--red)' : 'var(--dim)' }}>
+                    <div key={i} style={{ padding: '0.45rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.72rem', color: o.status === 'skipped' ? 'var(--red)' : 'var(--dim)' }}>
                       <strong>{o.sheet} row {o.row}</strong> — {o.status === 'skipped' ? 'left out: ' : ''}{o.messages.join(' · ')}
                     </div>
                   ))}
@@ -577,10 +577,10 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
 
           {suggestions.length > 0 && (
             <div style={{ marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.7rem', marginBottom: '0.5rem' }}>Possibly the same company ({suggestions.length}). Nothing is merged unless you say so.</div>
+              <div style={{ fontSize: '0.8rem', marginBottom: '0.5rem' }}>Possibly the same company ({suggestions.length}). Nothing is merged unless you say so.</div>
               <div style={{ maxHeight: 220, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 4 }}>
                 {suggestions.slice(0, 60).map((s) => (
-                  <div key={s.id} style={{ padding: '0.55rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.65rem', display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
+                  <div key={s.id} style={{ padding: '0.55rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.76rem', display: 'flex', gap: '0.8rem', alignItems: 'center' }}>
                     <div style={{ flex: 1 }}>
                       <strong>{s.file.name}</strong> and <strong>{s.other.name}</strong>{s.other.kind === 'existing' ? ' (already in your CRM)' : ''}
                       <div style={small}>{s.reason}</div>
@@ -597,7 +597,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
           <div style={{ ...small, border: '1px solid var(--border)', borderRadius: 4, padding: '0.7rem 0.9rem', marginBottom: '1rem' }}>
             Importing never sends anything to anyone: imported deals are skipped by the automatic email, WhatsApp and SMS modes. Matching only sees the records you are allowed to see in the CRM.
           </div>
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.7rem', marginBottom: '0.8rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '0.8rem' }}>{error}</div>}
           <div style={{ display: 'flex', gap: '0.7rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={() => setStep('map')}>Back</button>
             <button type="button" style={primaryBtnStyle} disabled={total === 0} onClick={start}>{total === 0 ? 'Nothing to import' : `Import ${plan.companies.create.length + plan.contacts.create.length + plan.deals.create.length + plan.prospects.create.length} new records`}</button>
@@ -607,7 +607,7 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
 
       {step === 'running' && (
         <div style={{ padding: '1rem 0' }}>
-          <div style={{ fontSize: '0.75rem', marginBottom: '0.8rem' }}>{progress?.phase || 'Working'}…</div>
+          <div style={{ fontSize: '0.84rem', marginBottom: '0.8rem' }}>{progress?.phase || 'Working'}…</div>
           <div style={{ height: 6, background: 'var(--surface2)', borderRadius: 3, overflow: 'hidden', marginBottom: '0.8rem' }}>
             <div style={{ width: `${progress && progress.total ? Math.min(100, (progress.done / progress.total) * 100) : 0}%`, height: '100%', background: 'var(--grad)' }} />
           </div>
@@ -629,9 +629,9 @@ export default function ImportWizardModal({ open, onClose, onImported, client, l
               {teamSaved === true && <div style={{ ...small, marginBottom: '0.8rem' }}>The way you matched the columns is saved for your team: a teammate importing a file with the same columns starts from it.</div>}
               {result.failed.length > 0 && (
                 <div style={{ marginBottom: '1rem' }}>
-                  <div style={{ fontSize: '0.65rem', color: 'var(--red)', marginBottom: 6 }}>{result.failed.length} problem{result.failed.length === 1 ? '' : 's'}:</div>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--red)', marginBottom: 6 }}>{result.failed.length} problem{result.failed.length === 1 ? '' : 's'}:</div>
                   <div style={{ maxHeight: 160, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 4 }}>
-                    {result.failed.slice(0, 100).map((f, i) => <div key={i} style={{ padding: '0.4rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.6rem', color: 'var(--red)' }}>{f.table}{f.name ? ` “${f.name}”` : ''}: {f.message}</div>)}
+                    {result.failed.slice(0, 100).map((f, i) => <div key={i} style={{ padding: '0.4rem 0.8rem', borderBottom: '1px solid var(--border)', fontSize: '0.72rem', color: 'var(--red)' }}>{f.table}{f.name ? ` “${f.name}”` : ''}: {f.message}</div>)}
                   </div>
                 </div>
               )}

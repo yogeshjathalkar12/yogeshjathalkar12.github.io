@@ -55,9 +55,9 @@ export default function AssigneeSelect({ table, recordId, value, onChanged }: As
           ))}
         </select>
       ) : (
-        <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '0.4rem' }}>{currentLabel}</div>
+        <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '0.4rem' }}>{currentLabel}</div>
       )}
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.6rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem' }}>{error}</div>}
     </div>
   );
 }

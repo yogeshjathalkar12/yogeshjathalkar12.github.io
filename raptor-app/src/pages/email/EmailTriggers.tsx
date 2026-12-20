@@ -245,7 +245,7 @@ export default function EmailTriggers() {
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
 
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a sending account first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a sending account first.</div>;
   }
 
   return (
@@ -258,7 +258,7 @@ export default function EmailTriggers() {
         </select>
       </div>
 
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
         A trigger sends automatically the moment (or a set delay after) an event happens for a contact —
         from your own CRM in-process, or from an outside source below. This is separate from Campaigns,
         which fan one message out to many recipients at once.
@@ -270,10 +270,10 @@ export default function EmailTriggers() {
       </div>
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>External event source</div>
-        <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '0.8rem' }}>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>External event source</div>
+        <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '0.8rem' }}>
           Point Shopify, Stripe, Zapier, or any custom integration at this URL, with the secret below as an{' '}
-          <code style={{ fontFamily: 'var(--mono)' }}>X-Webhook-Secret</code> header.
+          <code style={{ fontFamily: 'inherit' }}>X-Webhook-Secret</code> header.
         </div>
         <div style={{ display: 'flex', gap: '0.6rem', marginBottom: '0.8rem' }}>
           <button
@@ -291,11 +291,11 @@ export default function EmailTriggers() {
             Shopify example
           </button>
         </div>
-        <div style={{ fontFamily: 'var(--mono)', fontSize: '0.62rem', color: 'var(--white)', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.6rem 0.8rem', marginBottom: '0.8rem', wordBreak: 'break-all' }}>
+        <div style={{ fontFamily: 'inherit', fontSize: '0.74rem', color: 'var(--white)', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.6rem 0.8rem', marginBottom: '0.8rem', wordBreak: 'break-all' }}>
           {webhookUrl}
         </div>
         {revealedSecret ? (
-          <div style={{ fontFamily: 'var(--mono)', fontSize: '0.62rem', color: 'var(--purple)', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.6rem 0.8rem', marginBottom: '0.8rem', wordBreak: 'break-all' }}>
+          <div style={{ fontFamily: 'inherit', fontSize: '0.74rem', color: 'var(--purple)', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.6rem 0.8rem', marginBottom: '0.8rem', wordBreak: 'break-all' }}>
             {revealedSecret}
             <div style={{ color: 'var(--dim)', marginTop: '0.4rem' }}>Copy this now — it won't be shown again.</div>
           </div>
@@ -306,7 +306,7 @@ export default function EmailTriggers() {
 
         {webhookSourceExample === 'shopify' && (
           <div style={{ marginTop: '1.2rem', paddingTop: '1.2rem', borderTop: '1px solid var(--border)' }}>
-            <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>
+            <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>
               Shopify signs every webhook with its own secret (from your app/webhook settings) — set it here so
               requests are verified as genuinely from Shopify, on top of the shared secret above.
             </div>
@@ -327,13 +327,13 @@ export default function EmailTriggers() {
                 {savingShopifySecret ? 'Saving…' : 'Save'}
               </button>
             </div>
-            {shopifySecretSaved && <div style={{ color: 'var(--green)', fontSize: '0.6rem', marginTop: '0.5rem' }}>Saved — not shown again.</div>}
+            {shopifySecretSaved && <div style={{ color: 'var(--green)', fontSize: '0.72rem', marginTop: '0.5rem' }}>Saved — not shown again.</div>}
           </div>
         )}
       </div>
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Trigger</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Trigger</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Trigger name (e.g. Welcome email)" value={name} onChange={(e) => setName(e.target.value)} />
           <input
@@ -366,7 +366,7 @@ export default function EmailTriggers() {
 
           {actionType === 'enroll_sequence' ? (
             sequences.length === 0 ? (
-              <div style={{ fontSize: '0.65rem', color: 'var(--dim2)' }}>No sequences on this account yet — create one in the Sequences tab first.</div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--dim2)' }}>No sequences on this account yet — create one in the Sequences tab first.</div>
             ) : (
               <select style={fieldInputStyle} value={targetSequenceId} onChange={(e) => setTargetSequenceId(e.target.value)}>
                 <option value="">Select sequence…</option>
@@ -386,7 +386,7 @@ export default function EmailTriggers() {
                 requireUnsubscribe={!isTransactional}
               />
               {findPlaceholders(`${subject} ${bodyHtml}`).length > 0 && (
-                <div style={{ color: 'var(--amber, #f59e0b)', fontSize: '0.68rem', lineHeight: 1.5 }}>
+                <div style={{ color: 'var(--amber, #f59e0b)', fontSize: '0.78rem', lineHeight: 1.5 }}>
                   Fill in the parts in [square brackets] before saving: {findPlaceholders(`${subject} ${bodyHtml}`).slice(0, 5).join(', ')}
                 </div>
               )}
@@ -394,7 +394,7 @@ export default function EmailTriggers() {
             </>
           )}
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-            <label style={{ fontSize: '0.65rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               Delay
               <input
                 type="number"
@@ -406,34 +406,34 @@ export default function EmailTriggers() {
               minutes
             </label>
             {actionType === 'send_email' && (
-              <label style={{ fontSize: '0.65rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 <input type="checkbox" checked={isTransactional} onChange={(e) => setIsTransactional(e.target.checked)} />
                 Transactional (skips warmup cap, business hours, and the unsubscribe-link requirement)
               </label>
             )}
           </div>
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Trigger'}
           </button>
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Triggers</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Triggers</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {triggers.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No triggers yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No triggers yet.</div>
         ) : (
           triggers.map((t) => {
             const { total, sent, pending, failed } = triggerStats(t);
             return (
               <div key={t.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>
-                    {t.name} <span style={{ color: 'var(--dim)', fontFamily: 'var(--mono)' }}>· {t.event_key}</span>
-                    {t.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.55rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
+                  <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>
+                    {t.name} <span style={{ color: 'var(--dim)', fontFamily: 'inherit' }}>· {t.event_key}</span>
+                    {t.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
                   </div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                     {t.is_active ? 'active' : 'paused'}
                     {t.delay_minutes > 0 && ` · ${t.delay_minutes}min delay`}
                     {t.action_type === 'enroll_sequence'
@@ -445,13 +445,13 @@ export default function EmailTriggers() {
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button
                     onClick={() => handleToggleActive(t)}
-                    style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                    style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
                   >
                     {t.is_active ? 'Pause' : 'Activate'}
                   </button>
                   <button
                     onClick={() => handleDelete(t.id)}
-                    style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                    style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
                   >
                     Delete
                   </button>

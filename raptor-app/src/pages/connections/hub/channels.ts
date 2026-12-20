@@ -18,6 +18,7 @@ export const CHANNELS: Channel[] = [
   { key: 'alerts', label: 'Slack & Teams', short: 'Slack & Teams', providers: ['slack', 'teams'], blurb: 'Tell your team the moment something worth knowing happens.' },
   { key: 'telegram', label: 'Telegram', short: 'Telegram', providers: ['telegram'], blurb: 'Alerts in Telegram, and a bot people can message.' },
   { key: 'sms', label: 'SMS', short: 'SMS', providers: ['sms_twilio'], blurb: 'Text people one at a time from your own Twilio number: an inbox, follow-ups that stop when they reply, and automatic answers.' },
+  { key: 'crm', label: 'HubSpot', short: 'HubSpot', providers: ['hubspot'], blurb: 'Adds new contacts both ways and puts call summaries on HubSpot contacts. Nothing is ever changed or deleted.' },
   { key: 'news', label: 'News', short: 'News', providers: ['news_feed'], blurb: 'Headlines about your competitors, customers and topics.' },
 ];
 

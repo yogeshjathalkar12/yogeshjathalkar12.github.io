@@ -35,9 +35,9 @@ interface Props<R> {
   };
 }
 
-const small = { fontSize: '0.6rem', color: 'var(--dim)' } as const;
-const barBtn = { background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.4rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.08em', textTransform: 'capitalize' } as const;
-const filterBox = { width: '100%', padding: '0.35rem 0.5rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.65rem', borderRadius: 4 } as const;
+const small = { fontSize: '0.78rem', color: 'var(--dim)' } as const;
+const barBtn = { background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', padding: '0.35rem 0.7rem', borderRadius: 6, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.78rem', fontWeight: 500 } as const;
+const filterBox = { width: '100%', padding: '0.35rem 0.5rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: 6 } as const;
 const HINT: Record<string, string> = { text: 'contains…', number: '>=100  or  5..20', date: '>=2026-01-01', select: '' };
 
 export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowClick, emptyText, onView, toolbarExtra, bulk, server }: Props<R>) {
@@ -103,7 +103,7 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
                 const c = byId.get(id);
                 if (!c) return null;
                 return (
-                  <div key={id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0', fontSize: '0.7rem' }}>
+                  <div key={id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0', fontSize: '0.8rem' }}>
                     <input type="checkbox" checked disabled={c.locked} onChange={() => change(toggleColumn(prefs, columns, id))} />
                     <span style={{ flex: 1 }}>{c.label}</span>
                     <button type="button" aria-label={`Move ${c.label} up`} disabled={i === 0} style={{ ...barBtn, padding: '0.1rem 0.45rem' }} onClick={() => change(moveColumn(prefs, id, -1))}>↑</button>
@@ -113,7 +113,7 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
               })}
               {hidden.length > 0 && <div style={{ ...small, margin: '0.7rem 0 0.3rem' }}>Not shown</div>}
               {hidden.map((c) => (
-                <label key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0', fontSize: '0.7rem', color: 'var(--dim)', cursor: 'pointer' }}>
+                <label key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0', fontSize: '0.8rem', color: 'var(--dim)', cursor: 'pointer' }}>
                   <input type="checkbox" checked={false} onChange={() => change(toggleColumn(prefs, columns, c.id))} />
                   <span>{c.label}</span>
                 </label>
@@ -132,17 +132,17 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
         </div>
       )}
 
-      <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, overflow: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'var(--mono)', fontSize: '0.75rem' }}>
+      <div className="vt" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'auto' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'inherit', fontSize: '0.86rem' }}>
           <thead>
             <tr style={{ background: 'var(--surface2)', color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
               {bulk && (
-                <th style={{ padding: '0.9rem 0 0.9rem 1rem', width: 28 }}>
+                <th style={{ padding: '0.6rem 0 0.6rem 0.9rem', width: 28 }}>
                   <input type="checkbox" aria-label="Select all shown" checked={allTicked} onChange={tickPage} />
                 </th>
               )}
               {visible.map((c) => (
-                <th key={c.id} onClick={() => { if (sortable(c.id)) change(cycleSort(prefs, c.id)); }} title={sortable(c.id) ? 'Click to sort' : 'Not sortable in a very large list'} style={{ padding: '0.9rem 1rem', cursor: sortable(c.id) ? 'pointer' : 'default', whiteSpace: 'nowrap', userSelect: 'none' }}>
+                <th key={c.id} onClick={() => { if (sortable(c.id)) change(cycleSort(prefs, c.id)); }} title={sortable(c.id) ? 'Click to sort' : 'Not sortable in a very large list'} style={{ padding: '0.6rem 0.9rem', fontWeight: 600, fontSize: '0.78rem', cursor: sortable(c.id) ? 'pointer' : 'default', whiteSpace: 'nowrap', userSelect: 'none' }}>
                   {c.label}{prefs.sort?.id === c.id && sortable(c.id) ? (prefs.sort.dir === 'asc' ? ' ▲' : ' ▼') : ''}
                 </th>
               ))}
@@ -172,14 +172,14 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
             {shown.length === 0 ? (
               <tr><td colSpan={Math.max(visible.length, 1) + (bulk ? 1 : 0)} style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)' }}>{server?.loading ? 'Loading…' : server && filtering ? 'Nothing matches the filters.' : rows.length === 0 ? emptyText : 'Nothing matches the filters.'}</td></tr>
             ) : page.rows.map((row) => (
-              <tr key={rowKey(row)} onClick={() => onRowClick(row)} style={{ borderBottom: '1px solid var(--border)', cursor: 'pointer' }}>
+              <tr key={rowKey(row)} className="vt-row" onClick={() => onRowClick(row)} style={{ borderBottom: '1px solid var(--border)', cursor: 'pointer' }}>
                 {bulk && (
-                  <td style={{ padding: '1rem 0 1rem 1rem' }} onClick={(e) => e.stopPropagation()}>
+                  <td style={{ padding: '0.45rem 0 0.45rem 0.9rem' }} onClick={(e) => e.stopPropagation()}>
                     <input type="checkbox" aria-label="Select this row" checked={ticked.has(rowKey(row))} onChange={() => tick(rowKey(row))} />
                   </td>
                 )}
                 {visible.map((c) => (
-                  <td key={c.id} style={{ padding: '1rem', fontWeight: c.bold ? 'bold' : undefined, color: c.dim ? 'var(--dim)' : undefined, maxWidth: 320, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <td key={c.id} style={{ padding: '0.45rem 0.9rem', fontWeight: c.bold ? 600 : undefined, color: c.dim ? 'var(--dim)' : undefined, maxWidth: 320, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {c.render ? c.render(row) : displayValue(c.kind, c.value(row))}
                   </td>
                 ))}

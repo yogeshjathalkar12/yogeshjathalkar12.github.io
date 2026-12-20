@@ -1,0 +1,124 @@
+/* CALM LAYER (web app), the same idea as the desktop app's theme/calm.css: take the decoration back out of a tool people work in all day.
+   Loaded last. It changes how things look, never what they do. */
+
+/* sub-navigation tabs: text with an underline, in the page's own font */
+.ui-tabs { display: flex; gap: 2px; margin-bottom: 1.4rem; border-bottom: 1px solid var(--border); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; flex-shrink: 0; }
+.ui-tabs::-webkit-scrollbar { display: none; }
+.ui-tabs a { flex: none; padding: 0.65rem 1rem; margin-bottom: -1px; font-size: 0.95rem; font-weight: 500; color: var(--dim); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.ui-tabs a:hover { color: var(--white); }
+.ui-tabs a.on { color: var(--white); font-weight: 600; border-bottom-color: var(--purple); }
+
+/* a page title and the one line that says what the page is for */
+.ui-title { margin: 0 0 0.25rem; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.01em; color: var(--white); }
+.ui-sub { margin: 0 0 1.4rem; font-size: 0.85rem; line-height: 1.5; color: var(--dim); max-width: 760px; }
+
+/* buttons that were given the pink-to-purple gradient inline are one solid colour (the gradient stays on the logo and the big numbers) */
+button[style*="var(--grad)"], a[style*="var(--grad)"], .dash-billing-btn, .dash-billing-btn-primary { background: #7c3aed !important; }
+button[style*="var(--grad)"]:hover, .dash-billing-btn:hover, .dash-billing-btn-primary:hover { background: #6d28d9 !important; opacity: 1; }
+
+/* flat panels (Home): a thin border, nothing that glows or lifts */
+.ui-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.15rem 0.4rem; }
+.ui-panel.tight { padding-bottom: 0.9rem; }
+.ui-ph { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.5rem; }
+.ui-ph h3 { margin: 0; font-size: 0.9rem; font-weight: 600; color: var(--white); }
+.ui-link { background: none; border: 0; padding: 0; cursor: pointer; font-size: 0.78rem; color: var(--purple); text-decoration: none; white-space: nowrap; }
+.ui-link:hover { text-decoration: underline; }
+.ui-empty { font-size: 0.85rem; color: var(--dim); padding: 0.4rem 0 0.8rem; }
+.ui-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-top: 1px solid var(--border); }
+.ui-row:first-of-type { border-top: 0; }
+.ui-row .t { font-size: 0.85rem; color: var(--white); line-height: 1.4; }
+.ui-row .d { font-size: 0.78rem; color: var(--dim); margin-top: 2px; line-height: 1.45; }
+.ui-bar { width: 3px; align-self: stretch; border-radius: 2px; background: var(--border); flex: none; }
+.ui-bar.warn { background: #e8890c; }
+.ui-figs { display: flex; gap: 1.8rem; flex-wrap: wrap; margin: 0.15rem 0 0.9rem; }
+.ui-figs .n { font-size: 1.4rem; font-weight: 650; color: var(--white); line-height: 1.15; }
+.ui-figs .l { font-size: 0.75rem; color: var(--dim); margin-top: 2px; }
+.ui-stage { display: grid; grid-template-columns: minmax(90px, 150px) 1fr auto; align-items: center; gap: 0.75rem; padding: 0.38rem 0; font-size: 0.85rem; }
+.ui-track { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.ui-fill { height: 100%; border-radius: 3px; background: #8b5cf6; }
+.ui-cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr); gap: 1.25rem; align-items: start; }
+.ui-col { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+@media (max-width: 1000px) { .ui-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* the "Go to" box (Ctrl+K) */
+.goto-back { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 10, 14, 0.45); display: flex; justify-content: center; align-items: flex-start; padding-top: 14vh; }
+.goto-box { width: min(560px, 92vw); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); overflow: hidden; }
+.goto-box input { width: 100%; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 14px 16px; font-size: 1rem; background: transparent; color: var(--white); outline: none; }
+.goto-list { max-height: 340px; overflow-y: auto; padding: 6px; }
+.goto-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; font-size: 0.9rem; color: var(--white); cursor: pointer; }
+.goto-item.on { background: rgba(124, 58, 237, 0.14); }
+.goto-group { font-size: 0.75rem; color: var(--dim); }
+.goto-none { padding: 14px 12px; font-size: 0.85rem; color: var(--dim); }
+.goto-hint { padding: 8px 14px; font-size: 0.75rem; color: var(--dim); border-top: 1px solid var(--border); }
+
+/* two panels side by side (Dashboard: reminders and activity); they stack when narrow */
+.ui-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 1.25rem; align-items: start; }
+
+/* the CRM's small tabs under the header row */
+.crm-sub { margin-bottom: 1.1rem; }
+
+/* a row of tools above a CRM screen (Deals): one line, one size, one look; it scrolls sideways if the window is too narrow for all of it */
+.crm-toolbar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: safe flex-end; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.crm-toolbar::-webkit-scrollbar { display: none; }
+.crm-toolbar > *, .crm-toolbar button, .crm-toolbar select { flex: none; }
+.crm-toolbar button, .crm-toolbar select, .crm-toolbar a { font-family: inherit !important; font-size: 0.78rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.38rem 0.65rem !important; border-radius: 6px !important; white-space: nowrap; line-height: 1.3; }
+.crm-toolbar button[style*="var(--grad)"] { background: #7c3aed !important; }
+.crm-toolbar > :last-child { position: sticky; right: 0; }
+
+/* the credits pill is not shown in the top bar (the balance is in the menu under the person's name) */
+.dash-credits-pill { display: none !important; }
+.dash-topbar .dash-billing-btn, .dash-topbar .dash-billing-btn-primary, .dash-topbar-right > button { display: none !important; }
+
+/* a bar of tools at the top of a CRM screen (search, filters, buttons): one line, one compact size, one look. Text that describes the screen shrinks
+   first; the buttons never wrap. */
+.crm-bar { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between; gap: 10px !important; overflow-x: auto; scrollbar-width: none; }
+.crm-bar::-webkit-scrollbar { display: none; }
+.crm-bar div { flex-wrap: nowrap !important; }
+.crm-bar > div:has(button, select) { flex: none !important; display: flex; gap: 6px !important; align-items: center; align-self: center !important; }
+.crm-bar > div:not(:has(button, select)) { flex: 1 1 0; min-width: 0; }
+.crm-bar > input { flex: 1 1 180px !important; min-width: 140px; max-width: 320px !important; }
+.crm-bar > button, .crm-bar > select { flex: none !important; }
+.crm-bar button, .crm-bar select, .crm-bar input { font-family: inherit !important; font-size: 0.78rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.38rem 0.65rem !important; border-radius: 6px !important; white-space: nowrap; line-height: 1.3; }
+.crm-bar button[style*="var(--grad)"] { background: #7c3aed !important; }
+.crm-bar button:not([style*="var(--grad)"]), .crm-toolbar button:not([style*="var(--grad)"]) { color: var(--white) !important; }
+.crm-bar button:disabled, .crm-toolbar button:disabled { opacity: 0.5; }
+.crm-bar label, .crm-toolbar label { display: inline-flex !important; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.78rem !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* the CRM's tables (Contacts, Companies...): a light header, rows about 40 px high, a hover, small buttons in the cells */
+.vt thead tr:first-child { background: var(--surface2) !important; }
+.vt thead th { color: var(--dim); letter-spacing: 0; text-transform: none; }
+.vt tbody tr.vt-row:hover { background: var(--surface2); }
+.vt tbody tr.vt-row:last-child { border-bottom: 0 !important; }
+.vt td button { font-family: inherit !important; font-size: 0.74rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.2rem 0.55rem !important; border-radius: 6px !important; white-space: nowrap; }
+.vt td { font-size: 0.86rem; }
+.vt td button { background: transparent !important; border: 0 !important; color: var(--purple) !important; padding: 0.2rem 0.3rem !important; }
+.vt td button:hover { text-decoration: underline; }
+.crm-bar > input { flex: 1 1 220px !important; min-width: 180px !important; }
+.vt td button { box-shadow: none !important; }
+
+/* Deals: the cards. The Call button is the one solid button, the others are outlined; no hover glow */
+.deal-card { transition: border-color 0.15s; }
+.deal-card:hover { border-color: var(--dim2) !important; }
+.deal-actions button { font-family: inherit !important; font-size: 0.78rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.3rem 0.6rem !important; border-radius: 6px !important; background: transparent !important; color: var(--white) !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
+.deal-actions button:first-child { background: #7c3aed !important; color: #fff !important; border-color: #7c3aed !important; }
+.deal-actions button:disabled { opacity: 0.5; }
+
+/* pop-up dialogs: the dimmed area does not blur the page; the form's own buttons keep to the sizes set in components/crm/Modal.tsx */
+.crm-modal-box h2, .crm-modal-box h3 { font-weight: 650; }
+
+/* Tasks: the list rows */
+.task-row:hover { background: var(--surface2); }
+.task-list .task-row:last-child { border-bottom: 0 !important; }
+.task-row input[type="checkbox"] { width: 17px; height: 17px; }
+
+/* radio buttons and tick boxes keep their natural size (a general full-width rule for inputs must not stretch them) */
+input[type="radio"], input[type="checkbox"] { width: auto !important; padding: 0 !important; flex: none; }
+input[type="radio"], input[type="checkbox"] { align-self: flex-start; height: auto !important; margin-top: 3px; }
+
+/* the CRM tab row does not scroll: the tabs share the width and shrink their text a step on a narrower window (no scroll area, nothing to twitch);
+   below 1100 px it scrolls sideways as a last resort */
+.crm-tabs-main { overflow: hidden !important; min-width: 0; }
+.crm-tab { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 1400px) { .crm-tab { font-size: 0.92rem !important; } }
+@media (max-width: 1250px) { .crm-tab { font-size: 0.86rem !important; } }
+@media (max-width: 1100px) { .crm-tabs-main { overflow-x: auto !important; } }

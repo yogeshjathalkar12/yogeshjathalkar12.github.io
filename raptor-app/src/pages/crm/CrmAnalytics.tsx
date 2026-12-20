@@ -40,7 +40,7 @@ class ChartErrorBoundary extends React.Component<{ children: React.ReactNode }, 
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: '2rem', color: 'var(--dim)', textAlign: 'center', fontSize: '0.75rem' }}>
+        <div style={{ padding: '2rem', color: 'var(--dim)', textAlign: 'center', fontSize: '0.84rem' }}>
           Chart visualization unavailable.
         </div>
       );
@@ -92,7 +92,7 @@ export default function CrmAnalytics() {
 
   if (loading) {
     return (
-      <div style={{ padding: '2rem', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
+      <div style={{ padding: '2rem', color: 'var(--dim)', fontFamily: 'inherit' }}>
         Loading analytics dashboard…
       </div>
     );
@@ -157,9 +157,9 @@ export default function CrmAnalytics() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.6rem', color: 'var(--white)', fontFamily: 'var(--mono)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.6rem', color: 'var(--white)', fontFamily: 'inherit' }}>
       {errorMsg && (
-        <div style={{ padding: '0.8rem 1rem', background: 'rgba(239,68,68,0.1)', border: '1px solid var(--red)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.75rem' }}>
+        <div style={{ padding: '0.8rem 1rem', background: 'rgba(239,68,68,0.1)', border: '1px solid var(--red)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.84rem' }}>
           {errorMsg}
         </div>
       )}
@@ -167,10 +167,10 @@ export default function CrmAnalytics() {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.5rem', letterSpacing: '0.05em' }}>
+          <div style={{ fontWeight: 650, fontSize: '1.2rem', letterSpacing: 0 }}>
             Analytics & Performance
           </div>
-          <div style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>
+          <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
             Real-time metrics for sales velocity, conversion efficiency, and pipeline distribution.
           </div>
         </div>
@@ -188,37 +188,37 @@ export default function CrmAnalytics() {
       {/* Metrics Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.2rem' }}>
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
             Win Conversion Rate
           </div>
-          <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--green)', marginTop: '0.4rem' }}>
+          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--green)', marginTop: '0.4rem' }}>
             {conversionRate}%
           </div>
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
             {wonDeals.length} won / {closedDeals.length} closed
           </div>
         </div>
 
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
             Average Deal Value
           </div>
-          <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--white)', marginTop: '0.4rem' }}>
+          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--white)', marginTop: '0.4rem' }}>
             {formatCurrency(avgDealSize)}
           </div>
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
             Across all won opportunities
           </div>
         </div>
 
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
             Sales Velocity
           </div>
-          <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--purple)', marginTop: '0.4rem' }}>
+          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--purple)', marginTop: '0.4rem' }}>
             {salesVelocity === null ? '—' : `${formatCurrency(salesVelocity)}/day`}
           </div>
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
             {avgDaysToClose === null
               ? 'Shows once a won deal has a close date'
               : `Expected daily pipeline output · deals take ${Math.round(avgDaysToClose)} day${Math.round(avgDaysToClose) === 1 ? '' : 's'} to win`}
@@ -226,13 +226,13 @@ export default function CrmAnalytics() {
         </div>
 
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.58rem', color: 'var(--dim)', textTransform: 'capitalize', letterSpacing: '0.1em' }}>
+          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
             Total Won Revenue
           </div>
-          <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '2.2rem', color: 'var(--green)', marginTop: '0.4rem' }}>
+          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--green)', marginTop: '0.4rem' }}>
             {formatCurrency(totalWonValue)}
           </div>
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
             From {wonDeals.length} closed deals
           </div>
         </div>
@@ -241,7 +241,7 @@ export default function CrmAnalytics() {
       {/* Visual Charts Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.4rem' }}>
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '1rem' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '1rem' }}>
             Pipeline Value by Stage ({activeCurrencyCode()})
           </div>
           <div style={{ width: '100%', height: 260 }}>
@@ -263,7 +263,7 @@ export default function CrmAnalytics() {
         </div>
 
         <div style={cardStyle}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '1rem' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '1rem' }}>
             Contact Status Breakdown
           </div>
           <div style={{ width: '100%', height: 260 }}>

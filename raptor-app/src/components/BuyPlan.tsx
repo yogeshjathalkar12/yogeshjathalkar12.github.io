@@ -74,18 +74,18 @@ export default function BuyPlan({ onBought }: { onBought?: () => void }) {
 
   return (
     <div style={{ border: '1px solid var(--border)', borderRadius: 8, padding: '1.2rem 1.4rem', background: 'var(--surface)', marginBottom: '1.4rem' }}>
-      <div style={{ fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'capitalize', color: 'var(--purple)', marginBottom: 6 }}>Buy or renew</div>
+      <div style={{ fontSize: '0.72rem', letterSpacing: 0, textTransform: 'none', color: 'var(--purple)', marginBottom: 6 }}>Buy or renew</div>
       {planChoices(shop).map((offer) => (
         <div key={offer.key} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: '0.4rem 0', borderTop: '1px solid var(--border)' }}>
-          <span style={{ fontSize: '0.7rem', color: 'var(--white)' }}>{offer.label}<span style={{ display: 'block', color: 'var(--dim)', fontSize: '0.62rem' }}>{offer.priceText}</span></span>
+          <span style={{ fontSize: '0.8rem', color: 'var(--white)' }}>{offer.label}<span style={{ display: 'block', color: 'var(--dim)', fontSize: '0.74rem' }}>{offer.priceText}</span></span>
           <button type="button" disabled={Boolean(busy)} onClick={() => buy(offer)} style={{ background: 'transparent', border: '1px solid var(--purple)', color: 'var(--white)', borderRadius: 4, padding: '0.35rem 0.9rem', fontSize: '0.64rem', cursor: 'pointer' }}>
             {busy === offer.key ? 'Opening…' : 'Buy'}
           </button>
         </div>
       ))}
-      {error && <div role="alert" style={{ fontSize: '0.65rem', color: 'var(--red)', marginTop: 8 }}>{error}</div>}
-      {done && <div role="status" style={{ fontSize: '0.65rem', color: 'var(--green, #22c55e)', marginTop: 8 }}>{done}</div>}
-      <div style={{ fontSize: '0.62rem', color: 'var(--dim)', marginTop: 8 }}>
+      {error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginTop: 8 }}>{error}</div>}
+      {done && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green, #22c55e)', marginTop: 8 }}>{done}</div>}
+      <div style={{ fontSize: '0.74rem', color: 'var(--dim)', marginTop: 8 }}>
         One payment for the period chosen: nothing renews by itself. Buying the same plan again adds the time after your current end date. For SDR, Brain,
         extra users or a change of plan before yours ends, write to us.
       </div>

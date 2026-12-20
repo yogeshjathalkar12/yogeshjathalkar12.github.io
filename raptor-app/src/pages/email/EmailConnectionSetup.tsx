@@ -21,7 +21,7 @@ const PRESETS: Record<string, { label: string; smtp_host: string; smtp_security:
 const RAMP_STEP_PER_DAY = 5;
 
 const noteStyle = { fontSize: '0.78rem', color: 'var(--dim)', lineHeight: 1.6 } as const;
-const labelStyle = { display: 'block', fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'capitalize', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
+const labelStyle = { display: 'block', fontSize: '0.82rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.3rem' } as const;
 const rowStyle = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '0.8rem' } as const;
 const ghostBtnStyle = { ...primaryBtnStyle, background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)' } as const;
 
@@ -193,7 +193,7 @@ export default function EmailConnectionSetup() {
       onSubmit={handleConnect}
       style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}
     >
-      <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem' }}>{!hasAccounts ? 'Connect your mailbox' : room.canAdd ? 'Add another mailbox' : 'Change your mailbox settings'}</div>
+      <div style={{ fontWeight: 650, fontSize: '1.1rem' }}>{!hasAccounts ? 'Connect your mailbox' : room.canAdd ? 'Add another mailbox' : 'Change your mailbox settings'}</div>
       {hasAccounts && !room.canAdd && <div style={noteStyle}>Use the same email address as the mailbox you are changing. To switch to another address, remove the old one first.</div>}
       <div style={noteStyle}>
         Gmail and Microsoft accounts need an <strong>app password</strong>, not your normal password (in your account's security settings).
@@ -241,7 +241,7 @@ export default function EmailConnectionSetup() {
         <textarea style={{ ...fieldInputStyle, minHeight: 70, resize: 'vertical' }} rows={3} value={form.signature} onChange={setField('signature')} placeholder={'Acme Pvt Ltd\n12 MG Road, Pune 411001'} />
       </div>
 
-      <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1rem', marginTop: '0.4rem' }}>Sending rules</div>
+      <div style={{ fontWeight: 650, fontSize: '1rem', marginTop: '0.4rem' }}>Sending rules</div>
       <div style={rowStyle}>
         <div><label style={labelStyle}>First-day limit</label><input style={fieldInputStyle} value={form.daily_cap} onChange={setField('daily_cap')} inputMode="numeric" /></div>
         <div><label style={labelStyle}>Grows to (max per day)</label><input style={fieldInputStyle} value={form.warmup_target} onChange={setField('warmup_target')} inputMode="numeric" /></div>
@@ -265,7 +265,7 @@ export default function EmailConnectionSetup() {
         <span>{risksStatement || 'Loading…'}</span>
       </label>
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
       <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
         <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save and connect mailbox'}</button>
         {hasAccounts && (
@@ -277,11 +277,11 @@ export default function EmailConnectionSetup() {
 
   const accountList = (
     <>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>
         {hasAccounts ? 'Your connected mailboxes' : 'Connected Accounts'}
       </div>
       {accounts.length === 0 ? (
-        <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No accounts connected yet.</div>
+        <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No accounts connected yet.</div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
           {accounts.map((a) => {
@@ -290,29 +290,29 @@ export default function EmailConnectionSetup() {
             return (
               <div key={a.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--white)', overflowWrap: 'anywhere' }}>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--white)', overflowWrap: 'anywhere' }}>
                     {a.from_email}{' '}
-                    <span style={{ fontSize: '0.55rem', color: 'var(--purple)', letterSpacing: '0.12em', textTransform: 'capitalize' }}>{a.from_name}</span>
+                    <span style={{ fontSize: '0.68rem', color: 'var(--purple)', letterSpacing: 0, textTransform: 'none' }}>{a.from_name}</span>
                   </div>
                   {stored ? (
-                    <div style={{ fontSize: '0.6rem', color: 'var(--dim)', lineHeight: 1.6 }}>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.6 }}>
                       {cfg.host}{cfg.imap_host ? ` · inbox ${cfg.imap_host}` : ''}<br />
                       {a.daily_cap}/day, growing to {a.warmup_target} · {a.business_hours_start}:00 to {a.business_hours_end}:00{cfg.weekdays_only === false ? '' : ' · weekdays only'}
                     </div>
                   ) : (
-                    <div style={{ fontSize: '0.6rem', color: 'var(--dim)', lineHeight: 1.6 }}>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.6 }}>
                       {a.provider === 'desktop'
                         ? 'Connected through the desktop app. Add it again here to save its settings and password.'
                         : `SMTP · ${cfg.host ?? ''}`} · cap {a.daily_cap}/day, ramping to {a.warmup_target}
                     </div>
                   )}
                   {mailboxBlocked({ id: a.id, from_email: a.from_email, created_at: a.created_at, pool_exempt: exemptIds.has(a.id) }, rows, approval) && (
-                    <div role="status" style={{ fontSize: '0.6rem', color: 'var(--red)', lineHeight: 1.6 }}>Not sending: this extra mailbox needs approval.</div>
+                    <div role="status" style={{ fontSize: '0.72rem', color: 'var(--red)', lineHeight: 1.6 }}>Not sending: this extra mailbox needs approval.</div>
                   )}
                 </div>
                 <button
                   onClick={() => handleRemove(a.id)}
-                  style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', flexShrink: 0 }}
+                  style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', flexShrink: 0 }}
                 >
                   Remove
                 </button>
@@ -326,13 +326,13 @@ export default function EmailConnectionSetup() {
 
   return (
     <div>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900, lineHeight: 1.7 }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900, lineHeight: 1.7 }}>
         Send from your own mailbox. Nothing routes through a shared identity — every send uses your own login, your own warm-up ramp and your own suppression list.
       </div>
-      {notice && <div style={{ color: 'var(--green, #22c55e)', fontSize: '0.65rem', marginBottom: '1rem' }}>{notice}</div>}
+      {notice && <div style={{ color: 'var(--green, #22c55e)', fontSize: '0.76rem', marginBottom: '1rem' }}>{notice}</div>}
 
       {loading ? (
-        <div style={{ color: 'var(--dim)', fontSize: '0.7rem' }}>Loading…</div>
+        <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>Loading…</div>
       ) : hasAccounts ? (
         <>
           {accountList}

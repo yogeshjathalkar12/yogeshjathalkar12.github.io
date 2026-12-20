@@ -48,34 +48,34 @@ export default function MyAccessCard() {
   return (
     <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.4rem', marginBottom: '2rem' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.9rem' }}>
-        <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'capitalize' }}>
+        <div style={{ fontSize: '0.8rem', letterSpacing: 0, color: 'var(--dim2)', textTransform: 'none' }}>
           {wasUpdated ? 'Your access was updated' : 'Your access'}
         </div>
-        <span style={{ fontSize: '0.65rem', color: '#fff', background: 'var(--grad)', padding: '0.25rem 0.7rem', borderRadius: 12, letterSpacing: '0.08em', textTransform: 'capitalize' }}>
+        <span style={{ fontSize: '0.76rem', color: '#fff', background: 'var(--grad)', padding: '0.25rem 0.7rem', borderRadius: 12, letterSpacing: 0, textTransform: 'none' }}>
           {preset || 'Team member'}
         </span>
       </div>
 
-      <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '0.3rem' }}>You can see: <span style={{ color: 'var(--dim)' }}>{sees}</span></div>
-      <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '1rem' }}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '0.3rem' }}>You can see: <span style={{ color: 'var(--dim)' }}>{sees}</span></div>
+      <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '1rem' }}>
         Right now: <span style={{ color: 'var(--dim)' }}>{contacts ?? '…'} contact(s), {deals ?? '…'} deal(s)</span>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.4rem 1.2rem' }}>
         {PERMISSIONS.filter((p) => p.key !== 'view_all').map((p) => (
-          <div key={p.key} style={{ fontSize: '0.65rem', color: permissions[p.key] ? 'var(--green)' : 'var(--dim2)' }}>
+          <div key={p.key} style={{ fontSize: '0.76rem', color: permissions[p.key] ? 'var(--green)' : 'var(--dim2)' }}>
             {permissions[p.key] ? '✓' : '✕'} {p.label}
           </div>
         ))}
       </div>
 
-      <div style={{ fontSize: '0.58rem', color: 'var(--dim2)', marginTop: '0.9rem' }}>
+      <div style={{ fontSize: '0.7rem', color: 'var(--dim2)', marginTop: '0.9rem' }}>
         Ask your team&rsquo;s owner if you need more access. Importing and exporting data is owner-only.
       </div>
       <button
         type="button"
         onClick={dismiss}
-        style={{ marginTop: '1rem', padding: '0.5rem 1.1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', letterSpacing: '0.1em', textTransform: 'capitalize' }}
+        style={{ marginTop: '1rem', padding: '0.5rem 1.1rem', background: 'var(--grad)', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.72rem', letterSpacing: 0, textTransform: 'none' }}
       >
         Got it
       </button>

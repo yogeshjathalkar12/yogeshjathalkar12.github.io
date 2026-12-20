@@ -308,7 +308,7 @@ export default function EmailCampaigns() {
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
 
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a sending account first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a sending account first.</div>;
   }
 
   return (
@@ -327,27 +327,27 @@ export default function EmailCampaigns() {
       </div>
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Campaign</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Campaign</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Campaign name" value={name} onChange={(e) => setName(e.target.value)} />
 
-          <label style={{ fontSize: '0.65rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <input type="checkbox" checked={abTestEnabled} onChange={(e) => setAbTestEnabled(e.target.checked)} />
             Run this as an A/B test
           </label>
 
           {abTestEnabled ? (
             <>
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim2)' }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)' }}>
                 {abTestPercentage}% of the audience splits across variants; the winner (by {abWinnerMetric === 'click_rate' ? 'click' : 'open'} rate) goes to everyone else after {abTestDurationHours}h — or declare one manually anytime.
               </div>
 
               {variants.map((v, i) => (
                 <div key={i} style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.6rem', color: 'var(--purple)', textTransform: 'capitalize', letterSpacing: '0.08em' }}>Variant {v.label}</span>
+                    <span style={{ fontSize: '0.72rem', color: 'var(--purple)', textTransform: 'none', letterSpacing: 0 }}>Variant {v.label}</span>
                     {variants.length > 2 && (
-                      <button type="button" onClick={() => removeVariant(i)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.2rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.55rem' }}>
+                      <button type="button" onClick={() => removeVariant(i)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.2rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.68rem' }}>
                         Remove
                       </button>
                     )}
@@ -365,23 +365,23 @@ export default function EmailCampaigns() {
                   />
                 </div>
               ))}
-              <button type="button" onClick={addVariant} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', alignSelf: 'flex-start' }}>
+              <button type="button" onClick={addVariant} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', alignSelf: 'flex-start' }}>
                 + Add variant
               </button>
 
               <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
-                <label style={{ fontSize: '0.6rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <label style={{ fontSize: '0.72rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   Test %
                   <input type="number" min={1} max={100} style={{ ...fieldInputStyle, marginBottom: 0, width: 70 }} value={abTestPercentage} onChange={(e) => setAbTestPercentage(e.target.value)} />
                 </label>
-                <label style={{ fontSize: '0.6rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <label style={{ fontSize: '0.72rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   Winner by
                   <select style={{ ...fieldInputStyle, marginBottom: 0, width: 110 }} value={abWinnerMetric} onChange={(e) => setAbWinnerMetric(e.target.value as 'click_rate' | 'open_rate')}>
                     <option value="click_rate">Click rate</option>
                     <option value="open_rate">Open rate</option>
                   </select>
                 </label>
-                <label style={{ fontSize: '0.6rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <label style={{ fontSize: '0.72rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   After
                   <input type="number" min={1} style={{ ...fieldInputStyle, marginBottom: 0, width: 60 }} value={abTestDurationHours} onChange={(e) => setAbTestDurationHours(e.target.value)} />
                   hours
@@ -398,7 +398,7 @@ export default function EmailCampaigns() {
                 onChange={setBodyHtml}
               />
               {findPlaceholders(`${subject} ${bodyHtml}`).length > 0 && (
-                <div style={{ color: 'var(--amber, #f59e0b)', fontSize: '0.68rem', lineHeight: 1.5 }}>
+                <div style={{ color: 'var(--amber, #f59e0b)', fontSize: '0.78rem', lineHeight: 1.5 }}>
                   Fill in the parts in [square brackets] before you send: {findPlaceholders(`${subject} ${bodyHtml}`).slice(0, 5).join(', ')}
                 </div>
               )}
@@ -410,7 +410,7 @@ export default function EmailCampaigns() {
             {!desktopAccount && <div style={{ color: 'var(--text-dim)' }}>Files can only go with email sent through your desktop app. This account sends another way, so none can be added.</div>}
             {files.map((f) => (
               <div key={f.path}>{f.name} <span style={{ color: 'var(--text-dim)' }}>{sizeText(f.size)}</span>{' '}
-                <button type="button" onClick={() => dropFile(f)} style={{ fontSize: '0.7rem' }}>Remove</button></div>
+                <button type="button" onClick={() => dropFile(f)} style={{ fontSize: '0.8rem' }}>Remove</button></div>
             ))}
             {desktopAccount && files.length < MAX_FILES && (
               <label style={{ display: 'inline-block', cursor: uploading ? 'wait' : 'pointer', textDecoration: 'underline' }}>
@@ -434,17 +434,17 @@ export default function EmailCampaigns() {
             onChange={(e) => setAudienceTag(e.target.value)}
             disabled={!!segmentId}
           />
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Campaign'}
           </button>
         </form>
       </div>
 
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Campaigns</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Campaigns</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {campaigns.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No campaigns yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No campaigns yet.</div>
         ) : (
           campaigns.map((c) => {
             const { total, sent, failed, opened, clicked } = stats(c);
@@ -457,11 +457,11 @@ export default function EmailCampaigns() {
               <div key={c.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>
+                    <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>
                       {c.name}
-                      {isAbTest && <span style={{ color: 'var(--purple)', fontSize: '0.55rem', marginLeft: '0.5rem' }}>A/B TEST</span>}
+                      {isAbTest && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>A/B TEST</span>}
                     </div>
-                    <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                    <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                       {c.status} {total > 0 && `· ${sent}/${total} sent${failed ? `, ${failed} failed` : ''}`}
                       {sent > 0 && ` · ${openRate}% opened, ${clickRate}% clicked`}
                     </div>
@@ -469,7 +469,7 @@ export default function EmailCampaigns() {
                   {c.status === 'draft' && (
                     <button
                       onClick={() => handleSend(c.id)}
-                      style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', textTransform: 'capitalize' }}
+                      style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', textTransform: 'none' }}
                     >
                       Send Now
                     </button>
@@ -482,21 +482,21 @@ export default function EmailCampaigns() {
                       const vs = variantStats(c, v.id);
                       const isWinner = v.id === c.ab_winner_variant_id;
                       return (
-                        <div key={v.id} style={{ fontSize: '0.6rem', color: isWinner ? 'var(--green)' : 'var(--dim)', display: 'flex', justifyContent: 'space-between' }}>
+                        <div key={v.id} style={{ fontSize: '0.72rem', color: isWinner ? 'var(--green)' : 'var(--dim)', display: 'flex', justifyContent: 'space-between' }}>
                           <span>{isWinner ? '★ ' : ''}Variant {v.label}: {v.subject}</span>
                           <span>{vs.sent} sent · {vs.openRate}% opened · {vs.clickRate}% clicked</span>
                         </div>
                       );
                     })}
                     {winner ? (
-                      <div style={{ fontSize: '0.6rem', color: 'var(--green)', marginTop: '0.2rem' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'var(--green)', marginTop: '0.2rem' }}>
                         Winner: Variant {winner.label} — sent to the rest of the audience.
                       </div>
                     ) : (
                       <button
                         onClick={() => handleDeclareWinner(c.id)}
                         disabled={decidingWinner === c.id}
-                        style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.58rem', textTransform: 'capitalize' }}
+                        style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.7rem', textTransform: 'none' }}
                       >
                         {decidingWinner === c.id ? 'Deciding…' : 'Declare winner now'}
                       </button>

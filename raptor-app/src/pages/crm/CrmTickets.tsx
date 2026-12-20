@@ -131,14 +131,14 @@ export default function CrmTickets() {
   return (
     <div>
       {/* Top Action Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search tickets or contacts…"
           style={{
             flex: 1, minWidth: 220, maxWidth: 320, padding: '0.6rem 0.9rem', background: 'var(--surface2)',
-            border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.7rem', borderRadius: '4px',
+            border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: '4px',
           }}
         />
 
@@ -148,7 +148,7 @@ export default function CrmTickets() {
             onChange={(e) => setStatusFilter(e.target.value)}
             style={{
               background: 'var(--surface2)', color: 'var(--white)', border: '1px solid var(--border)',
-              padding: '0.55rem 0.8rem', borderRadius: '4px', fontFamily: 'var(--mono)', fontSize: '0.65rem',
+              padding: '0.55rem 0.8rem', borderRadius: '4px', fontFamily: 'inherit', fontSize: '0.76rem',
             }}
           >
             <option value="all">All Statuses</option>
@@ -160,7 +160,7 @@ export default function CrmTickets() {
 
           {helpdesk && ([['all', 'All'], ['mine', 'Mine'], ['overdue', `Overdue (${tickets.filter((t) => isOverdueTicket(t)).length})`]] as [TicketView, string][]).map(([key, label]) => (
             <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)}
-              style={{ background: 'transparent', color: view === key ? 'var(--white)' : 'var(--dim)', border: `1px solid ${view === key ? 'var(--purple)' : 'var(--border)'}`, padding: '0.55rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem' }}>{label}</button>
+              style={{ background: 'transparent', color: view === key ? 'var(--white)' : 'var(--dim)', border: `1px solid ${view === key ? 'var(--purple)' : 'var(--border)'}`, padding: '0.55rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem' }}>{label}</button>
           ))}
 
           <ExportButton
@@ -179,8 +179,8 @@ export default function CrmTickets() {
             onClick={() => setShowImportModal(true)}
             style={{
               background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
-              borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-              letterSpacing: '0.08em', textTransform: 'capitalize',
+              borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+              letterSpacing: 0, textTransform: 'none',
             }}
           >
             Bulk Import
@@ -190,8 +190,8 @@ export default function CrmTickets() {
             onClick={() => setShowNewModal(true)}
             style={{
               background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-              borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-              letterSpacing: '0.08em', textTransform: 'capitalize',
+              borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+              letterSpacing: 0, textTransform: 'none',
             }}
           >
             + New Ticket
@@ -201,7 +201,7 @@ export default function CrmTickets() {
 
       {/* Tickets Table */}
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', overflow: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'var(--mono)', fontSize: '0.75rem' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'inherit', fontSize: '0.84rem' }}>
           <thead>
             <tr style={{ background: 'var(--surface2)', color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
               <th style={{ padding: '0.9rem 1rem' }}>Subject / Issue</th>
@@ -230,7 +230,7 @@ export default function CrmTickets() {
                       {helpdesk ? (
                         <button type="button" onClick={() => setOpenId(t.id)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', fontWeight: 'bold', color: 'var(--white)', textAlign: 'left' }}>{t.title}</button>
                       ) : <div style={{ fontWeight: 'bold', color: 'var(--white)' }}>{t.title}</div>}
-                      {t.description && <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginTop: '0.2rem' }}>{t.description}</div>}
+                      {t.description && <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginTop: '0.2rem' }}>{t.description}</div>}
                     </td>
                     <td style={{ padding: '1rem', color: 'var(--dim)' }}>
                       {t.contacts?.name ? `${t.contacts.name}${t.contacts.companies?.name ? ` (${t.contacts.companies.name})` : ''}` : '—'}
@@ -239,13 +239,13 @@ export default function CrmTickets() {
                       <span
                         style={{
                           background: priorityBadge.bg, color: priorityBadge.fg, padding: '0.2rem 0.6rem',
-                          borderRadius: '12px', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.05em',
+                          borderRadius: '12px', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0,
                         }}
                       >
                         {t.priority}
                       </span>
                     </td>
-                    <td style={{ padding: '1rem', color: 'var(--dim)', textTransform: 'capitalize' }}>{t.category || 'general'}</td>
+                    <td style={{ padding: '1rem', color: 'var(--dim)', textTransform: 'none' }}>{t.category || 'general'}</td>
                     <td style={{ padding: '1rem' }}>
                       <select
                         value={t.status}
@@ -253,7 +253,7 @@ export default function CrmTickets() {
                         style={{
                           background: 'var(--surface2)', color: STATUS_COLORS[t.status] || 'var(--white)',
                           border: '1px solid var(--border)', padding: '0.3rem 0.5rem', borderRadius: '4px',
-                          fontFamily: 'var(--mono)', fontSize: '0.65rem', textTransform: 'capitalize',
+                          fontFamily: 'inherit', fontSize: '0.76rem', textTransform: 'none',
                         }}
                       >
                         <option value="open">Open</option>
@@ -274,7 +274,7 @@ export default function CrmTickets() {
       </div>
 
       {filtered.length > limit && (
-        <button type="button" onClick={() => setLimit(limit + TABLE_PAGE)} style={{ marginTop: 10, background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.5rem 1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem' }}>Show more ({filtered.length - limit} more)</button>
+        <button type="button" onClick={() => setLimit(limit + TABLE_PAGE)} style={{ marginTop: 10, background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.5rem 1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem' }}>Show more ({filtered.length - limit} more)</button>
       )}
 
       {/* Modals */}

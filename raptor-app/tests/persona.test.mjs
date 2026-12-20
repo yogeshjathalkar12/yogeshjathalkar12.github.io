@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildCard, howTheyHandle, answered, repeatedPhrases, MIN_RESULTS } from '../src/lib/persona/build.ts';
 import { buildPlaybook, estimate } from '../src/lib/persona/playbook.ts';
-import { personaMarkdown, handoverMarkdown } from '../src/lib/persona/markdown.ts';
+import { rounds, checkAnswer } from '../src/lib/persona/practice.ts';
+import { personaMarkdown, handoverMarkdown, startHere } from '../src/lib/persona/markdown.ts';
 
 const PRIYA = 'p', RAJ = 'r';
 const NOW = new Date('2026-12-08T00:00:00Z');
@@ -93,6 +94,8 @@ test('the handover lists open deals, tasks and what was agreed', () => {
   assert.match(text, /Still to do: Send security answers \(due 2026-12-10\)/);
   assert.match(text, /Agreed on the last call: Send the revised quote on Friday/);
   assert.match(personaMarkdown(card), /# How Priya sells/);
+  assert.match(startHere(card, new Date('2026-11-30T10:00:00Z'))[0], /^Globex: a deal at proposal worth 900, 1 thing promised, last contact 10 days ago\. Agreed: Send the revised quote on Friday$/);
+  assert.match(text, /### Start here/);
 });
 
 test('someone who left keeps the deals and tasks that were theirs then', () => {
@@ -130,6 +133,11 @@ test('the playbook names who does best only with enough sends and someone to com
   assert.equal(book.moves[0].best.name, 'Priya');
   assert.ok(book.moves[0].best.estimate < 8 / 20);                       // pulled toward the team's rate
   assert.equal(book.concerns.price[0].name, 'Priya');
+  const practice = rounds(book);
+  assert.deepEqual([practice[0].name, practice[0].asked], ['Price', 'That is too expensive for us']);
+  assert.deepEqual(checkAnswer('I hear you. What would a month of delay cost your team?', 'price').map((c) => c.ok), [true, true, true, true]);
+  assert.deepEqual(checkAnswer('We can give a discount', 'price').map((c) => c.ok), [false, false, true, false]);
+  assert.deepEqual(rounds(null), []);
   const alone = buildPlaybook([cards[0]], records.filter((r) => r.person_id === PRIYA), NOW);
   assert.equal(alone.moves[0].best, null);
 });

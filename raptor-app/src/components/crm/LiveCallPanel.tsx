@@ -66,18 +66,18 @@ export default function LiveCallPanel({
       >
         <div style={{ padding: '1rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            {!ended && <span style={{ color: '#ff4444', fontSize: '0.6rem', marginRight: 8 }}>● LIVE</span>}
+            {!ended && <span style={{ color: '#ff4444', fontSize: '0.72rem', marginRight: 8 }}>● LIVE</span>}
             <strong style={{ fontSize: '0.8rem' }}>{prospectCompany}</strong>
-            <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginTop: 4 }}>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 4 }}>
               {contactPhone || contactEmail || 'No contact details on file'}
             </div>
           </div>
           {!ended ? (
-            <button onClick={handleManualEnd} style={{ fontSize: '0.6rem', padding: '0.4rem 0.8rem' }}>
+            <button onClick={handleManualEnd} style={{ fontSize: '0.72rem', padding: '0.4rem 0.8rem' }}>
               End Call
             </button>
           ) : (
-            <button onClick={onClose} style={{ fontSize: '0.6rem', padding: '0.4rem 0.8rem' }}>
+            <button onClick={onClose} style={{ fontSize: '0.72rem', padding: '0.4rem 0.8rem' }}>
               Close
             </button>
           )}
@@ -88,7 +88,7 @@ export default function LiveCallPanel({
             <div
               key={i}
               style={{
-                fontSize: '0.7rem',
+                fontSize: '0.8rem',
                 marginBottom: '0.5rem',
                 color: line.kind === 'suggestion' ? '#4caf50' : line.kind === 'system' ? 'var(--dim)' : 'var(--white)',
                 background: line.kind === 'suggestion' ? '#0d2d0d' : 'transparent',
@@ -100,7 +100,7 @@ export default function LiveCallPanel({
             </div>
           ))}
           {ended && (
-            <div style={{ fontSize: '0.7rem', color: 'var(--dim)', marginTop: '1rem' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginTop: '1rem' }}>
               {summary ? summary : 'Call ended — generating summary…'}
             </div>
           )}

@@ -22,7 +22,7 @@ function rangeFor(key: RangeKey, customFrom: string, customTo: string): { from: 
 }
 
 const pill = (active: boolean): React.CSSProperties => ({
-  padding: '0.45rem 0.9rem', fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.08em', textTransform: 'capitalize', borderRadius: 4, cursor: 'pointer',
+  padding: '0.35rem 0.8rem', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 500, borderRadius: 6, cursor: 'pointer',
   background: active ? 'var(--surface2)' : 'transparent', color: active ? 'var(--white)' : 'var(--dim)', border: `1px solid ${active ? 'var(--purple)' : 'var(--border)'}`,
 });
 
@@ -69,23 +69,23 @@ export default function CrmReports() {
         ))}
         {range === 'custom' && (
           <>
-            <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} style={{ padding: '0.4rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.65rem', borderRadius: 4 }} />
-            <span style={{ color: 'var(--dim)', fontSize: '0.65rem' }}>to</span>
-            <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} style={{ padding: '0.4rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'var(--mono)', fontSize: '0.65rem', borderRadius: 4 }} />
+            <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} style={{ padding: '0.4rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: 4 }} />
+            <span style={{ color: 'var(--dim)', fontSize: '0.76rem' }}>to</span>
+            <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} style={{ padding: '0.4rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: 4 }} />
           </>
         )}
       </div>
-      <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 }}>
+      <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 }}>
         Contacts, deals and notes are credited to whoever created them; deals won or lost and open pipeline to whoever they&rsquo;re assigned to. Open pipeline and open tasks are as of today.
       </div>
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
-      {!rows && !error && <div style={{ color: 'var(--dim)', fontSize: '0.7rem' }}>Loading…</div>}
-      {rows && rows.length === 0 && <div style={{ color: 'var(--dim)', fontSize: '0.7rem' }}>No data for this period yet.</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+      {!rows && !error && <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>Loading…</div>}
+      {rows && rows.length === 0 && <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>No data for this period yet.</div>}
 
       {rows && rows.length > 0 && (
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--mono)', fontSize: '0.72rem' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'inherit', fontSize: '0.82rem' }}>
             <thead>
               <tr style={{ background: 'var(--surface2)', color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
                 <th style={{ ...th, textAlign: 'left' }}>Person</th>

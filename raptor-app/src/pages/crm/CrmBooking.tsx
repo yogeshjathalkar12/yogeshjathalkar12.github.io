@@ -18,8 +18,8 @@ import { RAPTOR_API_URL } from '../../lib/config';
 // CRM > Booking: links where people pick a free time with someone on the team (db/migrations/2026-11-28_l_booking.sql).
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.3rem' };
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 };
-const check: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.7rem', marginBottom: 8 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
+const check: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.8rem', marginBottom: 8 };
 const pair: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', columnGap: 12 };
 
 const myZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -143,7 +143,7 @@ export default function CrmBooking() {
         <div style={{ color: 'var(--dim)' }}>{b.email}{b.phone ? ` · ${b.phone}` : ''}</div>
         {b.message && <div style={{ color: 'var(--dim)', maxWidth: 360 }}>{b.message}</div>}
         {mailLines(mails.filter((m) => m.booking_id === b.id), (iso) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))
-          .map((line) => <div key={line.text} style={{ fontSize: '0.58rem', color: line.bad ? 'var(--red)' : 'var(--dim2)' }}>✉ {line.text}</div>)}
+          .map((line) => <div key={line.text} style={{ fontSize: '0.7rem', color: line.bad ? 'var(--red)' : 'var(--dim2)' }}>✉ {line.text}</div>)}
       </td>
       <td style={{ padding: '0.5rem 0.4rem', color: 'var(--dim)' }}>{b.title}<div>with {person(b.host_id)}</div></td>
       <td style={{ padding: '0.5rem 0.4rem', textAlign: 'right' }}>
@@ -156,7 +156,7 @@ export default function CrmBooking() {
 
   return (
     <div style={{ overflowY: 'auto' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.2rem' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.2rem' }}>
         <div style={{ ...small, maxWidth: 600 }}>
           Share a link and people pick a free time. A booking adds the contact, a task and a notification. Free times come from your hours here,
           other bookings and deal meetings{calendarChecked(cloud) ? ', and the busy times of your connected calendar' : ': your Google or Outlook calendar is not checked'}.{emails ? '' : ' No email is sent to the visitor.'}
@@ -190,12 +190,12 @@ export default function CrmBooking() {
       <div style={{ ...card, marginTop: '1.2rem', overflowX: 'auto' }}>
         <div style={{ ...fieldLabelStyle, marginBottom: 10 }}>Coming up</div>
         {upcoming.length === 0 ? <div style={small}>No meetings coming up.</div> : (
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem' }}><tbody>{upcoming.map((b) => row(b, true))}</tbody></table>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}><tbody>{upcoming.map((b) => row(b, true))}</tbody></table>
         )}
         {past.length > 0 && (
           <>
             <button style={{ ...toolBtnStyle, marginTop: 12 }} onClick={() => setShowPast((v) => !v)}>{showPast ? 'Hide' : 'Show'} past and cancelled ({past.length})</button>
-            {showPast && <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.68rem', marginTop: 8 }}><tbody>{past.map((b) => row(b, false))}</tbody></table>}
+            {showPast && <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', marginTop: 8 }}><tbody>{past.map((b) => row(b, false))}</tbody></table>}
           </>
         )}
       </div>

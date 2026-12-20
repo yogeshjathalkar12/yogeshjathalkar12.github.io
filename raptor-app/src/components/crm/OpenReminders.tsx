@@ -6,6 +6,7 @@ import { relativeTime } from '../../lib/crmHelpers';
 export default function OpenReminders() {
   const [rows, setRows] = useState<any[]>([]);
   const [error, setError] = useState('');
+  const [all, setAll] = useState(false);
 
   const load = useCallback(async () => {
     const { data, error: failed } = await supabase
@@ -24,19 +25,21 @@ export default function OpenReminders() {
   }
 
   if (!rows.length) return null;
+  const shown = all ? rows : rows.slice(0, 5);
   return (
-    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', padding: '1.6rem', borderRadius: 6, marginBottom: '1.4rem' }}>
-      <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.6rem' }}>Open reminders ({rows.length})</div>
-      {error && <div role="alert" style={{ fontSize: '0.65rem', color: 'var(--red)' }}>{error}</div>}
-      {rows.map((r) => (
-        <div key={r.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.8rem', padding: '0.6rem 0', borderBottom: '1px solid var(--border)' }}>
-          <div>
-            <div style={{ fontSize: '0.7rem' }}>{r.message}</div>
-            <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>{r.contacts?.name || r.deals?.title || ''} · {relativeTime(r.created_at)}</div>
+    <section className="ui-panel tight">
+      <div className="ui-ph"><h3>Open reminders ({rows.length})</h3></div>
+      {error && <div role="alert" style={{ fontSize: '0.8rem', color: 'var(--red)' }}>{error}</div>}
+      {shown.map((r) => (
+        <div key={r.id} className="ui-row">
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="t">{r.message}</div>
+            <div className="d">{r.contacts?.name || r.deals?.title || ''}{r.contacts?.name || r.deals?.title ? ' · ' : ''}{relativeTime(r.created_at)}</div>
           </div>
-          <button type="button" onClick={() => done(r.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.35rem 0.7rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize' }}>Done</button>
+          <button type="button" onClick={() => done(r.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.8rem', borderRadius: 6, cursor: 'pointer', fontSize: '0.8rem' }}>Done</button>
         </div>
       ))}
-    </div>
+      {rows.length > 5 && <button type="button" className="ui-link" style={{ padding: '0.5rem 0 0.1rem' }} onClick={() => setAll((v) => !v)}>{all ? 'Show fewer' : `Show all ${rows.length}`}</button>}
+    </section>
   );
 }

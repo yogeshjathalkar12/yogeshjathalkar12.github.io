@@ -19,7 +19,7 @@ type View = 'list' | 'calendar';
 interface Meeting { id: string; title: string; meeting_at: string }
 
 const pill = (active: boolean): React.CSSProperties => ({
-  padding: '0.45rem 0.9rem', fontFamily: 'var(--mono)', fontSize: '0.62rem', letterSpacing: '0.08em', textTransform: 'capitalize', borderRadius: 4, cursor: 'pointer',
+  padding: '0.35rem 0.8rem', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 500, borderRadius: 6, cursor: 'pointer',
   background: active ? 'var(--surface2)' : 'transparent', color: active ? 'var(--white)' : 'var(--dim)', border: `1px solid ${active ? 'var(--purple)' : 'var(--border)'}`,
 });
 
@@ -113,7 +113,7 @@ export default function CrmTasks() {
 
   return (
     <div style={{ overflowY: 'auto', height: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.2rem', flexWrap: 'wrap' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.2rem', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <button style={pill(view === 'list')} onClick={() => setView('list')}>List</button>
           <button style={pill(view === 'calendar')} onClick={() => setView('calendar')}>Calendar</button>
@@ -122,13 +122,13 @@ export default function CrmTasks() {
           <TaskDigestToggle />
         </div>
         {can('create') && (
-          <button onClick={() => setShowNew(true)} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}>
+          <button onClick={() => setShowNew(true)} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}>
             + New Task
           </button>
         )}
       </div>
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
 
       {view === 'list' ? (
         <>
@@ -138,23 +138,23 @@ export default function CrmTasks() {
             <button style={{ ...pill(tab === 'overdue'), ...(counts.overdue && tab !== 'overdue' ? { color: 'var(--red)' } : {}) }} onClick={() => setTab('overdue')}>Overdue{counts.overdue ? ` (${counts.overdue})` : ''}</button>
             <button style={pill(tab === 'done')} onClick={() => setTab('done')}>Done</button>
           </div>
-          <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6 }}>
+          <div className="task-list" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
             {shown.length === 0 ? (
-              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.75rem' }}>
+              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.84rem' }}>
                 {tasks.length === 0 ? 'No tasks yet. Add a follow-up so nothing slips.' : tab === 'done' ? 'Nothing completed yet.' : 'Nothing here — you’re clear.'}
               </div>
             ) : shown.slice(0, limit).map((t) => (
-              <div key={t.id} style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', padding: '0.85rem 1rem', borderBottom: '1px solid var(--border)' }}>
+              <div key={t.id} className="task-row" style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', padding: '0.7rem 1rem', borderBottom: '1px solid var(--border)' }}>
                 <input type="checkbox" checked={!!t.done_at} onChange={() => toggle(t)} disabled={!can('edit')} style={{ cursor: 'pointer' }} />
                 <div style={{ flex: 1, minWidth: 0, cursor: 'pointer' }} onClick={() => setEditing(t)}>
-                  <div style={{ fontSize: '0.78rem', color: t.done_at ? 'var(--dim2)' : 'var(--white)', textDecoration: t.done_at ? 'line-through' : 'none' }}>{t.title}</div>
-                  <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginTop: 3 }}>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 500, color: t.done_at ? 'var(--dim)' : 'var(--white)', textDecoration: t.done_at ? 'line-through' : 'none' }}>{t.title}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginTop: 2 }}>
                     {t.contacts?.name && <>Contact: {t.contacts.name} · </>}
                     {t.deals?.title && <>Deal: {t.deals.title} · </>}
                     {who(t.assignee_id)}
                   </div>
                 </div>
-                <div style={{ fontSize: '0.62rem', color: isOverdue(t) ? 'var(--red)' : 'var(--dim)', whiteSpace: 'nowrap' }}>{isOverdue(t) ? 'Overdue · ' : ''}{formatDue(t.due_at)}</div>
+                <div style={{ fontSize: '0.82rem', color: isOverdue(t) ? 'var(--red)' : 'var(--dim)', whiteSpace: 'nowrap' }}>{isOverdue(t) ? 'Overdue · ' : ''}{formatDue(t.due_at)}</div>
               </div>
             ))}
             {shown.length > limit && (
@@ -168,7 +168,7 @@ export default function CrmTasks() {
         <>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
             <button style={pill(false)} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>←</button>
-            <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.3rem', letterSpacing: '0.04em', minWidth: 170, textAlign: 'center' }}>
+            <div style={{ fontSize: '1.1rem', fontWeight: 650, minWidth: 170, textAlign: 'center' }}>
               {month.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
             </div>
             <button style={pill(false)} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>→</button>
@@ -176,7 +176,7 @@ export default function CrmTasks() {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1, background: 'var(--border)', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
             {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
-              <div key={d} style={{ background: 'var(--surface2)', padding: '0.5rem', fontSize: '0.55rem', color: 'var(--dim)', letterSpacing: '0.08em', textTransform: 'capitalize' }}>{d}</div>
+              <div key={d} style={{ background: 'var(--surface2)', padding: '0.5rem', fontSize: '0.78rem', fontWeight: 600, color: 'var(--dim)' }}>{d}</div>
             ))}
             {cells.map((d, i) => {
               if (!d) return <div key={`b${i}`} style={{ background: 'var(--surface)', minHeight: 78 }} />;
@@ -187,10 +187,10 @@ export default function CrmTasks() {
               const meets = entry?.meetings.length || 0;
               return (
                 <div key={k} onClick={() => setPickedDay(k === pickedDay ? null : k)} style={{ background: k === pickedDay ? 'var(--surface2)' : 'var(--surface)', minHeight: 78, padding: '0.4rem 0.5rem', cursor: 'pointer', outline: k === todayKey ? '1px solid var(--purple)' : 'none', outlineOffset: -1 }}>
-                  <div style={{ fontSize: '0.65rem', color: k === todayKey ? 'var(--purple)' : 'var(--dim)' }}>{d.getDate()}</div>
-                  {meets > 0 && <div style={{ fontSize: '0.55rem', color: 'var(--green)', marginTop: 3 }}>● {meets} meeting{meets > 1 ? 's' : ''}</div>}
-                  {open > 0 && <div style={{ fontSize: '0.55rem', color: 'var(--white)', marginTop: 3 }}>● {open} to do</div>}
-                  {done > 0 && <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', marginTop: 3 }}>✓ {done} done</div>}
+                  <div style={{ fontSize: '0.85rem', fontWeight: k === todayKey ? 650 : 400, color: k === todayKey ? 'var(--purple)' : 'var(--dim)' }}>{d.getDate()}</div>
+                  {meets > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--green)', marginTop: 3 }}>● {meets} meeting{meets > 1 ? 's' : ''}</div>}
+                  {open > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--white)', marginTop: 3 }}>● {open} to do</div>}
+                  {done > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--dim)', marginTop: 3 }}>✓ {done} done</div>}
                 </div>
               );
             })}
@@ -198,12 +198,12 @@ export default function CrmTasks() {
           {picked && (
             <div style={{ marginTop: '1rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.6rem 1rem' }}>
               {picked.meetings.map((m) => (
-                <div key={m.id} style={{ fontSize: '0.72rem', padding: '0.5rem 0', borderBottom: '1px solid var(--border)', color: 'var(--green)' }}>
+                <div key={m.id} style={{ fontSize: '0.82rem', padding: '0.5rem 0', borderBottom: '1px solid var(--border)', color: 'var(--green)' }}>
                   Meeting · {m.title} · {new Date(m.meeting_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
                 </div>
               ))}
               {picked.tasks.map((t) => (
-                <div key={t.id} onClick={() => setEditing(t)} style={{ fontSize: '0.72rem', padding: '0.5rem 0', borderBottom: '1px solid var(--border)', cursor: 'pointer', color: t.done_at ? 'var(--dim2)' : 'var(--white)' }}>
+                <div key={t.id} onClick={() => setEditing(t)} style={{ fontSize: '0.82rem', padding: '0.5rem 0', borderBottom: '1px solid var(--border)', cursor: 'pointer', color: t.done_at ? 'var(--dim2)' : 'var(--white)' }}>
                   {t.done_at ? '✓ ' : ''}{t.title} · {new Date(t.due_at!).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })} · {who(t.assignee_id)}
                 </div>
               ))}

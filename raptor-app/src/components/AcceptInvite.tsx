@@ -29,11 +29,11 @@ export default function AcceptInvite() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '1.5rem' }}>
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '2rem', maxWidth: 400, width: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.5rem', letterSpacing: '0.03em', marginBottom: '0.4rem' }}>Join the team</div>
-        <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem', lineHeight: 1.6 }}>
+        <div style={{ fontWeight: 650, fontSize: '1.2rem', letterSpacing: '0.03em', marginBottom: '0.4rem' }}>Join the team</div>
+        <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', lineHeight: 1.6 }}>
           You&rsquo;ve been invited to join a team on Raptor. Joining gives you access to the records and tools your team owner has chosen for you.
         </div>
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
         <button type="button" style={{ ...primaryBtnStyle, width: '100%' }} onClick={handleJoin} disabled={saving}>
           {saving ? 'Joining…' : 'Join the team'}
         </button>

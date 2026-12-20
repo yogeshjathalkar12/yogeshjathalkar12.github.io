@@ -57,13 +57,13 @@ export default function AssignmentRulesModal({ open, onClose }: { open: boolean;
   const select = { ...fieldInputStyle, marginBottom: 8 };
   return (
     <Modal open={open} onClose={onClose} title="Assignment rules" width={540}>
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1rem' }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1rem' }}>
         Used by themselves for new leads from your website forms. Tried from the top: the first match decides, and its people take turns.
         To use them on contacts you already have, select the contacts and press "Assign by rules".
       </div>
-      {rules.length === 0 && <div style={{ fontSize: '0.65rem', color: 'var(--dim2)', marginBottom: 8 }}>No rules: each form's own "Who follows up" is used.</div>}
+      {rules.length === 0 && <div style={{ fontSize: '0.76rem', color: 'var(--dim2)', marginBottom: 8 }}>No rules: each form's own "Who follows up" is used.</div>}
       {rules.map((r, i) => (
-        <div key={r.id} style={{ display: 'flex', gap: 8, alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.45rem 0', fontSize: '0.7rem', flexWrap: 'wrap' }}>
+        <div key={r.id} style={{ display: 'flex', gap: 8, alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.45rem 0', fontSize: '0.8rem', flexWrap: 'wrap' }}>
           <span style={{ flex: '1 1 240px' }}>{i + 1}. {describeAssignment(r, r.assignees.map(name))}</span>
           {i > 0 && <button type="button" style={toolBtnStyle} disabled={busy} aria-label={`Move rule ${i + 1} up`} onClick={() => up(i)}>↑</button>}
           <button type="button" style={toolBtnStyle} disabled={busy} aria-label={`Delete rule ${i + 1}`} onClick={() => run(() => supabase.from('assignment_rules').delete().eq('id', r.id))}>Delete</button>
@@ -84,12 +84,12 @@ export default function AssignmentRulesModal({ open, onClose }: { open: boolean;
         )}
         <div style={fieldLabelStyle}>Give it to (in turn)</div>
         {entries.map((m) => (
-          <label key={m.user_id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.7rem', marginBottom: 6 }}>
+          <label key={m.user_id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.8rem', marginBottom: 6 }}>
             <input type="checkbox" checked={people.includes(m.user_id)} onChange={(e) => setPeople((p) => (e.target.checked ? [...p, m.user_id] : p.filter((x) => x !== m.user_id)))} />
             {shortName(m.email)}
           </label>
         ))}
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.62rem', marginBottom: 8 }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.74rem', marginBottom: 8 }}>{error}</div>}
         <button type="button" style={toolPrimaryStyle} disabled={busy} onClick={add}>Add rule</button>
       </div>
     </Modal>

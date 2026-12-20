@@ -57,7 +57,7 @@ export default function CallsLibrary() {
           {c.note && <div style={{ ...small, marginTop: 6 }} dir="auto">{c.note}</div>}
           <div style={{ marginTop: 8, borderTop: '1px solid var(--border)', paddingTop: 8 }}>
             {c.lines.map((l, i) => (
-              <div key={i} style={{ fontSize: '0.68rem', lineHeight: 1.7, color: 'var(--dim)' }}>
+              <div key={i} style={{ fontSize: '0.78rem', lineHeight: 1.7, color: 'var(--dim)' }}>
                 {l.at !== null && l.at !== undefined && <span style={{ color: 'var(--dim2)', marginRight: 8 }}>{mmss(l.at)}</span>}
                 <strong style={{ color: l.who === 'You' ? 'var(--green, #22c55e)' : 'var(--white)' }}>{l.who === 'You' ? 'Our side' : l.who}: </strong><span dir="auto">{l.text}</span>
               </div>

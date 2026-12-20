@@ -316,7 +316,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
           <label style={fieldLabelStyle}>Company</label>
           <input style={fieldInputStyle} value={editCompanyName} onChange={(e) => setEditCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
 
-          {editError && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{editError}</div>}
+          {editError && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{editError}</div>}
 
           <div style={{ display: 'flex', gap: '0.7rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={() => setEditing(false)} disabled={editSaving}>Cancel</button>
@@ -335,7 +335,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontFamily: 'Bebas Neue, sans-serif',
+                fontWeight: 650,
                 fontSize: '1rem',
                 color: '#fff',
                 flexShrink: 0,
@@ -344,8 +344,8 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
               {initials(contact.name)}
             </div>
             <div style={{ flex: 1 }}>
-              <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.3rem' }}>{contact.name}</div>
-              <div style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>{contact.job_title ? `${contact.job_title} · ` : ''}{contact.companies?.name || 'No company on file'}</div>
+              <div style={{ fontWeight: 650, fontSize: '1.15rem' }}>{contact.name}</div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>{contact.job_title ? `${contact.job_title} · ` : ''}{contact.companies?.name || 'No company on file'}</div>
             </div>
             <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
               <OwnerOnly permission="edit"><button
@@ -357,10 +357,10 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
                   padding: '0.4rem 0.8rem',
                   borderRadius: '4px',
                   cursor: 'pointer',
-                  fontFamily: 'var(--mono)',
-                  fontSize: '0.6rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'capitalize',
+                  fontFamily: 'inherit',
+                  fontSize: '0.72rem',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                 }}
               >
                 Edit
@@ -374,10 +374,10 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
                   padding: '0.4rem 0.8rem',
                   borderRadius: '4px',
                   cursor: 'pointer',
-                  fontFamily: 'var(--mono)',
-                  fontSize: '0.6rem',
-                  letterSpacing: '0.08em',
-                  textTransform: 'capitalize',
+                  fontFamily: 'inherit',
+                  fontSize: '0.72rem',
+                  letterSpacing: 0,
+                  textTransform: 'none',
                 }}
               >
                 Delete
@@ -385,7 +385,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '1.4rem', fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
+          <div style={{ display: 'flex', gap: '1.4rem', fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
             <div>{contact.email || '— no email on file'}</div>
             <div>{contact.phone || '— no phone on file'}</div>
           </div>
@@ -394,9 +394,9 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
 
       <label
         style={{
-          fontSize: '0.55rem',
-          letterSpacing: '0.1em',
-          textTransform: 'capitalize',
+          fontSize: '0.68rem',
+          letterSpacing: 0,
+          textTransform: 'none',
           color: 'var(--dim)',
           marginBottom: '0.4rem',
           display: 'block',
@@ -428,9 +428,9 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
       {/* --- WhatsApp thread --- */}
       <div
         style={{
-          fontSize: '0.55rem',
-          letterSpacing: '0.1em',
-          textTransform: 'capitalize',
+          fontSize: '0.68rem',
+          letterSpacing: 0,
+          textTransform: 'none',
           color: 'var(--dim)',
           margin: '1.2rem 0 0.6rem',
           display: 'flex',
@@ -448,7 +448,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
               color: 'var(--dim)',
               border: '1px solid var(--border)',
               borderRadius: '4px',
-              fontSize: '0.55rem',
+              fontSize: '0.68rem',
               padding: '0.2rem 0.4rem',
             }}
           >
@@ -464,7 +464,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
       {!contact.phone ? (
         <div
           style={{
-            fontSize: '0.6rem',
+            fontSize: '0.72rem',
             color: 'var(--dim2)',
             textAlign: 'center',
             padding: '1rem 0',
@@ -478,7 +478,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
       ) : waLinks.length === 0 ? (
         <div
           style={{
-            fontSize: '0.6rem',
+            fontSize: '0.72rem',
             color: 'var(--dim2)',
             textAlign: 'center',
             padding: '1rem 0',
@@ -505,9 +505,9 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
             }}
           >
             {waLoading ? (
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>Loading…</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>Loading…</div>
             ) : waMessages.length === 0 ? (
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>No messages yet.</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>No messages yet.</div>
             ) : (
               waMessages.map((e) => (
                 <div key={e.id} style={{ display: 'flex', justifyContent: e.direction === 'inbound' ? 'flex-start' : 'flex-end' }}>
@@ -518,7 +518,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
                       color: e.direction === 'inbound' ? 'var(--white)' : '#fff',
                       borderRadius: '10px',
                       padding: '0.5rem 0.7rem',
-                      fontSize: '0.68rem',
+                      fontSize: '0.78rem',
                     }}
                   >
                     <div>{e.body_text || <em style={{ opacity: 0.7 }}>[template message]</em>}</div>
@@ -541,14 +541,14 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
               {waSending ? '…' : 'Send'}
             </button>
           </form>
-          {waError && <div style={{ color: 'var(--red)', fontSize: '0.6rem', marginBottom: '0.6rem' }}>{waError}</div>}
-          <div style={{ fontSize: '0.55rem', color: 'var(--dim2)', marginBottom: '1rem' }}>
+          {waError && <div style={{ color: 'var(--red)', fontSize: '0.72rem', marginBottom: '0.6rem' }}>{waError}</div>}
+          <div style={{ fontSize: '0.68rem', color: 'var(--dim2)', marginBottom: '1rem' }}>
             Free-text replies only work within 24 hours of their last message to you.
           </div>
         </>
       )}
 
-      <div style={{ fontSize: '0.55rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
+      <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
         Activity
       </div>
       <div
@@ -562,7 +562,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         }}
       >
         {contactActivity.length === 0 ? (
-          <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', textAlign: 'center', padding: '1.2rem 0' }}>
+          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1.2rem 0' }}>
             Nothing logged for this contact yet
           </div>
         ) : (
@@ -570,9 +570,9 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
             <div key={i.id} style={{ display: 'flex', gap: '0.7rem', padding: '0.7rem 0', borderBottom: '1px solid var(--border)' }}>
               <div>{TYPE_ICON[i.type] || '•'}</div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.6rem', color: 'var(--dim)', textTransform: 'capitalize' }}>{i.type}</div>
-                <div style={{ fontSize: '0.7rem', margin: '0.2rem 0' }}>{i.content}</div>
-                <div style={{ fontSize: '0.55rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
+                <div style={{ fontSize: '0.72rem', color: 'var(--dim)', textTransform: 'none' }}>{i.type}</div>
+                <div style={{ fontSize: '0.8rem', margin: '0.2rem 0' }}>{i.content}</div>
+                <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
               </div>
             </div>
           ))
@@ -596,7 +596,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
           {saving ? '…' : 'Add'}
         </button>
       </form>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginTop: '0.8rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginTop: '0.8rem' }}>{error}</div>}
     </Modal>
   );
 }

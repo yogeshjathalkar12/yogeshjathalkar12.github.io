@@ -1,162 +1,141 @@
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../hooks/AuthContext';
 import { useCredits } from '../hooks/CreditsContext';
 import { TOOLS } from '../tools/registry';
 import { supabase } from '../lib/supabaseClient';
+import { selectAll } from '../lib/selectAll';
 import { formatCurrency } from '../lib/crmHelpers';
-import { type PipelineStage, loadPipelineStages, openStageKeys, stageByKey } from '../lib/pipelineStages';
+import { type PipelineStage, loadPipelineStages, stageByKey } from '../lib/pipelineStages';
+import { type HomeDeal, STUCK_DAYS, pipelineSnapshot, stuckDeals, todayLabel } from '../lib/homeData';
 import MyAccessCard from '../components/team/MyAccessCard';
 import MyTasksCard from '../components/MyTasksCard';
 
+// Home: what needs you, then the pipeline, then the tools. Every figure is counted from the saved deals and tasks.
 export default function DashboardHome() {
   const { user } = useAuth();
   const { credits, totalCredits } = useCredits();
   const displayName = (user?.user_metadata?.full_name || user?.email || 'User').split(' ')[0];
 
-  const [activeLeads, setActiveLeads] = useState<any[]>([]);
+  const [deals, setDeals] = useState<HomeDeal[]>([]);
   const [stages, setStages] = useState<PipelineStage[]>([]);
-  const [loadingLeads, setLoadingLeads] = useState(true);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
-  // Fetch all active deals from Supabase
   useEffect(() => {
-    async function fetchActivePipeline() {
+    async function load() {
       if (!user) return;
       try {
-        // Stages are customizable and each has an internal key (a random id
-        // for custom ones), so the table must show the stage's NAME, and
-        // "active" means every stage of type open - not just "not won/lost".
         let stageRows: PipelineStage[] = [];
-        try { stageRows = await loadPipelineStages(); } catch { /* fall back to the old won/lost filter */ }
+        try { stageRows = await loadPipelineStages(); } catch { /* the plain won / lost words are used instead */ }
         setStages(stageRows);
-        const openKeys = openStageKeys(stageRows);
-
-        let query = supabase
-          .from('deals')
-          .select(`
-            id,
-            title,
-            value,
-            stage,
-            updated_at,
-            companies ( name ),
-            contacts ( name )
-          `)
-          .order('updated_at', { ascending: false });
-        query = openKeys.length > 0 ? query.in('stage', openKeys) : query.neq('stage', 'won').neq('stage', 'lost');
-        const { data, error } = await query;
-
+        // every deal (the database answers 1,000 rows at a time, selectAll asks for the rest)
+        const { data, error } = await selectAll(() => supabase.from('deals').select('id, title, value, stage, created_at, updated_at, companies ( name )'));
         if (error) throw error;
-        setActiveLeads(data || []);
+        setDeals((data || []) as unknown as HomeDeal[]);
+        setFailed(false);
       } catch (error) {
         console.error('Error fetching pipeline:', error);
+        setFailed(true);
       } finally {
-        setLoadingLeads(false);
+        setLoading(false);
       }
     }
-
-    fetchActivePipeline();
+    load();
   }, [user]);
 
-  const formatTimeAgo = (dateString: string) => {
-    if (!dateString) return '—';
-    const hours = Math.abs(new Date().getTime() - new Date(dateString).getTime()) / 36e5;
+  const snap = useMemo(() => pipelineSnapshot(deals, stages), [deals, stages]);
+  const quiet = useMemo(() => stuckDeals(deals, stages), [deals, stages]);
+  const recent = useMemo(() => [...deals].sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at))).slice(0, 6), [deals]);
+
+  const ago = (iso?: string) => {
+    if (!iso) return '—';
+    const hours = Math.abs(Date.now() - new Date(iso).getTime()) / 36e5;
     if (hours < 1) return 'Just now';
-    if (hours < 24) return `${Math.floor(hours)} hrs ago`;
-    return `${Math.floor(hours / 24)} days ago`;
+    if (hours < 24) return `${Math.floor(hours)} h ago`;
+    return `${Math.floor(hours / 24)} d ago`;
   };
 
   return (
-    <div style={{ padding: '2rem' }}>
-      <div className="arsenal-hero-eyebrow">ShoonyaOrigins · Raptor</div>
-      <h1 className="arsenal-hero-title" style={{ marginBottom: '2rem' }}>Workspace. Welcome, {displayName}.</h1>
-
-      <MyAccessCard />
-      <MyTasksCard />
-
-      <div className="arsenal-stats" style={{ marginBottom: '3rem' }}>
-        <div className="arsenal-stat">
-          <div className="arsenal-stat-label">Available Credits</div>
-          <div className="arsenal-stat-value accent">{credits ?? '—'}</div>
-        </div>
-        <div className="arsenal-stat">
-          <div className="arsenal-stat-label">Plan Cap</div>
-          <div className="arsenal-stat-value">{totalCredits}</div>
-        </div>
+    <div style={{ padding: 'clamp(0.75rem, 4vw, 2rem)', maxWidth: 1180 }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+        <h1 className="ui-title">Today</h1>
+        <span style={{ fontSize: '0.85rem', color: 'var(--dim)' }}>{todayLabel()}</span>
       </div>
+      <p className="ui-sub">Welcome back, {displayName}.{credits !== null && credits !== undefined ? ` ${credits} of ${totalCredits} credits left.` : ''}</p>
 
-      <div style={{ marginBottom: '3rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'capitalize' }}>
-            Active Pipeline
-          </div>
-          <Link to="/crm/pipeline" style={{ backgroundColor: 'var(--accent)', color: '#fff', border: 'none', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.8rem', textDecoration: 'none' }}>
-            Go to Pipeline →
-          </Link>
-        </div>
-        
-        <div style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '8px', overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'var(--mono)', fontSize: '0.85rem' }}>
-            <thead>
-              <tr style={{ backgroundColor: 'var(--bg)', color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
-                <th style={{ padding: '1rem' }}>Deal Title</th>
-                <th style={{ padding: '1rem' }}>Company</th>
-                <th style={{ padding: '1rem' }}>Contact</th>
-                <th style={{ padding: '1rem' }}>Stage</th>
-                <th style={{ padding: '1rem' }}>Value</th>
-                <th style={{ padding: '1rem' }}>Last Touch</th>
-              </tr>
-            </thead>
-            <tbody>
-              {loadingLeads ? (
-                <tr>
-                  <td colSpan={6} style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)' }}>
-                    Syncing with database...
-                  </td>
-                </tr>
-              ) : activeLeads.length === 0 ? (
-                <tr>
-                  <td colSpan={6} style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)' }}>
-                    No active deals in pipeline.
-                  </td>
-                </tr>
-              ) : (
-                activeLeads.map((lead) => (
-                  <tr key={lead.id} style={{ borderBottom: '1px solid var(--border)', color: 'var(--fg)' }}>
-                    <td style={{ padding: '1rem', fontWeight: 'bold' }}>{lead.title}</td>
-                    <td style={{ padding: '1rem' }}>{lead.companies?.name || '—'}</td>
-                    <td style={{ padding: '1rem' }}>{lead.contacts?.name || '—'}</td>
-                    <td style={{ padding: '1rem' }}>
-                      <span style={{ backgroundColor: 'var(--accent-dim)', color: 'var(--accent)', padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.75rem', textTransform: 'capitalize', letterSpacing: '1px' }}>
-                        {stageByKey(stages, lead.stage)?.label || lead.stage}
-                      </span>
-                    </td>
-                    <td style={{ padding: '1rem' }}>
-                      {formatCurrency(lead.value)}
-                    </td>
-                    <td style={{ padding: '1rem', color: 'var(--dim)' }}>
-                      {formatTimeAgo(lead.updated_at)}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <div className="ui-cols">
+        <div className="ui-col">
+          <section className="ui-panel tight">
+            <div className="ui-ph"><h3>Needs you</h3></div>
+            {loading ? <div className="ui-empty">Loading…</div> : failed ? <div className="ui-empty">Could not load your deals right now.</div> : quiet.length === 0 ? (
+              <div className="ui-empty"><strong style={{ color: 'var(--white)' }}>All clear.</strong> Nothing is waiting for you right now.</div>
+            ) : (
+              <div className="ui-row">
+                <span className="ui-bar warn" />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="t">{quiet.length === 1 ? `1 open deal untouched for ${quiet[0].days} days: ${quiet[0].title}` : `${quiet.length} open deals untouched for ${STUCK_DAYS} days or more`}</div>
+                  {quiet.length > 1 && <div className="d">Longest quiet: {quiet.slice(0, 3).map((d) => `${d.title} (${d.days} days)`).join(', ')}</div>}
+                </div>
+                <Link className="ui-link" to="/crm/attention">Open</Link>
+              </div>
+            )}
+          </section>
 
-      <div style={{ fontSize: '0.8rem', letterSpacing: '0.2em', color: 'var(--dim2)', textTransform: 'capitalize', marginBottom: '1rem' }}>
-        Intelligence Suite
-      </div>
-      <div className="arsenal-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))' }}>
-        {TOOLS.map((tool) => (
-          <Link key={tool.slug} to={tool.route} className="arsenal-card" style={{ padding: '1.4rem', textDecoration: 'none', display: 'block' }}>
-            <div style={{ fontFamily: "'Bebas Neue', sans-serif", fontSize: '1.3rem', background: 'var(--grad)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', marginBottom: '0.4rem' }}>
-              {tool.navLabel}
-            </div>
-            <div style={{ fontSize: '0.55rem', color: 'var(--dim)', lineHeight: 1.6 }}>{tool.costLabel}</div>
-          </Link>
-        ))}
+          <section className="ui-panel tight">
+            <div className="ui-ph"><h3>Pipeline</h3><Link className="ui-link" to="/crm/pipeline">Open deals</Link></div>
+            {loading ? <div className="ui-empty">Loading…</div> : snap.total === 0 ? (
+              <div className="ui-empty">No deals yet. <Link className="ui-link" to="/crm/pipeline">Add the first one</Link></div>
+            ) : (
+              <>
+                <div className="ui-figs">
+                  <div><div className="n">{snap.open}</div><div className="l">open deals</div></div>
+                  <div><div className="n">{formatCurrency(snap.openValue)}</div><div className="l">in open deals</div></div>
+                  <div><div className="n">{snap.wonCount}</div><div className="l">won this month{snap.wonCount ? ` (${formatCurrency(snap.wonValue)})` : ''}</div></div>
+                </div>
+                {snap.stages.map((st) => (
+                  <div key={st.key} className="ui-stage">
+                    <span style={{ color: 'var(--white)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={st.label}>{st.label}</span>
+                    <div className="ui-track"><div className="ui-fill" style={{ width: `${snap.open ? Math.max(st.count ? 3 : 0, Math.round((st.count / snap.open) * 100)) : 0}%` }} /></div>
+                    <span style={{ color: 'var(--dim)', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>{st.count} · {formatCurrency(st.value)}</span>
+                  </div>
+                ))}
+              </>
+            )}
+          </section>
+
+          {recent.length > 0 && (
+            <section className="ui-panel tight">
+              <div className="ui-ph"><h3>Recently touched</h3></div>
+              {recent.map((d) => (
+                <div key={d.id} className="ui-row">
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div className="t">{d.title}</div>
+                    <div className="d">{[d.companies?.name, stageByKey(stages, d.stage)?.label || d.stage].filter(Boolean).join(' · ')}</div>
+                  </div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--white)' }}>{formatCurrency(Number(d.value) || 0)}</span>
+                  <span style={{ fontSize: '0.84rem', color: 'var(--dim)', whiteSpace: 'nowrap', minWidth: 62, textAlign: 'right' }}>{ago(d.updated_at)}</span>
+                </div>
+              ))}
+            </section>
+          )}
+        </div>
+
+        <div className="ui-col">
+          <MyTasksCard />
+          <MyAccessCard />
+          <section className="ui-panel tight">
+            <div className="ui-ph"><h3>Tools</h3></div>
+            {TOOLS.map((tool) => (
+              <Link key={tool.slug} to={tool.route} className="ui-row" style={{ textDecoration: 'none' }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="t">{tool.navLabel}</div>
+                  <div className="d">{tool.costLabel}</div>
+                </div>
+              </Link>
+            ))}
+          </section>
+        </div>
       </div>
     </div>
   );

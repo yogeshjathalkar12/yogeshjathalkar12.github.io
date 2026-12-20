@@ -37,7 +37,7 @@ export default function SellerKeeper() {
       <div style={{ ...card, maxWidth: 460, marginBottom: 0 }}>
         <div style={{ ...body, fontSize: '0.9rem', marginBottom: 8 }}>Your work in Raptor is recorded</div>
         <p style={body}>Your company keeps how you sell through Raptor: the emails and messages you send from it and the replies to them, your calls, and your CRM activity. Raptor builds a profile of how you sell from these, and the company keeps it if you leave.</p>
-        <p style={small}>Nothing else in your mailbox is read for this, and nothing about your personal life is collected. You can see your own profile under Sales Personas.</p>
+        <p style={small}>Mail you send from your own mail app is included only if you switch that on yourself, and then only mail to CRM contacts. Nothing about your personal life is collected. You can see your own profile under Sales Personas.</p>
         {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.66rem' }}>{error}</div>}
         <button type="button" className="btn-primary" onClick={() => acknowledgeNotice().then(() => { setAsking(false); check(); }).catch((e) => setError(e.message))}>I understand</button>
       </div>

@@ -78,7 +78,7 @@ export default function BulkBar({ table, ids, choices = [], assign = false, byRu
 
   const select = { ...fieldInputStyle, width: 'auto', marginBottom: 0, padding: '0.4rem 0.5rem' } as const;
   return (
-    <div role="region" aria-label="Selected records" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', border: '1px solid var(--purple)', borderRadius: 6, padding: '0.6rem 0.8rem', marginBottom: '0.7rem', fontSize: '0.68rem' }}>
+    <div role="region" aria-label="Selected records" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', border: '1px solid var(--purple)', borderRadius: 6, padding: '0.6rem 0.8rem', marginBottom: '0.7rem', fontSize: '0.78rem' }}>
       <strong>{ids.length} selected</strong>
       {can('edit') && choices.map((c) => (
         <select key={c.label} style={select} aria-label={c.label} disabled={busy} value="" onChange={(e) => {

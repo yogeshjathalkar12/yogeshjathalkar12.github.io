@@ -58,12 +58,12 @@ export default function OtpGateModal({ open, onClose, onVerified, purpose = 'exp
   return (
     <Modal open={open} onClose={onClose} title="Confirm it's you" width={400}>
       <form onSubmit={handleVerify}>
-        <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 }}>
+        <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 }}>
           {sent ? 'We emailed a 6-digit code to your account email. Enter it to ' + action + '.' : sending ? 'Sending a code to your email…' : 'We need to confirm it’s you before you ' + action + '.'}
         </div>
         <label style={fieldLabelStyle}>Verification code</label>
         <input
-          style={{ ...fieldInputStyle, letterSpacing: '0.4em', textAlign: 'center', fontSize: '1rem' }}
+          style={{ ...fieldInputStyle, letterSpacing: 0, textAlign: 'center', fontSize: '1rem' }}
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
           inputMode="numeric"
@@ -71,7 +71,7 @@ export default function OtpGateModal({ open, onClose, onVerified, purpose = 'exp
           placeholder="••••••"
           disabled={!sent}
         />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
         <div style={{ display: 'flex', gap: '0.7rem' }}>
           <button type="button" style={ghostBtnStyle} onClick={send} disabled={sending}>Resend code</button>
           <button type="submit" style={primaryBtnStyle} disabled={verifying || code.length !== 6}>{verifying ? 'Checking…' : purpose === 'transfer' ? 'Verify' : 'Verify & export'}</button>

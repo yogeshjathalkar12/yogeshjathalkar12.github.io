@@ -53,7 +53,7 @@ export function CustomFieldsInputs({ entityType, values, onChange }: { entityTyp
       <label style={fieldLabelStyle}>Custom fields</label>
       {defs.map((def) => (
         <div key={def.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.6rem' }}>
-          <span style={{ fontSize: '0.65rem', color: 'var(--dim)', flex: '0 0 110px' }}>{def.name}</span>
+          <span style={{ fontSize: '0.76rem', color: 'var(--dim)', flex: '0 0 110px' }}>{def.name}</span>
           <FieldInput def={def} value={values[def.id]} live onCommit={(v) => onChange(def.id, v)} />
         </div>
       ))}
@@ -139,7 +139,7 @@ export default function CustomFieldsSection({ entityType, entity, onChanged }: C
     if (!canManageFields) return null;
     return (
       <div style={{ marginTop: '0.8rem' }}>
-        <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.55rem', padding: '0.3rem 0.7rem' }} onClick={() => setManaging(true)}>
+        <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.68rem', padding: '0.3rem 0.7rem' }} onClick={() => setManaging(true)}>
           + Add custom field
         </button>
       </div>
@@ -151,19 +151,19 @@ export default function CustomFieldsSection({ entityType, entity, onChanged }: C
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <label style={{ ...fieldLabelStyle, marginBottom: 0 }}>Custom fields</label>
         {canManageFields && (
-          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.5rem', padding: '0.2rem 0.6rem' }} onClick={() => setManaging((v) => !v)}>
+          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.65rem', padding: '0.2rem 0.6rem' }} onClick={() => setManaging((v) => !v)}>
             {managing ? 'Done' : 'Manage'}
           </button>
         )}
       </div>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.6rem', marginTop: '0.4rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem', marginTop: '0.4rem' }}>{error}</div>}
 
       {defs.map((def) => (
         <div key={def.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginTop: '0.6rem' }}>
-          <span style={{ fontSize: '0.65rem', color: 'var(--dim)', flex: '0 0 110px' }}>{def.name}</span>
+          <span style={{ fontSize: '0.76rem', color: 'var(--dim)', flex: '0 0 110px' }}>{def.name}</span>
           <FieldInput def={def} value={entity.custom_fields?.[def.id]} disabled={saving || !canEditValues} onCommit={(v) => saveValue(def.id, v)} />
           {managing && (
-            <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.5rem', padding: '0.2rem 0.5rem' }} onClick={() => handleDeleteField(def)} disabled={saving}>✕</button>
+            <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.65rem', padding: '0.2rem 0.5rem' }} onClick={() => handleDeleteField(def)} disabled={saving}>✕</button>
           )}
         </div>
       ))}

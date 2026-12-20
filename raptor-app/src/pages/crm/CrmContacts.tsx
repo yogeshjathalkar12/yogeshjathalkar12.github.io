@@ -245,7 +245,7 @@ export default function CrmContacts() {
         id: 'status', label: 'Status', kind: 'select', value: (c) => c.status || 'cold', options: ['new', 'cold', 'active', 'hot'], defaultVisible: true,
         render: (c) => {
           const colors = STATUS_COLORS[c.status || 'cold'] || STATUS_COLORS.cold;
-          return <span style={{ background: colors.bg, color: colors.fg, padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.05em' }}>{c.status || 'cold'}</span>;
+          return <span style={{ background: colors.bg, color: colors.fg, padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0 }}>{c.status || 'cold'}</span>;
         },
       },
       { id: 'assigned', label: 'Assigned', kind: 'text', value: (c) => (c.assignee_id ? shortName(assigneeLabels[c.assignee_id]) : null), defaultVisible: true, dim: true },
@@ -285,6 +285,7 @@ export default function CrmContacts() {
   return (
     <div>
       <div
+        className="crm-bar"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -304,8 +305,8 @@ export default function CrmContacts() {
             background: 'var(--surface2)',
             border: '1px solid var(--border)',
             color: 'var(--white)',
-            fontFamily: 'var(--mono)',
-            fontSize: '0.7rem',
+            fontFamily: 'inherit',
+            fontSize: '0.8rem',
             borderRadius: '4px',
           }}
         />
@@ -323,10 +324,10 @@ export default function CrmContacts() {
               padding: '0.6rem 1.1rem',
               borderRadius: '4px',
               cursor: 'pointer',
-              fontFamily: 'var(--mono)',
-              fontSize: '0.65rem',
-              letterSpacing: '0.08em',
-              textTransform: 'capitalize',
+              fontFamily: 'inherit',
+              fontSize: '0.76rem',
+              letterSpacing: 0,
+              textTransform: 'none',
             }}
           >
             Find Duplicates
@@ -340,17 +341,17 @@ export default function CrmContacts() {
               padding: '0.6rem 1.1rem',
               borderRadius: '4px',
               cursor: 'pointer',
-              fontFamily: 'var(--mono)',
-              fontSize: '0.65rem',
-              letterSpacing: '0.08em',
-              textTransform: 'capitalize',
+              fontFamily: 'inherit',
+              fontSize: '0.76rem',
+              letterSpacing: 0,
+              textTransform: 'none',
             }}
           >
             Import
           </button></OwnerOnly>
           <button
             onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.08em', textTransform: 'capitalize' }}
+            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
           >
             Import History
           </button>
@@ -363,10 +364,10 @@ export default function CrmContacts() {
               padding: '0.6rem 1.1rem',
               borderRadius: '4px',
               cursor: 'pointer',
-              fontFamily: 'var(--mono)',
-              fontSize: '0.65rem',
-              letterSpacing: '0.08em',
-              textTransform: 'capitalize',
+              fontFamily: 'inherit',
+              fontSize: '0.76rem',
+              letterSpacing: 0,
+              textTransform: 'none',
             }}
           >
             + New Contact
@@ -374,10 +375,10 @@ export default function CrmContacts() {
         </div>
       </div>
 
-      {bulkNote && <div role="status" style={{ fontSize: '0.65rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
+      {bulkNote && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
       <LoadingMore count={partial} />
-      {size === 'large' && <div style={{ fontSize: '0.6rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time. The search box looks at names, emails, phones, job titles and company names.</div>}
-      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.65rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
+      {size === 'large' && <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time. The search box looks at names, emails, phones, job titles and company names.</div>}
+      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
       <ViewTable
         columns={columns}
         rows={rows}

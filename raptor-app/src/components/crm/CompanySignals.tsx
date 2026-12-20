@@ -7,15 +7,15 @@ import { isNotInstalled } from '../../lib/dbMissing';
 import { SIGNAL_NAMES, problemText, type CompanySignal, type Watch } from '../../lib/companySignals';
 import { useOrg } from '../../hooks/OrgContext';
 
-const small: React.CSSProperties = { fontSize: '0.62rem', color: 'var(--dim)', lineHeight: 1.6 };
-const link: React.CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.62rem', padding: 0 };
+const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
+const link: React.CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.74rem', padding: 0 };
 
 export function SignalRows({ rows, onDismiss, withCompany }: { rows: CompanySignal[]; onDismiss?: (id: string) => void; withCompany?: boolean }) {
   return (
     <>
       {rows.map((s) => (
         <div key={s.id} style={{ marginBottom: 8 }}>
-          <div style={{ fontSize: '0.68rem', color: 'var(--white)', lineHeight: 1.6 }}>
+          <div style={{ fontSize: '0.78rem', color: 'var(--white)', lineHeight: 1.6 }}>
             <strong>{SIGNAL_NAMES[s.kind] || s.kind}</strong>{withCompany && s.companies?.name ? ` · ${s.companies.name}` : ''}: <span dir="auto">{s.title}</span>
           </div>
           <div style={small}>

@@ -154,3 +154,9 @@ nav .nav-login-btn{background:var(--grad);border-color:transparent;color:#fff;bo
 nav .nav-login-btn:hover{background:var(--grad);border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 10px 30px rgba(168,85,247,.5)}
 nav .nav-download{border-color:transparent}
 }
+
+/* currency switch under the title: rupees for India, dollars elsewhere, either one on request (currency.js) */
+.cur-switch { display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap; margin: -.4rem 0 1.4rem; }
+.cur-note { font-size: .8rem; color: var(--text2); margin-right: .4rem; }
+.cur-switch button { border: 1px solid var(--border, rgba(124,58,237,.3)); background: transparent; color: inherit; border-radius: 999px; padding: .3rem .9rem; font-size: .78rem; cursor: pointer; }
+.cur-switch button[aria-pressed="true"] { background: var(--grad); color: #fff; border-color: transparent; }

@@ -19,7 +19,6 @@ import { NotificationOverlay } from './components/NotificationOverlay';
 
 /* crm files */
 import CrmLayout from './layouts/CrmLayout';
-import CrmOverview from './pages/crm/CrmOverview';
 import CrmPipeline from './pages/crm/CrmPipeline';
 import CrmContacts from './pages/crm/CrmContacts';
 import CrmCompanies from './pages/crm/CrmCompanies';
@@ -56,7 +55,6 @@ import CompetitorDetail from './pages/competitors/CompetitorDetail';
 import CompetitorFeed from './pages/competitors/CompetitorFeed';
 import CompetitorWinLoss from './pages/competitors/CompetitorWinLoss';
 import CompetitorSettings from './pages/competitors/CompetitorSettings';
-import Personas from './pages/team/Personas';
 import CallsList from './pages/calls/CallsList';
 import CallDetail from './pages/calls/CallDetail';
 import CallsTeam from './pages/calls/CallsTeam';
@@ -125,7 +123,6 @@ export default function App() {
                       <Route path=":id" element={<CompetitorDetail />} />
                     </Route>
 
-                    <Route path="/personas" element={<ProGate {...PRO_COPY.personas}><Personas /></ProGate>} />
                     <Route path="/calls" element={<ProGate {...PRO_COPY.calls}><TabsLayout tabs={CALL_TABS} /></ProGate>}>
                       <Route index element={<CallsList />} />
                       <Route path="ask" element={<CallsAsk />} />
@@ -138,8 +135,8 @@ export default function App() {
                     <Route path="/settings" element={<Settings />} />
 
                     <Route path="/crm" element={<CrmLayout />}>
-                      <Route index element={<Navigate to="pipeline" replace />} />
-                      <Route path="overview" element={<CrmOverview />} />
+                      <Route index element={<Navigate to="dashboard" replace />} />
+                      <Route path="overview" element={<Navigate to="/crm/dashboard" replace />} />      {/* the old Overview tab is now the top of the Dashboard */}
                       <Route path="pipeline" element={<CrmPipeline />} />
                       <Route path="contacts" element={<CrmContacts />} />
                       <Route path="companies" element={<CrmCompanies />} />
@@ -164,7 +161,7 @@ export default function App() {
                       <Route path="guide" element={<CrmGuide />} />
                     </Route>
 
-                    <Route path="/sync" element={<SyncLayout />}>
+                    <Route path="/sync" element={<ProGate {...PRO_COPY.sync}><SyncLayout /></ProGate>}>
                       <Route index element={<Navigate to="pipeline" replace />} />
                       <Route path="pipeline" element={<SyncPipeline />} />
                       <Route path="dna" element={<SyncDna />} />
@@ -211,7 +208,7 @@ export default function App() {
                           path={tool.route}
                           element={
                             <Suspense fallback={<ToolFallback />}>
-                              {tool.slug === 'content' ? <ProGate {...PRO_COPY.content}><ToolComponent /></ProGate> : <ToolComponent />}
+                              <ProGate {...(tool.slug === 'content' ? PRO_COPY.content : PRO_COPY.tools)}><ToolComponent /></ProGate>
                             </Suspense>
                           }
                         />

@@ -45,7 +45,7 @@ class ChartErrorBoundary extends React.Component<{ children: React.ReactNode }, 
   }
   render() {
     if (this.state.hasError) {
-      return <div style={{ padding: '2rem', color: 'var(--dim)', textAlign: 'center', fontSize: '0.75rem' }}>Chart unavailable.</div>;
+      return <div style={{ padding: '2rem', color: 'var(--dim)', textAlign: 'center', fontSize: '0.84rem' }}>Chart unavailable.</div>;
     }
     return this.props.children;
   }
@@ -141,16 +141,16 @@ export default function EmailAnalytics() {
     background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem',
   };
   const kpiLabelStyle: React.CSSProperties = {
-    fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize',
+    fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none',
   };
   const kpiValueStyle: React.CSSProperties = {
-    fontFamily: 'Bebas Neue, sans-serif', fontSize: '2rem', marginTop: '0.4rem',
+    fontWeight: 650, fontSize: '1.5rem', marginTop: '0.4rem',
   };
 
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
 
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a sending account first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a sending account first.</div>;
   }
 
   const channelData = overview
@@ -176,7 +176,7 @@ export default function EmailAnalytics() {
                 background: days === d ? 'var(--grad)' : 'transparent',
                 color: days === d ? '#fff' : 'var(--dim)',
                 border: '1px solid var(--border)', borderRadius: '4px', padding: '0.5rem 0.9rem',
-                cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize',
+                cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.72rem', textTransform: 'none',
               }}
             >
               {d}d
@@ -187,17 +187,17 @@ export default function EmailAnalytics() {
 
       <div style={{ ...kpiCardStyle, marginBottom: '1.4rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--white)' }}>Domain Health</div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>Domain Health</div>
           <button
             onClick={handleRunCheck}
             disabled={runningCheck}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem', fontFamily: 'var(--mono)', textTransform: 'capitalize' }}
+            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', fontFamily: 'inherit', textTransform: 'none' }}
           >
             {runningCheck ? 'Checking…' : 'Run check now'}
           </button>
         </div>
         {reputationChecks.length === 0 ? (
-          <div style={{ fontSize: '0.65rem', color: 'var(--dim2)' }}>No checks run yet — click "Run check now", or wait for the next scheduled check.</div>
+          <div style={{ fontSize: '0.76rem', color: 'var(--dim2)' }}>No checks run yet — click "Run check now", or wait for the next scheduled check.</div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.8rem' }}>
             {CHECK_ORDER.map((checkType) => {
@@ -207,9 +207,9 @@ export default function EmailAnalytics() {
                 <div key={checkType} title={check.detail} style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '0.7rem 0.9rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.3rem' }}>
                     <span style={{ width: 8, height: 8, borderRadius: '50%', background: STATUS_COLORS[check.status] || 'var(--dim2)', flexShrink: 0 }} />
-                    <span style={{ fontSize: '0.62rem', color: 'var(--white)' }}>{CHECK_LABELS[checkType] || checkType}</span>
+                    <span style={{ fontSize: '0.74rem', color: 'var(--white)' }}>{CHECK_LABELS[checkType] || checkType}</span>
                   </div>
-                  <div style={{ fontSize: '0.55rem', color: 'var(--dim)', lineHeight: 1.4 }}>{check.detail}</div>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--dim)', lineHeight: 1.4 }}>{check.detail}</div>
                 </div>
               );
             })}
@@ -218,13 +218,13 @@ export default function EmailAnalytics() {
       </div>
 
       {error && (
-        <div style={{ padding: '0.8rem 1rem', background: 'rgba(239,68,68,0.1)', border: '1px solid var(--red)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.7rem', marginBottom: '1.4rem' }}>
+        <div style={{ padding: '0.8rem 1rem', background: 'rgba(239,68,68,0.1)', border: '1px solid var(--red)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.8rem', marginBottom: '1.4rem' }}>
           {error}
         </div>
       )}
 
       {loadingOverview || !overview ? (
-        <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Loading analytics…</div>
+        <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Loading analytics…</div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.6rem' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '1.2rem' }}>
@@ -235,28 +235,28 @@ export default function EmailAnalytics() {
             <div style={kpiCardStyle}>
               <div style={kpiLabelStyle}>Open Rate</div>
               <div style={{ ...kpiValueStyle, color: 'var(--purple)' }}>{overview.rates.open_rate}%</div>
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.opened} opens</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.opened} opens</div>
             </div>
             <div style={kpiCardStyle}>
               <div style={kpiLabelStyle}>Click Rate</div>
               <div style={{ ...kpiValueStyle, color: '#3b82f6' }}>{overview.rates.click_rate}%</div>
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.clicked} clicks</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.clicked} clicks</div>
             </div>
             <div style={kpiCardStyle}>
               <div style={kpiLabelStyle}>Bounce Rate</div>
               <div style={{ ...kpiValueStyle, color: overview.rates.bounce_rate > 5 ? 'var(--red)' : 'var(--white)' }}>{overview.rates.bounce_rate}%</div>
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.bounced} bounces</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.bounced} bounces</div>
             </div>
             <div style={kpiCardStyle}>
               <div style={kpiLabelStyle}>Unsubscribe Rate</div>
               <div style={{ ...kpiValueStyle, color: 'var(--white)' }}>{overview.rates.unsubscribe_rate}%</div>
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.unsubscribed} unsubscribes</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>{overview.totals.unsubscribed} unsubscribes</div>
             </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '1.4rem' }}>
             <div style={kpiCardStyle}>
-              <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '1rem' }}>Volume &amp; Engagement Over Time</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '1rem' }}>Volume &amp; Engagement Over Time</div>
               <div style={{ width: '100%', height: 260 }}>
                 <ChartErrorBoundary>
                   <ResponsiveContainer width="100%" height="100%">
@@ -265,7 +265,7 @@ export default function EmailAnalytics() {
                       <XAxis dataKey="date" stroke="var(--dim)" fontSize={10} />
                       <YAxis stroke="var(--dim)" fontSize={10} />
                       <Tooltip contentStyle={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '4px' }} />
-                      <Legend wrapperStyle={{ fontSize: '0.65rem' }} />
+                      <Legend wrapperStyle={{ fontSize: '0.76rem' }} />
                       <Line type="monotone" dataKey="sent" stroke="var(--dim)" dot={false} />
                       <Line type="monotone" dataKey="opened" stroke="#a855f7" dot={false} />
                       <Line type="monotone" dataKey="clicked" stroke="#3b82f6" dot={false} />
@@ -277,7 +277,7 @@ export default function EmailAnalytics() {
             </div>
 
             <div style={kpiCardStyle}>
-              <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '1rem' }}>Volume by Channel</div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '1rem' }}>Volume by Channel</div>
               <div style={{ width: '100%', height: 260 }}>
                 <ChartErrorBoundary>
                   <ResponsiveContainer width="100%" height="100%">
@@ -291,7 +291,7 @@ export default function EmailAnalytics() {
                         ))}
                       </Pie>
                       <Tooltip contentStyle={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '4px' }} />
-                      <Legend wrapperStyle={{ fontSize: '0.65rem' }} />
+                      <Legend wrapperStyle={{ fontSize: '0.76rem' }} />
                     </PieChart>
                   </ResponsiveContainer>
                 </ChartErrorBoundary>
@@ -300,9 +300,9 @@ export default function EmailAnalytics() {
           </div>
 
           <div style={kpiCardStyle}>
-            <div style={{ fontSize: '0.7rem', color: 'var(--white)', marginBottom: '1rem' }}>By Campaign</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '1rem' }}>By Campaign</div>
             {overview.by_campaign.length === 0 ? (
-              <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No campaigns in this range.</div>
+              <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No campaigns in this range.</div>
             ) : (
               <div style={{ width: '100%', height: Math.max(200, overview.by_campaign.length * 40) }}>
                 <ChartErrorBoundary>
@@ -312,7 +312,7 @@ export default function EmailAnalytics() {
                       <XAxis type="number" stroke="var(--dim)" fontSize={10} />
                       <YAxis type="category" dataKey="name" stroke="var(--dim)" fontSize={10} width={140} />
                       <Tooltip contentStyle={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '4px' }} />
-                      <Legend wrapperStyle={{ fontSize: '0.65rem' }} />
+                      <Legend wrapperStyle={{ fontSize: '0.76rem' }} />
                       <Bar dataKey="sent" fill="var(--dim)" />
                       <Bar dataKey="opened" fill="#a855f7" />
                       <Bar dataKey="clicked" fill="#3b82f6" />

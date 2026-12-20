@@ -402,7 +402,7 @@ export default function EmailSequences() {
   if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading…</div>;
 
   if (accounts.length === 0) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.7rem' }}>Connect a sending account first.</div>;
+    return <div style={{ padding: '2rem', color: 'var(--dim)', fontSize: '0.8rem' }}>Connect a sending account first.</div>;
   }
 
   const currentSequence = sequences.find((s) => s.id === sequenceId);
@@ -424,7 +424,7 @@ export default function EmailSequences() {
         )}
       </div>
 
-      <div style={{ fontSize: '0.65rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
         A sequence walks each enrolled contact through an ordered list of emails automatically —
         step 1 goes out after its own delay from enrollment, each step after that waits its own
         delay from when the previous one sent. Unlike triggers and follow-ups, every step needs an
@@ -437,10 +437,10 @@ export default function EmailSequences() {
           onDeleteMine={can('delete') ? (id) => (id.startsWith('saved:') && mineSequences.some((t) => t.id === id) ? savedSequences.remove(id) : savedEmails.remove(id)) : undefined}
           editor={{ canCreate: can('create'), canEdit: can('edit'), onSave: (input, mode, savedId) => (input.kind === 'email_sequence' ? savedSequences : savedEmails).persist(input, mode, savedId) }} />
       </div>
-      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.68rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
+      {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.78rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.2rem', marginBottom: '1rem' }}>New Sequence</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Sequence</div>
         <form onSubmit={handleCreateSequence} style={{ display: 'flex', gap: '0.8rem' }}>
           <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Sequence name (e.g. New subscriber nurture)" value={newSequenceName} onChange={(e) => setNewSequenceName(e.target.value)} />
           <button type="submit" style={{ ...primaryBtnStyle, width: 'auto', padding: '0.6rem 1.2rem' }} disabled={creatingSequence}>
@@ -449,16 +449,16 @@ export default function EmailSequences() {
         </form>
       </div>
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.65rem', marginBottom: '1rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
 
       {sequences.length === 0 ? (
-        <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No sequences yet — create one above.</div>
+        <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No sequences yet — create one above.</div>
       ) : currentSequence ? (
         <>
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', marginBottom: '1.6rem', maxWidth: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>{currentSequence.name}</div>
-              <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+              <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{currentSequence.name}</div>
+              <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                 {currentSequence.status} · {steps.length} step{steps.length !== 1 ? 's' : ''}
                 {(() => {
                   const c = enrollmentCounts(currentSequence);
@@ -471,13 +471,13 @@ export default function EmailSequences() {
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <button
                 onClick={() => handleToggleSequenceStatus(currentSequence)}
-                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
               >
                 {currentSequence.status === 'active' ? 'Pause' : 'Activate'}
               </button>
               <button
                 onClick={() => handleDeleteSequence(currentSequence.id)}
-                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
               >
                 Delete
               </button>
@@ -489,10 +489,10 @@ export default function EmailSequences() {
             </div>
           )}
 
-          <div style={{ fontSize: '0.58rem', letterSpacing: '0.18em', color: 'var(--dim)', textTransform: 'capitalize', marginBottom: '0.8rem' }}>Steps</div>
+          <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Steps</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.6rem', alignItems: 'start', marginBottom: '1.4rem' }}>
             {steps.length === 0 ? (
-              <div style={{ color: 'var(--dim2)', fontSize: '0.65rem' }}>No steps yet — add one below.</div>
+              <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No steps yet — add one below.</div>
             ) : (
               steps.map((s) => {
                 const stepBranches = branches.filter((b) => b.step_id === s.id);
@@ -501,15 +501,15 @@ export default function EmailSequences() {
                   <div key={s.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '0.8rem 1rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <div style={{ fontSize: '0.7rem', color: 'var(--white)' }}>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>
                           Step {s.step_order}: {s.subject}
-                          {s.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.55rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
+                          {s.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
                         </div>
-                        <div style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>
+                        <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                           {s.delay_hours}h after {s.step_order === 1 ? 'enrollment' : 'the previous step'}
                         </div>
                         {hasBranch && (
-                          <div style={{ fontSize: '0.6rem', color: 'var(--purple)', marginTop: '0.3rem' }}>
+                          <div style={{ fontSize: '0.72rem', color: 'var(--purple)', marginTop: '0.3rem' }}>
                             Branches {s.branch_wait_hours}h later: {stepBranches.map((b) => {
                               const label = BRANCH_CONDITIONS.find((c) => c.value === b.condition)?.label || b.condition;
                               const target = b.next_step_id ? steps.find((st) => st.id === b.next_step_id) : null;
@@ -521,21 +521,21 @@ export default function EmailSequences() {
                       <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
                         <button
                           onClick={() => (branchEditorStepId === s.id ? closeBranchEditor() : openBranchEditor(s))}
-                          style={{ background: 'transparent', border: '1px solid var(--border)', color: hasBranch ? 'var(--purple)' : 'var(--dim)', padding: '0.3rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.58rem' }}
+                          style={{ background: 'transparent', border: '1px solid var(--border)', color: hasBranch ? 'var(--purple)' : 'var(--dim)', padding: '0.3rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.7rem' }}
                         >
                           {hasBranch ? 'Edit branch' : 'Branch'}
                         </button>
                         {hasBranch && (
                           <button
                             onClick={() => handleRemoveBranch(s.id)}
-                            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.58rem' }}
+                            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.7rem' }}
                           >
                             Remove branch
                           </button>
                         )}
                         <button
                           onClick={() => handleDeleteStep(s.id)}
-                          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.3rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.58rem' }}
+                          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.3rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.7rem' }}
                         >
                           Delete
                         </button>
@@ -544,7 +544,7 @@ export default function EmailSequences() {
 
                     {branchEditorStepId === s.id && (
                       <div style={{ marginTop: '0.8rem', paddingTop: '0.8rem', borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                        <label style={{ fontSize: '0.6rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <label style={{ fontSize: '0.72rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                           Wait
                           <input
                             type="number"
@@ -567,7 +567,7 @@ export default function EmailSequences() {
                                 <option key={c.value} value={c.value}>{c.label}</option>
                               ))}
                             </select>
-                            <span style={{ fontSize: '0.6rem', color: 'var(--dim)' }}>→</span>
+                            <span style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>→</span>
                             <select
                               style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }}
                               value={rule.next_step_id}
@@ -582,7 +582,7 @@ export default function EmailSequences() {
                               <button
                                 type="button"
                                 onClick={() => removeBranchRule(i)}
-                                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.3rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.55rem', flexShrink: 0 }}
+                                style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.3rem 0.5rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.68rem', flexShrink: 0 }}
                               >
                                 ✕
                               </button>
@@ -592,7 +592,7 @@ export default function EmailSequences() {
                         <button
                           type="button"
                           onClick={addBranchRule}
-                          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.58rem', alignSelf: 'flex-start' }}
+                          style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.7rem', alignSelf: 'flex-start' }}
                         >
                           + Add rule
                         </button>
@@ -608,7 +608,7 @@ export default function EmailSequences() {
                           <button
                             type="button"
                             onClick={closeBranchEditor}
-                            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.6rem' }}
+                            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 1rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
                           >
                             Cancel
                           </button>
@@ -622,7 +622,7 @@ export default function EmailSequences() {
           </div>
 
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-            <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.1rem', marginBottom: '1rem' }}>Add Step {steps.length + 1}</div>
+            <div style={{ fontWeight: 650, fontSize: '1.05rem', marginBottom: '1rem' }}>Add Step {steps.length + 1}</div>
             <form onSubmit={handleAddStep} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               <input style={fieldInputStyle} placeholder="Subject — supports {{first_name}} and {a|b} spintax" value={stepSubject} onChange={(e) => setStepSubject(e.target.value)} />
               <EmailBodyEditor
@@ -633,13 +633,13 @@ export default function EmailSequences() {
                 requireUnsubscribe={!stepIsTransactional}
               />
               {findPlaceholders(`${stepSubject} ${stepBodyHtml}`).length > 0 && (
-                <div style={{ color: 'var(--amber, #f59e0b)', fontSize: '0.68rem', lineHeight: 1.5 }}>
+                <div style={{ color: 'var(--amber, #f59e0b)', fontSize: '0.78rem', lineHeight: 1.5 }}>
                   Fill in the parts in [square brackets] before adding: {findPlaceholders(`${stepSubject} ${stepBodyHtml}`).slice(0, 5).join(', ')}
                 </div>
               )}
               {can('create') && <SaveAsTemplate label="Save this email as team template" onSave={saveAsTemplate} defaultName={stepSubject} disabledReason={!stepSubject.trim() || !stepBodyHtml.trim() ? 'Write the subject and the email first.' : undefined} />}
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                <label style={{ fontSize: '0.65rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   Delay
                   <input
                     type="number"
@@ -650,7 +650,7 @@ export default function EmailSequences() {
                   />
                   hours after {steps.length === 0 ? 'enrollment' : 'the previous step'}
                 </label>
-                <label style={{ fontSize: '0.65rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <input type="checkbox" checked={stepIsTransactional} onChange={(e) => setStepIsTransactional(e.target.checked)} />
                   Transactional
                 </label>
@@ -662,16 +662,16 @@ export default function EmailSequences() {
           </div>
 
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', maxWidth: '100%' }}>
-            <div style={{ fontFamily: 'Bebas Neue, sans-serif', fontSize: '1.1rem', marginBottom: '1rem' }}>Enroll Contacts</div>
+            <div style={{ fontWeight: 650, fontSize: '1.05rem', marginBottom: '1rem' }}>Enroll Contacts</div>
             <form onSubmit={handleEnroll} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               <textarea
-                style={{ ...fieldInputStyle, minHeight: 80, fontFamily: 'var(--mono)', fontSize: '0.65rem', resize: 'vertical' }}
+                style={{ ...fieldInputStyle, minHeight: 80, fontFamily: 'inherit', fontSize: '0.76rem', resize: 'vertical' }}
                 placeholder="Emails, one per line or comma-separated (optional)"
                 value={enrollEmails}
                 onChange={(e) => setEnrollEmails(e.target.value)}
               />
               <input style={fieldInputStyle} placeholder="Audience tag (optional — enrolls everyone with this tag)" value={enrollTag} onChange={(e) => setEnrollTag(e.target.value)} />
-              {enrollResult && <div style={{ color: 'var(--dim)', fontSize: '0.65rem' }}>{enrollResult}</div>}
+              {enrollResult && <div style={{ color: 'var(--dim)', fontSize: '0.76rem' }}>{enrollResult}</div>}
               <button type="submit" style={{ ...primaryBtnStyle, width: 'auto', padding: '0.6rem 1.2rem' }} disabled={enrolling}>
                 {enrolling ? 'Enrolling…' : 'Enroll'}
               </button>

@@ -80,16 +80,16 @@ export default function CrmAutomations() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.4rem' }}>
-        <div style={{ fontSize: '0.65rem', color: 'var(--dim)' }}>
+      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.4rem' }}>
+        <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
           Rules run automatically in the background as your pipeline and contacts change.
         </div>
         <button
           onClick={openNew}
           style={{
             background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'var(--mono)', fontSize: '0.65rem',
-            letterSpacing: '0.08em', textTransform: 'capitalize', flexShrink: 0,
+            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
+            letterSpacing: 0, textTransform: 'none', flexShrink: 0,
           }}
         >
           + New Automation
@@ -99,7 +99,7 @@ export default function CrmAutomations() {
       {automations.length === 0 ? (
         <div style={{
           background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px',
-          padding: '3rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.7rem',
+          padding: '3rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.8rem',
         }}>
           No automations yet. Create one to start acting on your pipeline automatically.
         </div>
@@ -117,14 +117,14 @@ export default function CrmAutomations() {
                 }}
               >
                 <div style={{ cursor: 'pointer', flex: 1 }} onClick={() => openEdit(a)}>
-                  <div style={{ fontSize: '0.75rem' }}>
+                  <div style={{ fontSize: '0.84rem' }}>
                     When <strong>{when}</strong>, {then}.
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', flexShrink: 0 }}>
                   <span style={{
-                    fontSize: '0.55rem', letterSpacing: '0.08em', textTransform: 'capitalize',
+                    fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none',
                     color: a.enabled === false ? 'var(--dim2)' : 'var(--green)',
                   }}>
                     {a.enabled === false ? 'Paused' : 'Active'}
@@ -151,7 +151,7 @@ export default function CrmAutomations() {
                     style={{
                       background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)',
                       padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer',
-                      fontFamily: 'var(--mono)', fontSize: '0.6rem', textTransform: 'capitalize', letterSpacing: '0.06em',
+                      fontFamily: 'inherit', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0,
                     }}
                   >
                     Edit

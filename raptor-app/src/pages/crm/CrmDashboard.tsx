@@ -11,19 +11,21 @@ import { loadPipelineStages, type PipelineStage } from '../../lib/pipelineStages
 import { loadPipelines } from '../../lib/pipelines';
 import { dealProbability } from '../../lib/forecast';
 import { type ReportConfig, type ReportContext, type Source, SOURCE_TABLES, SOURCE_COLUMNS, STARTERS, blankConfig, fieldsOf, readConfig, runReport } from '../../lib/reports';
-import Modal, { fieldInputStyle, fieldLabelStyle, ghostBtnStyle, primaryBtnStyle, toolBtnStyle, toolPrimaryStyle } from '../../components/crm/Modal';
+import Modal, { fieldInputStyle, fieldLabelStyle, ghostBtnStyle, primaryBtnStyle, toolBtnStyle } from '../../components/crm/Modal';
 import ReportBuilder from '../../components/crm/ReportBuilder';
 import ReportView from '../../components/crm/ReportView';
 import ExportButton from '../../components/crm/ExportButton';
+import CrmOverview from './CrmOverview';
 
-// CRM > Dashboard: the organization's own reports (db/migrations/2026-11-28_o_reports.sql).
+// CRM > Dashboard: where the deals stand and what happened last (what used to be the Overview tab), then the organization's own reports
+// (db/migrations/2026-11-28_o_reports.sql).
 
 interface Saved { id: string; name: string; config: any; created_by: string | null; dashboard?: string }
 
 const MAIN_DASHBOARD = 'Main';
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1rem 1.1rem', minWidth: 0 };
-const small: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.6 };
+const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '1rem 1.15rem', minWidth: 0 };
+const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
 
 export default function CrmDashboard() {
   const { user } = useAuth();
@@ -145,12 +147,15 @@ export default function CrmDashboard() {
 
   return (
     <div style={{ overflowY: 'auto', height: '100%' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.2rem' }}>
-        <div style={{ ...small, maxWidth: 600 }}>Reports your team builds. Everyone sees the same list; the numbers cover the records each person is allowed to see.</div>
-        <div className="no-print" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignSelf: 'flex-start' }}>
+      <CrmOverview actions={(
+        <>
           {reports.length > 0 && <button type="button" style={toolBtnStyle} onClick={() => window.print()}>Print or save as PDF</button>}
-          <button type="button" style={toolPrimaryStyle} onClick={() => open(null)}>+ New report</button>
-        </div>
+          <button type="button" style={toolBtnStyle} onClick={() => open(null)}>+ New report</button>
+        </>
+      )} />
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.8rem', flexWrap: 'wrap', margin: '1.6rem 0 0.9rem' }}>
+        <h2 className="ui-title" style={{ fontSize: '1.05rem', margin: 0 }}>Reports</h2>
+        <span style={{ ...small }}>Built by your team. The numbers cover the records each person may see.</span>
       </div>
       {boards && names.length > 1 && (
         <div className="no-print" role="tablist" aria-label="Dashboards" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: '1rem' }}>
@@ -178,7 +183,7 @@ export default function CrmDashboard() {
           return (
             <section key={r.id} style={card} aria-label={r.name}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 6 }}>
-                <div style={{ fontSize: '0.82rem', color: 'var(--white)', overflowWrap: 'anywhere' }}>{r.name}</div>
+                <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--white)', overflowWrap: 'anywhere' }}>{r.name}</div>
                 <div className="no-print" style={{ display: 'flex', gap: 6 }}>
                   {result && result.points.length > 0 && (
                     <ExportButton data={result.points.map((p) => ({ group: p.label, ...Object.fromEntries((result.series || []).map((s, i) => [`s${i}`, p.parts?.[s] ?? 0])), value: p.value, records: p.count }))}
@@ -193,7 +198,7 @@ export default function CrmDashboard() {
                   : (
                     <>
                       <ReportView result={result} chart={config.chart} />
-                      <div style={{ fontSize: '0.58rem', color: 'var(--dim)' }}>{result.measureName} · {result.count.toLocaleString()} record{result.count === 1 ? '' : 's'}</div>
+                      <div style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>{result.measureName} · {result.count.toLocaleString()} record{result.count === 1 ? '' : 's'}</div>
                     </>
                   )}
             </section>
