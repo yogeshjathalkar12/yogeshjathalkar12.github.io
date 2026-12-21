@@ -60,6 +60,7 @@ import CallDetail from './pages/calls/CallDetail';
 import CallsTeam from './pages/calls/CallsTeam';
 import CallsAsk from './pages/calls/CallsAsk';
 import CallsLibrary from './pages/calls/CallsLibrary';
+import CallsPhone from './pages/calls/CallsPhone';
 import CallsScorecards from './pages/calls/CallsScorecards';
 import CallsWatchWords from './pages/calls/CallsWatchWords';
 
@@ -128,6 +129,7 @@ export default function App() {
                       <Route path="ask" element={<CallsAsk />} />
                       <Route path="team" element={<CallsTeam />} />
                       <Route path="library" element={<CallsLibrary />} />
+                      <Route path="phone" element={<CallsPhone />} />
                       <Route path="scorecards" element={<CallsScorecards />} />
                       <Route path="watch-words" element={<CallsWatchWords />} />
                       <Route path=":id" element={<CallDetail />} />

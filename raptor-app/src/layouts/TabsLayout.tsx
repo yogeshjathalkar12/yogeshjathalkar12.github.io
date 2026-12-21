@@ -27,4 +27,5 @@ export const CALL_TABS = [
   { name: 'Library', path: '/calls/library' },
   { name: 'Scorecards', path: '/calls/scorecards' },
   { name: 'Watch words', path: '/calls/watch-words' },
+  { name: 'Phone', path: '/calls/phone' },
 ];
