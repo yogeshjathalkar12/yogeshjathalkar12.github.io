@@ -24,6 +24,7 @@ import DealCompetitionFields, { competitionOf, competitionRow } from './DealComp
 import DealSurvey from './DealSurvey';
 import { Link } from 'react-router-dom';
 import { DesktopRecordTools, reportDealOutcome } from '../../lib/desktop';
+import PhoneCallButton from './PhoneCallButton';
 
 interface DealDetailModalProps {
   deal: any | null;
@@ -164,6 +165,11 @@ export default function DealDetailModal({ deal, onClose, onSaved }: DealDetailMo
       <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
         {deal.companies?.name || '—'} · {deal.contacts?.name || 'No contact yet'}
       </div>
+      {deal.contact_id && (
+        <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', margin: '-0.8rem 0 1.2rem' }}>
+          <PhoneCallButton contactId={deal.contact_id} hasPhone={deal.contacts?.phone === undefined ? true : !!deal.contacts.phone} style={{ fontSize: '0.78rem', padding: '0.4rem 0.8rem' }} />
+        </div>
+      )}
 
       {currencies ? <DealMoneyFields money={money} onMoney={setMoney} value={value} onValue={setValue} /> : (
         <>

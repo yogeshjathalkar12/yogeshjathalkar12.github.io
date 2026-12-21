@@ -23,7 +23,7 @@ export const SCREENS = [
   ...['Overview', 'Dashboard', 'Pipeline', 'Forecast', 'Inbox', 'Attention', 'Weekly', 'Quotes', 'Contacts', 'Companies', 'Tasks', 'Activity',
     'Automations', 'Forms', 'Booking', 'Campaigns', 'Tickets', 'Analytics', 'Reports', 'Marketing', 'Api', 'Trash', 'Guide'].map((n) => `pages/crm/Crm${n}.tsx`),
   'components/crm/WhatsAppDispatcher.tsx',                // sends the queued CRM WhatsApp messages while the app is open
-  'pages/calls/CallsAsk.tsx', 'pages/calls/CallDetail.tsx',
+  'pages/calls/CallsAsk.tsx', 'pages/calls/CallDetail.tsx', 'pages/calls/CallsPhone.tsx',
   'pages/team/Personas.tsx', 'components/team/SellerKeeper.tsx',     // sales personas and the recording notice
   'hooks/useDirectory.ts', 'lib/team.ts',                 // also used by the desktop import wizard (port_import_desktop.mjs)
 ];

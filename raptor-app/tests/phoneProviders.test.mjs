@@ -70,3 +70,27 @@ test('requests carry the signed-in token to the telephony routes, and server exp
   globalThis.__token = null;
   await assert.rejects(lib.phoneApi.providers(), /Sign in again/);
 });
+
+test('the Call-with-phone button is offered only when a connection that can start calls exists, and the answer is remembered for a minute', async () => {
+  let asked = 0;
+  globalThis.__token = 'tok';
+  globalThis.__ok = true;
+  const answers = {
+    '/providers': { ready: true, providers: [PROVIDER({ name: 'exotel', click_to_call: true }), PROVIDER({ name: 'ozonetel', click_to_call: false })] },
+    '/connections': { can_manage: true, connections: [{ id: 'c1', provider: 'exotel', active: true }] },
+  };
+  globalThis.fetch = async (url) => { asked += 1; return { ok: true, json: async () => answers[new URL(url).pathname.replace('/api/raptor/telephony', '')] }; };
+  lib.forgetProviderAvailability();
+  assert.equal(await lib.callViaProviderAvailable(1000), true);
+  const after = asked;
+  assert.equal(await lib.callViaProviderAvailable(30000), true);            // remembered: no new questions
+  assert.equal(asked, after);
+  answers['/connections'] = { can_manage: true, connections: [{ id: 'c2', provider: 'ozonetel', active: true }] };
+  assert.equal(await lib.callViaProviderAvailable(70000), false);           // a provider that cannot start calls does not count
+  answers['/connections'] = { can_manage: true, connections: [{ id: 'c1', provider: 'exotel', active: false }] };
+  lib.forgetProviderAvailability();
+  assert.equal(await lib.callViaProviderAvailable(80000), false);           // switched off
+  globalThis.fetch = async () => { throw new Error('offline'); };
+  lib.forgetProviderAvailability();
+  assert.equal(await lib.callViaProviderAvailable(90000), false);           // any failure hides the button
+});

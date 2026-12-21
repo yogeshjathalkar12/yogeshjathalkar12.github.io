@@ -80,6 +80,19 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   return json as T;
 }
 
+let availability: { at: number; value: Promise<boolean> } | null = null;
+/** Whether a connection that can start calls exists, asked at most once a minute however many buttons are on the screen. A failure (no plan, no
+ *  database part, offline) simply means "not available": the button stays hidden. */
+export function callViaProviderAvailable(now: number = Date.now()): Promise<boolean> {
+  if (availability && now - availability.at < 60000) return availability.value;
+  const value = Promise.all([phoneApi.providers(), phoneApi.connections()])
+    .then(([p, c]) => p.ready && c.connections.some((x) => x.active && p.providers.find((i) => i.name === x.provider)?.click_to_call))
+    .catch(() => false);
+  availability = { at: now, value };
+  return value;
+}
+export function forgetProviderAvailability(): void { availability = null; }
+
 export const phoneApi = {
   providers: () => call<{ ready: boolean; providers: ProviderInfo[] }>('GET', '/providers'),
   connections: () => call<{ can_manage: boolean; connections: PhoneConnection[] }>('GET', '/connections'),

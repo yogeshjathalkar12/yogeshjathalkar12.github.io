@@ -18,6 +18,7 @@ import { useMemberLabels } from '../../hooks/useDirectory';
 import { shortName } from '../../lib/team';
 import NewDealModal from '../../components/crm/NewDealModal';
 import { startCall } from '../../lib/calls';
+import PhoneCallButton from '../../components/crm/PhoneCallButton';
 import { useAuth } from '../../hooks/AuthContext';
 import { type PipelineStage, loadPipelineStages, stageByKey } from '../../lib/pipelineStages';
 import { formatCurrency } from '../../lib/crmHelpers';
@@ -662,6 +663,7 @@ export default function CrmPipeline() {
                               >
                                 {callingDealId === deal.id ? 'Connecting…' : 'Call'}
                               </button>
+                              <PhoneCallButton contactId={deal.contacts?.id} hasPhone={hasPhone} />
                               {canEmail && (
                                 <button
                                   onClick={(e) => handleEmail(e, deal)}

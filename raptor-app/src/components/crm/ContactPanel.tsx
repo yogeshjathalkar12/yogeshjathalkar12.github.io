@@ -16,6 +16,7 @@ import { moveToBin } from '../../lib/bulk';
 import { useColumn } from '../../hooks/useColumn';
 import TagsEditor from './TagsEditor';
 import { DesktopRecordTools } from '../../lib/desktop';
+import PhoneCallButton from './PhoneCallButton';
 
 const WHATSAPP_API = toolApiBase('whatsapp');
 
@@ -388,6 +389,9 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
           <div style={{ display: 'flex', gap: '1.4rem', fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
             <div>{contact.email || '— no email on file'}</div>
             <div>{contact.phone || '— no phone on file'}</div>
+          </div>
+          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+            <PhoneCallButton contactId={contact.id} hasPhone={!!contact.phone} style={{ fontSize: '0.78rem', padding: '0.4rem 0.8rem' }} />
           </div>
         </>
       )}

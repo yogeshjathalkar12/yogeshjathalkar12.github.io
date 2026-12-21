@@ -4,7 +4,7 @@ import { useOrg } from '../../hooks/OrgContext';
 import { fieldInputStyle, toolBtnStyle, toolPrimaryStyle } from '../../components/crm/Modal';
 import { Needs, Page, Problem, body, card, heading, small, table, td, th } from '../../components/calls/bits';
 import {
-  COUNTRIES, PHONE_SQL, STATUS_TEXT, TIME_ZONES, lengthText, missingFields, phoneApi, setupText, transcriptText,
+  COUNTRIES, PHONE_SQL, forgetProviderAvailability, STATUS_TEXT, TIME_ZONES, lengthText, missingFields, phoneApi, setupText, transcriptText,
   type PhoneCall, type PhoneConnection, type ProviderInfo,
 } from '../../lib/phoneProviders';
 
@@ -49,7 +49,7 @@ export default function CallsPhone() {
     const body = { provider: form.provider, label: form.label, credentials: form.credentials, settings: { ...form.settings, recording_consent: form.recording_consent }, default_country: form.default_country, timezone: form.timezone, agent_number: form.agent_number, caller_id: form.caller_id, active: true };
     try {
       if (form.id) await phoneApi.update(form.id, body); else await phoneApi.create(body);
-      setForm(null); await load();
+      setForm(null); forgetProviderAvailability(); await load();
     } catch (e: any) { setError(e.message); }
     setBusy(false);
   };
@@ -59,7 +59,7 @@ export default function CallsPhone() {
   };
   const remove = async (c: PhoneConnection) => {
     if (!window.confirm(`Remove "${c.label || c.provider}" and its call list? Calls already written into the CRM stay.`)) return;
-    try { await phoneApi.remove(c.id); await load(); } catch (e: any) { setError(e.message); }
+    try { await phoneApi.remove(c.id); forgetProviderAvailability(); await load(); } catch (e: any) { setError(e.message); }
   };
   const place = async () => {
     setBusy(true); setError(''); setNote('');
