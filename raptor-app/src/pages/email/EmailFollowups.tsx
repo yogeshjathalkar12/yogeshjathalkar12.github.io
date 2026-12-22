@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
+import AttachFiles from '../../components/email/AttachFiles';
+import type { RelayFile } from '../../lib/relayAttachments';
 import EmailBodyEditor from '../../components/email/EmailBodyEditor';
 
 const CONDITIONS = [
@@ -25,6 +27,7 @@ export default function EmailFollowups() {
   const [bodyHtml, setBodyHtml] = useState('');
   const [isTransactional, setIsTransactional] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [files, setFiles] = useState<RelayFile[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [formResetKey, setFormResetKey] = useState(0);
 
@@ -110,8 +113,10 @@ export default function EmailFollowups() {
         subject: subject.trim(),
         body_html: bodyHtml,
         is_transactional: isTransactional,
+        ...(files.length ? { attachments: files } : {}),
       });
       if (insertErr) throw insertErr;
+      setFiles([]);
       setName('');
       setSubject('');
       setFormResetKey((k) => k + 1);
@@ -200,6 +205,7 @@ export default function EmailFollowups() {
                 <input type="checkbox" checked={isTransactional} onChange={(e) => setIsTransactional(e.target.checked)} />
                 Transactional (skips warmup cap, business hours, and the unsubscribe-link requirement)
               </label>
+              <AttachFiles files={files} onChange={setFiles} accountProvider={accounts.find((a) => a.id === accountId)?.provider} />
               {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
               <button type="submit" style={primaryBtnStyle} disabled={creating}>
                 {creating ? 'Creating…' : 'Create Follow-up'}
@@ -222,6 +228,7 @@ export default function EmailFollowups() {
                         {f.name}
                         {f.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
                       </div>
+                      {f.attachments?.length ? <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Files: {f.attachments.map((a: any) => a.name).join(', ')}</div> : null}
                       <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                         {f.is_active ? 'active' : 'paused'} · {conditionLabel} · {f.wait_hours}h wait
                         {total > 0 && ` · ${sent} sent, ${notApplicable} n/a${skipped ? `, ${skipped} skipped` : ''}${failed ? `, ${failed} failed` : ''}`}

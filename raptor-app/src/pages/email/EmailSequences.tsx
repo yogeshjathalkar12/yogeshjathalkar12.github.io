@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
+import AttachFiles from '../../components/email/AttachFiles';
+import type { RelayFile } from '../../lib/relayAttachments';
 import { toolApiBase } from '../../lib/config';
 import EmailBodyEditor, { blocksFromTemplate, blocksToHtml } from '../../components/email/EmailBodyEditor';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
@@ -37,6 +39,7 @@ export default function EmailSequences() {
   const [stepDelayHours, setStepDelayHours] = useState('24');
   const [stepIsTransactional, setStepIsTransactional] = useState(false);
   const [addingStep, setAddingStep] = useState(false);
+  const [stepFiles, setStepFiles] = useState<RelayFile[]>([]);
 
   // Branch editor — open for at most one step at a time
   const [branchEditorStepId, setBranchEditorStepId] = useState<string | null>(null);
@@ -257,8 +260,10 @@ export default function EmailSequences() {
         subject: stepSubject.trim(),
         body_html: stepBodyHtml,
         is_transactional: stepIsTransactional,
+        ...(stepFiles.length ? { attachments: stepFiles } : {}),
       });
       if (insertErr) throw insertErr;
+      setStepFiles([]);
       setStepSubject('');
       setStepDelayHours('24');
       setStepIsTransactional(false);
@@ -508,6 +513,7 @@ export default function EmailSequences() {
                         <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                           {s.delay_hours}h after {s.step_order === 1 ? 'enrollment' : 'the previous step'}
                         </div>
+                        {s.attachments?.length ? <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Files: {s.attachments.map((a: any) => a.name).join(', ')}</div> : null}
                         {hasBranch && (
                           <div style={{ fontSize: '0.72rem', color: 'var(--purple)', marginTop: '0.3rem' }}>
                             Branches {s.branch_wait_hours}h later: {stepBranches.map((b) => {
@@ -655,6 +661,7 @@ export default function EmailSequences() {
                   Transactional
                 </label>
               </div>
+              <AttachFiles files={stepFiles} onChange={setStepFiles} accountProvider={accounts.find((a) => a.id === accountId)?.provider} />
               <button type="submit" style={primaryBtnStyle} disabled={addingStep}>
                 {addingStep ? 'Adding…' : 'Add Step'}
               </button>

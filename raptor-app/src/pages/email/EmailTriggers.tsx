@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
+import AttachFiles from '../../components/email/AttachFiles';
+import type { RelayFile } from '../../lib/relayAttachments';
 import { toolApiBase } from '../../lib/config';
 import EmailBodyEditor from '../../components/email/EmailBodyEditor';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
@@ -31,6 +33,7 @@ export default function EmailTriggers() {
   const [delayMinutes, setDelayMinutes] = useState('0');
   const [isTransactional, setIsTransactional] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [files, setFiles] = useState<RelayFile[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [formResetKey, setFormResetKey] = useState(0);
   const [templateBlocks, setTemplateBlocks] = useState<TemplateBlock[] | undefined>(undefined);
@@ -167,8 +170,10 @@ export default function EmailTriggers() {
         body_html: actionType === 'send_email' ? bodyHtml : null,
         delay_minutes: delay,
         is_transactional: isTransactional,
+        ...(actionType === 'send_email' && files.length ? { attachments: files } : {}),
       });
       if (insertErr) throw insertErr;
+      setFiles([]);
       setName('');
       setEventKey('');
       setSubject('');
@@ -412,6 +417,7 @@ export default function EmailTriggers() {
               </label>
             )}
           </div>
+          {actionType === 'send_email' && <AttachFiles files={files} onChange={setFiles} accountProvider={accounts.find((a) => a.id === accountId)?.provider} />}
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Trigger'}
@@ -433,6 +439,7 @@ export default function EmailTriggers() {
                     {t.name} <span style={{ color: 'var(--dim)', fontFamily: 'inherit' }}>· {t.event_key}</span>
                     {t.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
                   </div>
+                  {t.attachments?.length ? <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Files: {t.attachments.map((a: any) => a.name).join(', ')}</div> : null}
                   <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                     {t.is_active ? 'active' : 'paused'}
                     {t.delay_minutes > 0 && ` · ${t.delay_minutes}min delay`}
