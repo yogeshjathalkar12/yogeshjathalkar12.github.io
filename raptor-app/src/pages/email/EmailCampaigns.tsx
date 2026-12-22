@@ -41,11 +41,14 @@ export default function EmailCampaigns() {
   const [decidingWinner, setDecidingWinner] = useState<string | null>(null);
   const [formResetKey, setFormResetKey] = useState(0);
   const [templateBlocks, setTemplateBlocks] = useState<TemplateBlock[] | undefined>(undefined);
-  // Files that go with every email of the campaign. Only mail sent through the desktop app can carry them (the server refuses rather than send without).
+  // Files that go with every email of the campaign. The desktop app carries up to 10 MB a file; the server sends them too (a small total: see the note below). Either
+  // way an email never goes out without them.
   const [files, setFiles] = useState<RelayFile[]>([]);
   const [fileNote, setFileNote] = useState('');
   const [uploading, setUploading] = useState(false);
-  const desktopAccount = accounts.find((a) => a.id === accountId)?.provider === 'desktop';
+  const accountProvider = accounts.find((a) => a.id === accountId)?.provider;
+  const desktopAccount = accountProvider === 'desktop';
+  const canAttach = desktopAccount || accountProvider === 'smtp';
 
   async function addFile(e: React.ChangeEvent<HTMLInputElement>) {
     const picked = e.target.files?.[0];
@@ -407,19 +410,20 @@ export default function EmailCampaigns() {
           )}
           <div style={{ fontSize: '0.78rem', lineHeight: 1.6 }} data-testid="campaign-files">
             <strong>Files to attach (optional)</strong>
-            {!desktopAccount && <div style={{ color: 'var(--text-dim)' }}>Files can only go with email sent through your desktop app. This account sends another way, so none can be added.</div>}
+            {!canAttach && <div style={{ color: 'var(--text-dim)' }}>This account cannot carry files, so none can be added.</div>}
+            {accountProvider === 'smtp' && <div style={{ color: 'var(--text-dim)' }}>Sent from the server: about 600 KB of files in all. For bigger files, send through your desktop app.</div>}
             {files.map((f) => (
               <div key={f.path}>{f.name} <span style={{ color: 'var(--text-dim)' }}>{sizeText(f.size)}</span>{' '}
                 <button type="button" onClick={() => dropFile(f)} style={{ fontSize: '0.8rem' }}>Remove</button></div>
             ))}
-            {desktopAccount && files.length < MAX_FILES && (
+            {canAttach && files.length < MAX_FILES && (
               <label style={{ display: 'inline-block', cursor: uploading ? 'wait' : 'pointer', textDecoration: 'underline' }}>
                 {uploading ? 'Adding...' : '+ Add a file'}
                 <input type="file" style={{ display: 'none' }} disabled={uploading} onChange={addFile} />
               </label>
             )}
             {fileNote && <div style={{ color: '#f44336' }}>{fileNote}</div>}
-            <div style={{ color: 'var(--text-dim)' }}>A file makes cold email more likely to be marked as spam. Attach only when it helps. Up to {MAX_FILES} files, 10 MB each.</div>
+            <div style={{ color: 'var(--text-dim)' }}>A file makes cold email more likely to be marked as spam. Attach only when it helps. Up to {MAX_FILES} files{desktopAccount ? ', 10 MB each' : ''}.</div>
           </div>
           <select style={fieldInputStyle} value={segmentId} onChange={(e) => setSegmentId(e.target.value)}>
             <option value="">No segment — use plain audience tag below</option>
