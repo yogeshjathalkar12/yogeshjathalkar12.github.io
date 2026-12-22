@@ -9,11 +9,11 @@ export const PHONE_SQL = '2026-12-21_phone_provider_calls.sql';
 export interface FieldSpec { name: string; label: string; secret: boolean; required: boolean; help: string }
 export interface ProviderInfo {
   name: string; label: string; summary: string; credential_fields: FieldSpec[]; setting_fields: FieldSpec[];
-  click_to_call: boolean; recordings: boolean; setup_steps: string; verified_against: string;
+  click_to_call: boolean; recordings: boolean; live_audio?: boolean; setup_steps: string; verified_against: string;
 }
 export interface PhoneConnection {
   id: string; provider: string; label: string; default_country: string; timezone: string; agent_number: string | null; caller_id: string | null;
-  settings: Record<string, any>; active: boolean; created_at: string; last_event_at: string | null; hook_url: string; has_credentials: boolean;
+  settings: Record<string, any>; active: boolean; created_at: string; last_event_at: string | null; hook_url: string; stream_url?: string | null; has_credentials: boolean;
 }
 export interface PhoneCall {
   id: string; connection_id: string; direction: 'inbound' | 'outbound' | null; status: string; customer_number: string | null; agent_number: string | null;
@@ -23,6 +23,22 @@ export interface PhoneCall {
 
 export const COUNTRIES: [string, string][] = [['IN', 'India'], ['AE', 'United Arab Emirates'], ['SG', 'Singapore'], ['GB', 'United Kingdom'], ['US', 'United States'], ['AU', 'Australia']];
 export const TIME_ZONES = ['Asia/Kolkata', 'Asia/Dubai', 'Asia/Singapore', 'Europe/London', 'America/New_York', 'America/Los_Angeles', 'Australia/Sydney', 'UTC'];
+
+/** What the person has to add at their provider so calls can be heard while they happen ('' when nothing is needed or coaching is off). */
+export function liveSetupText(c: Pick<PhoneConnection, 'provider' | 'settings' | 'stream_url'>): string {
+  if (!c.settings?.live_coaching || !c.stream_url) return '';
+  if (c.provider === 'twilio') return 'Calls you start from Raptor are heard automatically. To also hear calls customers make to your number, add this to that number\u2019s call instructions (TwiML), before the part that rings you: <Start><Stream url="' + c.stream_url + '" track="both_tracks"/></Start>';
+  if (c.provider === 'exotel') return 'In your Exotel call flow, add the Stream applet before the part that connects the call, with this address: ' + c.stream_url + ' . Exotel sends one mixed track, and only for calls that go through that flow.';
+  return '';
+}
+
+/** Ticking or unticking live coaching. The server only ever lets a person point incoming calls at themselves. */
+export function liveSettings(settings: Record<string, any>, on: boolean, me: string): Record<string, any> {
+  const out = { ...settings };
+  if (on) { out.live_coaching = true; out.live_user_id = me; }
+  else { delete out.live_coaching; delete out.live_user_id; }
+  return out;
+}
 
 /** Plain words for the state of a call's recording and its written-down transcript. */
 export function transcriptText(c: Pick<PhoneCall, 'recording_state' | 'transcript_state' | 'status'>): string {

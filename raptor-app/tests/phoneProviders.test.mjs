@@ -94,3 +94,14 @@ test('the Call-with-phone button is offered only when a connection that can star
   lib.forgetProviderAvailability();
   assert.equal(await lib.callViaProviderAvailable(90000), false);           // any failure hides the button
 });
+
+test('live coaching: ticking it points incoming calls at yourself, unticking removes it, and the setup words match the provider', () => {
+  const on = lib.liveSettings({ recording_consent: true, app_id: 'a', live_user_id: 'somebody' }, true, 'me');
+  assert.deepEqual(on, { recording_consent: true, app_id: 'a', live_coaching: true, live_user_id: 'me' });
+  assert.deepEqual(lib.liveSettings(on, false, 'me'), { recording_consent: true, app_id: 'a' });
+  const url = 'wss://srv.example/api/raptor/telephony/stream/c1/tok';
+  assert.match(lib.liveSetupText({ provider: 'twilio', settings: { live_coaching: true }, stream_url: url }), /<Stream url="wss:.*both_tracks/);
+  assert.match(lib.liveSetupText({ provider: 'exotel', settings: { live_coaching: true }, stream_url: url }), /one mixed track/);
+  assert.equal(lib.liveSetupText({ provider: 'twilio', settings: {}, stream_url: url }), '');
+  assert.equal(lib.liveSetupText({ provider: 'ozonetel', settings: { live_coaching: true }, stream_url: null }), '');
+});

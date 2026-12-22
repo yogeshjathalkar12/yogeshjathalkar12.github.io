@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useOrg } from '../../hooks/OrgContext';
+import { useAuth } from '../../hooks/AuthContext';
 import { fieldInputStyle, toolBtnStyle, toolPrimaryStyle } from '../../components/crm/Modal';
 import { Needs, Page, Problem, body, card, heading, small, table, td, th } from '../../components/calls/bits';
 import {
-  COUNTRIES, PHONE_SQL, forgetProviderAvailability, STATUS_TEXT, TIME_ZONES, lengthText, missingFields, phoneApi, setupText, transcriptText,
+  COUNTRIES, PHONE_SQL, forgetProviderAvailability, STATUS_TEXT, TIME_ZONES, lengthText, missingFields, liveSettings, liveSetupText, phoneApi, setupText, transcriptText,
   type PhoneCall, type PhoneConnection, type ProviderInfo,
 } from '../../lib/phoneProviders';
 
@@ -13,6 +14,7 @@ type Form = typeof BLANK;
 
 export default function CallsPhone() {
   const { isOwner } = useOrg();
+  const me = useAuth().user?.id || '';
   const [providers, setProviders] = useState<ProviderInfo[]>([]);
   const [ready, setReady] = useState(true);
   const [connections, setConnections] = useState<PhoneConnection[] | null>(null);
@@ -96,6 +98,7 @@ export default function CallsPhone() {
                   <input readOnly value={c.hook_url} aria-label="Webhook address" onFocus={(e) => e.currentTarget.select()} style={{ ...fieldInputStyle, marginBottom: 0, fontSize: '0.7rem' }} />
                   <span style={{ display: 'block', marginTop: 4 }}>Keep this address private: anyone who has it can add calls to your list.</span>
                 </div>
+                {liveSetupText(c) && <div style={{ marginTop: 8, wordBreak: 'break-all' }}>{liveSetupText(c)}</div>}
               </div>
             )}
             {canManage && (
@@ -164,6 +167,15 @@ export default function CallsPhone() {
                 <label style={{ ...small, display: 'flex', gap: 8, alignItems: 'flex-start', marginBottom: 12 }}>
                   <input type="checkbox" checked={form.recording_consent} onChange={(e) => setForm({ ...form, recording_consent: e.target.checked })} />
                   <span>The people on these calls are told the call is recorded (by my provider's announcement or my own process). Only then will a Raptor desktop app write down the recordings.</span>
+                </label>
+              )}
+              {provider.live_audio && (
+                <label style={{ ...small, display: 'flex', gap: 8, alignItems: 'flex-start', marginBottom: 12 }}>
+                  <input type="checkbox" disabled={!form.recording_consent} checked={!!form.settings.live_coaching && form.recording_consent} onChange={(e) => setForm({ ...form, settings: liveSettings(form.settings, e.target.checked, me) })} />
+                  <span>
+                    Hear calls while they happen, with coaching on screen. A call someone starts with Raptor is coached on their own computer; calls customers make to you go to the computer of whoever ticked this. Raptor has to be open there, with the Mobile Copilot relay switched on in Settings. Needs the box above.
+                    {!!form.settings.live_coaching && form.settings.live_user_id !== me && <em style={{ display: 'block' }}>Incoming calls currently go to another person's computer. Untick and tick again to move them to yours.</em>}
+                  </span>
                 </label>
               )}
             </>
