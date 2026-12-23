@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="preload" as="image" href="images/rover.webp">
     <script>
         // Analytics and the Apollo tracker are the same as before, but they start last (loadTrackers() is called by the
         // loading queue near the end of this page), so they never compete with what the visitor came to see.
@@ -43,1198 +42,225 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <meta name="google-site-verification" content="B8lE_HL53IWDazD-NuitU_ISBLoD6tV-ZgGqyIu8K-E" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/fonts/jost.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="ventures/vapus/assets/aura-bg.css?v=bc342c8f">
-    <link rel="stylesheet" href="style.css?v=73">
-    <!-- The 3D body is Vapus's own script, pointed at from here instead of copied -->
-    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
-    <script>window.AURA_BG_OPTIONS = { extraLayers: ['muscular'], spin: 0.0001, overlay: 'images/cosmos-overlay.png' };</script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/fonts/jost.css">
+    <link rel="preload" as="image" href="home/body-out.webp" fetchpriority="high">
+    <link rel="stylesheet" href="home/home.css?v=1">
+    <script>if (matchMedia('(prefers-reduced-motion: reduce), (max-height: 500px)').matches) document.documentElement.classList.add('flat');</script>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
 </head>
 <body>
-    <div class="lamp-container" id="lightSwitch" title="Pull to toggle">
-        <div class="wire"></div>
-        <div class="socket"></div>
-        <div class="bulb"></div>
-        <div class="pull-string"><div class="knob"></div></div>
+  <a class="skip" href="#explore-products">Skip to the ventures</a>
+  <header class="top">
+    <a class="logo" id="logoTrigger" href="#top">Shoonya<span>Origins</span></a>
+    <nav aria-label="Main">
+      <a href="#explore-products">Ventures</a>
+      <a href="/about">About</a>
+      <a href="/about/blogs">Blog</a>
+      <a class="only-small" href="#contact" data-open="demo">Book a demo</a>
+      <a class="only-small" href="#" data-open="login">Log in</a>
+    </nav>
+    <div class="acts">
+      <button type="button" class="icon" id="bell" aria-label="Latest updates" aria-expanded="false" aria-controls="updates"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0v4.5l1.8 3H4.200L6 14.500zM10 20.500h4"/></svg><i hidden></i></button>
+      <button type="button" class="btn ghost" data-open="demo">Book demo</button>
+      <button type="button" class="btn" data-open="login">Log in</button>
+      <button type="button" class="menu-btn" aria-expanded="false">Menu</button>
     </div>
+    <button type="button" class="lamp" id="lamp" aria-pressed="false" aria-label="Lamp: switch between day and night" title="Pull to switch the lamp">
+      <svg viewBox="0 0 44 104" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 0v38"/><path d="M16.500 38h11v8h-11z" fill="currentColor"/><circle class="glass" cx="22" cy="57" r="11.500"/><g class="cord"><path d="M22 69v20"/><circle cx="22" cy="92" r="3" fill="currentColor"/></g></svg>
+    </button>
+  </header>
+  <div class="panel updates" id="updates" hidden></div>
 
-    <header data-aos="fade-down" data-aos-duration="1000">
-        <div class="logo" id="logoTrigger">Shoonya<span>Origins</span></div>
-        <nav class="header-nav">
-            <a href="#explore-products">Ventures</a>
-            <a href="/about">About</a>
-            <a href="/about/blogs">Blog</a>
-        </nav>
-        <div class="header-actions">
-            <!-- TODO: point Book Demo and Log in at their destinations once decided -->
-            <a href="#contact" class="demo-btn" id="demoBtn">Book Demo</a>
-            <a href="#" class="login-btn" id="loginBtn">Log in</a>
+  <main id="top">
+    <section class="hero">
+      <div class="pin">
+        <div class="hero-screen" data-tone="sky">
+          <div class="hero-copy">
+            <h1><span class="serif">We innovate</span> <b>Technology that</b> <b>pushes human</b> <b>capabilities</b> <span class="serif end">for a better future</span></h1>
+            <p>We are an innovation ecosystem advancing Health, Infrastructure, Research, Business Intelligence and Defense.</p>
+            <div class="go"><a class="btn" href="#explore-products">See the ventures</a><a class="link" href="#contact">Book a demo</a></div>
+          </div>
+          <div class="void"></div>
+          <div class="dial" id="heroDial"></div>
+          <div class="human" aria-hidden="true"><img class="in" src="home/body-in.webp" alt="" width="1100" height="1100"><img class="out" src="home/body-out.webp" alt="" width="1100" height="1100"><canvas id="human"></canvas></div>
         </div>
-    </header>
-
-    
-    <section class="hero-section">
-        <canvas class="aura-bg-body hero-body" id="aura-bg-canvas" aria-hidden="true"></canvas>
-        <button type="button" class="aura-bg-toggle" id="aura-bg-toggle" aria-pressed="true" title="Show or hide the 3D body" style="display:none"><i class="dot"></i><span>3D body backdrop: on</span></button>
-        <h1 data-aos="fade-up" data-aos-duration="1200">
-            <span class="hero-line"><span class="hero-sub hero-sub-top">We innovate</span>Technology that</span><br>
-            <span class="hero-line"><span class="gradient-text"> pushes human capabilit<span class="hero-ies">ies<span class="hero-sub hero-sub-bottom">for a better future</span></span></span></span>
-        </h1>
-        <br><br><br>
-        <p class="subtitle" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1200">
-            We are an innovation ecosystem advancing Health, Infrastructure, Research, Business Intelligence and Defense.
-        </p>
+        <div class="why-copy" id="why-we-build" data-tone="void"><h2>We model the system underneath.</h2><p>Shoonya Origins is a deep-tech company building technology at the intersection of mathematics and physics: computer vision, physical AI, quantum machine learning, biological modelling and more. We take that thinking into fields where it has rarely been applied, and bring it to the world through focused ventures.</p><p>Most tools in a field only record data. We model the system underneath: biology in health, human relationships in sales, physical environments in construction and manufacturing.</p></div>
+      </div>
     </section>
 
-    <!-- WHAT AND WHY WE BUILD SECTION -->
-    <!-- OUR VENTURES: bento grid -->
-    <section class="explore-products bn-section container" id="explore-products">
-        <div class="bn-grid">
-            <a class="bn-tile bn-raptor" href="ventures/raptor/" data-aos="fade-up"><div class="bn-bg" style="background-image:url(images/poster-raptor.webp)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Marketing AI</div><h3>Raptor</h3><p>A self-learning AI sales brain: prospecting, pitches and live call coaching. Your data stays on your computer.</p></a>
-            <a class="bn-tile bn-rta" href="ventures/rta/" data-aos="fade-up" data-aos-delay="80"><div class="bn-bg" style="background-image:url(images/poster-rta.webp)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Infrastructure</div><h3>rta</h3><p>Safety, logistics and quality on construction and manufacturing sites.</p></a>
-            <a class="bn-tile bn-coral" href="ventures/coral/" data-aos="fade-up" data-aos-delay="120"><div class="bn-bg" style="background-image:url(images/poster-coral.webp)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Urban</div><h3>Coral</h3><p>Citizens report, AI sees, government acts.</p></a>
-            <a class="bn-tile bn-vapus" href="ventures/vapus/" data-aos="fade-up" data-aos-delay="160"><div class="bn-bg" style="background-image:url(images/poster-vapus.webp)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Health</div><h3>Vapus</h3><p>Your lifetime health vault.</p></a>
-            <a class="bn-tile bn-shakti" href="ventures/shakti/" data-aos="fade-up"><div class="bn-bg" style="background-image:url(images/sentinel-bw.webp)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Defence</div><h3>Shakti</h3><p>Courage is human. The risk shouldn&rsquo;t have to be.</p></a>
-            <a class="bn-tile bn-eklavya" href="ventures/eklavya/" data-aos="fade-up" data-aos-delay="80"><div class="bn-bg" style="background-image:url(ventures/eklavya/assets/logo.png)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Ed tech</div><h3>Eklavya</h3><p>Career guidance from age 12.</p></a>
-            <a class="bn-tile bn-aether" href="ventures/aether/" data-aos="fade-up" data-aos-delay="120"><div class="bn-bg" style="background-image:url(images/aether.webp)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Research</div><h3>Aether Labs</h3><p>One platform for all research.</p></a>
-            <a class="bn-tile bn-systems" href="ventures/shoonya-systems/" data-aos="fade-up"><div class="bn-bg" style="background-image:url(images/systems.webp)"></div><div class="bn-shade"></div><span class="bn-arrow">&rarr;</span><div class="bn-tag">Software</div><h3>Shoonya Systems</h3><p>Enterprise software on core technology and research we do ourselves.</p></a>
-            <a class="bn-tile bn-tools" href="ventures/aether/" data-aos="fade-up" data-aos-delay="80"><span class="bn-arrow">&rarr;</span><b>130+</b><div><div class="bn-tag">Free tools</div><h3>Professional tools, no sign-up, on us.</h3></div></a>
+    <section class="ventures" data-tone="sky">
+      <div class="wrap">
+        <div class="ventures-in">
+          <div class="stage" aria-hidden="true"><canvas id="model"></canvas><div class="dial" id="stageDial"></div></div>
+          <div class="chapters">
+        <div class="lead-in"><span class="land" id="explore-products"></span><h2>See our <b>deep-tech products</b> in action</h2></div>
+        <article class="venture" id="raptor" style="--day:#7c3aed;--night:#b58aff">
+          <p class="kind"><b>Marketing AI</b></p>
+          <h3>Raptor</h3>
+          <p class="tagline">The AI Sales Brain</p>
+          <button type="button" class="media" data-film="images/raptor-demo.webm" data-title="Raptor demo" aria-label="Open the Raptor demo"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-raptor.webp" data-src="images/raptor-demo.webm" tabindex="-1" aria-hidden="true"></video><span>Watch the demo</span></button>
+          <p class="lead">Every sales tool on the market is a specialist: one finds leads, another sends emails, another tracks calls, and none of them talk to each other. Raptor is one brain that owns the entire loop and gets smarter every time it closes a deal.</p>
+          <div class="go"><a class="btn" href="ventures/raptor/">Explore Raptor</a><a class="link" href="ventures/raptor/tools/">Use Free Tools</a><a class="link" href="ventures/raptor/#login">Log in</a></div>
+          <details><summary>What it does</summary><div class="more"><p>It learns your company, hunts prospects, scores each one across 100+ parameters, writes the pitch, coaches you live on the call and learns from every outcome. The learning runs on your own computer, so your sales data stays yours.</p><ul><li>Autonomous prospecting that maps markets in real time</li><li>A custom approach for every prospect category</li><li>Live call intelligence: the right words at the right time</li><li>Free CRM, email and WhatsApp automation under one login</li></ul><p><strong>When you log in:</strong> your free CRM, free email and WhatsApp automation, and 20+ sales tools, all under one login.</p></div></details>
+        </article>
+        <article class="venture" id="rta" style="--day:#92580a;--night:#fbbf24">
+          <p class="kind"><b>Infrastructure</b></p>
+          <h3>rta</h3>
+          <p class="tagline">The Nervous System of Construction</p>
+          <button type="button" class="media" data-film="images/construct-demo.webm" data-title="rta demo" aria-label="Open the rta demo"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-rta.webp" data-src="images/construct-demo.webm" tabindex="-1" aria-hidden="true"></video><span>Watch the demo</span></button>
+          <p class="lead">Construction still runs on spreadsheets, paper logs and guesswork, so materials disappear, safety is checked after incidents and defects surface at final inspection. rta is one automated ecosystem that manages safety, logistics and quality on your site.</p>
+          <div class="go"><a class="btn" href="ventures/rta/">Explore rta</a><a class="link" href="ventures/rta/tools/">Use Free Tools</a><a class="link" href="ventures/rta/#login">Log in</a></div>
+          <details><summary>What it does</summary><div class="more"><p>Three free Windows apps cover the ground. We believe the safety and security of human beings should not be a luxury, so the safety module is free for everyone.</p><ul><li>RTA Logistics: deliveries, gate entry, inventory and an audit ledger</li><li>RTA Security Module: AI site security and violation monitoring</li><li>RTA SitePlanner: real-scale grid, GPS overlay and 3D CAD checks</li><li>Deploy on your infrastructure or ours, with no vendor lock-in</li></ul><p><strong>When you log in:</strong> you can track your site from one command center: deliveries, inventory, safety alerts and issues.</p></div></details>
+        </article>
+        <article class="venture" id="coral" style="--day:#0e7490;--night:#35c4e0">
+          <p class="kind"><b>Urban Management</b></p>
+          <h3>Coral</h3>
+          <p class="tagline">Urban Intelligence for Mumbai &amp; Pune</p>
+          <button type="button" class="media" data-film="images/rover-demo.webm" data-title="Coral demo" aria-label="Open the Coral demo"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-coral.webp" data-src="images/rover-demo.webm" tabindex="-1" aria-hidden="true"></video><span>Watch the demo</span></button>
+          <p class="lead">Citizens report, our AI sees, government acts. Coral turns everyday frustrations such as potholes, broken pipes and illegal dumping into structured, anonymous intelligence that civic bodies can act on.</p>
+          <div class="go"><a class="btn" href="ventures/coral/">Explore Coral</a><a class="link" href="ventures/coral/civic_tools/">Use Free Tools</a><a class="link" href="ventures/coral/#login">Log in</a></div>
+          <details><summary>What it does</summary><div class="more"><p>A report takes 15 seconds and your identity stays hidden. Computer vision classifies the issue and its severity and groups it with related reports. Once 15 or more matching reports are in, a scored brief with photographic evidence goes to the civic body. Coral is at the prototyping stage, and we are looking for aware citizens to help us gather intelligence.</p><ul><li>Detects potholes, illegal dumping, drainage faults and broken infrastructure</li><li>Anonymous by design: no names or phone numbers leave your device</li><li>Pattern recognition that predicts where the next breakdown will occur</li><li>Free civic, safety and environment tools for everyone</li></ul><p><strong>When you log in:</strong> every report you file earns city credits, redeemable for vouchers, event passes and discounts.</p></div></details>
+        </article>
+        <article class="venture" id="vapus" style="--day:#047857;--night:#34d399">
+          <p class="kind"><b>Health</b></p>
+          <h3>Vapus</h3>
+          <p class="tagline">Your Lifetime Health Vault</p>
+          <button type="button" class="media" data-film="images/aura-demo.webm" data-title="Vapus demo" aria-label="Open the Vapus demo"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-vapus.webp" data-src="images/aura-demo.webm" tabindex="-1" aria-hidden="true"></video><span>Watch the demo</span></button>
+          <p class="lead">Your health has a story, and now it has a home. Vapus is a lifetime vault for every symptom, prescription and scan: logged once, kept forever and read only by the people you choose.</p>
+          <div class="go"><a class="btn" href="ventures/vapus/">Explore Vapus</a><a class="link" href="ventures/vapus/tools/">Use Free Tools</a><a class="link" href="ventures/vapus/#login">Log in</a></div>
+          <details><summary>What it does</summary><div class="more"><p>AI works quietly in the background, turning raw entries into early warning instead of just an archive, and vitals can be read from standard video. It is strictly in testing at the prototyping stage: we do not claim it to be a medical device, so do not use it for medical purposes.</p><ul><li>Timeline, documents and medications in one vault</li><li>Time-boxed secure links: you approve every share</li><li>Delegates: a parent or caregiver can log or view for you</li><li>A 3D body explorer with around 2,800 named parts</li></ul><p><strong>When you log in:</strong> your private health vault, with every symptom, prescription and scan in one place, shared only with the people you choose.</p></div></details>
+        </article>
+        <article class="venture" id="shakti" style="--day:#6b5a24;--night:#dccfa6">
+          <p class="kind"><b>Defence</b></p>
+          <h3>Shakti</h3>
+          <p class="tagline">Defence Technology That Protects People</p>
+          <div class="media pic-shakti"><img src="images/sentinel-bw.webp" alt="Unmanned aircraft and a robotic ground vehicle with soldiers, in black and white" width="1024" height="1024" loading="lazy"></div>
+          <p class="lead">Shakti is the defence venture of Shoonya Origins. We build next-generation automated technology for unmanned defence, wearable smart devices for combat environments, and the computing systems that connect them.</p>
+          <div class="go"><a class="btn" href="ventures/shakti/">Explore Shakti</a></div>
+          <details><summary>What it does</summary><div class="more"><p>Courage is human. The risk shouldn&rsquo;t have to be. Shakti works on technology that keeps people out of harm&rsquo;s way and gives those who must be there a clearer picture of what is around them, with a human operator making the final decision.</p><ul><li>SAMPATI: tethered aerostats that locate radar emitters without relying on satellites</li><li>VAHAK-AI: a retrofit kit that lets Army heavy trucks drive themselves and keep navigating when satellite signals are jammed</li><li>ASTRR-SYSTEM: a picture of what is in orbit that does not depend on foreign data</li><li>NETRA: open-source intelligence analysis that runs on the user&rsquo;s own computer</li></ul><p><strong>Please note:</strong> Shakti pages are informational. They describe research and development, and the models are theoretical and not certified for live defence use.</p></div></details>
+        </article>
+        <article class="venture" id="eklavya" style="--day:#be123c;--night:#ff6b81">
+          <p class="kind"><b>Ed Tech</b></p>
+          <h3>Eklavya</h3>
+          <p class="tagline">Continuous Career Guidance</p>
+          <div class="media pic-eklavya"><img src="ventures/eklavya/assets/logo.png" alt="Eklavya: a bow and arrow with a flame" width="1024" height="1024" loading="lazy"></div>
+          <p class="lead">Eklavya helps students build an evolving profile of their interests, skills and achievements from age 12 through professional life, and uses it to surface the scholarships, colleges, internships and careers that actually fit them.</p>
+          <div class="go"><a class="btn" href="ventures/eklavya/">Explore Eklavya</a><a class="link" href="ventures/eklavya/app/">Log in</a></div>
+          <details><summary>What it does</summary><div class="more"><p>It is built directly into a real learning platform, so course activity, quiz performance and practice sessions strengthen your profile automatically, not just what you type into a form. Named after the legendary student who reached mastery through dedication, it is made for India&rsquo;s reality, where most students get career counselling only at a few critical moments.</p><ul><li>A profile that grows with the student, from age 12 onwards</li><li>Matches to scholarships, colleges, internships and jobs based on their own profile</li><li>A simple, conversational way to start building a profile</li><li>Interest-based communities and a curated database of opportunities</li></ul><p><strong>When you log in:</strong> you build your career profile and get matched with scholarships, colleges and internships that fit you.</p></div></details>
+        </article>
+        <article class="venture" id="aether" style="--day:#1d4ed8;--night:#6ea8ff">
+          <p class="kind"><b>Research</b></p>
+          <h3>Aether Labs</h3>
+          <p class="tagline">One Platform for Every Kind of Research</p>
+          <div class="media pic-aether"><img src="images/aether.webp" alt="A researcher working on a laboratory experiment" width="1024" height="1024" loading="lazy"></div>
+          <p class="lead">Aether Labs is the research platform of Shoonya Origins. Whatever you study, from physics and biology to engineering, data and the social sciences, Aether gives you one place to do the work, keep it organised and share it with the people who need it.</p>
+          <div class="go"><a class="btn" href="ventures/aether/">Explore Aether Labs</a><a class="link" href="ventures/aether/tools/">Use Free Tools</a></div>
+          <details><summary>What it does</summary><div class="more"><p>Research gets slowed down by scattered tools, buried data and people working alone. Aether brings those pieces together: computational tools for analysis, modelling and simulation without expensive licences in the way, a home for datasets and results that are properly cited, and a way to share what you find so the same problem isn&rsquo;t solved twice in isolation.</p><ul><li>Tools for analysis, modelling and simulation</li><li>Datasets, methods and results kept organised and cited</li><li>Researchers, students and institutions working together</li><li>Open to any field: physical, life, engineering, computing and social sciences</li></ul></div></details>
+        </article>
+        <article class="venture" id="systems" style="--day:#0f766e;--night:#8fe3c4">
+          <p class="kind"><b>Software &amp; research</b></p>
+          <h3>Shoonya Systems</h3>
+          <p class="tagline">Digital Architecture for the Enterprise</p>
+          <div class="media pic-systems"><img src="images/systems.webp" alt="A row of server racks in a data centre" width="1024" height="1024" loading="lazy"></div>
+          <p class="lead">From custom ERP systems and military-grade databases to consumer-facing mobile applications, Shoonya Systems builds the tools that power modern industry.</p>
+          <div class="go"><a class="btn" href="ventures/shoonya-systems/">Explore Shoonya Systems</a></div>
+          <details><summary>What it does</summary><div class="more"><p>No templates, just engineering: applications tailored to your business logic, AI tools and database systems built to handle massive throughput, and internal tools that streamline complex workflows. Everything is built for longevity, on stability, security and scale.</p><p>Behind those tools is core technology we develop ourselves: local and native AI, data science and big data, and research in computer science, from computer vision and understanding human language to sustainable AI and new algorithms for complex problems.</p><ul><li>Custom mobile and web applications, scalable and high-performance</li><li>Enterprise AI and database management for heavy workloads</li><li>Productivity tools and automation scripts for corporate workflows</li><li>Local and native AI that runs on your own machines, under your control</li><li>Research in computer vision, language understanding and sustainable AI</li><li>AI, data science and big data, from raw data to answers</li></ul></div></details>
+        </article>
+          </div>
         </div>
+        <div class="ventures-all"><h2>All eight ventures</h2></div>
+        <div class="tiles"><a class="tile t-raptor" href="ventures/raptor/"><span class="tile-bg" style="background-image:url(images/poster-raptor.webp)"></span><small>Marketing AI</small><h3>Raptor</h3><p>A self-learning AI sales brain: prospecting, pitches and live call coaching. Your data stays on your computer.</p><i aria-hidden="true">&rarr;</i></a><a class="tile t-rta" href="ventures/rta/"><span class="tile-bg" style="background-image:url(images/poster-rta.webp)"></span><small>Infrastructure</small><h3>rta</h3><p>Safety, logistics and quality on construction and manufacturing sites.</p><i aria-hidden="true">&rarr;</i></a><a class="tile t-coral" href="ventures/coral/"><span class="tile-bg" style="background-image:url(images/poster-coral.webp)"></span><small>Urban</small><h3>Coral</h3><p>Citizens report, AI sees, government acts.</p><i aria-hidden="true">&rarr;</i></a><a class="tile t-vapus" href="ventures/vapus/"><span class="tile-bg" style="background-image:url(images/poster-vapus.webp)"></span><small>Health</small><h3>Vapus</h3><p>Your lifetime health vault.</p><i aria-hidden="true">&rarr;</i></a><a class="tile t-shakti" href="ventures/shakti/"><span class="tile-bg" style="background-image:url(images/sentinel-bw.webp)"></span><small>Defence</small><h3>Shakti</h3><p>Courage is human. The risk shouldn&rsquo;t have to be.</p><i aria-hidden="true">&rarr;</i></a><a class="tile t-eklavya" href="ventures/eklavya/"><span class="tile-bg" style="background-image:url(ventures/eklavya/assets/logo.png)"></span><small>Ed tech</small><h3>Eklavya</h3><p>Career guidance from age 12.</p><i aria-hidden="true">&rarr;</i></a><a class="tile t-aether" href="ventures/aether/"><span class="tile-bg" style="background-image:url(images/aether.webp)"></span><small>Research</small><h3>Aether Labs</h3><p>One platform for all research.</p><i aria-hidden="true">&rarr;</i></a><a class="tile t-systems" href="ventures/shoonya-systems/"><span class="tile-bg" style="background-image:url(images/systems.webp)"></span><small>Software</small><h3>Shoonya Systems</h3><p>Enterprise software on core technology and research we do ourselves.</p><i aria-hidden="true">&rarr;</i></a></div>
+      </div>
     </section>
 
-    <section class="why-band" id="why-we-build">
-        <div class="why-band-in">
-            <div class="why-band-col" data-aos="fade-up">
-                <h2>We model the system underneath.</h2>
-                <p>Shoonya Origins is a deep-tech company building technology at the intersection of mathematics and physics: computer vision, physical AI, quantum machine learning, biological modelling and more. We take that thinking into fields where it has rarely been applied, and bring it to the world through focused ventures.</p>
-                <p>Most tools in a field only record data. We model the system underneath: biology in health, human relationships in sales, physical environments in construction and manufacturing.</p>
-            </div>
-            <div class="why-band-col" data-aos="fade-up" data-aos-delay="150">
-                <h2>Hard, messy, close to mattering.</h2>
-                <p>We are drawn to problems that are hard, messy and close to the brink of mattering. We believe the technologies that shape the next era of humanity will come from deep mathematical and physical understanding. Software is simply the medium we use to express it.</p>
-            </div>
+    <section class="messy" data-tone="sky">
+      <div class="wrap">
+        <h2>Hard, messy, close to mattering.</h2>
+        <div class="messy-in">
+          <figure><img src="images/rover.webp" width="1600" height="899" loading="lazy" alt="The wiring of our hand-built rover: motor drivers, a breadboard and a battery on a wooden deck"></figure>
+          <div><p>We are drawn to problems that are hard, messy and close to the brink of mattering. We believe the technologies that shape the next era of humanity will come from deep mathematical and physical understanding. Software is simply the medium we use to express it.</p></div>
         </div>
+      </div>
     </section>
 
-    <!-- EXPLORE OUR PRODUCTS SECTION -->
-    <section class="explore-products container" id="ventures-detail">
-        <h2 class="section-heading" data-aos="fade-up">See our deep-tech products in action</h2>
-
-        <div class="vs">
-            <div class="vs-stage">
-                <div class="vs-screen">
-                <div class="vs-layer " data-i="0"><video muted loop playsinline preload="none" width="960" height="490" poster="images/poster-raptor.webp" data-src="images/raptor-demo.webm"></video></div>
-                <div class="vs-layer " data-i="1"><video muted loop playsinline preload="none" width="960" height="512" poster="images/poster-rta.webp" data-src="images/construct-demo.webm"></video></div>
-                <div class="vs-layer " data-i="2"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-coral.webp" data-src="images/rover-demo.webm"></video></div>
-                <div class="vs-layer " data-i="3"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-vapus.webp" data-src="images/aura-demo.webm"></video></div>
-                <div class="vs-layer " data-i="4"><img src="images/sentinel-bw.webp" alt="Unmanned aircraft and a robotic ground vehicle with soldiers, in black and white" loading="lazy"></div>
-                <div class="vs-layer logo" data-i="5"><img src="ventures/eklavya/assets/logo.png" alt="Eklavya: a bow and arrow with a flame" loading="lazy"></div>
-                <div class="vs-layer " data-i="6"><img src="images/aether.webp" alt="A researcher working on a laboratory experiment" loading="lazy"></div>
-                <div class="vs-layer " data-i="7"><img src="images/systems.webp" alt="A row of server racks in a data centre" loading="lazy"></div>
-                </div>
-                <nav class="vs-index" aria-label="Ventures"><a href="#raptor-demo">01 Raptor</a><a href="#rta-demo">02 rta</a><a href="#basis-demo">03 Coral</a><a href="#aura-demo">04 Vapus</a><a href="#shakti-demo">05 Shakti</a><a href="#eklavya-demo">06 Eklavya</a><a href="#aether-demo">07 Aether Labs</a><a href="#systems-demo">08 Shoonya Systems</a></nav>
-            </div>
-            <div class="vs-steps">
-            <article class="vs-step venture venture-raptor" id="raptor-demo" data-i="0">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Marketing AI</span><span class="product-status">Free to start</span></div>
-                            <h3>Raptor: The AI Sales Brain</h3>
-                            <p class="venture-lead">Every sales tool on the market is a specialist: one finds leads, another sends emails, another tracks calls, and none of them talk to each other. Raptor is one brain that owns the entire loop and gets smarter every time it closes a deal.</p>
-                            <p>It learns your company, hunts prospects, scores each one across 100+ parameters, writes the pitch, coaches you live on the call and learns from every outcome. The learning runs on your own computer, so your sales data stays yours.</p>
-                            <ul class="venture-points">
-                                <li>Autonomous prospecting that maps markets in real time</li>
-                                <li>A custom approach for every prospect category</li>
-                                <li>Live call intelligence: the right words at the right time</li>
-                                <li>Free CRM, email and WhatsApp automation under one login</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>100+</strong><span>Scoring parameters</span></div>
-                                <div><strong>20+</strong><span>Tools, one login</span></div>
-                                <div><strong>Free</strong><span>To start</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/raptor/" class="extra-btn">Explore Raptor</a>
-                                <a href="ventures/raptor/tools/" class="extra-btn btn-outline">Use Free Tools</a>
-                                <a href="ventures/raptor/#login" class="extra-btn btn-login">Log in</a>
-                                <p class="venture-login-note"><strong>When you log in:</strong> your free CRM, free email and WhatsApp automation, and 20+ sales tools, all under one login.</p>
-                            </div>
-                        </div>
-            </article>
-            <article class="vs-step venture venture-rta" id="rta-demo" data-i="1">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Infrastructure</span><span class="product-status">Safety module free</span></div>
-                            <h3>rta: The Nervous System of Construction</h3>
-                            <p class="venture-lead">Construction still runs on spreadsheets, paper logs and guesswork, so materials disappear, safety is checked after incidents and defects surface at final inspection. rta is one automated ecosystem that manages safety, logistics and quality on your site.</p>
-                            <p>Three free Windows apps cover the ground. We believe the safety and security of human beings should not be a luxury, so the safety module is free for everyone.</p>
-                            <ul class="venture-points">
-                                <li>RTA Logistics: deliveries, gate entry, inventory and an audit ledger</li>
-                                <li>RTA Security Module: AI site security and violation monitoring</li>
-                                <li>RTA SitePlanner: real-scale grid, GPS overlay and 3D CAD checks</li>
-                                <li>Deploy on your infrastructure or ours, with no vendor lock-in</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>3</strong><span>Free Windows apps</span></div>
-                                <div><strong>Free</strong><span>Safety for everyone</span></div>
-                                <div><strong>0</strong><span>Vendor lock-in</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/rta/" class="extra-btn">Explore rta</a>
-                                <a href="ventures/rta/tools/" class="extra-btn btn-outline">Use Free Tools</a>
-                                <a href="ventures/rta/#login" class="extra-btn btn-login">Log in</a>
-                                <p class="venture-login-note"><strong>When you log in:</strong> you can track your site from one command center: deliveries, inventory, safety alerts and issues.</p>
-                            </div>
-                        </div>
-            </article>
-            <article class="vs-step venture venture-coral" id="basis-demo" data-i="2">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Urban Management</span><span class="product-status">Prototype</span></div>
-                            <h3>Coral: Urban Intelligence for Mumbai &amp; Pune</h3>
-                            <p class="venture-lead">Citizens report, our AI sees, government acts. Coral turns everyday frustrations such as potholes, broken pipes and illegal dumping into structured, anonymous intelligence that civic bodies can act on.</p>
-                            <p>A report takes 15 seconds and your identity stays hidden. Computer vision classifies the issue and its severity and groups it with related reports. Once 15 or more matching reports are in, a scored brief with photographic evidence goes to the civic body. Coral is at the prototyping stage, and we are looking for aware citizens to help us gather intelligence.</p>
-                            <ul class="venture-points">
-                                <li>Detects potholes, illegal dumping, drainage faults and broken infrastructure</li>
-                                <li>Anonymous by design: no names or phone numbers leave your device</li>
-                                <li>Pattern recognition that predicts where the next breakdown will occur</li>
-                                <li>Free civic, safety and environment tools for everyone</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>2</strong><span>Cities: Mumbai &amp; Pune</span></div>
-                                <div><strong>15 s</strong><span>To file a report</span></div>
-                                <div><strong>0</strong><span>Data sold, ever</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/coral/" class="extra-btn">Explore Coral</a>
-                                <a href="ventures/coral/civic_tools/" class="extra-btn btn-outline">Use Free Tools</a>
-                                <a href="ventures/coral/#login" class="extra-btn btn-login">Log in</a>
-                                <p class="venture-login-note"><strong>When you log in:</strong> every report you file earns city credits, redeemable for vouchers, event passes and discounts.</p>
-                            </div>
-                        </div>
-            </article>
-            <article class="vs-step venture venture-vapus" id="aura-demo" data-i="3">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Health</span><span class="product-status">Alpha test</span></div>
-                            <h3>Vapus: Your Lifetime Health Vault</h3>
-                            <p class="venture-lead">Your health has a story, and now it has a home. Vapus is a lifetime vault for every symptom, prescription and scan: logged once, kept forever and read only by the people you choose.</p>
-                            <p>AI works quietly in the background, turning raw entries into early warning instead of just an archive, and vitals can be read from standard video. It is strictly in testing at the prototyping stage: we do not claim it to be a medical device, so do not use it for medical purposes.</p>
-                            <ul class="venture-points">
-                                <li>Timeline, documents and medications in one vault</li>
-                                <li>Time-boxed secure links: you approve every share</li>
-                                <li>Delegates: a parent or caregiver can log or view for you</li>
-                                <li>A 3D body explorer with around 2,800 named parts</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>~2,800</strong><span>Parts in the 3D explorer</span></div>
-                                <div><strong>Free</strong><span>To start</span></div>
-                                <div><strong>Encrypted</strong><span>At rest &amp; in transit</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/vapus/" class="extra-btn">Explore Vapus</a>
-                                <a href="ventures/vapus/tools/" class="extra-btn btn-outline">Use Free Tools</a>
-                                <a href="ventures/vapus/#login" class="extra-btn btn-login">Log in</a>
-                                <p class="venture-login-note"><strong>When you log in:</strong> your private health vault, with every symptom, prescription and scan in one place, shared only with the people you choose.</p>
-                            </div>
-                        </div>
-            </article>
-            <article class="vs-step venture venture-shakti" id="shakti-demo" data-i="4">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Defence</span><span class="product-status">Research &amp; development</span></div>
-                            <h3>Shakti: Defence Technology That Protects People</h3>
-                            <p class="venture-lead">Shakti is the defence venture of Shoonya Origins. We build next-generation automated technology for unmanned defence, wearable smart devices for combat environments, and the computing systems that connect them.</p>
-                            <p>Courage is human. The risk shouldn&rsquo;t have to be. Shakti works on technology that keeps people out of harm&rsquo;s way and gives those who must be there a clearer picture of what is around them, with a human operator making the final decision.</p>
-                            <ul class="venture-points">
-                                <li>SAMPATI: tethered aerostats that locate radar emitters without relying on satellites</li>
-                                <li>VAHAK-AI: a retrofit kit that lets Army heavy trucks drive themselves and keep navigating when satellite signals are jammed</li>
-                                <li>ASTRR-SYSTEM: a picture of what is in orbit that does not depend on foreign data</li>
-                                <li>NETRA: open-source intelligence analysis that runs on the user&rsquo;s own computer</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>6</strong><span>Projects</span></div>
-                                <div><strong>3</strong><span>Areas: unmanned, wearable, computing</span></div>
-                                <div><strong>0</strong><span>Tactical software hosted</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/shakti/" class="extra-btn">Explore Shakti</a>
-                                <p class="venture-login-note"><strong>Please note:</strong> Shakti pages are informational. They describe research and development, and the models are theoretical and not certified for live defence use.</p>
-                            </div>
-                        </div>
-            </article>
-            <article class="vs-step venture venture-eklavya" id="eklavya-demo" data-i="5">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Ed Tech</span><span class="product-status">Web platform live</span></div>
-                            <h3>Eklavya: Continuous Career Guidance</h3>
-                            <p class="venture-lead">Eklavya helps students build an evolving profile of their interests, skills and achievements from age 12 through professional life, and uses it to surface the scholarships, colleges, internships and careers that actually fit them.</p>
-                            <p>It is built directly into a real learning platform, so course activity, quiz performance and practice sessions strengthen your profile automatically, not just what you type into a form. Named after the legendary student who reached mastery through dedication, it is made for India&rsquo;s reality, where most students get career counselling only at a few critical moments.</p>
-                            <ul class="venture-points">
-                                <li>A profile that grows with the student, from age 12 onwards</li>
-                                <li>Matches to scholarships, colleges, internships and jobs based on their own profile</li>
-                                <li>A simple, conversational way to start building a profile</li>
-                                <li>Interest-based communities and a curated database of opportunities</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>Age 12</strong><span>Where the profile starts</span></div>
-                                <div><strong>4</strong><span>Life stages: 12&ndash;15, 16&ndash;18, 19&ndash;22, 23+</span></div>
-                                <div><strong>Web</strong><span>Platform live today</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/eklavya/" class="extra-btn">Explore Eklavya</a>
-                                <a href="ventures/eklavya/app/" class="extra-btn btn-login">Log in</a>
-                                <p class="venture-login-note"><strong>When you log in:</strong> you build your career profile and get matched with scholarships, colleges and internships that fit you.</p>
-                            </div>
-                        </div>
-            </article>
-            <article class="vs-step venture venture-aether" id="aether-demo" data-i="6">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Research</span><span class="product-status">Research platform</span></div>
-                            <h3>Aether Labs: One Platform for Every Kind of Research</h3>
-                            <p class="venture-lead">Aether Labs is the research platform of Shoonya Origins. Whatever you study, from physics and biology to engineering, data and the social sciences, Aether gives you one place to do the work, keep it organised and share it with the people who need it.</p>
-                            <p>Research gets slowed down by scattered tools, buried data and people working alone. Aether brings those pieces together: computational tools for analysis, modelling and simulation without expensive licences in the way, a home for datasets and results that are properly cited, and a way to share what you find so the same problem isn&rsquo;t solved twice in isolation.</p>
-                            <ul class="venture-points">
-                                <li>Tools for analysis, modelling and simulation</li>
-                                <li>Datasets, methods and results kept organised and cited</li>
-                                <li>Researchers, students and institutions working together</li>
-                                <li>Open to any field: physical, life, engineering, computing and social sciences</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>20</strong><span>Research instruments</span></div>
-                                <div><strong>6</strong><span>Kinds of field it serves</span></div>
-                                <div><strong>Free</strong><span>To use the instruments</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/aether/" class="extra-btn">Explore Aether Labs</a>
-                                <a href="ventures/aether/tools/" class="extra-btn btn-outline">Use Free Tools</a>
-                            </div>
-                        </div>
-            </article>
-            <article class="vs-step venture venture-systems" id="systems-demo" data-i="7">
-                <div class="zig-zag-text">
-                            <div class="product-meta"><span class="product-tag">Software &amp; research</span><span class="product-status">Enterprise solutions</span></div>
-                            <h3>Shoonya Systems: Digital Architecture for the Enterprise</h3>
-                            <p class="venture-lead">From custom ERP systems and military-grade databases to consumer-facing mobile applications, Shoonya Systems builds the tools that power modern industry.</p>
-                            <p>No templates, just engineering: applications tailored to your business logic, AI tools and database systems built to handle massive throughput, and internal tools that streamline complex workflows. Everything is built for longevity, on stability, security and scale.</p>
-                            <p>Behind those tools is core technology we develop ourselves: local and native AI, data science and big data, and research in computer science, from computer vision and understanding human language to sustainable AI and new algorithms for complex problems.</p>
-                            <ul class="venture-points">
-                                <li>Custom mobile and web applications, scalable and high-performance</li>
-                                <li>Enterprise AI and database management for heavy workloads</li>
-                                <li>Productivity tools and automation scripts for corporate workflows</li>
-                                <li>Local and native AI that runs on your own machines, under your control</li>
-                                <li>Research in computer vision, language understanding and sustainable AI</li>
-                                <li>AI, data science and big data, from raw data to answers</li>
-                            </ul>
-                            <div class="venture-stats">
-                                <div><strong>3</strong><span>Core services</span></div>
-                                <div><strong>7</strong><span>Areas of core technology</span></div>
-                                <div><strong>0</strong><span>Templates: built to your logic</span></div>
-                            </div>
-                            <div class="product-actions">
-                                <a href="ventures/shoonya-systems/" class="extra-btn">Explore Shoonya Systems</a>
-                            </div>
-                        </div>
-            </article>
-            </div>
-        </div>
+    <section class="tools" data-tone="sky">
+      <div class="wrap tools-in">
+        <h2><b>130+</b>Professional tools, no sign-up, on us.</h2>
+        <ul><li><a href="ventures/raptor/tools/">Raptor Tools<svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a></li><li><a href="ventures/rta/tools/">rta Tools<svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a></li><li><a href="ventures/coral/civic_tools/">Coral Civic Tools<svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a></li><li><a href="ventures/vapus/tools/">Vapus Tools<svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a></li><li><a href="ventures/aether/tools/">Aether Labs Free Tools<svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 9h24M16 1l8 8-8 8"/></svg></a></li></ul>
+      </div>
     </section>
 
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <h2 class="contact-heading" data-aos="fade-up">Grow with Shoonya</h2>
-            <div class="grow-cta" data-aos="zoom-in" data-aos-duration="1000">
-                <p class="grow-lead">Tell us what you want to build next. A short demo, no pressure.</p>
-                <button type="button" class="grow-btn" id="growDemoBtn"><span>Book a demo</span><i aria-hidden="true">&rarr;</i></button>
-                <svg class="grow-cursor" id="growCursor" viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M4 2l15 9.5-6.4 1.4 3.9 7.2-2.9 1.6-3.9-7.2L5.2 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            </div>
-        </div>
+    <section class="grow" id="contact" data-tone="sky">
+      <div class="wrap grow-in">
+        <div><h2>Grow with Shoonya</h2><p class="serif">Tell us what you want to build next. A short demo, no pressure.</p></div>
+        <div><form data-source="Homepage: Grow with Shoonya" novalidate>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <fieldset><legend>What are you curious about?</legend><div class="chips"><label><input type="radio" name="venture" value="Raptor"><span>Raptor</span></label><label><input type="radio" name="venture" value="rta"><span>rta</span></label><label><input type="radio" name="venture" value="Coral"><span>Coral</span></label><label><input type="radio" name="venture" value="Vapus"><span>Vapus</span></label><label><input type="radio" name="venture" value="Eklavya"><span>Eklavya</span></label><label><input type="radio" name="venture" value="Shakti"><span>Shakti</span></label><label><input type="radio" name="venture" value="Aether Labs"><span>Aether Labs</span></label><label><input type="radio" name="venture" value="Shoonya Systems"><span>Shoonya Systems</span></label><label><input type="radio" name="venture" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+          <label for="gEmail">Email</label><div class="row"><input class="field" id="gEmail" type="email" name="email" autocomplete="email" required></div>
+          <label for="gPhone">Phone number (optional)</label><div class="row"><select class="field" name="country" aria-label="Country code"></select><input class="field" id="gPhone" type="tel" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="98765 43210"></div>
+          <p class="err" role="alert"></p><button type="submit" class="btn">Book a demo</button>
+          <p class="note">We use your details only to contact you about a demo. <a href="/about/privacy.html">Privacy</a></p>
+        </form><div class="thanks" hidden><h3>Thank you</h3><p>We have your request and will reach out to you shortly.</p></div></div>
+      </div>
     </section>
+  </main>
 
-    <footer class="so-footer">
-        <div class="so-footer-grid">
-            <div class="so-col so-col-brand">
-                <a class="so-brand" href="/" aria-label="Shoonya Origins home">Shoonya<span>Origins</span></a>
-                <p class="so-tagline">Technology that pushes human capabilities, for a better future.</p>
-                <p class="so-byline">Deep tech from Pune, India</p>
-                <div class="so-socials">
-                    <span class="so-label">Socials</span>
-                    <a href="https://www.linkedin.com/in/yogesh-jathalkar-67b179208/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                </div>
-            </div>
-            <div class="so-col">
-                <h4>Ventures</h4>
-                <a href="ventures/raptor/">Raptor</a>
+  <footer class="foot" data-tone="void">
+    <div class="wrap">
+      <div class="foot-in">
+        <div class="col"><p class="about">Technology that pushes human capabilities, for a better future.</p><p>Deep tech from Pune, India</p><a href="https://www.linkedin.com/in/yogesh-jathalkar-67b179208/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        <div class="col"><h2>Ventures</h2><a href="ventures/raptor/">Raptor</a>
                 <a href="ventures/rta/">rta</a>
                 <a href="ventures/coral/">Coral</a>
                 <a href="ventures/vapus/">Vapus</a>
-                <a href="ventures/eklavya/">Eklavya</a>
+                <a href="ventures/shakti/">Shakti</a><a href="ventures/eklavya/">Eklavya</a>
                 <a href="ventures/aether/">Aether Labs</a>
-                <a href="ventures/shoonya-systems/">Shoonya Systems</a>
-            </div>
-            <div class="so-col">
-                <h4>Free Tools</h4>
-                <a href="ventures/raptor/tools/">Raptor Tools</a>
+                <a href="ventures/shoonya-systems/">Shoonya Systems</a></div><div class="col"><h2>Free Tools</h2><a href="ventures/raptor/tools/">Raptor Tools</a>
                 <a href="ventures/rta/tools/">rta Tools</a>
                 <a href="ventures/coral/civic_tools/">Coral Civic Tools</a>
                 <a href="ventures/vapus/tools/">Vapus Tools</a>
-                <a href="ventures/aether/tools/">Aether Labs Free Tools</a>
-            </div>
-            <div class="so-col">
-                <h4>Company</h4>
-                <a href="/about">About Shoonya Origins</a>
+                <a href="ventures/aether/tools/">Aether Labs Free Tools</a></div><div class="col"><h2>Company</h2><a href="/about">About Shoonya Origins</a>
                 <a href="/about/blogs">Blogs</a>
                 <a href="#contact">Book a Demo</a>
-                <a href="mailto:yogesh@shoonyaorigins.com">Contact Us</a>
-            </div>
-            <div class="so-col">
-                <h4>Legal</h4>
-                <a href="about/privacy.html">Privacy Policy</a>
+                <a href="mailto:yogesh@shoonyaorigins.com">Contact Us</a></div><div class="col"><h2>Legal</h2><a href="about/privacy.html">Privacy Policy</a>
                 <a href="about/terms.html">Terms of Service</a>
-                <a href="about/disclaimer.html">Legal Disclaimer</a>
-            </div>
-            <div class="so-col">
-                <h4>My Account</h4>
-                <a href="#" data-open-login>Log In</a>
+                <a href="about/disclaimer.html">Legal Disclaimer</a></div><div class="col"><h2>My Account</h2><a href="#" data-open="login">Log In</a>
                 <a href="ventures/raptor/#login" >Raptor Account</a>
                 <a href="ventures/coral/#login">Coral Account</a>
-                <a href="ventures/vapus/#login">Vapus Account</a>
-            </div>
-        </div>
-        <div class="so-bottom">
-            <p>Copyright 2026 Shoonya Origins. All rights reserved.</p>
-            <p>Pune, India</p>
-        </div>
-    </footer>
-
-    <div id="cosmosBackground"></div>
-    <canvas id="gameCanvas"></canvas>
-    <div id="blastOverlay"></div>
-
-    <div id="gameUI">
-        <div>MASS: <span id="scoreVal">0</span></div>
-        <div>PRESS 'ESC' TO EXIT</div>
+                <a href="ventures/vapus/#login">Vapus Account</a></div>
+      </div>
+      <a class="mark" href="#top" aria-label="Shoonya Origins, back to the top">Shoonya<span>Origins</span></a>
+      <div class="base"><p>Copyright 2026 Shoonya Origins. All rights reserved.</p><p>Pune, India</p></div>
     </div>
-    <div id="gameOverlay">
-        <h2 style="font-size: 2rem; margin-bottom: 20px;">SYSTEM OVERRIDE DETECTED</h2>
-        <p>ENTERING THE VOID...</p>
-        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">Click to Start</p>
-    </div>
-    <div id="warningScreen">
-        <h2 style="font-size: 2rem;">⚠ CRITICAL MASS STABILITY LOSS ⚠</h2>
-        <p style="margin-top: 1rem;">SINGULARITY IMMINENT...</p>
-    </div>
+  </footer>
 
-    <div id="pro-ai-agent">
-        <div id="pro-speech-bubble" style="display: none;">
-            <div id="pro-chat-history">
-                <p class="bot-msg">Shoonya AI Online. How can I assist you with our deep-tech ecosystem today?</p>
-            </div>
-            <div id="pro-input-area">
-                <input type="text" id="pro-user-input" placeholder="Ask a question..." autocomplete="off">
-                <button id="pro-send-btn">&uarr;</button>
-            </div>
-        </div>
-        <div class="pro-launch">
-            <img src="images/chat-star.svg" id="pro-agent-avatar" alt="Shoonya AI Assistant" width="60" height="60">
-            <button type="button" class="pro-agent-label" onclick="document.getElementById('pro-agent-avatar').click()">Ask Shoonya</button>
-        </div>
-    </div>
+  <button type="button" class="ask" id="ask" aria-label="Ask Shoonya" aria-expanded="false" aria-controls="chat"><img src="images/chat-star.svg" alt="" width="42" height="42"><b>Ask Shoonya</b></button>
+  <div class="panel chat" id="chat" role="dialog" aria-label="Ask Shoonya" hidden>
+    <div class="log" aria-live="polite"><p>Shoonya AI Online. How can I assist you with our deep-tech ecosystem today?</p></div>
+    <form><input class="field" type="text" placeholder="Ask a question..." aria-label="Your question" autocomplete="off"><button class="btn">Ask</button></form>
+  </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // =========================================
-        // 1. AOS Init
-        // =========================================
-        AOS.init({ disable: 'mobile', offset: 100, duration: 800, easing: 'ease-out-cubic', once: true });
+  <dialog id="login" aria-labelledby="loginT"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button><h2 id="loginT">Log in to which venture?</h2><p>Each venture has its own account. Choose one and we will take you to its sign-in.</p>
+    <div class="logins"><a href="ventures/raptor/#login"><b>Raptor</b><i>Marketing AI</i><span>Free CRM, email and WhatsApp automation, and 20+ sales tools.</span></a><a href="ventures/rta/#login"><b>rta</b><i>Infrastructure</i><span>Track your site: deliveries, inventory, safety alerts and issues.</span></a><a href="ventures/coral/#login"><b>Coral</b><i>Urban Management</i><span>Earn city credits for every report you file.</span></a><a href="ventures/vapus/#login"><b>Vapus</b><i>Health</i><span>Your private health vault, shared only with who you choose.</span></a><a href="ventures/eklavya/app/"><b>Eklavya</b><i>Ed Tech</i><span>Build your career profile and get matched with opportunities.</span></a></div></dialog>
+  <dialog id="demo" aria-labelledby="demoT"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button><h2 id="demoT">Book a demo</h2><p>Tell us how to reach you and which venture you would like to see. We will set up a walkthrough.</p>
+    <form data-source="Book Demo (top bar)" novalidate>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><label for="dName">Name</label><input class="field" id="dName" type="text" name="name" autocomplete="name" required></div>
+      <label for="dPhone">Contact number</label><div class="row"><select class="field" name="country" aria-label="Country code"></select><input class="field" id="dPhone" type="tel" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="98765 43210" required></div>
+      <div><label for="dVenture">Which venture?</label><select class="field" id="dVenture" name="venture"><option value="">Select a venture</option><option>Raptor</option><option>rta</option><option>Coral</option><option>Vapus</option><option>Eklavya</option><option>Shakti</option><option>Aether Labs</option><option>Shoonya Systems</option><option>Not sure yet</option></select></div>
+      <div><label for="dEmail">Email (optional)</label><input class="field" id="dEmail" type="email" name="email" autocomplete="email"></div>
+      <p class="err" role="alert"></p><button type="submit" class="btn">Book my demo</button>
+      <p class="note">We use your details only to contact you about a demo. <a href="/about/privacy.html">Privacy</a></p>
+    </form><div class="thanks" hidden><h3>Thank you</h3><p>We have your request and will reach out to you shortly.</p></div></dialog>
+  <dialog id="film" class="film" aria-label="Demo video"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button><video controls muted loop playsinline preload="none"></video></dialog>
 
-        // =========================================
-        // 2. Light Switch
-        // =========================================
-        const switchElement = document.getElementById('lightSwitch');
-        const body = document.body;
-        let isAnimating = false;
-
-        switchElement.addEventListener('click', () => {
-            if (isAnimating) return;
-            isAnimating = true;
-            switchElement.classList.add('pulled');
-            setTimeout(() => {
-                body.classList.toggle('dark-mode');
-                switchElement.classList.remove('pulled');
-                isAnimating = false;
-            }, 250);
-        });
-
-        // =========================================
-        // 4. Hidden Game
-        // =========================================
-        const logoTrigger = document.getElementById('logoTrigger');
-        let clickCount = 0;
-        let clickTimer;
-
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-        const gameOverlay = document.getElementById('gameOverlay');
-        const scoreVal = document.getElementById('scoreVal');
-        const warningScreen = document.getElementById('warningScreen');
-        const blastOverlay = document.getElementById('blastOverlay');
-
-        let gameActive = false;
-        let animationId;
-        let player = { x: 0, y: 0, r: 10, color: '#fff' };
-        let particles = [];
-        let score = 0;
-        let mouseX = 0;
-        let mouseY = 0;
-
-        logoTrigger.addEventListener('click', () => {
-            clickCount++;
-            clearTimeout(clickTimer);
-            clickTimer = setTimeout(() => { clickCount = 0; }, 500);
-            if (clickCount >= 5) {
-                startGameSequence();
-                clickCount = 0;
-            }
-        });
-
-        function startGameSequence() {
-            body.classList.add('active-game');
-            gameOverlay.style.display = 'block';
-            resizeCanvas();
-            window.addEventListener('click', initGame, { once: true });
-        }
-
-        function initGame() {
-            gameOverlay.style.display = 'none';
-            gameActive = true;
-            score = 0;
-            particles = [];
-            scoreVal.innerText = score;
-            loop();
-        }
-
-        function triggerBlastAndRestart() {
-            gameActive = false;
-            cancelAnimationFrame(animationId);
-            warningScreen.style.display = 'block';
-            setTimeout(() => {
-                blastOverlay.classList.add('active');
-                setTimeout(() => {
-                    score = 20;
-                    scoreVal.innerText = score;
-                    particles = [];
-                    warningScreen.style.display = 'none';
-                    blastOverlay.classList.remove('active');
-                    setTimeout(() => {
-                        gameActive = true;
-                        loop();
-                    }, 2000);
-                }, 3000);
-            }, 1500);
-        }
-
-        function loop() {
-            if (!gameActive) return;
-            ctx.globalCompositeOperation = 'destination-out';
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.globalCompositeOperation = 'source-over';
-
-            player.x += (mouseX - player.x) * 0.1;
-            player.y += (mouseY - player.y) * 0.1;
-
-            ctx.beginPath();
-            ctx.arc(player.x, player.y, Math.max(5, player.r + (score / 10)), 0, Math.PI * 2);
-            ctx.fillStyle = '#fff';
-            ctx.shadowBlur = 20;
-            ctx.shadowColor = '#fff';
-            ctx.fill();
-            ctx.shadowBlur = 0;
-
-            if (Math.random() < 0.05) spawnParticle();
-
-            particles.forEach((p, index) => {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.life--;
-
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = p.type === 'good' ? '#00ffff' : '#ff0000';
-                ctx.fill();
-
-                const dist = Math.hypot(player.x - p.x, player.y - p.y);
-                const playerRadius = Math.max(5, player.r + (score / 10));
-
-                if (dist < playerRadius + p.r) {
-                    if (p.type === 'good') {
-                        score += 10;
-                    } else {
-                        if (score <= 0) {
-                            triggerBlastAndRestart();
-                            return;
-                        } else {
-                            score = Math.max(0, score - 20);
-                            canvas.style.transform = `translate(${Math.random()*10-5}px, ${Math.random()*10-5}px)`;
-                            setTimeout(() => canvas.style.transform = 'none', 50);
-                        }
-                    }
-                    scoreVal.innerText = score;
-                    particles.splice(index, 1);
-                }
-
-                if (p.life <= 0) particles.splice(index, 1);
-            });
-
-            if (gameActive) animationId = requestAnimationFrame(loop);
-        }
-
-        function spawnParticle() {
-            const type = Math.random() > 0.3 ? 'good' : 'bad';
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 2,
-                vy: (Math.random() - 0.5) * 2,
-                r: Math.random() * 3 + 1,
-                life: 200,
-                type: type
-            });
-        }
-
-        window.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        window.addEventListener('resize', resizeCanvas);
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && gameActive) {
-                gameActive = false;
-                cancelAnimationFrame(animationId);
-                body.classList.remove('active-game');
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-        });
-
-        // =========================================
-        // 5. Professional AI Chat Agent
-        // =========================================
-        document.addEventListener('DOMContentLoaded', () => {
-            const avatar = document.getElementById('pro-agent-avatar');
-            const bubble = document.getElementById('pro-speech-bubble');
-            const chatHistory = document.getElementById('pro-chat-history');
-            const userInput = document.getElementById('pro-user-input');
-            const sendBtn = document.getElementById('pro-send-btn');
-            let knowledgeBase = [];
-
-            avatar.addEventListener('click', () => {
-                if (bubble.style.display === 'none' || bubble.style.display === '') {
-                    bubble.style.display = 'flex';
-                    if (knowledgeBase.length === 0) {
-                        fetch('knowledge.json')
-                            .then(res => res.json())
-                            .then(data => { knowledgeBase = data; })
-                            .catch(err => console.error("Failed to load knowledge", err));
-                    }
-                } else {
-                    bubble.style.display = 'none';
-                }
-            });
-
-            function appendMessage(text, sender) {
-                const p = document.createElement('p');
-                p.className = sender === 'user' ? 'user-msg' : 'bot-msg';
-                p.innerText = text;
-                chatHistory.appendChild(p);
-                chatHistory.scrollTop = chatHistory.scrollHeight;
-            }
-
-            function handleChat() {
-                const text = userInput.value.trim().toLowerCase();
-                if (!text) return;
-
-                appendMessage(userInput.value, 'user');
-                userInput.value = '';
-
-                const thinkingId = 'thinking-' + Date.now();
-                const p = document.createElement('p');
-                p.className = 'bot-msg';
-                p.id = thinkingId;
-                p.innerText = "Processing...";
-                chatHistory.appendChild(p);
-                chatHistory.scrollTop = chatHistory.scrollHeight;
-
-                setTimeout(() => {
-                    const el = document.getElementById(thinkingId);
-                    if (el) el.remove();
-
-                    let finalReply = "I am a local knowledge assistant. Try asking about our ventures like Vapus, rta, or Raptor.";
-                    let bestMatchCount = 0;
-
-                    knowledgeBase.forEach(record => {
-                        let matchCount = 0;
-                        record.tags.forEach(tag => {
-                            if (text.includes(tag)) matchCount++;
-                        });
-                        if (matchCount > bestMatchCount) {
-                            bestMatchCount = matchCount;
-                            finalReply = record.response;
-                        }
-                    });
-
-                    appendMessage(finalReply, 'bot');
-                }, 500);
-            }
-
-            sendBtn.addEventListener('click', handleChat);
-            userInput.addEventListener('keypress', (e) => {
-                if (e.key === 'Enter') handleChat();
-            });
-        });
-    </script>
-    <!-- Notifications: the latest updates (from updates.json); opens by itself just before Grow with Shoonya, closes when they scroll on -->
-    <button type="button" class="notif-bell" id="notifBell" aria-label="Latest updates" aria-expanded="false" aria-controls="notifPanel">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22a2.4 2.4 0 0 0 2.4-2.4h-4.8A2.4 2.4 0 0 0 12 22zm7-6.4V11a7 7 0 0 0-5.2-6.8V3.4a1.8 1.8 0 0 0-3.6 0v.8A7 7 0 0 0 5 11v4.6l-2 2V19h18v-1.4z" fill="currentColor"/></svg>
-        <span class="notif-dot" id="notifDot" hidden></span>
-    </button>
-    <aside class="notif-panel" id="notifPanel" aria-label="Latest updates" hidden>
-        <div class="notif-head"><b>Latest updates</b><button type="button" id="notifClose" aria-label="Close">&times;</button></div>
-        <div class="notif-list" id="notifList"></div>
-    </aside>
-
-    <!-- Scroll-triggered demo request: after a few scrolls and again at the end of the page -->
-    <div class="login-picker lead-pop" id="leadPop" role="dialog" aria-modal="true" aria-labelledby="leadPopTitle" hidden>
-        <div class="login-picker-box">
-            <button type="button" class="login-picker-close" id="leadPopClose" aria-label="Close">&times;</button>
-            <div id="leadPopStep1">
-                <h2 id="leadPopTitle">Curious? See it live.</h2>
-                <p class="login-picker-sub">Pick what interests you and leave your email. We will reach out.</p>
-                <form class="lp-form" id="leadPopForm" novalidate>
-                    <input type="text" name="_honey" class="demo-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <input type="hidden" name="venture" value="">
-                    <div class="lp-chips" role="group" aria-label="Venture"><button type="button" class="lp-chip" data-v="Raptor">Raptor</button><button type="button" class="lp-chip" data-v="rta">rta</button><button type="button" class="lp-chip" data-v="Coral">Coral</button><button type="button" class="lp-chip" data-v="Vapus">Vapus</button><button type="button" class="lp-chip" data-v="Eklavya">Eklavya</button><button type="button" class="lp-chip" data-v="Shakti">Shakti</button><button type="button" class="lp-chip" data-v="Aether Labs">Aether Labs</button><button type="button" class="lp-chip" data-v="Shoonya Systems">Shoonya Systems</button><button type="button" class="lp-chip" data-v="Not sure yet">Not sure yet</button></div>
-                    <div class="lp-row">
-                        <input type="email" name="email" autocomplete="email" placeholder="Your email" aria-label="Your email">
-                        <button type="submit" class="submit-btn">Show me</button>
-                    </div>
-                    <a href="#" class="lp-addphone" id="lpAddPhone">+ Add a phone number (optional)</a>
-                    <div class="phone-row lp-phone" hidden>
-                        <select name="country" data-country aria-label="Country code"></select>
-                        <input type="tel" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="98765 43210" aria-label="Phone number">
-                    </div>
-                    <p class="demo-err" role="alert"></p>
-                    <p class="demo-small"><a href="#" id="leadPopLater">Not now</a></p>
-                </form>
-            </div>
-            <div id="leadPopStep2" class="demo-thanks" hidden>
-                <h3>Thank you</h3>
-                <p>We have your request and will reach out to you shortly.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Book a demo (top bar): same details as the form at the bottom -->
-    <div class="login-picker demo-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle" hidden>
-        <div class="login-picker-box">
-            <button type="button" class="login-picker-close" id="demoModalClose" aria-label="Close">&times;</button>
-            <div id="demoModalStep1">
-                <h2 id="demoModalTitle">Book a demo</h2>
-                <p class="login-picker-sub">Tell us how to reach you and which venture you would like to see. We will set up a walkthrough.</p>
-                <form class="demo-request-form" id="demoModalForm" data-source="Book Demo (top bar)" novalidate>
-                    <input type="text" name="_honey" class="demo-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    <div class="form-group">
-                        <label for="dmName">Name</label>
-                        <input id="dmName" type="text" name="name" autocomplete="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="dmPhone">Contact number</label>
-                        <div class="phone-row">
-                            <select name="country" data-country aria-label="Country code"></select>
-                            <input id="dmPhone" type="tel" name="phone" autocomplete="tel-national" inputmode="tel" required placeholder="98765 43210">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="dmVenture">Which venture?</label>
-                        <select id="dmVenture" name="venture" data-venture></select>
-                    </div>
-                    <div class="form-group">
-                        <label for="dmEmail">Email <span class="opt">(optional)</span></label>
-                        <input id="dmEmail" type="email" name="email" autocomplete="email">
-                    </div>
-                    <p class="demo-err" role="alert"></p>
-                    <button type="submit" class="submit-btn">Book my demo</button>
-                    <p class="demo-small">We use your details only to contact you about a demo. <a href="/about/privacy.html">Privacy</a></p>
-                </form>
-            </div>
-            <div id="demoModalStep2" class="demo-thanks" hidden>
-                <h3>Thank you</h3>
-                <p>We have your request and will reach out to you shortly.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Log in: pick a venture, then go straight to that venture's sign-in -->
-    <div class="login-picker" id="loginPicker" role="dialog" aria-modal="true" aria-labelledby="loginPickerTitle" hidden>
-        <div class="login-picker-box">
-            <button type="button" class="login-picker-close" id="loginPickerClose" aria-label="Close">&times;</button>
-            <h2 id="loginPickerTitle">Log in to which venture?</h2>
-            <p class="login-picker-sub">Each venture has its own account. Choose one and we will take you to its sign-in.</p>
-            <div class="login-picker-list">
-                <a href="ventures/raptor/#login" class="login-opt" style="--dot:#a855f7">
-                    <span class="login-opt-name">Raptor</span>
-                    <span class="login-opt-tag">Marketing AI</span>
-                    <span class="login-opt-text">Free CRM, email and WhatsApp automation, and 20+ sales tools.</span>
-                </a>
-                <a href="ventures/rta/#login" class="login-opt" style="--dot:#fbbf24">
-                    <span class="login-opt-name">rta</span>
-                    <span class="login-opt-tag">Infrastructure</span>
-                    <span class="login-opt-text">Track your site: deliveries, inventory, safety alerts and issues.</span>
-                </a>
-                <a href="ventures/coral/#login" class="login-opt" style="--dot:#0891b2">
-                    <span class="login-opt-name">Coral</span>
-                    <span class="login-opt-tag">Urban Management</span>
-                    <span class="login-opt-text">Earn city credits for every report you file.</span>
-                </a>
-                <a href="ventures/vapus/#login" class="login-opt" style="--dot:#059669">
-                    <span class="login-opt-name">Vapus</span>
-                    <span class="login-opt-tag">Health</span>
-                    <span class="login-opt-text">Your private health vault, shared only with who you choose.</span>
-                </a>
-                <a href="ventures/eklavya/app/" class="login-opt" style="--dot:#2563eb">
-                    <span class="login-opt-name">Eklavya</span>
-                    <span class="login-opt-tag">Ed Tech</span>
-                    <span class="login-opt-text">Build your career profile and get matched with opportunities.</span>
-                </a>
-            </div>
-        </div>
-    </div>
-    <script>
-        // Demo requests: the top-bar popup and the form at the bottom send the same way Raptor's "Book demo" does
-        // (FormSubmit's AJAX endpoint, JSON body, honeypot field, a thank-you step on success).
-        (function () {
-            var TO = 'https://formsubmit.co/ajax/yogesh@shoonyaorigins.com';
-            var COUNTRIES = [['India', '+91'], ['United States', '+1'], ['United Kingdom', '+44'], ['United Arab Emirates', '+971'], ['Singapore', '+65'],
-                ['Australia', '+61'], ['Canada', '+1'], ['Germany', '+49'], ['France', '+33'], ['Saudi Arabia', '+966'], ['Qatar', '+974'], ['Kuwait', '+965'],
-                ['Oman', '+968'], ['Bahrain', '+973'], ['Bangladesh', '+880'], ['Nepal', '+977'], ['Sri Lanka', '+94'], ['Pakistan', '+92'], ['Malaysia', '+60'],
-                ['Indonesia', '+62'], ['Thailand', '+66'], ['Vietnam', '+84'], ['Philippines', '+63'], ['Japan', '+81'], ['South Korea', '+82'], ['China', '+86'],
-                ['Hong Kong', '+852'], ['New Zealand', '+64'], ['South Africa', '+27'], ['Nigeria', '+234'], ['Kenya', '+254'], ['Egypt', '+20'], ['Turkey', '+90'],
-                ['Italy', '+39'], ['Spain', '+34'], ['Netherlands', '+31'], ['Switzerland', '+41'], ['Sweden', '+46'], ['Ireland', '+353'], ['Brazil', '+55'],
-                ['Mexico', '+52'], ['Russia', '+7']];
-            var VENTURES = ['Raptor', 'rta', 'Coral', 'Vapus', 'Eklavya', 'Shakti', 'Aether Labs', 'Shoonya Systems', 'Not sure yet'];
-
-            function fill(select, items, text, selected) {
-                items.forEach(function (it) {
-                    var o = document.createElement('option');
-                    o.value = it[0]; o.textContent = text(it);
-                    if (it[0] === selected) o.selected = true;
-                    select.appendChild(o);
-                });
-            }
-            document.querySelectorAll('select[data-country]').forEach(function (s) {
-                fill(s, COUNTRIES, function (c) { return c[0] + ' (' + c[1] + ')'; }, 'India');
-            });
-            document.querySelectorAll('select[data-venture]').forEach(function (s) {
-                var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Select a venture'; ph.disabled = true; ph.selected = true; s.appendChild(ph);
-                fill(s, VENTURES.map(function (v) { return [v]; }), function (v) { return v[0]; });
-            });
-
-            function dial(form) {
-                var name = form.elements.country.value, code = '';
-                COUNTRIES.forEach(function (c) { if (c[0] === name) code = c[1]; });
-                return code;
-            }
-
-            function wire(form, onDone) {
-                var err = form.querySelector('.demo-err'), btn = form.querySelector('button[type="submit"]'), label = btn.textContent;
-                function bad(el, msg) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg; el.focus(); }
-                form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); err.textContent = ''; });
-                form.addEventListener('change', function (e) { e.target.removeAttribute('aria-invalid'); err.textContent = ''; });
-                form.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    var f = form.elements, name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
-                    var message = f.message ? f.message.value.trim() : '';
-                    if (f._honey.value) return;
-                    if (!name) return bad(f.name, 'Please enter your name.');
-                    var digits = phone.replace(/\D/g, '');
-                    if (digits.length < 6 || digits.length > 14) return bad(f.phone, 'Please enter a valid contact number.');
-                    if (!f.venture.value) { err.textContent = 'Tap the venture you are curious about.'; return; }
-                    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad(f.email, 'That email address does not look right.');
-                    btn.disabled = true; btn.textContent = 'Sending...'; err.textContent = '';
-                    fetch(TO, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                        body: JSON.stringify({
-                            _subject: 'Demo request: ' + f.venture.value,
-                            _template: 'table',
-                            _captcha: 'false',
-                            name: name,
-                            phone: dial(form) + ' ' + phone,
-                            country: f.country.value,
-                            venture: f.venture.value,
-                            email: email || '(not given)',
-                            message: message || '(none)',
-                            source: form.getAttribute('data-source'),
-                            page: location.href
-                        })
-                    })
-                    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || (j.success !== true && j.success !== 'true')) throw new Error('send failed'); }); })
-                    .then(function () { form.reset(); onDone(); })
-                    .catch(function () { err.textContent = 'Could not send that just now. Please try again in a moment.'; })
-                    .then(function () { btn.disabled = false; btn.textContent = label; });
-                });
-            }
-
-            // bottom form: swap the form for a thank-you
-            var cf = document.getElementById('contactForm');
-            if (cf) wire(cf, function () { cf.hidden = true; cf.parentNode.querySelector('.demo-thanks').hidden = false; });
-
-            // top-bar popup
-            var modal = document.getElementById('demoModal'), mf = document.getElementById('demoModalForm');
-            var s1 = document.getElementById('demoModalStep1'), s2 = document.getElementById('demoModalStep2');
-            var opener = document.getElementById('demoBtn'), closeBtn = document.getElementById('demoModalClose');
-            if (modal && mf && opener) {
-                wire(mf, function () { s1.hidden = true; s2.hidden = false; closeBtn.focus(); });
-                var opened = function (e) { e.preventDefault(); s1.hidden = false; s2.hidden = true; modal.hidden = false; document.body.classList.add('login-picker-open'); document.getElementById('dmName').focus(); };
-                var closed = function () { modal.hidden = true; document.body.classList.remove('login-picker-open'); opener.focus(); };
-                opener.addEventListener('click', opened);
-                closeBtn.addEventListener('click', closed);
-                modal.addEventListener('click', function (e) { if (e.target === modal) closed(); });
-                document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closed(); });
-            }
-        })();
-    </script>
-    <script>
-        // Notification bell: reads updates.json (a built-in copy of the first two is the fallback).
-        (function () {
-            var bell = document.getElementById('notifBell'), panel = document.getElementById('notifPanel'), list = document.getElementById('notifList');
-            var dot = document.getElementById('notifDot'), sec = document.getElementById('contact');
-            if (!bell || !panel || !sec) return;
-            var autoOpened = false, armed = true;
-            function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-
-            var FALLBACK = [
-                { badge: 'Released', title: 'Autonomous Safety & Anti-Theft Plugins', text: 'Our autonomous safety and anti-theft plugins are now available for everyone. The logic is built for maximum security without compromising your data privacy.', label: 'Download from rta', href: 'ventures/rta/#downloads' },
-                { badge: 'Released', title: 'Free Basic CRM & Essential Sales Tools', text: 'A free, foundational CRM to help you seamlessly track clients and manage contacts is now live, alongside a suite of simple, no-cost sales tools designed to streamline your daily operations without the premium price tag.', label: 'Log in to Raptor', href: 'ventures/raptor/#login' }
-            ];
-            var data = FALLBACK;
-            function items() { return data; }
-            if (window.fetch) {
-                fetch('updates.json', { cache: 'no-cache' })
-                    .then(function (r) { if (!r.ok) throw new Error('no file'); return r.json(); })
-                    .then(function (list) {
-                        if (!Array.isArray(list)) return;
-                        var live = list.filter(function (u) { return u && u.active !== false && u.title; }).map(function (u) {
-                            var ok = u.button_label && u.button_href && /^(https:\/\/|[a-z0-9_\-\/#.?=&]+$)/i.test(u.button_href);
-                            return { badge: u.badge || '', title: u.title, text: u.text || '', label: ok ? u.button_label : '', href: ok ? u.button_href : '' };
-                        });
-                        if (live.length) { data = live; refreshDot(); if (!panel.hidden) render(); }
-                    })
-                    .catch(function () { /* keep the built-in two */ });
-            }
-            function signature() { return items().map(function (i) { return i.title; }).join('|'); }
-            function render() {
-                list.textContent = '';
-                items().forEach(function (i) {
-                    var box = document.createElement('div'); box.className = 'notif-item';
-                    if (i.badge) { var b = document.createElement('span'); b.className = 'notif-badge'; b.textContent = i.badge; box.appendChild(b); }
-                    var h = document.createElement('h4'); h.textContent = i.title; box.appendChild(h);
-                    if (i.text) { var p = document.createElement('p'); p.textContent = i.text; box.appendChild(p); }
-                    if (i.label && i.href) { var a = document.createElement('a'); a.textContent = i.label + ' \u2192'; a.href = i.href; box.appendChild(a); }
-                    list.appendChild(box);
-                });
-            }
-            function refreshDot() { dot.hidden = !signature() || store('so-notif-seen') === signature(); }
-            function open(auto) {
-                render(); panel.hidden = false; bell.setAttribute('aria-expanded', 'true'); autoOpened = !!auto;
-                requestAnimationFrame(function () { panel.classList.add('on'); });
-                store('so-notif-seen', signature()); dot.hidden = true;
-            }
-            function close() {
-                panel.classList.remove('on'); bell.setAttribute('aria-expanded', 'false'); autoOpened = false;
-                setTimeout(function () { if (!panel.classList.contains('on')) panel.hidden = true; }, 300);
-            }
-            bell.addEventListener('click', function () { if (panel.hidden || !panel.classList.contains('on')) open(false); else close(); });
-            document.getElementById('notifClose').addEventListener('click', close);
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
-
-            // open when the "Grow with Shoonya" section is about to come into view, close (only if it opened by itself) when the visitor has scrolled on
-            function check() {
-                var r = sec.getBoundingClientRect(), h = innerHeight;
-                var inView = r.top < h * 0.95 && r.top > h * 0.5;
-                if (inView && armed) { armed = false; if (panel.hidden || !panel.classList.contains('on')) open(true); }
-                if (autoOpened && (r.top < h * 0.3 || r.top > h * 1.05)) close();
-                if (!armed && r.top > h * 1.1) armed = true;
-            }
-            addEventListener('scroll', check, { passive: true });
-            setTimeout(function () { refreshDot(); check(); }, 900);
-            setTimeout(refreshDot, 3000);   // after updates.json has replaced the fallback cards
-        })();
-    </script>
-    <script>
-        // Scroll-triggered demo request. Shows after a few scrolls (about 40% down, and at least 12 seconds on the page) and
-        // again at the end of the page, never more than twice a visit, and never again once a request has been sent.
-        (function () {
-            var TO = 'https://formsubmit.co/ajax/yogesh@shoonyaorigins.com';
-            var pop = document.getElementById('leadPop'), form = document.getElementById('leadPopForm');
-            if (!pop || !form) return;
-            var s1 = document.getElementById('leadPopStep1'), s2 = document.getElementById('leadPopStep2');
-            var err = form.querySelector('.demo-err'), btn = form.querySelector('button[type="submit"]'), chips = form.querySelectorAll('.lp-chip');
-            var shown = 0, opened = false, source = '', t0 = Date.now();
-
-            function get(store, k) { try { return store.getItem(k); } catch (e) { return null; } }
-            function set(store, k, v) { try { store.setItem(k, v); } catch (e) {} }
-            function sent() { return get(localStorage, 'so-demo-requested') === '1'; }
-            function busy() {   // another dialog is already open
-                return !document.getElementById('demoModal').hidden || !document.getElementById('loginPicker').hidden;
-            }
-
-            function show(why) {
-                if (opened || sent() || busy() || shown >= 2 || parseInt(get(sessionStorage, 'so-pop-count') || '0', 10) >= 2) return;
-                shown++; opened = true; source = why;
-                set(sessionStorage, 'so-pop-count', String(parseInt(get(sessionStorage, 'so-pop-count') || '0', 10) + 1));
-                s1.hidden = false; s2.hidden = true; err.textContent = '';
-                pop.hidden = false; document.body.classList.add('login-picker-open');
-                form.elements.email.focus();
-            }
-            function hide() { pop.hidden = true; opened = false; document.body.classList.remove('login-picker-open'); }
-
-            var done1 = false, done2 = false;
-            function onScroll() {
-                var depth = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-                if (!done1 && depth >= 0.4 && Date.now() - t0 >= 12000) { done1 = true; show('Popup after scrolling'); }
-                if (!done2 && depth >= 0.97) { done2 = true; show('Popup at the end of the page'); }
-            }
-            window.addEventListener('scroll', onScroll, { passive: true });
-            setTimeout(onScroll, 12100);   // the 12 seconds may pass while the visitor is not scrolling
-
-            document.getElementById('leadPopClose').addEventListener('click', hide);
-            document.getElementById('leadPopLater').addEventListener('click', function (e) { e.preventDefault(); hide(); });
-            pop.addEventListener('click', function (e) { if (e.target === pop) hide(); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) hide(); });
-            chips.forEach(function (c) { c.addEventListener('click', function () {
-                chips.forEach(function (o) { o.classList.remove('on'); }); c.classList.add('on');
-                form.elements.venture.value = c.getAttribute('data-v'); err.textContent = '';
-                form.elements.email.focus();
-            }); });
-            document.getElementById('lpAddPhone').addEventListener('click', function (e) {
-                e.preventDefault(); form.querySelector('.lp-phone').hidden = false; this.hidden = true; form.elements.phone.focus();
-            });
-            form.addEventListener('input', function (e) { e.target.removeAttribute('aria-invalid'); err.textContent = ''; });
-            form.addEventListener('change', function (e) { e.target.removeAttribute('aria-invalid'); err.textContent = ''; });
-
-            function bad(el, msg) { el.setAttribute('aria-invalid', 'true'); err.textContent = msg; el.focus(); }
-            form.addEventListener('submit', function (e) {
-                e.preventDefault();
-                var f = form.elements, email = f.email.value.trim(), phone = f.phone.value.trim();
-                if (f._honey.value) return;
-                if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return bad(f.email, 'Please enter a valid email address.');
-                var digits = phone.replace(/\D/g, '');
-                if (phone && (digits.length < 6 || digits.length > 14)) return bad(f.phone, 'That number does not look right. You can also leave it empty.');
-                if (!f.venture.value) { err.textContent = 'Tap the venture you are curious about.'; return; }
-                var code = (f.country.options[f.country.selectedIndex].text.match(/\((\+\d+)\)/) || [])[1] || '';
-                btn.disabled = true; btn.textContent = 'Sending...'; err.textContent = '';
-                fetch(TO, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        _subject: 'Demo request: ' + f.venture.value, _template: 'table', _captcha: 'false',
-                        name: '(not given)', email: email, phone: phone ? code + ' ' + phone : '(not given)',
-                        country: phone ? f.country.value : '(not given)', venture: f.venture.value,
-                        message: '(none)', source: source, page: location.href
-                    })
-                })
-                .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || (j.success !== true && j.success !== 'true')) throw new Error('send failed'); }); })
-                .then(function () { set(localStorage, 'so-demo-requested', '1'); form.reset(); chips.forEach(function (o) { o.classList.remove('on'); }); s1.hidden = true; s2.hidden = false; setTimeout(hide, 4000); })
-                .catch(function () { err.textContent = 'Could not send that just now. Please try again in a moment.'; })
-                .then(function () { btn.disabled = false; btn.textContent = 'Request my demo'; });
-            });
-        })();
-    </script>
-    <script>
-        // "Grow with Shoonya": the button opens the same demo dialog as the top bar, and a cursor glides in and clicks it
-        // once the visitor reaches the section (again if they leave and come back).
-        (function () {
-            var btn = document.getElementById('growDemoBtn'), cur = document.getElementById('growCursor');
-            var sec = document.getElementById('contact');
-            if (!btn || !cur || !sec) return;
-            btn.addEventListener('click', function () { var top = document.getElementById('demoBtn'); if (top) top.click(); });
-
-            var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var running = false, armed = true, timers = [];
-            function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-            function put(x, y, ms) { cur.style.transition = ms ? 'transform ' + ms + 'ms cubic-bezier(.22,.8,.2,1), opacity .4s' : 'opacity .4s'; cur.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
-            function play() {
-                if (running || still) return;
-                running = true;
-                var host = cur.offsetParent || btn.parentNode, hb = host.getBoundingClientRect(), bb = btn.getBoundingClientRect();
-                var tx = bb.left - hb.left + bb.width * 0.62, ty = bb.top - hb.top + bb.height * 0.55;
-                put(tx + 260, ty + 190, 0); cur.style.opacity = '0';
-                later(function () { cur.style.opacity = '1'; put(tx, ty, 1500); }, 60);
-                later(function () { btn.classList.add('hover'); }, 1350);
-                later(function () { cur.classList.add('press'); btn.classList.add('press'); }, 1900);
-                later(function () { cur.classList.remove('press'); btn.classList.remove('press'); btn.classList.add('ripple'); }, 2100);
-                later(function () { btn.classList.remove('ripple'); }, 2800);
-                later(function () { cur.style.opacity = '0'; put(tx + 120, ty + 90, 900); }, 3200);
-                later(function () { btn.classList.remove('hover'); running = false; }, 4200);
-            }
-            function stop() { timers.forEach(clearTimeout); timers = []; running = false; cur.style.opacity = '0'; btn.classList.remove('hover', 'press', 'ripple'); cur.classList.remove('press'); }
-            function check() {
-                var r = sec.getBoundingClientRect(), vis = r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.35;
-                if (vis && armed) { armed = false; play(); }
-                if (!vis && !armed && (r.top > innerHeight || r.bottom < 0)) { armed = true; stop(); }
-            }
-            addEventListener('scroll', check, { passive: true });
-            addEventListener('resize', check);
-            setTimeout(check, 600);
-            btn.addEventListener('pointerenter', stop);
-        })();
-    </script>
-    <script>
-        // Top-bar Log in opens the venture picker (Esc, the X or a click outside closes it)
-        (function () {
-            var picker = document.getElementById('loginPicker');
-            var btn = document.getElementById('loginBtn');
-            var closeBtn = document.getElementById('loginPickerClose');
-            if (!picker || !btn) return;
-            function open(e) { if (e) e.preventDefault(); picker.hidden = false; document.body.classList.add('login-picker-open'); closeBtn.focus(); }
-            function close() { picker.hidden = true; document.body.classList.remove('login-picker-open'); btn.focus(); }
-            btn.addEventListener('click', open);
-            document.querySelectorAll('[data-open-login]').forEach(function (a) { a.addEventListener('click', open); });
-            closeBtn.addEventListener('click', close);
-            picker.addEventListener('click', function (e) { if (e.target === picker) close(); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !picker.hidden) close(); });
-        })();
-    </script>
-    <script>
-        // Ventures: the screen on the left stays in place and shows the venture that is in the middle of the page.
-        (function () {
-            var steps = [].slice.call(document.querySelectorAll('.vs-step')), layers = [].slice.call(document.querySelectorAll('.vs-layer'));
-            var chips = [].slice.call(document.querySelectorAll('.vs-index a'));
-            if (!steps.length) return;
-            var active = -1;
-            function set(i) {
-                if (i === active) return; active = i;
-                layers.forEach(function (l, k) {
-                    l.classList.toggle('on', k === i);
-                    var v = l.querySelector('video');
-                    if (v && v.dataset.state === 'ready') { if (k === i) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }
-                });
-                steps.forEach(function (s, k) { s.classList.toggle('on', k === i); });
-                chips.forEach(function (a, k) { a.classList.toggle('on', k === i); });
-            }
-            var ticking = false;
-            function pick() {
-                ticking = false;
-                var mid = innerHeight * 0.5, best = 0, bd = 1e9;
-                steps.forEach(function (s, k) { var r = s.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = k; } });
-                set(best);
-            }
-            function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }
-            addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
-            pick();
-        })();
-    </script>
-    <script>
-        // LOADING QUEUE. The page paints at once with picture posters; then, in this order:
-        //   1. the 3D body (desktop and normal connections only), waited for until it shows
-        //   2. the four demo videos, one after another (Raptor, rta, Coral, Vapus), each loaded fully before the next
-        //   3. analytics and the Apollo tracker
-        // A video whose panel scrolls into view jumps the queue. Videos play only while they are on screen.
-        (function () {
-            var conn = navigator.connection || {};
-            var saveData = !!conn.saveData;
-            var type = conn.effectiveType || '';
-            var slow2g = /(^|-)2g$/.test(type);          // very slow: pictures only, videos load when they come into view
-            var slow = slow2g || type === '3g';            // slow: also no 3D body
-            var vids = [].slice.call(document.querySelectorAll('video[data-src]'));
-
-            function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-
-            function loadVideo(v) {
-                return new Promise(function (resolve) {
-                    if (v.dataset.state) { resolve(); return; }
-                    v.dataset.state = 'loading';
-                    var finished = false;
-                    function finish(ok) {
-                        if (finished) return;
-                        finished = true;
-                        v.dataset.state = ok ? 'ready' : 'failed';
-                        if (ok && v.__visible) play(v);
-                        resolve();
-                    }
-                    v.addEventListener('canplaythrough', function () { finish(true); }, { once: true });
-                    v.addEventListener('error', function () { finish(false); }, { once: true });
-                    setTimeout(function () { finish(v.readyState >= 3); }, 20000);   // never hold up the queue for long
-                    v.preload = 'auto';
-                    v.src = v.dataset.src;
-                    v.load();
-                });
-            }
-
-            // play while visible, pause while not; a panel that comes into view before its turn is loaded straight away
-            if ('IntersectionObserver' in window) {
-                var io = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (e) {
-                        var v = e.target;
-                        v.__visible = e.isIntersecting;
-                        if (e.isIntersecting) {
-                            if (!v.dataset.state) loadVideo(v);
-                            else if (v.dataset.state === 'ready') play(v);
-                        } else if (v.dataset.state === 'ready') {
-                            v.pause();
-                        }
-                    });
-                }, { rootMargin: '200px 0px', threshold: 0.01 });
-                vids.forEach(function (v) { io.observe(v); });
-            } else {
-                vids.forEach(function (v) { v.__visible = true; });
-            }
-
-            function load3D() {
-                var canvas = document.getElementById('aura-bg-canvas');
-                var btn = document.getElementById('aura-bg-toggle');
-                var wanted = !saveData && !slow2g && window.matchMedia('(min-width: 700px)').matches;   // only 2g and data-saver skip the body: browsers often call ordinary broadband '3g'
-                if (!wanted) {                          // phones and slow or data-saving connections: no 3D body
-                    if (canvas) canvas.remove();
-                    if (btn) btn.remove();
-                    return Promise.resolve();
-                }
-                return import('./ventures/vapus/assets/aura-bg.js?v=home5')
-                    .then(function () { var b = document.getElementById('aura-bg-toggle'); if (b) b.style.display = ''; })
-                    .catch(function () {
-                        if (canvas) canvas.remove();
-                        if (btn) btn.remove();
-                    });
-            }
-
-            // resolves when the 3D body is showing, or has been given up on, or after maxMs (so the videos are never held up for long)
-            function bodyShowing(maxMs) {
-                return new Promise(function (resolve) {
-                    var t0 = Date.now();
-                    (function look() {
-                        var c = document.getElementById('aura-bg-canvas');
-                        if (!c || c.classList.contains('on') || Date.now() - t0 > maxMs) return resolve();
-                        setTimeout(look, 400);
-                    })();
-                });
-            }
-
-            function run() {
-                // The 3D body is the first thing on the page, so it goes first; the videos (further down) follow, one after another.
-                var chain = load3D().then(function () { return bodyShowing(60000); });
-                if (!saveData && !slow2g) {
-                    vids.forEach(function (v) { chain = chain.then(function () { return loadVideo(v); }); });
-                }
-                chain.then(function () { window.loadTrackers(); });
-                setTimeout(window.loadTrackers, 30000);   // if the queue is slow, analytics still starts
-            }
-
-            if (document.readyState === 'complete') setTimeout(run, 200);
-            else window.addEventListener('load', function () { setTimeout(run, 200); });
-        })();
-    </script>
+  <canvas id="gameCanvas"></canvas><div id="blastOverlay"></div>
+  <div id="gameUI"><div>MASS: <span id="scoreVal">0</span></div><div>PRESS 'ESC' TO EXIT</div></div>
+  <div id="gameOverlay"><h2>SYSTEM OVERRIDE DETECTED</h2><p>ENTERING THE VOID...</p><p>Click to Start</p></div>
+  <div id="warningScreen"><h2>⚠ CRITICAL MASS STABILITY LOSS ⚠</h2><p>SINGULARITY IMMINENT...</p></div>
+  <script src="home/game.js" defer></script>
+  <script type="module" src="home/home.js?v=1"></script>
 </body>
 </html>
