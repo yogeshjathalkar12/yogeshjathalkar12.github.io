@@ -70,27 +70,6 @@ export default function ProGate({ feature, headline, points, needs = 'automation
 }
 
 export const PRO_COPY = {
-  calls: {
-    needs: 'desktop_engine' as Feature,
-    feature: 'Call analytics',
-    headline: 'seeing and coaching your team’s calls',
-    points: [
-      'Every call from the PC app with who said what, and when',
-      'Talk share, questions, concerns and next steps, counted for every call',
-      'Your own watch words, scorecards, comments and a library of good calls',
-      'Team figures by person and by week',
-    ],
-  },
-  competitors: {
-    needs: 'desktop_engine' as Feature,
-    feature: 'Competitor tracking',
-    headline: 'keeping an eye on your competitors as a team',
-    points: [
-      'One list of competitors and one feed of their price and page changes',
-      'Battle cards you can correct, with the source of every statement',
-      'Wins and losses against each competitor, and what your calls say about them',
-    ],
-  },
   email: {
     feature: 'Email automation',
     headline: 'email campaigns that run on their own',
@@ -147,15 +126,6 @@ export const PRO_COPY = {
       'Diagnostics, email threading, spintax, timing, voice and clustering tools for your outreach',
       'Each run uses your monthly tool credits (500 on Reach, more on Core and up)',
       'Results stay with your organization',
-    ],
-  },
-  sync: {
-    needs: 'desktop_engine' as Feature,
-    feature: 'Desktop Sync',
-    headline: 'seeing what the PC app researched, on the web',
-    points: [
-      'The prospects, company profile, pitch drafts and competitors the desktop app builds, shown here',
-      'Part of the Core plan and up, because it comes from the desktop sales engine',
     ],
   },
   playground: {

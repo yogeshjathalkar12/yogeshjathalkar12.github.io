@@ -13,7 +13,7 @@ export const TABS = [
 
 export default function WhatsappLayout() {
   return (
-    <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <h1 className="ui-title">WhatsApp</h1>
       <p className="ui-sub">Broadcasts, drip sequences and keyword replies on your own Meta WhatsApp Cloud API number: no reseller markup, no shared number.</p>
       <SubNav label="WhatsApp sections" tabs={TABS.map((t) => ({ name: t.label, path: t.path }))} />

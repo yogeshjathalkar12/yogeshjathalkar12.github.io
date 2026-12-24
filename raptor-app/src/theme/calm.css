@@ -57,10 +57,6 @@ button[style*="var(--grad)"]:hover, .dash-billing-btn:hover, .dash-billing-btn-p
 /* the CRM's small tabs under the header row */
 .crm-sub { margin-bottom: 1.1rem; }
 
-/* the credits pill is not shown in the top bar (the balance is in the menu under the person's name) */
-.dash-credits-pill { display: none !important; }
-.dash-topbar .dash-billing-btn, .dash-topbar .dash-billing-btn-primary, .dash-topbar-right > button { display: none !important; }
-
 /* radio buttons and tick boxes keep their natural size (a general full-width rule for inputs must not stretch them) */
 input[type="radio"], input[type="checkbox"] { width: auto !important; padding: 0 !important; flex: none; }
 input[type="radio"], input[type="checkbox"] { align-self: flex-start; height: auto !important; margin-top: 3px; }

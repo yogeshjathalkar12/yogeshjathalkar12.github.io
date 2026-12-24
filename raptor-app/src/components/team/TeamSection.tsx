@@ -125,17 +125,17 @@ export default function TeamSection() {
       {loading && <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>Loading…</div>}
 
       {visible.map((m) => (
-        <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 0', borderTop: '1px solid var(--border)' }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
+        <div key={m.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 0', borderTop: '1px solid var(--border)' }}>
+          <div style={{ flex: '1 1 200px', minWidth: 0 }}>
             <div style={{ fontSize: '0.82rem', color: 'var(--white)' }}>
               {m.email}{' '}
-              {m.is_admin && !m.is_owner && <span style={{ fontSize: '0.68rem', color: 'var(--purple)', textTransform: 'none', letterSpacing: 0, marginRight: 4 }}>admin</span>}
-              <span style={{ fontSize: '0.68rem', color: STATUS_COLORS[m.status], textTransform: 'none', letterSpacing: 0 }}>{m.status}</span>
+              {m.is_admin && !m.is_owner && <span style={{ fontSize: '0.76rem', color: 'var(--purple)', textTransform: 'none', letterSpacing: 0, marginRight: 4 }}>admin</span>}
+              <span style={{ fontSize: '0.76rem', color: STATUS_COLORS[m.status], textTransform: 'none', letterSpacing: 0 }}>{m.status}</span>
             </div>
             <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 2 }}>{summarize(m)}</div>
             {!m.is_owner && (isOwner || !m.is_admin) && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginTop: '0.45rem' }}>
-                <span style={{ fontSize: '0.68rem', color: 'var(--dim2)', letterSpacing: 0, textTransform: 'none' }}>Reports to</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.4rem', marginTop: '0.45rem' }}>
+                <span style={{ fontSize: '0.76rem', color: 'var(--dim2)', letterSpacing: 0, textTransform: 'none' }}>Reports to</span>
                 <select
                   value={m.manager_id || ''}
                   onChange={(e) => handleManager(m, e.target.value)}
@@ -150,25 +150,25 @@ export default function TeamSection() {
             )}
           </div>
           {!m.is_owner && (
-            <div style={{ display: 'flex', gap: '0.4rem', flexShrink: 0 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
               {m.status === 'invited' && (
-                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.68rem' }} onClick={() => handleResend(m)}>Resend</button>
+                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.76rem' }} onClick={() => handleResend(m)}>Resend</button>
               )}
               {!m.is_admin && (
-                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.68rem' }} onClick={() => setEditing(m)}>Permissions</button>
+                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.76rem' }} onClick={() => setEditing(m)}>Permissions</button>
               )}
               {isOwner && m.status === 'active' && (
-                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.68rem' }} onClick={() => handleAdmin(m, !m.is_admin)}>
+                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.76rem' }} onClick={() => handleAdmin(m, !m.is_admin)}>
                   {m.is_admin ? 'Remove admin' : 'Make admin'}
                 </button>
               )}
               {m.status === 'active' && (isOwner || !m.is_admin) && (
-                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.68rem' }} onClick={() => handleResetMfa(m)} title="They lost their phone">Reset 2-step</button>
+                <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.76rem' }} onClick={() => handleResetMfa(m)} title="They lost their phone">Reset 2-step</button>
               )}
               {m.status === 'active' && (isOwner || !m.is_admin) && (
                 <button
                   type="button"
-                  style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.68rem', color: 'var(--red)', borderColor: 'rgba(239,68,68,0.3)' }}
+                  style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.76rem', color: 'var(--red)', borderColor: 'rgba(239,68,68,0.3)' }}
                   onClick={() => setRemoving(m)}
                 >
                   Remove
@@ -181,11 +181,11 @@ export default function TeamSection() {
 
       {removed.length > 0 && (
         <div style={{ marginTop: '1.2rem', paddingTop: '0.8rem', borderTop: '1px solid var(--border)' }}>
-          <div style={{ fontSize: '0.68rem', color: 'var(--dim2)', letterSpacing: 0, textTransform: 'none', marginBottom: '0.5rem' }}>Removed members</div>
+          <div style={{ fontSize: '0.76rem', color: 'var(--dim2)', letterSpacing: 0, textTransform: 'none', marginBottom: '0.5rem' }}>Removed members</div>
           {removed.map((m) => (
             <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '0.35rem 0' }}>
               <span style={{ flex: 1, fontSize: '0.76rem', color: 'var(--dim)' }}>{m.email}</span>
-              <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.3rem 0.7rem', fontSize: '0.68rem' }} onClick={() => handleReinstate(m)}>Re-add</button>
+              <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.3rem 0.7rem', fontSize: '0.76rem' }} onClick={() => handleReinstate(m)}>Re-add</button>
             </div>
           ))}
         </div>

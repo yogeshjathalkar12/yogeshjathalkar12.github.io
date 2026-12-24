@@ -6,7 +6,7 @@ import SubNav from '../components/SubNav';
 // which previously landed in Supabase with zero webapp visibility.
 export default function SyncLayout() {
   return (
-    <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <SubNav label="Synced data" tabs={[
           { name: 'Pipeline', path: '/sync/pipeline' },
           { name: 'DNA', path: '/sync/dna' },

@@ -321,12 +321,12 @@ export default function Playground() {
   }
 
   return (
-    <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <div style={{ marginBottom: '2rem' }}>
-        <div style={{ fontSize: '0.8rem', letterSpacing: '0.1em', textTransform: 'capitalize', color: 'var(--dim)', fontFamily: 'var(--mono)' }}>
-          Practice Space
+        <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>
+          Practice space
         </div>
-        <h1 style={{ margin: '0.3rem 0', color: 'var(--purple)' }}>AI Playground</h1>
+        <h1 className="ui-title">AI Playground</h1>
         <p style={{ color: 'var(--dim)', maxWidth: '640px', fontSize: '0.85rem' }}>
           Roleplay a real lead from your CRM to rehearse a call, or get general sales coaching —
           both run on your own saved AI provider key.

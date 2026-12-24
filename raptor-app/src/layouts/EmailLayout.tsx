@@ -14,7 +14,7 @@ export const TABS = [
 
 export default function EmailLayout() {
   return (
-    <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <h1 className="ui-title">Email</h1>
       <p className="ui-sub">Send campaigns from your own mailbox, warm-up paced and varied. Nothing routes through a shared identity or reputation.</p>
       <SubNav label="Email sections" tabs={TABS.map((t) => ({ name: t.label, path: t.path }))} />

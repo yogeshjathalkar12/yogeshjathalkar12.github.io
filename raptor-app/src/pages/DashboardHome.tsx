@@ -57,7 +57,7 @@ export default function DashboardHome() {
   };
 
   return (
-    <div style={{ padding: 'clamp(0.75rem, 4vw, 2rem)', maxWidth: 1180 }}>
+    <div style={{ maxWidth: 1180 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
         <h1 className="ui-title">Today</h1>
         <span style={{ fontSize: '0.85rem', color: 'var(--dim)' }}>{todayLabel()}</span>

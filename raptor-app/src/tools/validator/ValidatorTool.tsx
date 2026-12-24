@@ -149,7 +149,7 @@ export default function ValidatorTool() {
 
       <div className="arsenal-card" style={{ marginTop: '1.5rem' }}>
         <div className="arsenal-card-header"><span className="arsenal-card-title">Why check first?</span></div>
-        <div className="arsenal-card-body" style={{ fontSize: '0.65rem', color: 'var(--dim)', lineHeight: 1.7 }}>
+        <div className="arsenal-card-body" style={{ fontSize: '0.86rem', color: 'var(--dim)', lineHeight: 1.7 }}>
           Check addresses before you email a new list. If more than about 3 in 100 emails bounce, Gmail and Outlook start treating your emails as spam.
           <br /><br />
           <span style={{ color: 'var(--white)' }}>✓ Looks real</span> — the address was confirmed<br />

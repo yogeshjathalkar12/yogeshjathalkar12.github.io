@@ -93,7 +93,7 @@ export default function Settings() {
         <label
           style={{
             display: 'block',
-            fontSize: '0.68rem',
+            fontSize: '0.76rem',
             letterSpacing: 0,
             textTransform: 'none',
             color: 'var(--dim)',

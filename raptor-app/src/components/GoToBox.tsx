@@ -4,19 +4,16 @@ import { type Destination, matchDestinations } from '../lib/goToMatch';
 import { ALL_SCREENS } from '../layouts/CrmLayout';
 import { TABS as EMAIL_TABS } from '../layouts/EmailLayout';
 import { TABS as WHATSAPP_TABS } from '../layouts/WhatsappLayout';
-import { CALL_TABS, COMPETITOR_TABS } from '../layouts/TabsLayout';
 
 // The "Go to" box: Ctrl+K (Cmd+K on a Mac) from anywhere, type a few letters of a screen, Enter. Arrow keys move, Escape closes.
 const PAGES: Destination[] = [
   { label: 'Home', group: 'Page', path: '/dashboard', keywords: 'today' },
   { label: 'CRM', group: 'Page', path: '/crm', keywords: 'deals contacts companies' },
-  { label: 'Calls', group: 'Page', path: '/calls', keywords: 'call analytics' },
-  { label: 'Competitors', group: 'Page', path: '/competitors', keywords: 'battle cards' },
-  { label: 'Synced data', group: 'Page', path: '/sync', keywords: 'desktop pipeline dna dossiers pitches' },
   { label: 'Email', group: 'Page', path: '/email', keywords: 'mail campaigns mailbox' },
   { label: 'WhatsApp', group: 'Page', path: '/whatsapp' },
   { label: 'SMS', group: 'Page', path: '/sms', keywords: 'text messages' },
   { label: 'Channels', group: 'Page', path: '/connections', keywords: 'connections youtube instagram facebook analytics reviews' },
+  { label: 'AI Playground', group: 'Page', path: '/playground', keywords: 'practice roleplay' },
   { label: 'Settings', group: 'Page', path: '/settings', keywords: 'account team security' },
 ];
 
@@ -29,8 +26,6 @@ export default function GoToBox() {
   const all = useMemo<Destination[]>(() => [
     ...PAGES,
     ...ALL_SCREENS.map((t) => ({ label: t.name, group: 'CRM', path: t.path })),
-    ...CALL_TABS.map((t) => ({ label: `Calls: ${t.name}`, group: 'Calls', path: t.path })),
-    ...COMPETITOR_TABS.map((t) => ({ label: `Competitors: ${t.name}`, group: 'Competitors', path: t.path })),
     ...EMAIL_TABS.map((t) => ({ label: `Email: ${t.label}`, group: 'Email', path: t.path })),
     ...WHATSAPP_TABS.map((t) => ({ label: `WhatsApp: ${t.label}`, group: 'WhatsApp', path: t.path })),
   ], []);

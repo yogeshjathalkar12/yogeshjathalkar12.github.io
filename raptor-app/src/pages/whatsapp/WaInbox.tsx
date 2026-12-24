@@ -175,7 +175,7 @@ export default function WaInbox() {
 
       {accountId && <SendNow accountId={accountId} onSend={sendNow} />}
 
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexShrink: 0 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', flexShrink: 0 }}>
         {STATUS_FILTERS.map((f) => (
           <button
             key={f.key}
@@ -198,7 +198,7 @@ export default function WaInbox() {
         ))}
       </div>
 
-      <div style={{ display: 'flex', gap: '1rem', flex: 1, minHeight: 0 }}>
+      <div className="wa-split" style={{ display: 'flex', gap: '1rem', flex: 1, minHeight: 0 }}>
         {/* Conversation list */}
         <div style={{ width: 300, flexShrink: 0, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: '6px', background: 'var(--surface)' }}>
           {filtered.length === 0 ? (
@@ -220,7 +220,7 @@ export default function WaInbox() {
                     {c.contacts?.name || c.contact_phone}
                   </div>
                   {c.unread_count > 0 && (
-                    <span style={{ background: 'var(--red)', color: '#fff', borderRadius: 999, fontSize: '0.68rem', padding: '0.1rem 0.4rem' }}>
+                    <span style={{ background: 'var(--red)', color: '#fff', borderRadius: 999, fontSize: '0.76rem', padding: '0.1rem 0.4rem' }}>
                       {c.unread_count}
                     </span>
                   )}
@@ -228,7 +228,7 @@ export default function WaInbox() {
                 <div style={{ fontSize: '0.74rem', color: 'var(--dim)', margin: '0.2rem 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {c.last_message_preview || '—'}
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span style={{ color: STATUS_COLORS[c.status] || 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>{c.status}</span>
                   <span style={{ color: 'var(--dim2)' }}>{relativeTime(c.last_message_at)}</span>
                 </div>

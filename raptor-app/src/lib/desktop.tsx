@@ -35,3 +35,6 @@ export function reportDealOutcome(_deal: any, _stageType: string | undefined): v
 
 /** True when the PC app has opened its own call screen for this person, so the web call must not start as well. */
 export function openCallScreen(_contactId: string): boolean { return false; }
+
+/** The web app has no Calls pages (they belong to the PC app), so its screens do not link to one. */
+export const HAS_CALL_PAGES: boolean = false;

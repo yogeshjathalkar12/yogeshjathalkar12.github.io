@@ -1,3 +1,4 @@
+import { HAS_CALL_PAGES } from '../../lib/desktop';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
@@ -102,7 +103,7 @@ export default function CrmAttention() {
               </div>
               <div className="why">
                 {row.warnings.map((w, i) => (
-                  <div key={i} className={`l${w.level}`}><Icon name={ICONS[w.kind]} size={15} /><span>{w.text}{w.callId && <> <Link className="cx-link" to={`/calls/${w.callId}${w.line === undefined ? '' : `?line=${w.line}`}`}>See the call</Link></>}</span></div>
+                  <div key={i} className={`l${w.level}`}><Icon name={ICONS[w.kind]} size={15} /><span>{w.text}{HAS_CALL_PAGES && w.callId && <> <Link className="cx-link" to={`/calls/${w.callId}${w.line === undefined ? '' : `?line=${w.line}`}`}>See the call</Link></>}</span></div>
                 ))}
               </div>
               {can('create') && <button type="button" className="cx-btn small" disabled={added[row.deal.id]} onClick={() => addTask(row)}><Icon name={added[row.deal.id] ? 'check' : 'plus'} size={14} />{added[row.deal.id] ? 'Task added' : 'Task for tomorrow'}</button>}

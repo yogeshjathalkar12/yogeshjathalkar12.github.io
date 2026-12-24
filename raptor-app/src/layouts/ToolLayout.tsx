@@ -11,13 +11,13 @@ export function ToolLayout({ tool, children }: ToolLayoutProps) {
   const { credits } = useCredits();
 
   return (
-    <div style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2rem', gap: '1.5rem' }}>
         <div>
           <div style={{ fontSize: '0.8rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', fontFamily: 'inherit' }}>
             {tool.eyebrow}
           </div>
-          <h1 style={{ margin: '0.3rem 0', color: 'var(--purple)' }}>{tool.title}</h1>
+          <h1 className="ui-title">{tool.title}</h1>
           <p style={{ color: 'var(--dim)', maxWidth: '640px', fontSize: '0.85rem' }}>{tool.description}</p>
 
           <div style={{ display: 'flex', gap: '1.5rem', marginTop: '0.8rem', fontSize: '0.8rem', color: 'var(--dim)', fontFamily: 'inherit' }}>

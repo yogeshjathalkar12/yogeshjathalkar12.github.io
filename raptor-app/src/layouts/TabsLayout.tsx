@@ -4,7 +4,7 @@ import SubNav from '../components/SubNav';
 
 export default function TabsLayout({ tabs }: { tabs: { name: string; path: string; end?: boolean }[] }) {
   return (
-    <div style={{ padding: 'clamp(0.75rem, 4vw, 2rem)', height: '100%', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+    <div style={{ height: '100%', display: 'flex', flexDirection: 'column', minHeight: 0 }}>
       <SubNav tabs={tabs} />
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
         <Outlet />

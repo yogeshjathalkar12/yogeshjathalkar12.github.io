@@ -1,3 +1,4 @@
+import { HAS_CALL_PAGES } from '../../lib/desktop';
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { selectAll } from '../../lib/selectAll';
@@ -104,7 +105,7 @@ export default function ActivityTimeline({ dealId, contactId, companyId }: Props
               <span className="cx-dot"><Icon name={kindIcon(line.type)} size={15} /></span>
               <div className="main">
                 <div className="x" dir="auto">{line.content}</div>
-                {callOf(line) && <a href={`#/calls/${callOf(line)}`} className="cx-link">Open the call</a>}
+                {HAS_CALL_PAGES && callOf(line) && <a href={`#/calls/${callOf(line)}`} className="cx-link">Open the call</a>}
                 <div className="m">{kindName(line.type)}{from ? ` · ${from}` : ''} · {relativeTime(line.created_at)}</div>
               </div>
             </div>
