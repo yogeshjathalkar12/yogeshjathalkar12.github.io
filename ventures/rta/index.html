@@ -12,763 +12,197 @@
 </script>
  <link rel="icon" type="image/png" sizes="192x192" href="favicon-tab.png?v=1">
     <meta charset="UTF-8">
+    <meta name="description" content="RTA is Physical AI for construction sites and factory floors. It joins your gate, your cameras and your site plan into one system. Free to download for Windows.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RTA | The Nervous System of Infrastructure</title>
+    <title>RTA Physical AI | Construction and Manufacturing</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=4">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-    
     <link rel="stylesheet" href="rta-footer.css">
-<link rel="stylesheet" href="/book-demo.css?v=1">
-<link rel="stylesheet" href="/fonts/jost.css">
+    <link rel="stylesheet" href="/book-demo.css?v=1">
+    <link rel="stylesheet" href="/fonts/jost.css">
+    <link rel="stylesheet" href="rta-page.css?v=6">
+    <link rel="modulepreload" href="site.js?v=4"><link rel="modulepreload" href="three/three.module.min.js"><link rel="modulepreload" href="three/three.core.min.js">
 </head>
 <body>
-
     <header class="site-header"></header>
-
-    <div class="lamp-container" id="lightSwitch">
-        <div class="wire"></div>
-        <div class="socket"></div>
-        <div class="bulb"></div>
-        <div class="pull-string"><div class="knob"></div></div>
+    <div class="lamp-container" id="lightSwitch" role="button" tabindex="0" aria-label="Light or dark">
+        <div class="wire"></div><div class="socket"></div><div class="bulb"></div><div class="pull-string"><div class="knob"></div></div>
     </div>
-     
     <button class="auth-trigger-btn" id="navLoginBtn" data-open-auth="login">Log In / Sign Up</button>
-
-    <div class="sidebar-toggle" id="sidebarToggle">
-        <img src="favicon1.png" alt="Open menu" class="hamburger-icon" id="hamburgerIcon"><span class="toggle-hint">click</span>
-        <span class="toggle-label" id="toggleLabel"></span>
+    <div class="sidebar-toggle" id="sidebarToggle" role="button" tabindex="0" aria-controls="sysMonitor" aria-expanded="false">
+        <img src="favicon1.png" alt="Open menu" class="hamburger-icon" id="hamburgerIcon"><span class="toggle-hint" aria-hidden="true">click</span>
     </div>
-
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-    
-
-    <div class="brand" id="gameTrigger"><span class="brand-name">RTA</span><span class="brand-deva" lang="sa"><i>(</i>ऋत<i>)</i></span></div>
-
-    <div class="sys-monitor" id="sysMonitor">
-        <div class="sys-header">
-            <span>RTA.OS</span>
-        </div>
-        
-        <ul class="sys-list">
-            <li class="sys-item active" onclick="scrollToId('hero-top')"><span>00. OVERVIEW</span></li>
-            <li class="sys-item" onclick="scrollToId('problem-section')"><span>01. THE PROBLEM</span></li>
-            <li class="sys-item" onclick="scrollToId('approach-section')"><span>02. OUR APPROACH</span></li>
-            <li class="sys-item" onclick="scrollToId('roi-section')"><span>03. ROI & IMPACT</span></li>
-            <li class="sys-item" onclick="scrollToId('onboarding-section')"><span>04. ONBOARDING</span></li>
-            <li class="sys-item" onclick="scrollToId('lifecycle-section')"><span>05. LIFECYCLE</span></li>
-            <li class="sys-item" onclick="scrollToId('diff-section')"><span>06. DIFFERENCE</span></li>
-            <li class="sys-item" onclick="scrollToId('cta-section')"><span>07. START NOW</span></li>
-            <li class="sys-item" onclick="scrollToId('c-safety')"><span>08. SAFETY</span></li>
-            <li class="sys-item" onclick="scrollToId('c-logistics')"><span>09. LOGISTICS</span></li>
-            <li class="sys-item" onclick="scrollToId('c-oracle')"><span>10. FINANCE</span></li>
-            <li class="sys-item" onclick="scrollToId('c-quality')"><span>11. QUALITY</span></li>
-            <li class="sys-item" onclick="scrollToId('c-eco')"><span>12. ECO</span></li>
-            <li class="sys-item" onclick="scrollToId('c-bio')"><span>13. BIO</span></li>
-            <li class="sys-item" onclick="scrollToId('c-twin')"><span>14. TWIN</span></li>
-            <li class="sys-item" onclick="scrollToId('c-reality')"><span>15. REALITY</span></li>
-            <li class="sys-item" onclick="scrollToId('c-vortex')"><span>16. VORTEX</span></li>
-            <li class="sys-item" onclick="scrollToId('c-rover')"><span>17. ROVER</span></li>
-        </ul>
-
-        <div class="sys-details" id="sys-details">
-            <span class="detail-label">TECHNICAL TELEMETRY</span>
-            <div class="detail-value" id="detail-title">SYSTEM IDLE</div>
-            <ul class="tech-specs-list" id="detail-specs">
-                <li>Hover over module</li>
-                <li>to view specifications.</li>
-            </ul>
-        </div>
-    
-    </div>
-
-    <div id="hero-top" class="hero">
-        <h1>The Central Nervous System<br>of construction and manufacturing </h1>
-        <p class="subtitle">We don't just build. We engineer the automated ecosystem that manages Safety, Logistics, and Quality with military-grade precision.</p>
-        
-        <section class="rta-launch">
-            <p>We Believe Safety and Security of Human Beings should not be a Luxury so we present RTA safety module for Free </p>  
-            <div id="downloads" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; width: 100%; box-sizing: border-box; max-width: 1000px; margin: 2rem auto 0; position: relative; z-index: 100;">
-                <div style="background: rgba(128,128,128,0.08); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 1.75rem 1.5rem; text-align: center; display: flex; flex-direction: column; gap: 0.9rem;">
-                    <h3 style="margin: 0; font-size: 1.15rem;">RTA Logistics</h3>
-                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.8; line-height: 1.5; flex: 1;">Deliveries, gate entry, inventory, audit ledger and the site Issue Tracker, plus Finance, Wastage, Workforce, Alerts and a Safety log for camera events.</p>
-                    <a href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/logistics-feed/RTA_Logistics_Setup.exe" class="btn-main" download
-                       style="padding: 1rem 1.5rem; font-size: 0.85rem; background: #fbbf24; color: #000; font-weight: 800; text-decoration: none; border-radius: 4px; box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);">
-                       Download for Windows
-                    </a>
-                    <small style="opacity: 0.6;">146 MB &middot; Windows 10/11 &middot; Free</small>
-                </div>
-                <div style="background: rgba(128,128,128,0.08); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 1.75rem 1.5rem; text-align: center; display: flex; flex-direction: column; gap: 0.9rem;">
-                    <h3 style="margin: 0; font-size: 1.15rem;">RTA Security Module</h3>
-                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.8; line-height: 1.5; flex: 1;">AI site-security and violation monitoring (Shoonya VMS). First launch takes about a minute while the AI stack loads.</p>
-                    <a href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/vms-feed/Shoonya_VMS_Setup.exe" class="btn-main" download
-                       style="padding: 1rem 1.5rem; font-size: 0.85rem; background: #fbbf24; color: #000; font-weight: 800; text-decoration: none; border-radius: 4px; box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);">
-                       Download for Windows
-                    </a>
-                    <small style="opacity: 0.6;">296 MB &middot; Windows 10/11 &middot; Free</small>
-                </div>
-                <div style="background: rgba(128,128,128,0.08); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 1.75rem 1.5rem; text-align: center; display: flex; flex-direction: column; gap: 0.9rem;">
-                    <h3 style="margin: 0; font-size: 1.15rem;">RTA SitePlanner</h3>
-                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.8; line-height: 1.5; flex: 1;">Plan your site on a real-scale grid, drop materials, overlay Logistics data by GPS, and view or edit 3D CAD models (STEP/IGES) with built-in physics and chemistry checks.</p>
-                    <a href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/siteplanner-feed/RTA_SitePlanner_Setup.exe" class="btn-main" download
-                       style="padding: 1rem 1.5rem; font-size: 0.85rem; background: #fbbf24; color: #000; font-weight: 800; text-decoration: none; border-radius: 4px; box-shadow: 0 0 24px rgba(251, 191, 36, 0.25);">
-                       Download for Windows
-                    </a>
-                    <small style="opacity: 0.6;">140 MB &middot; Windows 10/11 &middot; Free</small>
-                </div>
-            </div>
-            <p style="text-align: center; font-size: 0.8rem; opacity: 0.65; width: 100%; box-sizing: border-box; max-width: 700px; margin: 1.25rem auto 0; position: relative; z-index: 100;">
-                All three sign in with the same Google account. The installers aren't code-signed yet, so Windows may show &ldquo;Windows protected your PC&rdquo; &mdash; choose <strong>More info &rarr; Run anyway</strong>.
-                <a href="https://github.com/yogeshjathalkar12/rta-dist/releases" style="color: #fbbf24;">All releases &amp; checksums</a>
-            </p>
-            <p style="text-align: center; font-size: 0.8rem; opacity: 0.65; width: 100%; box-sizing: border-box; max-width: 700px; margin: 0.5rem auto 0; position: relative; z-index: 100;">
-                Already use RTA Logistics? <a href="/ventures/rta/app/" style="color: #fbbf24;">View your synced site data online</a> (view-only).
-            </p>
-            <div style="display: flex; gap: 1.5rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 2rem; position: relative; z-index: 100;">
-                <p> Tools that you used to pay for </p> <br>
-                <a href="https://shoonyaorigins.com/ventures/rta/tools/" 
-                   class="btn-main" 
-                   style="padding: 1.5rem 3rem; font-size: 0.9rem; background: #fbbf24; color: #000; font-weight: 800; text-decoration: none; border-radius: 4px; box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);">
-                   Access the free tools 
-                </a>
-            </div>
-        </section> 
-    </div>
-
-    <!-- ═══════════════════════════════════════
-         SECTION 1: THE PROBLEM
-         ═══════════════════════════════════════ -->
-    <section id="problem-section" class="intro-section" data-aos="fade-up">
-        <div class="section-header">
-            <h2>The Real Cost of Traditional Construction and Manufacturing</h2>
-            <p class="section-subtitle">For decades, construction and manufacturing have remained fundamentally unchanged.</p>
-        </div>
-        
-        <div class="problems-grid">
-            <div class="problem-card" data-aos="fade-up">
-                <div class="problem-icon">📊</div>
-                <h3>Material Shrinkage & Theft</h3>
-                <p>15-30% of materials disappear during construction and manufacturing. No visibility, no accountability, no recovery.</p>
-            </div>
-            
-            <div class="problem-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="problem-icon">📋</div>
-                <h3>Manual Safety Logs</h3>
-                <p>Safety compliance is reactive, not preventive. Incidents discovered after they happen, not prevented before.</p>
-            </div>
-            
-            <div class="problem-card" data-aos="fade-up" data-aos-delay="200">
-                <div class="problem-icon">🔨</div>
-                <h3>No Quality Mapping</h3>
-                <p>Defects discovered in final inspection. Rework erupts at closeout when it should have been caught daily.</p>
-            </div>
-            
-            <div class="problem-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="problem-icon">⏱️</div>
-                <h3>Resource Misalignment</h3>
-                <p>Equipment sits idle. Labor gets allocated based on hunches. No real-time visibility into utilization.</p>
-            </div>
-            
-            <div class="problem-card" data-aos="fade-up" data-aos-delay="400">
-                <div class="problem-icon">📂</div>
-                <h3>Fragmented Data</h3>
-                <p>Spreadsheets, PDFs, disconnected systems. No single source of truth. Decisions made 2 weeks behind reality.</p>
-            </div>
-            
-            <div class="problem-card" data-aos="fade-up" data-aos-delay="500">
-                <div class="problem-icon">💰</div>
-                <h3>Silent Hemorrhaging</h3>
-                <p>On a $50M project, $5-10M disappears to inefficiency, waste, and undetected problems. Silently.</p>
-            </div>
-        </div>
-
-        <div class="problem-summary" data-aos="zoom-in">
-            <p>Even modern construction and manufacturing companies use 1970s operational playbooks. <strong>We built RTA OS because this shouldn't be acceptable in 2024.</strong></p>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         SECTION 2: OUR APPROACH
-         ═══════════════════════════════════════ -->
-    <section id="approach-section" class="intro-section" data-aos="fade-up">
-        <div class="section-header">
-            <h2>Physics First. Data Driven. Built for Construction and Manufacturing.</h2>
-            <p class="section-subtitle">Not a monitoring tool. An automated ecosystem engineered from first principles.</p>
-        </div>
-
-        <div class="approach-grid">
-            <div class="approach-card" data-aos="fade-right">
-                <div class="approach-number">✓</div>
-                <h3>Physics-First Design</h3>
-                <p>Built from the ground up to model construction- and manufacturing-specific dynamics: material flow, spatial relationships, temporal scheduling, and resource entropy. Every calculation respects the actual physics of your site.</p>
-            </div>
-
-            <div class="approach-card" data-aos="fade-left">
-                <div class="approach-number">✓</div>
-                <h3>Zero Friction Integration</h3>
-                <p>Connects to your existing ERP, project management, and accounting tools in days, not months. We don't ask you to replace your systems. We make them work better together.</p>
-            </div>
-
-            <div class="approach-card" data-aos="fade-right">
-                <div class="approach-number">✓</div>
-                <h3>Automated Intelligence</h3>
-                <p>Most platforms dump data at you. RTA OS makes decisions for you. Automated alerts, predictive interventions, and optimization recommendations—not just pretty charts.</p>
-            </div>
-
-            <div class="approach-card" data-aos="fade-left">
-                <div class="approach-number">✓</div>
-                <h3>Built for Your Team</h3>
-                <p>Your site supervisors and project managers don't need to be data scientists. RTA OS speaks their language: cost, schedule, safety, quality. Insights are actionable in seconds.</p>
-            </div>
-
-            <div class="approach-card" data-aos="fade-right">
-                <div class="approach-number">✓</div>
-                <h3>Your Data Stays Yours</h3>
-                <p>Deploy on your infrastructure or ours. Zero vendor lock-in. No multi-year contracts. Ownership, not subscription servitude.</p>
-            </div>
-
-            <div class="approach-card" data-aos="fade-left">
-                <div class="approach-number">✓</div>
-                <h3>Learns Your Site</h3>
-                <p>RTA OS learns how you work automatically. The system becomes smarter every week, predicting problems weeks before they surface.</p>
-            </div>
-        </div>
-
-        <div class="approach-cta" data-aos="zoom-in">
-            <p><strong>This is not software. This is your competitive advantage.</strong></p>
-        </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         SECTION 3: ROI & IMPACT
-         ═══════════════════════════════════════ -->
-    <section id="roi-section" class="intro-section" data-aos="fade-up">
-        <div class="section-header">
-            <h2>Quantified Impact. Real Money. Immediate Results.</h2>
-            <p class="section-subtitle">Construction and manufacturing companies implementing RTA OS see:</p>
-        </div>
-
-        <div class="roi-cards-container">
-            <div class="roi-category" data-aos="fade-up">
-                <h3 class="roi-category-title">💎 MATERIAL & LOGISTICS</h3>
-                <div class="roi-metrics">
-                    <div class="roi-metric">
-                        <div class="roi-value">25-40%</div>
-                        <div class="roi-label">Shrinkage Reduction</div>
-                        <div class="roi-detail">On $100M: $2.5-4M recovered</div>
-                    </div>
-                    <div class="roi-metric">
-                        <div class="roi-value">20%</div>
-                        <div class="roi-label">Equipment Utilization Gain</div>
-                        <div class="roi-detail">Fewer idle assets, more productive hours</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="roi-category" data-aos="fade-up" data-aos-delay="100">
-                <h3 class="roi-category-title">🛡️ SAFETY & LIABILITY</h3>
-                <div class="roi-metrics">
-                    <div class="roi-metric">
-                        <div class="roi-value">70-90%</div>
-                        <div class="roi-label">Incident Reduction</div>
-                        <div class="roi-detail">Perfect compliance record</div>
-                    </div>
-                    <div class="roi-metric">
-                        <div class="roi-value">8-15%</div>
-                        <div class="roi-label">Insurance Savings</div>
-                        <div class="roi-detail">$500k-2M per major project</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="roi-category" data-aos="fade-up" data-aos-delay="200">
-                <h3 class="roi-category-title">✨ QUALITY & REWORK</h3>
-                <div class="roi-metrics">
-                    <div class="roi-metric">
-                        <div class="roi-value">35-50%</div>
-                        <div class="roi-label">Rework Reduction</div>
-                        <div class="roi-detail">Defects caught real-time, not rebuild-later</div>
-                    </div>
-                    <div class="roi-metric">
-                        <div class="roi-value">60%</div>
-                        <div class="roi-label">Faster Closeout</div>
-                        <div class="roi-detail">Data-backed sign-off, not negotiated</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="roi-category" data-aos="fade-up" data-aos-delay="300">
-                <h3 class="roi-category-title">⚡ TIMELINE & EFFICIENCY</h3>
-                <div class="roi-metrics">
-                    <div class="roi-metric">
-                        <div class="roi-value">10-20%</div>
-                        <div class="roi-label">Schedule Acceleration</div>
-                        <div class="roi-detail">4-8 weeks ahead of traditional</div>
-                    </div>
-                    <div class="roi-metric">
-                        <div class="roi-value">15-25%</div>
-                        <div class="roi-label">Productivity Increase</div>
-                        <div class="roi-detail">Data-driven task allocation</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="roi-bottom-line" data-aos="zoom-in">
-            <h3>BOTTOM LINE</h3>
-            <p>On a typical <strong>$50M project</strong>, RTA OS clients save <strong>$3-7M</strong> while finishing <strong>4-8 weeks early</strong>.</p>
-            <p class="roi-bold">The platform pays for itself in Q1.</p>
-        </div>
-    </section>
-
-    <div class="map-container">
-        <svg class="cable-svg" xmlns="http://www.w3.org/2000/svg">
-            <path class="cable-path" d="M 100 200 Q 500 400 250 1150 T 350 2150 T 230 3100 T 380 4050 T 250 5000 T 400 5950 T 320 6900 T 400 7850 T 350 8800 T 400 9400" vector-effect="non-scaling-stroke"/>
-        </svg>
-
-        <div class="card-wrapper" id="c-safety" data-aos="fade-right">
-            <a href="modules/safety.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Latency: <10ms|Coverage: 360 Site Wide|Alerts: Instant Push">
-                    <div class="module-image">
-                        <img src="images/sentinel-safety.webp" alt="Sentinel Safety module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-01</span>
-                    <h3>Sentinel Safety</h3>
-                    <div class="module-desc">
-                        <p class="lede">Reduce liability by 100%. Our AI detects safety violations instantly, preventing costly accidents and slashing insurance premiums.</p>
-                        <p>Sentinel Safety runs a 360-degree computer vision layer across every active zone on site, watching for missing PPE, unsafe proximity to machinery, unauthorized zone entry, and fall hazards in real time — no manual patrols required.</p>
-                        <p>Every flagged incident is timestamped, geotagged, and pushed to site supervisors within seconds, so corrective action happens before an accident does, not after an insurance claim.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-logistics" data-aos="fade-left">
-            <a href="modules/quantum.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Tracking: RFID / BLE|Accuracy: +/- 1.5m|Sync: ERP Integrated">
-                    <div class="module-image">
-                        <img src="images/quantum-logistics.webp" alt="Quantum Logistics module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-02</span>
-                    <h3>Quantum Logistics</h3>
-                    <div class="module-desc">
-                        <p class="lede">Zero material shrinkage. We track every brick and beam in real-time, ensuring you never pay for lost or stolen assets again.</p>
-                        <p>Using a hybrid RFID and Bluetooth Low Energy mesh, Quantum Logistics tags material and equipment the moment it enters the gate, then follows it through storage, transfer, and installation across the entire footprint of the site.</p>
-                        <p>Discrepancies between what was purchased and what was actually used surface automatically, closing the gap where theft, waste, and paperwork errors usually hide.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-oracle" data-aos="zoom-in">
-            <a href="modules/oracle.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Model: Monte Carlo|Horizon: 12 Weeks|Data: 50k Points/Day">
-                    <div class="module-image">
-                        <img src="images/predictive-oracle.webp" alt="Predictive Oracle module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-03</span>
-                    <h3>Predictive Oracle</h3>
-                    <div class="module-desc">
-                        <p class="lede">Eliminate budget overruns. Our AI predicts financial bottlenecks weeks in advance, protecting your profit margin from delays.</p>
-                        <p>Predictive Oracle runs Monte Carlo simulations against live procurement, labor, and weather data, modeling thousands of possible cost trajectories for your project every single day.</p>
-                        <p>Instead of discovering a budget overrun in a quarterly review, you see it forming twelve weeks out — with enough runway to renegotiate, reschedule, or reroute before it hits the bottom line.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-quality" data-aos="fade-up">
-            <a href="modules/spectra.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Sensors: Thermal/LiDAR|Res: < 2mm|Output: Auto-PDF">
-                    <div class="module-image">
-                        <img src="images/spectra-quality.webp" alt="Spectra Quality module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-04</span>
-                    <h3>Spectra Quality</h3>
-                    <div class="module-desc">
-                        <p class="lede">Zero structural rework. We detect micro-fractures during the pour, ensuring perfect structural integrity and avoiding million-dollar repairs.</p>
-                        <p>Thermal and LiDAR sensors scan every concrete pour and structural weld as it happens, cross-referencing the readings against engineering tolerances to catch defects invisible to the naked eye.</p>
-                        <p>Anomalies generate an auto-compiled PDF report with exact coordinates, so remediation happens while the crew and equipment are still on-site — not months later when it's ten times the cost.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-eco" data-aos="fade-left">
-            <a href="modules/eco.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Compliance: LEED/BREEAM|Tracking: Carbon/Water|Diversion: Real-time %">
-                    <div class="module-image">
-                        <img src="images/eco-recovery.webp" alt="Eco Recovery module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-05</span>
-                    <h3>Eco Recovery</h3>
-                    <div class="module-desc">
-                        <p class="lede">Turn waste into revenue. We automate recycling tracking to meet Green Standards and monetize scrap material streams.</p>
-                        <p>Eco Recovery logs every load of waste and scrap leaving the site, sorting it against LEED and BREEAM diversion categories automatically instead of relying on manual paper logs at the dumpster.</p>
-                        <p>The result is audit-ready compliance documentation on demand, plus visibility into which scrap streams are worth selling instead of hauling away at a loss.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-bio" data-aos="fade-right">
-            <a href="modules/bio.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Vitals: HR / Temp|Env: Wet Bulb / AQI|Privacy: GDPR Safe">
-                    <div class="module-image">
-                        <img src="images/bio-ergonomics.webp" alt="Bio-Ergonomics module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-06</span>
-                    <h3>Bio-Ergonomics</h3>
-                    <div class="module-desc">
-                        <p class="lede">Maximize workforce uptime. We prevent heatstroke and fatigue, ensuring your team operates at peak efficiency safely.</p>
-                        <p>Wearable sensors track heart rate, core temperature trends, and wet-bulb globe temperature across the site, flagging individual workers approaching heat-stress thresholds before symptoms appear.</p>
-                        <p>All health data stays GDPR-compliant and worker-anonymized at the dashboard level, so you get safety without turning it into a surveillance and trust problem.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-twin" data-aos="fade-left">
-            <a href="modules/digital-twin.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Dim: 4D (Time)|Format: IFC / Revit|Sync: Real-time">
-                    <div class="module-image">
-                        <img src="images/digital-twin.webp" alt="Digital Twin module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-07</span>
-                    <h3>Digital Twin</h3>
-                    <div class="module-desc">
-                        <p class="lede">Perfect reconciliation. Compare "As-Built" vs "As-Designed" daily to catch deviation errors in millimeters, not meters.</p>
-                        <p>Digital Twin maintains a live 4D model of the site — three spatial dimensions plus construction and manufacturing sequencing over time — synced continuously against IFC and Revit source files.</p>
-                        <p>When actual construction and manufacturing drift from design intent, the deviation is visualized instantly instead of surfacing during a punch-list walkthrough weeks later.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-reality" data-aos="fade-right">
-            <a href="modules/reality.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Tech: Lidar SLAM|Density: High-Res|Compute: Edge">
-                    <div class="module-image">
-                        <img src="images/reality-capture.webp" alt="Reality Capture module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-08</span>
-                    <h3>Reality Capture</h3>
-                    <div class="module-desc">
-                        <p class="lede">Automated daily surveying. Our drones generate point clouds in minutes, giving you a daily snapshot of progress.</p>
-                        <p>Autonomous drone flights use LiDAR SLAM to capture high-resolution point clouds of the entire site every day, processed at the edge so results are ready before the morning safety briefing.</p>
-                        <p>Progress tracking, volumetric earthwork calculations, and stakeholder reporting all pull from the same daily capture — no separate survey crew required.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-vortex" data-aos="zoom-in">
-            <a href="modules/vortex.html" style="text-decoration:none">
-                <div class="module-card" data-specs="Type: Mesh Network|Uptime: 99.99%|Encryption: AES-256">
-                    <div class="module-image">
-                        <img src="images/vortex-neural-engine.webp" alt="Vortex Neural Engine module illustration" loading="lazy">
-                    </div>
-                    <span class="module-id">ID: RTA-09</span>
-                    <h3>Vortex Neural Engine</h3>
-                    <div class="module-desc">
-                        <p class="lede">Automated site management. The central brain that coordinates sensors and data, making decisions while you sleep.</p>
-                        <p>Vortex is the coordination layer that every other RTA module reports into — safety alerts, logistics data, financial forecasts, and quality scans converge here over an encrypted mesh network with 99.99% uptime.</p>
-                        <p>It doesn't just store the data; it acts on it, routing alerts to the right person and triggering workflows automatically, so the site keeps running even during off-hours.</p>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="card-wrapper" id="c-rover" data-aos="fade-up">
-            <a href="modules/rover.html" style="text-decoration:none">
-                <div class="module-card hw-card" data-specs="Payload: 500kg|Runtime: 12 Hours|Autonomy: Level 4">
-                    <div class="module-image">
-                       <img src="images/rover.webp" alt="Vortex Neural Engine module illustration" loading="lazy"> 
-                    </div>
-                    <span class="module-id">ID: RTA-10</span>
-                    <h3>RTA Rover</h3>
-                    <div class="module-desc">
-                        <p class="lede">24/7 autonomous logistics. Our heavy-lift rovers move material day and night, keeping your site moving non-stop.</p>
-                        <p>Each rover carries up to 500kg and operates with Level 4 autonomy, navigating site terrain, avoiding personnel and obstacles, and running continuously for up to 12 hours per charge cycle.</p>
-                        <p>Material moves happen on the schedule the project needs, not on the availability of a driver's shift — cutting idle time between deliveries to near zero.</p>
-                    </div>
-                </div>
-            </a>
+    <div class="brand" id="gameTrigger"><span class="brand-name">RTA</span><span class="brand-deva" lang="sa"><i>(</i>ऋत<i>)</i></span><span class="brand-kind">Physical AI</span></div>
+    <div class="r-dl" id="dl">
+        <button class="r-dl-btn" type="button" id="dlBtn" aria-expanded="false" aria-controls="dlMenu" aria-label="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span>Download</span></button>
+        <div class="r-dl-menu" id="dlMenu" hidden>
+            <a href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/logistics-feed/RTA_Logistics_Setup.exe" download><b>RTA Logistics</b><span>The gate and the store.</span><small>146 MB</small></a>
+            <a href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/vms-feed/Shoonya_VMS_Setup.exe" download><b>RTA Security Module</b><span>Your cameras, watched.</span><small>415 MB</small></a>
+            <a href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/siteplanner-feed/RTA_SitePlanner_Setup.exe" download><b>RTA SitePlanner</b><span>The site on one drawing.</span><small>140 MB</small></a>
+            <p>Free, for Windows. The installers aren't code-signed yet, so Windows may warn you. <a href="#downloads">What to do</a></p>
         </div>
     </div>
-
-    
-    <!-- ═══════════════════════════════════════
-         SECTION 4: ONBOARDING
-         ═══════════════════════════════════════ -->
-    <section id="onboarding-section" class="intro-section" data-aos="fade-up">
-        <div class="section-header">
-            <h2>From Day 1 to Full Visibility</h2>
-            <p class="section-subtitle">How RTA OS Onboarding Works</p>
+    <nav class="sys-monitor" id="sysMonitor" aria-label="On this page">
+        <div class="sys-header"><span>RTA.OS</span></div>
+        <div class="sys-list">
+            <a class="sys-item" href="#hero-top"><span>Overview</span></a>
+            <a class="sys-item" href="#approach-section"><span>The nervous system</span></a>
+            <a class="sys-item" href="#problem-section"><span>At the gate</span></a>
+            <a class="sys-item" href="#cameras"><span>On camera</span></a>
+            <a class="sys-item" href="#factory"><span>On the factory floor</span></a>
+            <a class="sys-item" href="#plan"><span>On the plan</span></a>
+            <a class="sys-item" href="#lifecycle-section"><span>Ten modules</span></a>
+            <a class="sys-item" href="#roi-section"><span>Estimate</span></a>
+            <a class="sys-item" href="#downloads"><span>Free apps</span></a>
+            <a class="sys-item" href="#cta-section"><span>Book a demo</span></a>
         </div>
+        <button class="r-btn line" type="button" data-open-auth="login">Log In / Sign Up</button>
+    </nav>
 
-        <div class="timeline-container">
-            <div class="timeline-item" data-aos="fade-up">
-                <div class="timeline-marker">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-label">WEEK 1</div>
-                </div>
-                <div class="timeline-content">
-                    <h3>Baseline & Setup</h3>
-                    <p>We deploy sensors, RFID readers, and camera infrastructure across your site. Integrations with your ERP, project management, and safety systems configured. Your team gets trained in 2-hour sessions.</p>
-                    <ul class="timeline-list">
-                        <li><strong>5-7 days</strong> for full sensor deployment</li>
-                        <li><strong>4-6 hours</strong> of your team's time total</li>
-                        <li><strong>Immediate:</strong> First data ingestion begins</li>
-                    </ul>
-                </div>
-            </div>
+    <canvas id="site3d" aria-hidden="true"></canvas>
+    <div id="tags" aria-hidden="true">
+      <span class="r-tag bad" data-spot="short" data-at="counted">8 bars short</span>
+      <span class="r-tag bad" data-spot="ladder" data-at="gone">Ladder missing</span>
+      <span class="r-tag bad pin" data-spot="pinGate" data-at="plan">8 bars short</span>
+      <span class="r-tag bad pin" data-spot="pinYard" data-at="plan">Ladder missing</span>
+      <span class="r-tag word" data-spot="crane" data-at="plan">Crane reach</span><span class="r-tag word" data-spot="pGate" data-at="plan">Gate</span><span class="r-tag word" data-spot="pStore" data-at="plan">Store</span><span class="r-tag word" data-spot="pHouse" data-at="plan">Building</span><span class="r-tag word" data-spot="pOffice" data-at="plan">Office</span>
+      <span class="r-tag" data-spot="aSite" data-at="nerves">Construction</span><span class="r-tag" data-spot="aPlant" data-at="nerves">Manufacturing</span>
+      <span class="r-tag bad" data-spot="boxes" data-at="boxes">3 boxes short</span>
+      <span class="r-tag bad" data-spot="zone" data-at="zone">Person in zone</span>
+      <span class="r-tag bad" data-spot="helmet" data-at="safety">No helmet</span>
+    </div>
 
-            <div class="timeline-item" data-aos="fade-up" data-aos-delay="100">
-                <div class="timeline-marker">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-label">WEEK 2-3</div>
-                </div>
-                <div class="timeline-content">
-                    <h3>Real-Time Monitoring Begins</h3>
-                    <p>Sentinel Safety starts watching. Quantum Logistics begins tracking material flow. Your first automated safety alerts, material discrepancies, and quality flags appear.</p>
-                    <ul class="timeline-list">
-                        <li><strong>Real-time notifications</strong> to supervisors & managers</li>
-                        <li><strong>Live dashboard:</strong> Project status, resource allocation, risk scores</li>
-                        <li><strong>AI Learning:</strong> System learns your site's patterns</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item" data-aos="fade-up" data-aos-delay="200">
-                <div class="timeline-marker">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-label">WEEK 4-8</div>
-                </div>
-                <div class="timeline-content">
-                    <h3>Predictive Insights Activate</h3>
-                    <p>Oracle (Finance module) begins Monte Carlo forecasting. Early warning signals surface 4-6 weeks before they impact your timeline and budget.</p>
-                    <ul class="timeline-list">
-                        <li><strong>12-week forecasts</strong> with confidence intervals</li>
-                        <li><strong>Bottleneck alerts:</strong> Before they hit</li>
-                        <li><strong>Optimization recommendations</strong> automated</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="timeline-item" data-aos="fade-up" data-aos-delay="300">
-                <div class="timeline-marker">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-label">ONGOING</div>
-                </div>
-                <div class="timeline-content">
-                    <h3>Continuous Optimization</h3>
-                    <p>RTA OS becomes smarter every week. Your site's unique physics gets learned. Waste patterns surface before they compound.</p>
-                    <ul class="timeline-list">
-                        <li><strong>Monthly insights reports</strong> on savings & risks</li>
-                        <li><strong>Quarterly strategy reviews</strong> across projects</li>
-                        <li><strong>ROI dashboard:</strong> Cumulative savings tracked</li>
-                    </ul>
-                </div>
-            </div>
+    <main>
+      <section class="r-ch" id="hero-top" data-shots="hero" style="--n:0.45"><div class="r-pin">
+        <div class="r-say r-open">
+          <h1>The Central Nervous System of construction and manufacturing</h1>
+          <p><span lang="sa">ऋत</span> is Sanskrit for order. RTA is Physical AI that keeps it, on construction sites and factory floors.</p>
+          <div class="r-acts"><button class="r-btn" type="button" data-demo>Book a demo</button><a class="r-btn line" href="#downloads">Download free</a></div>
         </div>
+      </div></section>
 
-        <div class="onboarding-summary" data-aos="zoom-in">
-            <div class="summary-box">
-                <p><strong>Full adoption:</strong> 6-8 weeks</p>
-                <p><strong>First ROI:</strong> 4 weeks</p>
-            </div>
+      <section class="r-ch" id="approach-section" data-shots="nerves office" style="--n:1.7"><i class="r-at" id="diff-section" style="--to:0.62"></i><div class="r-pin">
+        <div class="r-say r-beat" data-at="nerves">
+          <h2>Site and factory report to one place.</h2>
         </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         SECTION 5: PROJECT LIFECYCLE
-         ═══════════════════════════════════════ -->
-    <section id="lifecycle-section" class="intro-section" data-aos="fade-up">
-        <div class="section-header">
-            <h2>Your Project Timeline. Reimagined.</h2>
-            <p class="section-subtitle">How RTA OS transforms every phase of construction and manufacturing</p>
+        <div class="r-say r-beat" data-at="office">
+          <h2>That place is your own computer.</h2>
+          <p>Records and video stay with you. It works offline. You need internet once a week, to sign in.</p>
         </div>
+      </div></section>
 
-        <div class="lifecycle-phases">
-            <div class="phase" data-aos="fade-up">
-                <div class="phase-header">
-                    <h3>PHASE 1: PRE-CONSTRUCTION AND PRE-MANUFACTURING</h3>
-                    <span class="phase-duration">Planning</span>
-                </div>
-                <div class="phase-content">
-                    <div class="phase-before">
-                        <strong>Traditional:</strong>
-                        <p>Excel models, gut-feel estimates, scattered historical data across 3 vendors.</p>
-                    </div>
-                    <div class="phase-arrow">→</div>
-                    <div class="phase-after">
-                        <strong>With RTA OS:</strong>
-                        <p>Predictive model built from 50k data points/day across all your past projects. Every schedule date, budget line, and resource need backed by physics-based simulation.</p>
-                        <p class="phase-result">✓ <strong>30% more confidence</strong> entering the site. Risk premiums drop.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="phase" data-aos="fade-up" data-aos-delay="100">
-                <div class="phase-header">
-                    <h3>PHASE 2: MOBILIZATION</h3>
-                    <span class="phase-duration">Weeks 1-6</span>
-                </div>
-                <div class="phase-content">
-                    <div class="phase-before">
-                        <strong>Traditional:</strong>
-                        <p>Hope materials arrive on time. Safety depends on manual inspections. Quality gets checked at 60% completion.</p>
-                    </div>
-                    <div class="phase-arrow">→</div>
-                    <div class="phase-after">
-                        <strong>With RTA OS:</strong>
-                        <p>Sentinel Safety catches PPE violations before anyone gets hurt. Quantum Logistics flags theft in real-time. Quality monitoring begins day 1. Oracle predicts resource bottlenecks 4-6 weeks ahead.</p>
-                        <p class="phase-result">✓ <strong>20-30% cost reduction</strong> early-stage. Zero surprises.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="phase" data-aos="fade-up" data-aos-delay="200">
-                <div class="phase-header">
-                    <h3>PHASE 3: CRITICAL PATH</h3>
-                    <span class="phase-duration">Weeks 7-16</span>
-                </div>
-                <div class="phase-content">
-                    <div class="phase-before">
-                        <strong>Traditional:</strong>
-                        <p>Daily standups reviewing yesterday's progress. Decisions made 2 weeks behind reality. Rework discovered mid-phase.</p>
-                    </div>
-                    <div class="phase-arrow">→</div>
-                    <div class="phase-after">
-                        <strong>With RTA OS:</strong>
-                        <p>Bio module reallocates labor to highest-impact tasks in real-time. Twin shows you 24 hours ahead. Reality overlays predicted vs. actual. Vortex predicts cost overruns before they happen.</p>
-                        <p class="phase-result">✓ <strong>15-25% productivity gain</strong>. Projects stay on schedule.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="phase" data-aos="fade-up" data-aos-delay="300">
-                <div class="phase-header">
-                    <h3>PHASE 4: COMPLETION</h3>
-                    <span class="phase-duration">Final 2-4 weeks</span>
-                </div>
-                <div class="phase-content">
-                    <div class="phase-before">
-                        <strong>Traditional:</strong>
-                        <p>Punch list discovered at final inspection. Owner argues about completion. Warranty claims surface 6 months later.</p>
-                    </div>
-                    <div class="phase-arrow">→</div>
-                    <div class="phase-after">
-                        <strong>With RTA OS:</strong>
-                        <p>Quality module has flagged every defect during construction and manufacturing—punch list already addressed. Eco tracked all certifications. Rover audited every critical connection. Project is 99% done before traditional projects enter punch-list phase.</p>
-                        <p class="phase-result">✓ <strong>4-8 weeks early</strong>. Owner accepts immediately. Zero post-delivery claims.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="phase" data-aos="fade-up" data-aos-delay="400">
-                <div class="phase-header">
-                    <h3>PHASE 5: OPERATIONS</h3>
-                    <span class="phase-duration">Post-Completion</span>
-                </div>
-                <div class="phase-content">
-                    <div class="phase-before">
-                        <strong>Traditional:</strong>
-                        <p>Static 'as-built' drawings. Facility team operates blind to structural intelligence.</p>
-                    </div>
-                    <div class="phase-arrow">→</div>
-                    <div class="phase-after">
-                        <strong>With RTA OS:</strong>
-                        <p>Digital Twin persists as live operational model. Predictive maintenance alerts facility teams before failures occur. Every warranty claim traced to exact moment of failure—data-backed insurance resolution.</p>
-                        <p class="phase-result">✓ <strong>25-35% maintenance cost reduction</strong> over first 3 years.</p>
-                    </div>
-                </div>
-            </div>
+      <section class="r-ch" id="problem-section" data-shots="challan counted" style="--n:1.7"><div class="r-pin">
+        <div class="r-say r-beat" data-at="challan">
+          <h2>The challan says 120 bars.</h2>
         </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════
-         SECTION 6: WHY WE'RE DIFFERENT
-         ═══════════════════════════════════════ -->
-    <section id="diff-section" class="intro-section" data-aos="fade-up">
-        <div class="section-header">
-            <h2>Why RTA OS Is Different</h2>
-            <p class="section-subtitle">Most construction and manufacturing software is retrofitted IT. We built it from scratch for construction and manufacturing.</p>
+        <div class="r-say r-beat" data-at="counted">
+          <h2>The store counts 112.</h2>
+          <p>RTA Logistics shows the gap at the gate, with photos. (This truck is an example.)</p>
         </div>
+      </div></section>
 
-        <div class="diff-comparison">
-            <div class="diff-column traditional" data-aos="fade-right">
-                <h3>Traditional Software</h3>
-                <ul>
-                    <li>❌ Generic IT systems bolted onto construction and manufacturing</li>
-                    <li>❌ Built by technologists, not engineers</li>
-                    <li>❌ Requires you to change how you work</li>
-                    <li>❌ Dumps data at you (dashboards to stare at)</li>
-                    <li>❌ Data scientists required to extract insights</li>
-                    <li>❌ Vendor lock-in & multi-year contracts</li>
-                    <li>❌ Fragmented integrations (duct tape required)</li>
-                </ul>
-            </div>
-
-            <div class="diff-divider">
-                <div class="divider-line"></div>
-            </div>
-
-            <div class="diff-column rta" data-aos="fade-left">
-                <h3>RTA OS</h3>
-                <ul>
-                    <li>✓ Physics-first, purpose-built for construction and manufacturing</li>
-                    <li>✓ Built by construction and manufacturing engineers</li>
-                    <li>✓ Works the way you already work</li>
-                    <li>✓ Makes automated decisions for you</li>
-                    <li>✓ Site supervisors understand instantly</li>
-                    <li>✓ Own your data, zero lock-in</li>
-                    <li>✓ Seamless ERP / PM integration in days</li>
-                </ul>
-            </div>
+      <section class="r-ch right" id="cameras" data-shots="watch gone" style="--n:1.7"><div class="r-pin">
+        <div class="r-say r-beat" data-at="watch">
+          <h2>Your cameras learn what belongs here.</h2>
+          <p>Show RTA Security the ladder, the generator, the cement.</p>
         </div>
-
-        <div class="diff-cta" data-aos="zoom-in">
-            <p>The sites that don't adopt this will ask in 5 years:</p>
-            <p class="cta-emphasis">"Why didn't we do this sooner?"</p>
+        <div class="r-say r-beat" data-at="gone">
+          <h2>The ladder walks off. You get a photo.</h2>
+          <p>It also spots a man down, or someone under a crane lift. It helps your guards; it is not a certified alarm.</p>
         </div>
-    </section>
+      </div></section>
 
-    <!-- ═══════════════════════════════════════
-         SECTION 7: CALL TO ACTION
-         ═══════════════════════════════════════ -->
-    <section id="cta-section" class="cta-final" data-aos="fade-up">
-        <div class="cta-content">
-            <h2>Construction and Manufacturing Have Been Crying Out for This</h2>
-            <p class="cta-tagline">For 50 years.</p>
-            
-            <p class="cta-body">Every dollar you save through RTA OS is a dollar that goes to your team, your bottom line, or your next ambitious project.</p>
-
-            <div class="cta-actions">
-                <button class="cta-btn primary" id="navLoginBtn" data-open-auth="signup">Start Your Journey</button>
-                <a href="#" class="cta-btn secondary">Schedule Strategy Session</a>
-            </div>
-
-            <p class="cta-footer">No pitch. No fluff. Just physics, data, and results.</p>
+      <section class="r-ch" id="factory" data-shots="floor boxes zone" style="--n:2.6"><div class="r-pin">
+        <div class="r-say r-beat" data-at="floor">
+          <h2>A factory floor works the same way.</h2>
+          <p>Goods in, people moving, machines running. RTA watches it with the cameras you already have.</p>
         </div>
-    </section>
+        <div class="r-say r-beat" data-at="boxes">
+          <h2>The note says 48 boxes. The pallet holds 45.</h2>
+          <p>Counted before it leaves. (This pallet is an example.)</p>
+        </div>
+        <div class="r-say r-beat" data-at="zone">
+          <h2>Someone steps into the robot's zone.</h2>
+          <p>Draw a zone of any shape and set its hours. RTA alerts you and keeps the photo.</p>
+        </div>
+      </div></section>
+
+      <section class="r-reel" id="film">
+        <button class="r-film" data-shot="film" type="button" aria-label="Watch the rta camera demo in a large window"><video muted loop playsinline preload="metadata" width="1920" height="1024" poster="/images/poster-rta.webp" src="/images/construct-demo.webm" tabindex="-1"></video><span>Watch the demo</span></button>
+      </section>
+
+      <section class="r-ch" id="plan" data-shots="plan" style="--n:0.9"><div class="r-pin">
+        <div class="r-say">
+          <h2>Every alert lands on one drawing.</h2>
+          <p>RTA SitePlanner draws your site to scale, with deliveries and alerts where they happened.</p>
+        </div>
+      </div></section>
+
+      <section class="r-life" id="lifecycle-section">
+        <ol class="r-rail" id="rail" aria-hidden="true"><li>Plan</li><li>Mobilise</li><li>Build</li><li>Complete</li><li>Operate</li></ol>
+        <div class="r-title" data-shot="start"><h2>Ten modules, from the first drawing to the finished building.</h2></div>
+        <article class="r-mod" id="c-oracle" data-shot="oracle" data-phase="0"><a href="modules/oracle.html"><img src="images/predictive-oracle.webp" alt="" loading="lazy" width="802" height="510"><h3>Predictive Oracle</h3><p>Warns when time or money starts to slip.</p></a></article>
+        <article class="r-mod right" id="c-logistics" data-shot="quantum" data-phase="1"><a href="modules/quantum.html"><img src="images/quantum-logistics.webp" alt="" loading="lazy" width="998" height="576"><h3>Quantum Logistics</h3><p>Tracks what enters and leaves the gate.</p></a></article>
+        <article class="r-mod right" id="c-safety" data-shot="safety" data-phase="1"><a href="modules/safety.html"><img src="images/sentinel-safety.webp" alt="" loading="lazy" width="332" height="243"><h3>Sentinel Safety</h3><p>Notices a missing helmet or a danger zone.</p></a></article>
+        <article class="r-mod" id="c-bio" data-shot="bio" data-phase="2"><a href="modules/bio.html"><img src="images/bio-ergonomics.webp" alt="" loading="lazy" width="642" height="487"><h3>Bio-Ergonomics</h3><p>Watches heat, air and working hours.</p></a></article>
+        <article class="r-mod" id="c-reality" data-shot="reality" data-phase="2"><a href="modules/reality.html"><img src="images/reality-capture.webp" alt="" loading="lazy" width="841" height="487"><h3>Reality Capture</h3><p>Scans the site in 3D as you walk it.</p></a></article>
+        <article class="r-mod" id="c-vortex" data-shot="vortex" data-phase="2"><a href="modules/vortex.html"><img src="images/vortex-neural-engine.webp" alt="" loading="lazy" width="522" height="472"><h3>Vortex Neural Engine</h3><p>Connects every sensor and camera.</p></a></article>
+        <article class="r-mod" id="c-rover" data-shot="rover" data-phase="2"><a href="modules/rover.html"><img src="images/rover.webp" alt="" loading="lazy" width="815" height="560"><h3>RTA Rover</h3><p>Six wheels for rubble. We are still building it.</p></a></article>
+        <article class="r-mod right" id="c-quality" data-shot="spectra" data-phase="3"><a href="modules/spectra.html"><img src="images/spectra-quality.webp" alt="" loading="lazy" width="517" height="475"><h3>Spectra Quality</h3><p>Looks for weak concrete and bad welds.</p></a></article>
+        <article class="r-mod right" id="c-eco" data-shot="eco" data-phase="3"><a href="modules/eco.html"><img src="images/eco-recovery.webp" alt="" loading="lazy" width="857" height="402"><h3>Eco Recovery</h3><p>Sorts and records construction waste.</p></a></article>
+        <article class="r-mod" id="c-twin" data-shot="twin" data-phase="4"><a href="modules/digital-twin.html"><img src="images/digital-twin.webp" alt="" loading="lazy" width="596" height="466"><h3>Digital Twin</h3><p>Lays the model over the real building.</p></a></article>
+      </section>
+
+      <section class="r-ch" id="roi-section" data-shots="rework" style="--n:1"><div class="r-pin">
+        <div class="r-say r-cost">
+          <h2>Picture 16 of these 250 rooms built twice.</h2>
+          <p>That is 6.4%, the average share of contract value lost to rework in <a href="https://ascelibrary.com/doi/10.1061/%28ASCE%290733-9364%282002%29128%3A1%2818%29" target="_blank" rel="noopener">161 Australian projects</a>.</p>
+          <form id="est" onsubmit="return false">
+            <label for="eValue">On a project of <output id="oValue" for="eValue"></output> that is <output id="oLoss" for="eValue"></output></label>
+            <input type="range" id="eValue" min="0" max="100" value="50">
+            <div class="r-cur" role="group" aria-label="Currency"><button type="button" data-cur="inr" aria-pressed="true" aria-label="Rupees">₹</button><button type="button" data-cur="usd" aria-pressed="false" aria-label="US dollars">$</button></div>
+          </form>
+          <p class="r-fine">Large projects also typically take <a href="https://www.mckinsey.com/capabilities/operations/our-insights/imagining-constructions-digital-future" target="_blank" rel="noopener">20% longer than scheduled</a>, and <a href="https://ascelibrary.com/doi/10.1061/%28ASCE%290733-9364%281996%29122%3A1%2855%29" target="_blank" rel="noopener">1 to 10% of material</a> leaves as waste. These are industry estimates, not RTA results.</p>
+        </div>
+      </div></section>
+
+      <section class="r-get" id="downloads" data-shot="apps"><i class="r-at" id="onboarding-section"></i>
+        <h2>Start with any one.</h2>
+        <div class="r-apps">
+          <article><canvas class="r-mini" data-mini="truck" aria-hidden="true"></canvas><h3>RTA Logistics</h3><p>The gate and the store.</p><a class="r-btn" href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/logistics-feed/RTA_Logistics_Setup.exe" download aria-label="Download RTA Logistics for Windows">Download</a><small>Windows, 146 MB</small></article>
+          <article><canvas class="r-mini" data-mini="camera" aria-hidden="true"></canvas><h3>RTA Security Module</h3><p>Your cameras, watched.</p><a class="r-btn" href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/vms-feed/Shoonya_VMS_Setup.exe" download aria-label="Download RTA Security Module for Windows">Download</a><small>Windows, 415 MB</small></article>
+          <article><canvas class="r-mini" data-mini="plan" aria-hidden="true"></canvas><h3>RTA SitePlanner</h3><p>The site on one drawing.</p><a class="r-btn" href="https://github.com/yogeshjathalkar12/rta-dist/releases/download/siteplanner-feed/RTA_SitePlanner_Setup.exe" download aria-label="Download RTA SitePlanner for Windows">Download</a><small>Windows, 140 MB</small></article>
+        </div>
+        <p class="r-fine">Free to download. The installers aren't code-signed yet, so Windows may warn you: choose More info, then Run anyway. <a href="https://github.com/yogeshjathalkar12/rta-dist/releases">All releases and checksums</a></p>
+        <p class="r-more"><a href="https://shoonyaorigins.com/ventures/rta/tools/">Free online tools</a><a href="/ventures/rta/app/">Your site data online</a></p>
+      </section>
+
+      <section class="r-ch r-end" id="cta-section" data-shots="end" style="--n:0.25"><div class="r-pin">
+        <div class="r-say">
+          <h2>See it on your own site or floor.</h2>
+          <div class="r-acts"><button class="r-btn" type="button" data-demo>Book a demo</button><button class="r-btn line" type="button" data-open-auth="signup">Create account</button></div>
+        </div>
+      </div></section>
+    </main>
 
     <footer class="rta-footer">
         <div class="rta-footer-grid">
             <div class="rta-col rta-brand">
                 <a class="rta-brand-link" href="index.html"><img src="rta-logo.png" alt="RTA logo"><span class="rta-wordmark">RTA</span></a>
-                <p class="rta-tagline">The nervous system of industrial operations.</p>
+                <p class="rta-tagline">Physical AI for construction and manufacturing.</p>
             </div>
             <div class="rta-col">
                 <h4>About RTA</h4>
-                <a href="#problem-section">The Problem</a>
-                <a href="#approach-section">Our Approach</a>
-                <a href="#roi-section">ROI &amp; Impact</a>
-                <a href="#onboarding-section">Onboarding</a>
-                <a href="#lifecycle-section">Project Lifecycle</a>
-                <a href="#diff-section">Why RTA</a>
+                <a href="#approach-section">The nervous system</a>
+                <a href="#problem-section">At the gate</a>
+                <a href="#cameras">On camera</a>
+                <a href="#factory">On the factory floor</a>
+                <a href="#plan">On the plan</a>
+                <a href="#lifecycle-section">Ten modules</a>
+                <a href="#roi-section">Estimate</a>
+                <a href="#downloads">Free apps</a>
             </div>
             <div class="rta-col">
                 <h4>Modules</h4>
@@ -806,6 +240,8 @@
             <p class="rta-loc">System Active · Pune, India</p>
         </div>
     </footer>
+
+    <dialog id="filmBox" aria-label="rta demo"><button type="button" aria-label="Close">&times;</button><video controls muted playsinline></video></dialog>
 
     <canvas id="gameCanvas"></canvas>
     <div id="gameUI">
@@ -967,8 +403,7 @@
       </div>
     </div>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="script.js"></script>
+    
     <script>
 // ═══════════════════════════════════════════════════
 // SUPABASE CONFIG — PLACEHOLDER until the RTA Supabase
@@ -1265,7 +700,9 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
     </script>
+
 <script src="/book-demo.js?v=2"></script>
 <script>ShoonyaBookDemo.init({ venture: 'rta', accent: 'var(--safety-yellow)', accentText: '#000', fixed: { top: '2.2rem', right: '290px' } });</script>
+<script src="rta-page.js?v=6"></script>
 </body>
 </html>
