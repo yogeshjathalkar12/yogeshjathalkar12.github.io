@@ -15,7 +15,7 @@ function AlertLog({ sigs }: { sigs: PageProps['data']['signals'][string] }) {
   return (
     <Card title="Recent alerts sent">
       {rows.length === 0 ? <Empty>No alert has been sent yet. Press “Send a test alert” on a connection above to try one.</Empty> : rows.map((s) => (
-        <div key={s.occurred_at + (s.text_value || '')} style={{ padding: '7px 0', borderTop: '1px solid var(--border)', fontSize: 13 }}>
+        <div key={s.occurred_at + (s.text_value || '')} className="hb-item">
           <div style={{ color: 'var(--white)', whiteSpace: 'pre-wrap' }}>{s.text_value}</div>
           <div style={note}>{EVENT_NAMES[(s.entity && s.entity.event) || ''] || 'alert'} · {fmtAgo(s.occurred_at)}</div>
         </div>
@@ -35,7 +35,7 @@ export function AlertsPage(props: PageProps) {
       </TileRow>
       <div style={grid(360)}>
         <Card title="What this tells you"><InsightList items={alertInsights(sigs)} /></Card>
-        <Card title="Alerts per day, last 14 days"><Bars points={countSeries(sigs, 'alert_sent', 14)} color="#8b5cf6" /></Card>
+        <Card title="Alerts per day, last 14 days"><Bars points={countSeries(sigs, 'alert_sent', 14)} color="var(--bar)" /></Card>
       </div>
       <AlertLog sigs={sigs} />
     </Shell>
@@ -58,17 +58,17 @@ export function TelegramPage(props: PageProps) {
       {bot && <div style={{ margin: '14px 0', maxWidth: 520 }}><CopyBox label="Your bot’s link: share it where your customers are" text={`https://t.me/${bot.config.bot_username}`} /></div>}
       <div style={grid(360)}>
         <Card title="What this tells you"><InsightList items={telegramInsights(sigs, conns as Connection[])} /></Card>
-        <Card title="Messages per day, last 14 days"><Bars points={countSeries(sigs, 'telegram_message', 14)} color="#3ecf8e" /></Card>
+        <Card title="Messages per day, last 14 days"><Bars points={countSeries(sigs, 'telegram_message', 14)} color="var(--green)" /></Card>
       </div>
       <Card title="Messages to your bot">
         {messages.length === 0 ? <Empty>No messages yet. When someone writes to your bot, it appears here.</Empty> : messages.map((s) => (
-          <div key={s.occurred_at + (s.text_value || '')} style={{ padding: '7px 0', borderTop: '1px solid var(--border)' }}>
-            <div style={{ ...note, fontSize: 12 }}>{(s.entity && s.entity.from) || 'Someone'} · {fmtAgo(s.occurred_at)}</div>
+          <div key={s.occurred_at + (s.text_value || '')} className="hb-item">
+            <div style={note}>{(s.entity && s.entity.from) || 'Someone'} · {fmtAgo(s.occurred_at)}</div>
             <div style={{ fontSize: 13.5, color: 'var(--white)', whiteSpace: 'pre-wrap' }}>{s.text_value}</div>
           </div>
         ))}
       </Card>
-      <div style={{ margin: '14px 0' }}><AlertLog sigs={sigs} /></div>
+      <div><AlertLog sigs={sigs} /></div>
     </Shell>
   );
 }
@@ -92,16 +92,16 @@ export function NewsPage(props: PageProps) {
       </TileRow>
       <div style={grid(360)}>
         <Card title="What this tells you"><InsightList items={newsInsights(sigs)} /></Card>
-        <Card title="Headlines per day, last 14 days"><Bars points={countSeries(sigs, 'news', 14)} color="#8b5cf6" /></Card>
+        <Card title="Headlines per day, last 14 days"><Bars points={countSeries(sigs, 'news', 14)} color="var(--bar)" /></Card>
       </div>
       <Card title="Headlines" right={feeds.length > 1 ? (
         <select value={feed} onChange={(e) => setFeed(e.target.value)} aria-label="Feed" style={{ padding: 6, background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 5 }}>
           <option value="">All feeds</option>{feeds.map((f) => <option key={f} value={f}>{f}</option>)}
         </select>) : undefined}>
         {shown.length === 0 ? <Empty>No headlines yet.</Empty> : shown.map((r) => (
-          <div key={r.at + r.title} style={{ padding: '8px 0', borderTop: '1px solid var(--border)' }}>
+          <div key={r.at + r.title} className="hb-item">
             <a href={r.url || '#'} onClick={(e) => { e.preventDefault(); if (r.url) openLink(r.url); }} style={{ color: 'var(--white)', fontSize: 14, textDecoration: 'none' }}>{r.title}</a>
-            <div style={{ ...note, fontSize: 12 }}>{[r.source, r.feed && r.feed !== r.source ? r.feed : '', fmtAgo(r.at)].filter(Boolean).join(' · ')}</div>
+            <div style={note}>{[r.source, r.feed && r.feed !== r.source ? r.feed : '', fmtAgo(r.at)].filter(Boolean).join(' · ')}</div>
           </div>
         ))}
       </Card>

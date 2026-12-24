@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
-import { relativeTime, TYPE_ICON } from '../../lib/crmHelpers';
+import Icon, { kindIcon, kindName } from '../../components/crm/Icon';
+import { Empty, Loading, SearchBox, Segmented } from '../../components/crm/ui';
 import LogActivity from '../../components/crm/LogActivity';
 import OwnerOnly from '../../components/OwnerOnly';
 
@@ -62,87 +64,51 @@ export default function CrmActivity() {
     );
   });
 
-  if (loading) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading activity…</div>;
-  }
+  if (loading) return <Loading rows={6} what="activity" />;
+
+  const dayName = (at: string) => {
+    const d = new Date(at); d.setHours(0, 0, 0, 0);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const ago = Math.round((today.getTime() - d.getTime()) / 86400000);
+    return ago === 0 ? 'Today' : ago === 1 ? 'Yesterday' : d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', ...(d.getFullYear() === today.getFullYear() ? {} : { year: 'numeric' }) });
+  };
 
   return (
     <div>
-      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search activity, contacts, companies…"
-          style={{
-            flex: 1, minWidth: 220, maxWidth: 320, padding: '0.6rem 0.9rem', background: 'var(--surface2)',
-            border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: '4px',
-          }}
-        />
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <OwnerOnly permission="create"><button
-            type="button"
-            onClick={() => setLogging(!logging)}
-            style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0 }}
-          >
-            + Log activity
-          </button></OwnerOnly>
-          {TYPE_FILTERS.map((t) => (
-            <button
-              key={t}
-              onClick={() => setTypeFilter(t)}
-              style={{
-                background: typeFilter === t ? 'var(--grad)' : 'transparent',
-                color: typeFilter === t ? '#fff' : 'var(--dim)',
-                border: '1px solid var(--border)',
-                padding: '0.5rem 0.8rem',
-                borderRadius: '4px',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                fontSize: '0.72rem',
-                textTransform: 'none',
-                letterSpacing: 0,
-              }}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+      <div className="crm-bar">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search activity, contacts, companies…" />
+        <Segmented label="Kind of activity" value={typeFilter} onChange={setTypeFilter} choices={TYPE_FILTERS.map((t) => ({ key: t, label: t === 'all' ? 'All' : kindName(t) }))} />
+        <div className="cx-push"><OwnerOnly permission="create"><button type="button" className="cx-btn primary" onClick={() => setLogging(!logging)}><Icon name="plus" />Log activity</button></OwnerOnly></div>
       </div>
 
       {logging && <LogActivity onLogged={fetchAll} onClose={() => setLogging(false)} />}
-      {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: 8 }}>{error}</div>}
+      {error && <div role="alert" className="cx-error">{error}</div>}
 
-      <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', overflow: 'hidden' }}>
+      <section className="ui-panel tight">
         {filtered.length === 0 ? (
-          <div style={{ padding: '2.5rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.8rem' }}>
-            {interactions.length === 0 ? 'No activity logged yet.' : 'Nothing matches your filters.'}
-          </div>
+          interactions.length === 0 ? <Empty icon="history" title="Nothing recorded yet">Notes, calls, emails and messages with your contacts show here.</Empty> : <Empty icon="search" title="Nothing matches">Try another word or kind of activity.</Empty>
         ) : (
-          filtered.map((i) => (
-            <div
-              key={i.id}
-              style={{ display: 'flex', gap: '0.9rem', padding: '1.1rem 1.4rem', borderBottom: '1px solid var(--border)' }}
-            >
-              <div style={{ fontSize: '0.9rem' }}>{TYPE_ICON[i.type] || '•'}</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>
-                  {i.contacts?.name || 'Unknown contact'}
-                  <span style={{ color: 'var(--dim)' }}> · {i.contacts?.companies?.name || 'No company'} · {i.type}</span>
-                </div>
-                <div style={{ fontSize: '0.84rem', margin: '0.3rem 0' }}>{i.content}</div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
-              </div>
-              <OwnerOnly permission="delete"><button
-                type="button"
-                onClick={() => remove(i.id)}
-                style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.6rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.68rem', textTransform: 'none' }}
-              >
-                Remove
-              </button></OwnerOnly>
-            </div>
-          ))
+          <div className="cx-time">
+            {filtered.map((i, n) => {
+              const day = dayName(i.created_at);
+              const last = n === filtered.length - 1 || dayName(filtered[n + 1].created_at) !== day;
+              return (
+                <Fragment key={i.id}>
+                  {(n === 0 || dayName(filtered[n - 1].created_at) !== day) && <div className="day">{day}</div>}
+                  <div className={`cx-ev${last ? ' end' : ''}`}>
+                    <span className="cx-dot"><Icon name={kindIcon(i.type)} size={15} /></span>
+                    <div className="main">
+                      <div className="m">{i.contacts?.id ? <Link to={`/crm/contacts?open=${i.contacts.id}`} style={{ color: 'inherit', textDecoration: 'none' }}><b>{i.contacts.name}</b></Link> : <b>No contact</b>}{i.contacts?.companies?.name ? ` · ${i.contacts.companies.name}` : ''} · {kindName(i.type)} · {new Date(i.created_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</div>
+                      <div className="x" dir="auto">{i.content}</div>
+                    </div>
+                    <OwnerOnly permission="delete"><button type="button" className="cx-btn plain icon small" aria-label="Remove this entry" title="Remove" onClick={() => remove(i.id)}><Icon name="trash" size={15} /></button></OwnerOnly>
+                  </div>
+                </Fragment>
+              );
+            })}
+          </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

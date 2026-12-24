@@ -15,7 +15,7 @@ import type { PageProps } from './pagekit';
 import ReviewsPage from './ReviewsPage';
 import { FacebookPage, InstagramPage } from './SocialPages';
 import YouTubePage from './YouTubePage';
-import { Notice, buttonStyle, note } from './ui';
+import { Notice, note } from './ui';
 
 // The Connections section: a tab for Home (the overall picture) and one for every channel, like the Email section. Each channel tab
 // has its own setup, its own numbers and its own insights; Home reads across all of them.
@@ -89,27 +89,22 @@ export default function ConnectionsHub() {
     const ch = CHANNELS.find((c) => c.key === key);
     return !!ch && data.connections.some((c) => ch.providers.includes(c.provider) && c.status === 'error');
   };
-  const tabs = [{ key: HOME, label: 'Home' }, ...CHANNELS.map((c) => ({ key: c.key, label: c.short }))];
+  const tabs = [{ key: HOME, label: 'Overview' }, ...CHANNELS.map((c) => ({ key: c.key, label: c.short }))];
 
   return (
-    <div style={{ maxWidth: 1100 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
-        <h2 style={{ marginTop: 0 }}>{SECTION_NAME}</h2>
-        {data.connections.length > 0 && <button type="button" style={buttonStyle('ghost', refreshing)} disabled={refreshing} onClick={refreshAll}>{refreshing ? 'Refreshing…' : 'Refresh everything'}</button>}
-      </div>
-      <p style={{ ...note, marginTop: 0 }}>
-        Connect where your customers, your audience and your money already are. Raptor reads only what each service officially allows. Keys and passwords are saved encrypted and never shown again.
-      </p>
+    <div className="hub">
+      <header className="hb-top">
+        <div>
+          <h2>{SECTION_NAME}</h2>
+          <p>Connect where your customers, your audience and your money already are. Raptor reads only what each service allows; keys are saved encrypted and never shown again.</p>
+        </div>
+        {data.connections.length > 0 && <button type="button" className="cx-btn" disabled={refreshing} onClick={refreshAll}>{refreshing ? 'Refreshing…' : 'Refresh everything'}</button>}
+      </header>
 
-      <div role="tablist" style={{ display: 'flex', gap: 4, flexWrap: 'wrap', margin: '14px 0 18px', borderBottom: '1px solid var(--border)' }}>
+      <div role="tablist" aria-label="Channels" className="cx-tabs hb-tabs">
         {tabs.map((t) => (
-          <button key={t.key} role="tab" aria-selected={tab === t.key} type="button" onClick={() => setTab(t.key)}
-            style={{
-              padding: '8px 14px', fontSize: 11.5, letterSpacing: 0, textTransform: 'none', cursor: 'pointer', fontFamily: 'inherit', width: 'auto', flex: 'none',
-              border: 'none', borderBottom: tab === t.key ? '2px solid #8b5cf6' : '2px solid transparent', borderRadius: '6px 6px 0 0',
-              background: tab === t.key ? 'rgba(139,92,246,0.12)' : 'transparent', color: tab === t.key ? 'var(--white)' : 'var(--dim)',
-            }}>
-            {t.label}{t.key !== HOME && attention(t.key) ? <span style={{ color: '#ef5350' }}> ●</span> : null}
+          <button key={t.key} role="tab" aria-selected={tab === t.key} type="button" onClick={() => setTab(t.key)}>
+            {t.label}{t.key !== HOME && attention(t.key) ? <i className="hb-dot" title="Needs attention" /> : null}
           </button>
         ))}
       </div>

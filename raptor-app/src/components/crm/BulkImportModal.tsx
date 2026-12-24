@@ -126,19 +126,19 @@ export default function BulkImportModal({ open, onClose, tableName, schema, onIm
     <Modal open={open} onClose={handleClose} title={`Bulk Import — ${tableName}`} width={640}>
       {step === 'upload' && (
         <div>
-          <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
             Upload a CSV file. The first row must be column headers. You'll map columns and
             preview every row's validation result before anything gets written.
           </div>
           <input type="file" accept=".csv,text/csv" onChange={handleFile} style={fieldInputStyle} />
-          {fileName && <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Selected: {fileName}</div>}
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginTop: '0.8rem' }}>{error}</div>}
+          {fileName && <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>Selected: {fileName}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginTop: '0.8rem' }}>{error}</div>}
         </div>
       )}
 
       {step === 'map' && (
         <div>
-          <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
             Match each field to a column from your file ({records.length} rows detected).
           </div>
           {schema.map((field) => (
@@ -158,26 +158,26 @@ export default function BulkImportModal({ open, onClose, tableName, schema, onIm
               </select>
             </div>
           ))}
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '1rem' }}>{error}</div>}
           <div style={{ display: 'flex', gap: '0.7rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={reset}>Back</button>
-            <button type="button" style={primaryBtnStyle} onClick={runValidation}>Preview Import</button>
+            <button type="button" style={primaryBtnStyle} onClick={runValidation}>Preview import</button>
           </div>
         </div>
       )}
 
       {step === 'preview' && (
         <div>
-          <div style={{ fontSize: '0.76rem', color: errorCount ? 'var(--red)' : 'var(--green)', marginBottom: '1rem' }}>
+          <div style={{ fontSize: '0.8rem', color: errorCount ? 'var(--red)' : 'var(--green)', marginBottom: '1rem' }}>
             {errorCount === 0
               ? `All ${validated.length} rows look good.`
               : `${errorCount} of ${validated.length} rows have errors and will be skipped. The rest will import.`}
           </div>
-          <div style={{ maxHeight: 320, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: '4px' }}>
+          <div style={{ maxHeight: 320, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 7 }}>
             {validated.map((v, i) => (
               <div key={i} style={{
                 padding: '0.6rem 0.9rem', borderBottom: '1px solid var(--border)',
-                fontSize: '0.76rem', color: v.errors.length ? 'var(--red)' : 'var(--dim)',
+                fontSize: '0.8rem', color: v.errors.length ? 'var(--red)' : 'var(--dim)',
               }}>
                 <strong>Row {i + 2}:</strong>{' '}
                 {v.errors.length ? v.errors.join('; ') : Object.values(v.cleaned).filter(Boolean).join(' · ')}
@@ -211,12 +211,12 @@ export default function BulkImportModal({ open, onClose, tableName, schema, onIm
           </div>
           {result.failed.length > 0 && (
             <div style={{ marginBottom: '1rem' }}>
-              <div style={{ fontSize: '0.76rem', color: 'var(--red)', marginBottom: '0.5rem' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--red)', marginBottom: '0.5rem' }}>
                 {result.failed.length} row{result.failed.length === 1 ? '' : 's'} failed:
               </div>
-              <div style={{ maxHeight: 200, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: '4px' }}>
+              <div style={{ maxHeight: 200, overflowY: 'auto', border: '1px solid var(--border)', borderRadius: 7 }}>
                 {result.failed.map((f, i) => (
-                  <div key={i} style={{ padding: '0.5rem 0.8rem', fontSize: '0.72rem', color: 'var(--red)', borderBottom: '1px solid var(--border)' }}>
+                  <div key={i} style={{ padding: '0.5rem 0.8rem', fontSize: '0.8rem', color: 'var(--red)', borderBottom: '1px solid var(--border)' }}>
                     Row {f.row}: {f.message}
                   </div>
                 ))}

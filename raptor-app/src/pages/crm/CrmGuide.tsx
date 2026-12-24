@@ -18,7 +18,7 @@ const SECTIONS: GuideSection[] = [
     label: 'Day-to-day',
     heading: 'Day-to-day: contacts, pipeline, tasks',
     steps: [
-      { title: 'Add a contact', body: 'Contacts → + New Contact: name, email, phone, job title, company, status. Open a contact to edit it, add tags, see its history and make tasks.' },
+      { title: 'Add a contact', body: 'Contacts → New contact: name, email, phone, job title, company, status. Open a contact to edit it, add tags, see its history and make tasks.' },
       { title: 'Work the pipeline', body: 'Pipeline shows deals by stage. Open a deal to change its stage, value, expected close date, chance of closing, tags and contact. A deal can be in another currency (see “Money”).' },
       { title: 'Several pipelines', body: 'Pipeline → Pipelines adds more (for example Sales and Renewals), each with its own stages.' },
       { title: 'Notes and history', body: 'Contacts, deals and companies each show their notes, emails, calls and meetings, and who changed what.' },
@@ -32,8 +32,8 @@ const SECTIONS: GuideSection[] = [
     label: 'Getting leads in',
     heading: 'Web forms, booking links, scores and assignment',
     steps: [
-      { title: 'Web forms', body: 'Web forms → + New form, then copy its link or the website code. Each message becomes a contact and a follow-up task. A form never creates a deal and never emails the visitor.' },
-      { title: 'Booking links', body: 'Booking → + New booking page: your days, hours and meeting length. Visitors pick a free time. Choose per page whether they get emails: none, from Raptor’s address, or from your own mailbox through the PC app. Your Google or Outlook busy times are not checked.' },
+      { title: 'Web forms', body: 'Web forms → New form, then copy its link or the website code. Each message becomes a contact and a follow-up task. A form never creates a deal and never emails the visitor.' },
+      { title: 'Booking links', body: 'Booking → New booking page: your days, hours and meeting length. Visitors pick a free time. Choose per page whether they get emails: none, from Raptor’s address, or from your own mailbox through the PC app. Your Google or Outlook busy times are not checked.' },
       { title: 'Calendar link', body: 'Tasks or Booking → Calendar link shows your Raptor meetings and tasks in Google Calendar or Outlook. It goes one way and refreshes on their schedule.' },
       { title: 'Lead scoring', body: 'Contacts → Scoring rules: add points for things such as a job title or recent contact. The Score column shows the total; tick it under Columns if you have chosen your own columns.' },
       { title: 'Assignment rules', body: 'Contacts → Assignment rules hands new web-form and API leads to people in turn. After an import you can share the new contacts out the same way.' },
@@ -45,7 +45,7 @@ const SECTIONS: GuideSection[] = [
     heading: 'Forecast, quotes and currencies',
     steps: [
       { title: 'Forecast', body: 'Forecast adds up open deals by the month they are expected to close, weighted by their chance. A deal with no chance of its own uses its stage’s.' },
-      { title: 'Quotes', body: 'Quotes → + New quote. Add lines by hand or from Products, then “Save and mark sent” and send the customer its link. They can print, accept or decline it. Raptor does not email the quote for you, and “tax” is just the percentage you type.' },
+      { title: 'Quotes', body: 'Quotes → New quote. Add lines by hand or from Products, then “Save and mark sent” and send the customer its link. They can print, accept or decline it. Raptor does not email the quote for you, and “tax” is just the percentage you type.' },
       { title: 'Your details on quotes', body: 'The owner or an admin sets the business name, address, terms and number prefix under Quotes → Your business details.' },
       { title: 'Other currencies', body: 'Pipeline → Currencies: type exchange rates. A deal in another currency counts in totals at its rate; “Apply to open deals” updates open ones. Rates are not fetched automatically.' },
     ],
@@ -55,7 +55,7 @@ const SECTIONS: GuideSection[] = [
     label: 'Dashboard & reports',
     heading: 'Your own reports',
     steps: [
-      { title: 'Build a report', body: 'Dashboard → + New report: choose what to count or add up, group it (and split it a second way), set a period and conditions, and pick bars, line, pie, table or one number.' },
+      { title: 'Build a report', body: 'Dashboard → New report: choose what to count or add up, group it (and split it a second way), set a period and conditions, and pick bars, line, pie, table or one number.' },
       { title: 'Several dashboards', body: 'Type a new dashboard name while saving a report. “Print or save as PDF” prints the dashboard you are looking at.' },
       { title: 'Who sees what', body: 'The team shares the list of reports; the numbers cover only the records each person may see.' },
       { title: 'Fixed reports', body: 'Analytics shows pipeline value and conversion; Reports shows what each team member did in a period.' },

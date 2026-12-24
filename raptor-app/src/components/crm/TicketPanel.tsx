@@ -80,7 +80,7 @@ export default function TicketPanel({ ticket, onClose, onChanged }: { ticket: an
 
   return (
     <Modal open onClose={onClose} title="Ticket" width={600}>
-      <div style={{ fontSize: '0.76rem', color: isOverdueTicket(ticket) ? 'var(--red)' : 'var(--dim)', marginBottom: 12 }}>
+      <div style={{ fontSize: '0.8rem', color: isOverdueTicket(ticket) ? 'var(--red)' : 'var(--dim)', marginBottom: 12 }}>
         {ticket.contacts?.name ? <>For <a style={{ color: 'var(--purple)' }} href={`#/crm/contacts?open=${ticket.contacts.id}`}>{ticket.contacts.name}</a> · </> : null}
         opened {new Date(ticket.created_at).toLocaleString()} · {dueLabel(ticket)}
       </div>
@@ -108,12 +108,12 @@ export default function TicketPanel({ ticket, onClose, onChanged }: { ticket: an
       </div>
 
       <div style={{ ...fieldLabelStyle, marginTop: 6 }}>Notes (your team only; the customer does not see them)</div>
-      {notes.length === 0 && <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: 8 }}>No notes yet.</div>}
+      {notes.length === 0 && <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: 8 }}>No notes yet.</div>}
       {notes.map((n) => (
         <div key={n.id} style={{ borderTop: '1px solid var(--border)', padding: '0.5rem 0', fontSize: '0.8rem', display: 'flex', gap: 8 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{n.body}</div>
-            <div style={{ color: 'var(--dim)', fontSize: '0.7rem' }}>{shortName(n.created_by ? names[n.created_by] : '')} · {new Date(n.created_at).toLocaleString()}</div>
+            <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>{shortName(n.created_by ? names[n.created_by] : '')} · {new Date(n.created_at).toLocaleString()}</div>
           </div>
           {(n.created_by === me || isOwner || isAdmin) && <button type="button" style={toolBtnStyle} aria-label="Delete note" onClick={() => removeNote(n.id)}>✕</button>}
         </div>
@@ -122,7 +122,7 @@ export default function TicketPanel({ ticket, onClose, onChanged }: { ticket: an
         <textarea aria-label="New note" style={{ ...fieldInputStyle, marginBottom: 0, minHeight: 40, flex: 1 }} maxLength={5000} value={text} onChange={(e) => setText(e.target.value)} />
         <button type="submit" style={toolBtnStyle} disabled={busy || !text.trim()}>Add note</button>
       </form>
-      {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: 10 }}>{error}</div>}
+      {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: 10 }}>{error}</div>}
       <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
         {can('delete') && <button type="button" style={{ ...ghostBtnStyle, color: 'var(--red)', marginRight: 'auto' }} onClick={removeTicket}>Delete</button>}
         <button type="button" style={ghostBtnStyle} onClick={onClose}>Close</button>

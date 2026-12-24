@@ -4,7 +4,7 @@ import { useCredits } from '../hooks/CreditsContext';
 import { useToast } from '../hooks/ToastContext';
 import { RAPTOR_API_URL } from '../lib/config';
 import './PaymentModal.css';
-import { isPaid } from '../lib/plans';
+import { isPaid, planTitle } from '../lib/plans';
 
 declare global {
   interface Window {
@@ -186,7 +186,7 @@ export function PaymentModal({ plan, onClose }: PaymentModalProps) {
 
         {isPro ? (
           <>
-            <div className="billing-modal-badge">{plan} Plan</div>
+            <div className="billing-modal-badge">{planTitle(plan)} plan</div>
             <h2 className="billing-modal-title">Buy More Credits</h2>
             <p className="billing-modal-desc">
               Cheaper per credit the more you buy.

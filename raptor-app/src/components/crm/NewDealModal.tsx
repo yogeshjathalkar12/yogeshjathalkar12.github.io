@@ -110,9 +110,9 @@ export default function NewDealModal({ open, onClose, onCreated, pipelineId }: N
   }
 
   return (
-    <Modal open={open} onClose={() => { onClose(); }} title="New Deal">
+    <Modal open={open} onClose={() => { onClose(); }} title="New deal">
       <form onSubmit={handleSubmit}>
-        <label style={fieldLabelStyle}>Deal Title</label>
+        <label style={fieldLabelStyle}>Deal title</label>
         <input style={fieldInputStyle} value={title} onChange={(e) => setTitle(e.target.value)} required placeholder="e.g. Website revamp" />
 
         {currencies ? <DealMoneyFields money={money} onMoney={setMoney} value={value} onValue={setValue} required /> : (
@@ -141,17 +141,17 @@ export default function NewDealModal({ open, onClose, onCreated, pipelineId }: N
         <label style={fieldLabelStyle}>Company</label>
         <input style={fieldInputStyle} value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
 
-        <label style={fieldLabelStyle}>Contact Name</label>
+        <label style={fieldLabelStyle}>Contact name</label>
         <input style={fieldInputStyle} value={contactName} onChange={(e) => setContactName(e.target.value)} placeholder="e.g. Jane Doe" />
 
-        <label style={fieldLabelStyle}>Contact Email</label>
+        <label style={fieldLabelStyle}>Contact email</label>
         <input style={fieldInputStyle} type="email" value={contactEmail} onChange={(e) => setContactEmail(e.target.value)} placeholder="jane@acme.com" />
 
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '1rem' }}>{error}</div>}
 
         <div style={{ display: 'flex', gap: '0.7rem', marginTop: '0.4rem' }}>
           <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
-          <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Creating…' : 'Create Deal'}</button>
+          <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Creating…' : 'Create deal'}</button>
         </div>
       </form>
     </Modal>

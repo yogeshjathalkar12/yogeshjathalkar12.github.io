@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import Icon from '../../components/crm/Icon';
+import { Empty, Loading } from '../../components/crm/ui';
+import { fieldInputStyle, fieldLabelStyle } from '../../components/crm/Modal';
 import { supabase } from '../../lib/supabaseClient';
 import AudienceSegmentModal from '../../components/crm/AudienceSegmentModal';
 import { selectAll } from '../../lib/selectAll';
@@ -56,7 +60,7 @@ export default function CrmMarketing() {
     setDispatchSuccess(false);
 
     try {
-      // Record campaign execution
+      // Only a record: nothing on this screen sends an email, and the words on it say so.
       const { error } = await supabase.from('campaign_emails').insert({
         audience_list_id: selectedSegment,
         subject: emailSubject,
@@ -77,124 +81,45 @@ export default function CrmMarketing() {
     }
   }
 
-  if (loading) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading marketing automation…</div>;
-  }
+  if (loading) return <Loading what="audience lists" />;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.6rem' }}>
-      {/* Top Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <div style={{ fontWeight: 650, fontSize: '1.2rem' }}>Marketing & Campaigns</div>
-          <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
-            Manage targeted audience segments and dispatch direct multi-channel outreach.
-          </div>
-        </div>
-
-        <button
-          onClick={() => setShowSegmentModal(true)}
-          style={{
-            background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none',
-          }}
-        >
-          + New Audience Segment
-        </button>
+    <div>
+      <div className="crm-bar">
+        <p className="cx-lead" style={{ margin: 0 }}>Audience lists are groups of contacts that keep themselves up to date.</p>
+        <div className="cx-push"><button type="button" className="cx-btn primary" onClick={() => setShowSegmentModal(true)}><Icon name="plus" />New audience list</button></div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.4rem' }}>
-        {/* Audience Segments Card */}
-        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.2rem' }}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 'bold', color: 'var(--white)', marginBottom: '1rem' }}>
-            Audience Segments ({segments.length})
-          </div>
-
-          {segments.length === 0 ? (
-            <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>No segments created yet.</div>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-              {segments.map((s) => {
-                const count = getSegmentRecipientCount(s.filter_rules);
-                return (
-                  <div
-                    key={s.id}
-                    style={{ background: 'var(--surface2)', padding: '0.8rem', borderRadius: '4px', border: '1px solid var(--border)' }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontWeight: 'bold', color: 'var(--white)', fontSize: '0.84rem' }}>{s.name}</span>
-                      <span style={{ fontSize: '0.76rem', background: 'rgba(59,130,246,0.15)', color: '#3b82f6', padding: '0.2rem 0.5rem', borderRadius: '10px' }}>
-                        {count} Recipients
-                      </span>
-                    </div>
-                    {s.description && <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginTop: '0.3rem' }}>{s.description}</div>}
-                  </div>
-                );
-              })}
-            </div>
-          )}
+      <div className="cx-two">
+        <div className="cx-panel">
+          <h3>Audience lists</h3>
+          {segments.length === 0 ? <Empty icon="users" title="No lists yet">A list picks contacts by status or lead score.</Empty> : segments.map((s) => {
+            const count = getSegmentRecipientCount(s.filter_rules);
+            return (
+              <div key={s.id} className="cx-row">
+                <span className="cx-dot"><Icon name="users" size={15} /></span>
+                <div className="main"><div className="t">{s.name}</div>{s.description && <div className="d">{s.description}</div>}</div>
+                <span className="r">{count} contact{count === 1 ? '' : 's'}</span>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Campaign Email Dispatcher */}
-        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.2rem' }}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 'bold', color: 'var(--white)', marginBottom: '1rem' }}>
-            Dispatch Sequence / Email
-          </div>
-
+        <div className="cx-panel">
+          <h3 style={{ marginBottom: 4 }}>Note an email to a list</h3>
+          <p className="cx-note">This keeps a record that a mail went to a list. It does not send anything: send it from <Link to="/email" className="cx-link" style={{ font: 'inherit' }}>Email</Link>.</p>
           <form onSubmit={handleDispatchEmail}>
-            <label style={{ fontSize: '0.68rem', color: 'var(--dim)', textTransform: 'none', display: 'block', marginBottom: '0.3rem' }}>
-              Target Audience Segment
-            </label>
-            <select
-              style={{ width: '100%', padding: '0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: '4px', marginBottom: '0.8rem', fontSize: '0.8rem', fontFamily: 'inherit' }}
-              value={selectedSegment}
-              onChange={(e) => setSelectedSegment(e.target.value)}
-              required
-            >
-              <option value="">Select segment...</option>
-              {segments.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} ({getSegmentRecipientCount(s.filter_rules)} contacts)
-                </option>
-              ))}
+            <label style={fieldLabelStyle} htmlFor="mk-list">Audience list</label>
+            <select id="mk-list" style={fieldInputStyle} value={selectedSegment} onChange={(e) => setSelectedSegment(e.target.value)} required>
+              <option value="">Choose a list</option>
+              {segments.map((s) => <option key={s.id} value={s.id}>{s.name} ({getSegmentRecipientCount(s.filter_rules)} contacts)</option>)}
             </select>
-
-            <label style={{ fontSize: '0.68rem', color: 'var(--dim)', textTransform: 'none', display: 'block', marginBottom: '0.3rem' }}>
-              Email Subject Line
-            </label>
-            <input
-              style={{ width: '100%', padding: '0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: '4px', marginBottom: '0.8rem', fontSize: '0.8rem', fontFamily: 'inherit' }}
-              value={emailSubject}
-              onChange={(e) => setEmailSubject(e.target.value)}
-              placeholder="e.g. Exclusive Q3 Product Demo Offer"
-              required
-            />
-
-            <label style={{ fontSize: '0.68rem', color: 'var(--dim)', textTransform: 'none', display: 'block', marginBottom: '0.3rem' }}>
-              Message Template
-            </label>
-            <textarea
-              style={{ width: '100%', height: 100, padding: '0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: '4px', marginBottom: '1rem', fontSize: '0.8rem', fontFamily: 'inherit', resize: 'vertical' }}
-              value={emailBody}
-              onChange={(e) => setEmailBody(e.target.value)}
-              placeholder="Write your email body sequence..."
-              required
-            />
-
-            {dispatchSuccess && (
-              <div style={{ color: 'var(--green)', fontSize: '0.76rem', marginBottom: '0.8rem' }}>
-                ✓ Campaign successfully dispatched to target list!
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={dispatching}
-              style={{ width: '100%', background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.65rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.8rem', textTransform: 'none', letterSpacing: 0 }}
-            >
-              {dispatching ? 'Sending Broadcast…' : '🚀 Send Broadcast'}
-            </button>
+            <label style={fieldLabelStyle} htmlFor="mk-subject">Subject</label>
+            <input id="mk-subject" style={fieldInputStyle} value={emailSubject} onChange={(e) => setEmailSubject(e.target.value)} required />
+            <label style={fieldLabelStyle} htmlFor="mk-body">Message</label>
+            <textarea id="mk-body" style={{ ...fieldInputStyle, minHeight: 120, resize: 'vertical' }} value={emailBody} onChange={(e) => setEmailBody(e.target.value)} required />
+            {dispatchSuccess && <p className="cx-note" role="status" style={{ color: 'var(--green)' }}>Saved in the record.</p>}
+            <button type="submit" className="cx-btn primary" disabled={dispatching}>{dispatching ? 'Saving…' : 'Save the record'}</button>
           </form>
         </div>
       </div>

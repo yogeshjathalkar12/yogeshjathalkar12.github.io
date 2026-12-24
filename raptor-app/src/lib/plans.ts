@@ -15,6 +15,8 @@ export const PLAN_FEATURES: Record<PlanKey, Feature[]> = {
 // the five plans of the pricing page; any other name (the old Pro, Prime, Enterprise too) counts as Free
 const KEYS: Record<string, PlanKey> = { reach: 'reach', core: 'core', sdr: 'sdr', brain: 'brain' };
 export const planKey = (plan: string | null | undefined): PlanKey => KEYS[String(plan ?? '').trim().toLowerCase()] ?? 'free';
+/** A plan's name as people see it. The Brain plan is called AI Sales Manager on screen; its stored name stays Brain. */
+export const planTitle = (plan: string | null | undefined): string => (planKey(plan) === 'brain' ? 'AI Sales Manager' : plan || 'Free');
 export const hasFeature = (plan: string | null | undefined, feature: Feature): boolean => PLAN_FEATURES[planKey(plan)].includes(feature);
 export const isPaid = (plan: string | null | undefined): boolean => planKey(plan) !== 'free';
 

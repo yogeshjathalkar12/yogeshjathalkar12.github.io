@@ -46,10 +46,8 @@ export default function AssigneeFilter({ value, onChange }: AssigneeFilterProps)
       value={value}
       onChange={(e) => onChange(e.target.value)}
       title="Whose records to show"
-      style={{
-        padding: '0.6rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)',
-        fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: '4px', letterSpacing: 0,
-      }}
+      aria-label="Whose records to show"
+      className="cx-input"
     >
       <option value="all">{seesAll ? 'Everyone' : 'My team'}</option>
       <option value="mine">Only mine</option>

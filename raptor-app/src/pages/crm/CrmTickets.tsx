@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import Icon from '../../components/crm/Icon';
+import { Empty, Loading, Menu, MenuItem, Pill, SearchBox, Segmented, Who, type Tone } from '../../components/crm/ui';
 import { supabase } from '../../lib/supabaseClient';
 import { relativeTime } from '../../lib/crmHelpers';
 import NewTicketModal from '../../components/crm/NewTicketModal';
@@ -16,19 +18,9 @@ import { shortName } from '../../lib/team';
 import { TABLE_PAGE } from '../../lib/paging';
 import { type TicketView, dueLabel, inView, isOverdueTicket } from '../../lib/tickets';
 
-const PRIORITY_BADGES: Record<string, { bg: string; fg: string }> = {
-  low: { bg: 'rgba(113,113,122,0.1)', fg: 'var(--dim)' },
-  medium: { bg: 'rgba(59,130,246,0.1)', fg: '#3b82f6' },
-  high: { bg: 'rgba(249,115,22,0.1)', fg: '#f97316' },
-  urgent: { bg: 'rgba(239,68,68,0.15)', fg: 'var(--red)' },
-};
-
-const STATUS_COLORS: Record<string, string> = {
-  open: 'var(--red)',
-  in_progress: '#eab308',
-  resolved: 'var(--green)',
-  closed: 'var(--dim)',
-};
+const PRIORITY_TONE: Record<string, Tone> = { low: '', medium: 'info', high: 'warn', urgent: 'bad' };
+const STATUSES: [string, string][] = [['open', 'Open'], ['in_progress', 'In progress'], ['resolved', 'Resolved'], ['closed', 'Closed']];
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export default function CrmTickets() {
   const [tickets, setTickets] = useState<any[]>([]);
@@ -124,158 +116,69 @@ export default function CrmTickets() {
     created_at: t.created_at,
   }));
 
-  if (loading) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading support tickets…</div>;
-  }
+  if (loading) return <Loading what="tickets" />;
 
   return (
     <div>
-      {/* Top Action Bar */}
-      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search tickets or contacts…"
-          style={{
-            flex: 1, minWidth: 220, maxWidth: 320, padding: '0.6rem 0.9rem', background: 'var(--surface2)',
-            border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: '4px',
-          }}
-        />
-
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            style={{
-              background: 'var(--surface2)', color: 'var(--white)', border: '1px solid var(--border)',
-              padding: '0.55rem 0.8rem', borderRadius: '4px', fontFamily: 'inherit', fontSize: '0.76rem',
-            }}
-          >
-            <option value="all">All Statuses</option>
-            <option value="open">Open</option>
-            <option value="in_progress">In Progress</option>
-            <option value="resolved">Resolved</option>
-            <option value="closed">Closed</option>
-          </select>
-
-          {helpdesk && ([['all', 'All'], ['mine', 'Mine'], ['overdue', `Overdue (${tickets.filter((t) => isOverdueTicket(t)).length})`]] as [TicketView, string][]).map(([key, label]) => (
-            <button key={key} type="button" aria-pressed={view === key} onClick={() => setView(key)}
-              style={{ background: 'transparent', color: view === key ? 'var(--white)' : 'var(--dim)', border: `1px solid ${view === key ? 'var(--purple)' : 'var(--border)'}`, padding: '0.55rem 0.8rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem' }}>{label}</button>
-          ))}
-
-          <ExportButton
-            data={exportRows}
-            columns={[
-              { key: 'title', label: 'Subject' },
-              { key: 'status', label: 'Status' },
-              { key: 'priority', label: 'Priority' },
-              { key: 'category', label: 'Category' },
-              { key: 'contact', label: 'Contact' },
-            ]}
-            filename="support-tickets"
-          />
-
-          <OwnerOnly><button
-            onClick={() => setShowImportModal(true)}
-            style={{
-              background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
-              borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-              letterSpacing: 0, textTransform: 'none',
-            }}
-          >
-            Bulk Import
-          </button></OwnerOnly>
-
-          <button
-            onClick={() => setShowNewModal(true)}
-            style={{
-              background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-              borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-              letterSpacing: 0, textTransform: 'none',
-            }}
-          >
-            + New Ticket
-          </button>
+      <div className="crm-bar">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search tickets or contacts…" />
+        {helpdesk && <Segmented label="Which tickets" value={view} onChange={setView} choices={[{ key: 'all', label: 'All' }, { key: 'mine', label: 'Mine' }, { key: 'overdue', label: 'Overdue', count: tickets.filter((t) => isOverdueTicket(t)).length, bad: true }]} />}
+        <select aria-label="Status" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+          <option value="all">Every status</option>
+          {STATUSES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select>
+        <div className="cx-push">
+          <Menu label="More" icon="more" iconOnly>
+            <OwnerOnly><MenuItem icon="upload" onClick={() => setShowImportModal(true)}>Import tickets</MenuItem></OwnerOnly>
+            <ExportButton
+              data={exportRows}
+              columns={[
+                { key: 'title', label: 'Subject' },
+                { key: 'status', label: 'Status' },
+                { key: 'priority', label: 'Priority' },
+                { key: 'category', label: 'Category' },
+                { key: 'contact', label: 'Contact' },
+              ]}
+              filename="support-tickets"
+            />
+          </Menu>
+          <button type="button" className="cx-btn primary" onClick={() => setShowNewModal(true)}><Icon name="plus" />New ticket</button>
         </div>
       </div>
 
-      {/* Tickets Table */}
-      <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', overflow: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'inherit', fontSize: '0.84rem' }}>
-          <thead>
-            <tr style={{ background: 'var(--surface2)', color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
-              <th style={{ padding: '0.9rem 1rem' }}>Subject / Issue</th>
-              <th style={{ padding: '0.9rem 1rem' }}>Contact</th>
-              <th style={{ padding: '0.9rem 1rem' }}>Priority</th>
-              <th style={{ padding: '0.9rem 1rem' }}>Category</th>
-              <th style={{ padding: '0.9rem 1rem' }}>Status</th>
-              {helpdesk && <th style={{ padding: '0.9rem 1rem' }}>Handled by</th>}
-              {helpdesk && <th style={{ padding: '0.9rem 1rem' }}>Due</th>}
-              <th style={{ padding: '0.9rem 1rem' }}>Created</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.length === 0 ? (
-              <tr>
-                <td colSpan={helpdesk ? 8 : 6} style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)' }}>
-                  {tickets.length === 0 ? 'No support tickets logged yet.' : 'No tickets match your filter.'}
-                </td>
-              </tr>
-            ) : (
-              filtered.slice(0, limit).map((t) => {
-                const priorityBadge = PRIORITY_BADGES[t.priority] || PRIORITY_BADGES.low;
-                return (
-                  <tr key={t.id} style={{ borderBottom: '1px solid var(--border)' }}>
-                    <td style={{ padding: '1rem' }}>
-                      {helpdesk ? (
-                        <button type="button" onClick={() => setOpenId(t.id)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', fontWeight: 'bold', color: 'var(--white)', textAlign: 'left' }}>{t.title}</button>
-                      ) : <div style={{ fontWeight: 'bold', color: 'var(--white)' }}>{t.title}</div>}
-                      {t.description && <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginTop: '0.2rem' }}>{t.description}</div>}
-                    </td>
-                    <td style={{ padding: '1rem', color: 'var(--dim)' }}>
-                      {t.contacts?.name ? `${t.contacts.name}${t.contacts.companies?.name ? ` (${t.contacts.companies.name})` : ''}` : '—'}
-                    </td>
-                    <td style={{ padding: '1rem' }}>
-                      <span
-                        style={{
-                          background: priorityBadge.bg, color: priorityBadge.fg, padding: '0.2rem 0.6rem',
-                          borderRadius: '12px', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0,
-                        }}
-                      >
-                        {t.priority}
-                      </span>
-                    </td>
-                    <td style={{ padding: '1rem', color: 'var(--dim)', textTransform: 'none' }}>{t.category || 'general'}</td>
-                    <td style={{ padding: '1rem' }}>
-                      <select
-                        value={t.status}
-                        onChange={(e) => updateStatus(t.id, e.target.value)}
-                        style={{
-                          background: 'var(--surface2)', color: STATUS_COLORS[t.status] || 'var(--white)',
-                          border: '1px solid var(--border)', padding: '0.3rem 0.5rem', borderRadius: '4px',
-                          fontFamily: 'inherit', fontSize: '0.76rem', textTransform: 'none',
-                        }}
-                      >
-                        <option value="open">Open</option>
-                        <option value="in_progress">In Progress</option>
-                        <option value="resolved">Resolved</option>
-                        <option value="closed">Closed</option>
-                      </select>
-                    </td>
-                    {helpdesk && <td style={{ padding: '1rem', color: 'var(--dim)' }}>{t.assignee_id ? shortName(names[t.assignee_id]) : '—'}</td>}
-                    {helpdesk && <td style={{ padding: '1rem', whiteSpace: 'nowrap', color: isOverdueTicket(t) ? 'var(--red)' : 'var(--dim)' }}>{dueLabel(t)}</td>}
-                    <td style={{ padding: '1rem', color: 'var(--dim2)' }}>{relativeTime(t.created_at)}</td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
+      <div className="vt">
+        {filtered.length === 0 ? (
+          <Empty title={tickets.length === 0 ? 'No tickets yet' : 'No tickets match'}>{tickets.length === 0 ? 'Log what a customer reports, so nobody has to remember it.' : 'Try another word, status or view.'}</Empty>
+        ) : (
+          <table>
+            <thead><tr>
+              <th>Subject</th><th>Contact</th><th>Priority</th><th>Category</th><th>Status</th>
+              {helpdesk && <th>Handled by</th>}{helpdesk && <th>Due</th>}<th>Created</th>
+            </tr></thead>
+            <tbody>
+              {filtered.slice(0, limit).map((t) => (
+                <tr key={t.id} className={`vt-row${helpdesk ? '' : ' static'}`} tabIndex={helpdesk ? 0 : undefined} onClick={helpdesk ? () => setOpenId(t.id) : undefined}
+                  onKeyDown={helpdesk ? (e) => { if (e.key === 'Enter' && e.target === e.currentTarget) setOpenId(t.id); } : undefined}>
+                  <td className="bold"><div className="two">{t.title}{t.description && <small>{t.description}</small>}</div></td>
+                  <td><div className="two">{t.contacts?.name || <span style={{ color: 'var(--dim2)' }}>—</span>}{t.contacts?.companies?.name && <small>{t.contacts.companies.name}</small>}</div></td>
+                  <td><Pill tone={PRIORITY_TONE[t.priority] ?? ''}>{capital(t.priority || 'low')}</Pill></td>
+                  <td className="dim">{capital(t.category || 'general')}</td>
+                  <td onClick={(e) => e.stopPropagation()}>
+                    <select className="cx-input" aria-label={`Status of ${t.title}`} value={t.status} onChange={(e) => updateStatus(t.id, e.target.value)}>
+                      {STATUSES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                    </select>
+                  </td>
+                  {helpdesk && <td><Who name={t.assignee_id ? shortName(names[t.assignee_id]) : null} /></td>}
+                  {helpdesk && <td className={isOverdueTicket(t) ? 'late' : 'dim'}>{dueLabel(t)}</td>}
+                  <td className="dim">{relativeTime(t.created_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
 
-      {filtered.length > limit && (
-        <button type="button" onClick={() => setLimit(limit + TABLE_PAGE)} style={{ marginTop: 10, background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.5rem 1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem' }}>Show more ({filtered.length - limit} more)</button>
-      )}
+      {filtered.length > limit && <button type="button" className="cx-btn" style={{ marginTop: 10 }} onClick={() => setLimit(limit + TABLE_PAGE)}>Show more ({filtered.length - limit} more)</button>}
 
       {/* Modals */}
       <TicketPanel ticket={tickets.find((t) => t.id === openId) || null} onClose={() => setOpenId(null)} onChanged={fetchAll} />

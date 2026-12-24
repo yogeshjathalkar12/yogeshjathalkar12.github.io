@@ -36,10 +36,10 @@ export default function OpenReminders() {
             <div className="t">{r.message}</div>
             <div className="d">{r.contacts?.name || r.deals?.title || ''}{r.contacts?.name || r.deals?.title ? ' · ' : ''}{relativeTime(r.created_at)}</div>
           </div>
-          <button type="button" onClick={() => done(r.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.3rem 0.8rem', borderRadius: 6, cursor: 'pointer', fontSize: '0.8rem' }}>Done</button>
+          <button type="button" className="cx-btn small" onClick={() => done(r.id)}>Done</button>
         </div>
       ))}
-      {rows.length > 5 && <button type="button" className="ui-link" style={{ padding: '0.5rem 0 0.1rem' }} onClick={() => setAll((v) => !v)}>{all ? 'Show fewer' : `Show all ${rows.length}`}</button>}
+      {rows.length > 5 && <button type="button" className="cx-link" onClick={() => setAll((v) => !v)}>{all ? 'Show fewer' : `Show all ${rows.length}`}</button>}
     </section>
   );
 }

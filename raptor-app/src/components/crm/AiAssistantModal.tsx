@@ -46,13 +46,13 @@ export default function AiAssistantModal({ open, contactName = 'Valued Client', 
           onClick={() => setActiveTab('email')}
           style={{
             flex: 1,
-            background: activeTab === 'email' ? 'var(--grad)' : 'var(--surface2)',
+            background: activeTab === 'email' ? 'var(--accent)' : 'var(--surface2)',
             color: activeTab === 'email' ? '#fff' : 'var(--dim)',
             border: '1px solid var(--border)',
             padding: '0.5rem',
-            borderRadius: '4px',
+            borderRadius: 7,
             cursor: 'pointer',
-            fontSize: '0.76rem',
+            fontSize: '0.8rem',
             fontFamily: 'inherit',
           }}
         >
@@ -62,13 +62,13 @@ export default function AiAssistantModal({ open, contactName = 'Valued Client', 
           onClick={() => setActiveTab('summary')}
           style={{
             flex: 1,
-            background: activeTab === 'summary' ? 'var(--grad)' : 'var(--surface2)',
+            background: activeTab === 'summary' ? 'var(--accent)' : 'var(--surface2)',
             color: activeTab === 'summary' ? '#fff' : 'var(--dim)',
             border: '1px solid var(--border)',
             padding: '0.5rem',
-            borderRadius: '4px',
+            borderRadius: 7,
             cursor: 'pointer',
-            fontSize: '0.76rem',
+            fontSize: '0.8rem',
             fontFamily: 'inherit',
           }}
         >
@@ -78,7 +78,7 @@ export default function AiAssistantModal({ open, contactName = 'Valued Client', 
 
       {activeTab === 'email' ? (
         <div>
-          <label style={{ fontSize: '0.68rem', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+          <label style={{ fontSize: '0.78rem', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
             Email Topic / Subject
           </label>
           <input
@@ -88,7 +88,7 @@ export default function AiAssistantModal({ open, contactName = 'Valued Client', 
             onChange={(e) => setTopic(e.target.value)}
           />
 
-          <label style={{ fontSize: '0.68rem', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+          <label style={{ fontSize: '0.78rem', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
             Tone
           </label>
           <select style={fieldInputStyle} value={tone} onChange={(e) => setTone(e.target.value as any)}>
@@ -124,7 +124,7 @@ export default function AiAssistantModal({ open, contactName = 'Valued Client', 
         </div>
       ) : (
         <div>
-          <label style={{ fontSize: '0.68rem', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+          <label style={{ fontSize: '0.78rem', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
             Paste Raw Meeting Transcript or Notes
           </label>
           <textarea
@@ -139,7 +139,7 @@ export default function AiAssistantModal({ open, contactName = 'Valued Client', 
           </button>
 
           {summaryOutput && (
-            <div style={{ background: 'var(--surface2)', padding: '1rem', borderRadius: '4px', fontSize: '0.8rem' }}>
+            <div style={{ background: 'var(--surface2)', padding: '1rem', borderRadius: 7, fontSize: '0.8rem' }}>
               <strong>Summary:</strong>
               <p style={{ color: 'var(--dim)', margin: '0.3rem 0 0.8rem' }}>{summaryOutput.summary}</p>
               <strong>Action Items:</strong>

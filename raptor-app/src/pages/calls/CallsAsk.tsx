@@ -4,8 +4,8 @@ import { loadCallsForAsk, loadRivals, loadTrackers, type CallRow } from '../../l
 import { answerQuestion, parseQuestion, EXAMPLES, type Answer, type Rival } from '../../lib/calls/ask';
 import type { Tracker } from '../../lib/calls/trackers';
 import { mmss } from '../../lib/calls/measuresView';
-import { fieldInputStyle, toolBtnStyle } from '../../components/crm/Modal';
-import { Page, Problem, body, card, chip, small } from '../../components/calls/bits';
+import Icon from '../../components/crm/Icon';
+import { Page, Problem, body, small } from '../../components/calls/bits';
 
 export default function CallsAsk() {
   const navigate = useNavigate();
@@ -53,30 +53,38 @@ export default function CallsAsk() {
 
   return (
     <Page>
-      <form onSubmit={(e) => { e.preventDefault(); ask(typed); }} style={{ display: 'flex', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
-        <input aria-label="Your question about the calls" placeholder="Ask about your calls, for example: who complained about price this month?" value={typed} onChange={(e) => setTyped(e.target.value)} style={{ ...fieldInputStyle, flex: '1 1 260px', marginBottom: 0 }} />
-        <button type="submit" style={toolBtnStyle} disabled={busy}>{busy ? 'Looking…' : 'Ask'}</button>
+      <h1 className="ui-title">Ask across calls</h1>
+      <p className="ui-sub">Answers are lines that were actually said in your calls. Nothing is written by AI.</p>
+      <form onSubmit={(e) => { e.preventDefault(); ask(typed); }} style={{ display: 'flex', gap: 8, marginBottom: 14, flexWrap: 'wrap' }}>
+        <label className="cx-search" style={{ flex: '1 1 320px', maxWidth: 'none' }}>
+          <Icon name="search" />
+          <input className="cx-input" aria-label="Your question about the calls" placeholder="Who complained about price this month?" value={typed} onChange={(e) => setTyped(e.target.value)} />
+        </label>
+        <button type="submit" className="cx-btn primary" disabled={busy}>{busy ? 'Looking…' : 'Ask'}</button>
       </form>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
-        {EXAMPLES.map((q) => <button key={q} type="button" style={chip(asked === q)} onClick={() => ask(q)}>{q}</button>)}
-      </div>
+      {!asked && (
+        <div className="cx-panel">
+          <h3>Try one of these</h3>
+          {EXAMPLES.map((q) => <button key={q} type="button" className="cx-row" style={{ width: '100%', background: 'none', borderWidth: '1px 0 0', borderRadius: 0, boxShadow: 'none', textAlign: 'left', cursor: 'pointer' }} onClick={() => ask(q)}><span className="main"><span className="t">{q}</span></span><Icon name="right" /></button>)}
+          <p style={{ ...small, margin: '10px 0 0' }}>Put a word or phrase in quotes to search for exactly that.</p>
+        </div>
+      )}
       <Problem text={error} />
       {basic && <div style={{ ...small, marginBottom: 8 }}>Concerns, buying signals and next steps need the database update 2026-11-30_b_call_record.sql. Words are searched without it.</div>}
-      {!asked && <div style={small}>Answers are lines that were actually said in your calls. Nothing is written by AI. Put a word or phrase in quotes to search for exactly that.</div>}
       {answer && !busy && (
         <div aria-live="polite">
-          {answer.understood && <div style={{ ...body, marginBottom: 4 }}>{answer.understood}</div>}
+          {answer.understood && <h3 style={{ margin: '0 0 2px', fontSize: '1rem', fontWeight: 600 }}>{answer.understood}</h3>}
           {answer.understood && <div style={{ ...small, marginBottom: 8 }}>{answer.matches.length ? `${answer.calls} of ${answer.searched} calls` : `Nothing found in ${answer.searched} call${answer.searched === 1 ? '' : 's'}.`}{calls && calls.length === 0 ? ' No calls were recorded in this period.' : ''}</div>}
           {answer.note && <div style={{ ...small, color: 'var(--amber, #f59e0b)', marginBottom: 8 }}>{answer.note}</div>}
-          {answer.matches.map((m, i) => (
+          {answer.matches.length > 0 && <div className="cx-list">{answer.matches.map((m, i) => (
             <button
               key={`${m.call.id}:${m.line}:${i}`} type="button" onClick={() => navigate(`/calls/${m.call.id}${m.line === null ? '' : `?line=${m.line}`}`)}
-              style={{ ...card, display: 'block', width: '100%', textAlign: 'left', cursor: 'pointer', marginBottom: 8, padding: '0.6rem 0.8rem' }}
+              style={{ display: 'block', width: '100%', textAlign: 'left', cursor: 'pointer', padding: '12px 16px', background: 'none', border: 0, borderTop: i ? '1px solid var(--border)' : 0, borderRadius: 0, boxShadow: 'none', font: 'inherit' }}
             >
               <span style={{ ...small, display: 'block' }}>{m.call.company_name || 'Unknown'} · {new Date(m.call.started_at).toLocaleDateString()}{m.at === null ? '' : ` · ${mmss(m.at)}`}</span>
               {m.text && <span dir="auto" style={{ ...body, display: 'block' }}>{m.who ? `${m.who === 'You' ? 'Our side' : m.who}: ` : ''}“{m.text}”</span>}
             </button>
-          ))}
+          ))}</div>}
         </div>
       )}
     </Page>

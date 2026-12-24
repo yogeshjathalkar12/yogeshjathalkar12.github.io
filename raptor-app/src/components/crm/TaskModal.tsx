@@ -104,7 +104,7 @@ export default function TaskModal({ open, task, defaults, onClose, onSaved }: Ta
         </select>
         <label style={fieldLabelStyle}>Notes</label>
         <textarea style={{ ...fieldInputStyle, minHeight: 70, resize: 'vertical' }} value={notes} onChange={(e) => setNotes(e.target.value)} disabled={readOnly} />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '1rem' }}>{error}</div>}
         <div style={{ display: 'flex', gap: '0.7rem' }}>
           {task && <button type="button" style={{ ...ghostBtnStyle, color: 'var(--red)', borderColor: 'rgba(239,68,68,0.4)' }} onClick={handleDelete}>Delete</button>}
           <button type="button" style={ghostBtnStyle} onClick={onClose}>Close</button>

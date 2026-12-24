@@ -1,5 +1,4 @@
 import AssignmentRulesModal from '../../components/crm/AssignmentRulesModal';
-import { toolBtnStyle } from '../../components/crm/Modal';
 import ScoringRulesModal from '../../components/crm/ScoringRulesModal';
 import { type ScoreRule, scoreContact } from '../../lib/scoring';
 import { useColumn } from '../../hooks/useColumn';
@@ -19,6 +18,8 @@ import { loadFieldDefs } from '../../lib/customFields';
 import type { CustomFieldDef } from '../../lib/customFields';
 import DuplicatesModal from '../../components/crm/DuplicatesModal';
 import OwnerOnly from '../../components/OwnerOnly';
+import Icon from '../../components/crm/Icon';
+import { Loading, Menu, MenuItem, Score, SearchBox, StatusPill, Who } from '../../components/crm/ui';
 import AssigneeFilter, { applyAssigneeFilter, useAssigneeFilter } from '../../components/crm/AssigneeFilter';
 import { useMemberLabels } from '../../hooks/useDirectory';
 import { useAuth } from '../../hooks/AuthContext';
@@ -34,11 +35,6 @@ import { useOrg } from '../../hooks/OrgContext';
 import BulkBar from '../../components/crm/BulkBar';
 import { desktopColumns } from '../../lib/desktop';
 
-const STATUS_COLORS: Record<string, { bg: string; fg: string }> = {
-  hot: { bg: 'rgba(239,68,68,0.1)', fg: 'var(--red)' },
-  cold: { bg: 'rgba(113,113,122,0.1)', fg: 'var(--dim)' },
-  active: { bg: 'rgba(34,197,94,0.1)', fg: 'var(--green)' },
-};
 
 export default function CrmContacts() {
   const hasAssignment = useColumn('assignment_rules', 'id');
@@ -238,26 +234,23 @@ export default function CrmContacts() {
   const columns: UiColumn<any>[] = useMemo(() => {
     const importedOptions = [...new Set(Object.values(importLabels))];
     const built: UiColumn<any>[] = [
-      { id: 'name', label: 'Name', kind: 'text', value: (c) => c.name, locked: true, bold: true },
+      { id: 'name', label: 'Name', kind: 'text', value: (c) => c.name, locked: true, bold: true, render: (c) => <Who name={c.name} /> },
       { id: 'company', label: 'Company', kind: 'text', value: (c) => c.companies?.name, defaultVisible: true, dim: true },
-      { id: 'last_touch', label: 'Last Touch', kind: 'date', value: (c) => c.last_interaction_at, defaultVisible: true, dim: true, render: (c) => relativeTime(c.last_interaction_at) },
+      { id: 'last_touch', label: 'Last contact', kind: 'date', value: (c) => c.last_interaction_at, defaultVisible: true, dim: true, render: (c) => relativeTime(c.last_interaction_at) },
       {
         id: 'status', label: 'Status', kind: 'select', value: (c) => c.status || 'cold', options: ['new', 'cold', 'active', 'hot'], defaultVisible: true,
-        render: (c) => {
-          const colors = STATUS_COLORS[c.status || 'cold'] || STATUS_COLORS.cold;
-          return <span style={{ background: colors.bg, color: colors.fg, padding: '0.2rem 0.6rem', borderRadius: '12px', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0 }}>{c.status || 'cold'}</span>;
-        },
+        render: (c) => <StatusPill status={c.status} />,
       },
-      { id: 'assigned', label: 'Assigned', kind: 'text', value: (c) => (c.assignee_id ? shortName(assigneeLabels[c.assignee_id]) : null), defaultVisible: true, dim: true },
-      { id: 'active_deals', label: 'Active Deals', kind: 'number', value: (c) => activeDealCount(c.id), defaultVisible: true },
+      { id: 'assigned', label: 'Assigned to', kind: 'text', value: (c) => (c.assignee_id ? shortName(assigneeLabels[c.assignee_id]) : null), defaultVisible: true, dim: true },
+      { id: 'active_deals', label: 'Open deals', kind: 'number', value: (c) => activeDealCount(c.id), defaultVisible: true },
       ...(hasJobTitle ? [{ id: 'job_title', label: 'Job title', kind: 'text' as const, value: (c: any) => c.job_title, dim: true }] : []),
       ...(tagColumn ? [{ id: 'tags', label: 'Tags', kind: 'text' as const, value: (c: any) => (c.tags || []).join(', ') }] : []),
       { id: 'email', label: 'Email', kind: 'text', value: (c) => c.email, dim: true },
       { id: 'phone', label: 'Phone', kind: 'text', value: (c) => c.phone, dim: true },
       { id: 'linkedin', label: 'LinkedIn', kind: 'text', value: (c) => c.linkedin_url, dim: true },
       ...(scoreRules.length
-        ? [{ id: 'score', label: 'Score', kind: 'number' as const, value: (c: any) => scoreContact(c, scoreRules), defaultVisible: true }]
-        : [{ id: 'lead_score', label: 'Lead score', kind: 'number' as const, value: (c: any) => c.lead_score }]),
+        ? [{ id: 'score', label: 'Score', kind: 'number' as const, value: (c: any) => scoreContact(c, scoreRules), defaultVisible: true, render: (c: any) => <Score value={scoreContact(c, scoreRules)} /> }]
+        : [{ id: 'lead_score', label: 'Lead score', kind: 'number' as const, value: (c: any) => c.lead_score, render: (c: any) => <Score value={c.lead_score} /> }]),
       { id: 'imported', label: 'Imported from', kind: 'select', value: (c) => (c.import_batch_id ? importLabels[c.import_batch_id] || 'an import' : null), options: importedOptions, dim: true },
       { id: 'created', label: 'Added', kind: 'date', value: (c) => c.created_at, dim: true },
     ];
@@ -279,106 +272,31 @@ export default function CrmContacts() {
   };
 
   if (loading || size === 'counting') {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading contacts…</div>;
+    return <Loading rows={8} what="contacts" />;
   }
 
   return (
     <div>
-      <div
-        className="crm-bar"
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          marginBottom: '1.4rem',
-          flexWrap: 'wrap',
-        }}
-      >
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search contacts, emails, or companies…"
-          style={{
-            flex: 1,
-            maxWidth: 320,
-            padding: '0.6rem 0.9rem',
-            background: 'var(--surface2)',
-            border: '1px solid var(--border)',
-            color: 'var(--white)',
-            fontFamily: 'inherit',
-            fontSize: '0.8rem',
-            borderRadius: '4px',
-          }}
-        />
+      <div className="crm-bar">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search names, emails, companies…" />
         <AssigneeFilter value={assigneeFilter} onChange={setAssigneeFilter} />
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <ExportButton data={partial ? [] : exportFile.data} columns={exportFile.columns} filename="contacts" label="Export CSV (all columns)" load={size === 'large' ? exportAll : undefined} />
-          {hasAssignment && (isOwner || isAdmin) && <button type="button" style={toolBtnStyle} onClick={() => setShowAssignment(true)}>Assignment rules</button>}
-          {hasScoring && can('manage_pipeline') && <button type="button" style={toolBtnStyle} onClick={() => setShowScoring(true)}>Scoring rules</button>}
-          <OwnerOnly permission="delete"><button
-            onClick={() => setShowDuplicates(true)}
-            style={{
-              background: 'transparent',
-              color: 'var(--dim)',
-              border: '1px solid var(--border)',
-              padding: '0.6rem 1.1rem',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-              fontSize: '0.76rem',
-              letterSpacing: 0,
-              textTransform: 'none',
-            }}
-          >
-            Find Duplicates
-          </button></OwnerOnly>
-          <OwnerOnly><button
-            onClick={() => setShowImport(true)}
-            style={{
-              background: 'transparent',
-              color: 'var(--dim)',
-              border: '1px solid var(--border)',
-              padding: '0.6rem 1.1rem',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-              fontSize: '0.76rem',
-              letterSpacing: 0,
-              textTransform: 'none',
-            }}
-          >
-            Import
-          </button></OwnerOnly>
-          <button
-            onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
-          >
-            Import History
-          </button>
-          <OwnerOnly permission="create"><button
-            onClick={() => setShowNewContact(true)}
-            style={{
-              background: 'var(--grad)',
-              color: '#fff',
-              border: 'none',
-              padding: '0.6rem 1.1rem',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
-              fontSize: '0.76rem',
-              letterSpacing: 0,
-              textTransform: 'none',
-            }}
-          >
-            + New Contact
-          </button></OwnerOnly>
+        <div className="cx-push">
+          <Menu label="More" icon="more" iconOnly title="Import, export and set up">
+            <OwnerOnly><MenuItem icon="upload" onClick={() => setShowImport(true)}>Import</MenuItem></OwnerOnly>
+            <MenuItem icon="history" onClick={() => setShowImportHistory(true)}>Import history</MenuItem>
+            <ExportButton data={partial ? [] : exportFile.data} columns={exportFile.columns} filename="contacts" label="Export CSV (all columns)" load={size === 'large' ? exportAll : undefined} />
+            <OwnerOnly permission="delete"><MenuItem icon="merge" onClick={() => setShowDuplicates(true)}>Find duplicates</MenuItem></OwnerOnly>
+            {hasAssignment && (isOwner || isAdmin) && <MenuItem icon="users" onClick={() => setShowAssignment(true)}>Assignment rules</MenuItem>}
+            {hasScoring && can('manage_pipeline') && <MenuItem icon="star" onClick={() => setShowScoring(true)}>Scoring rules</MenuItem>}
+          </Menu>
+          <OwnerOnly permission="create"><button type="button" className="cx-btn primary" onClick={() => setShowNewContact(true)}><Icon name="plus" />New contact</button></OwnerOnly>
         </div>
       </div>
 
-      {bulkNote && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
+      {bulkNote && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
       <LoadingMore count={partial} />
-      {size === 'large' && <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time. The search box looks at names, emails, phones, job titles and company names.</div>}
-      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
+      {size === 'large' && <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time. The search box looks at names, emails, phones, job titles and company names.</div>}
+      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.8rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
       <ViewTable
         columns={columns}
         rows={rows}

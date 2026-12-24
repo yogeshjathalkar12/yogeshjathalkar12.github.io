@@ -2,7 +2,7 @@
 export default function LoadingMore({ count }: { count: number }) {
   if (!count) return null;
   return (
-    <div role="status" style={{ fontSize: '0.76rem', color: 'var(--amber)', marginBottom: 8 }}>
+    <div role="status" style={{ fontSize: '0.8rem', color: 'var(--amber)', marginBottom: 8 }}>
       Showing the first {count.toLocaleString()}. Loading the rest… search, totals and export cover everything once it is done.
     </div>
   );

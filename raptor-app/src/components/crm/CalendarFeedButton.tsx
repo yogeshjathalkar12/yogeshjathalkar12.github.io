@@ -3,12 +3,13 @@ import { supabase } from '../../lib/supabaseClient';
 import { isNotInstalled } from '../../lib/dbMissing';
 import { RAPTOR_API_URL } from '../../lib/config';
 import { feedLink } from '../../lib/calendarFeed';
-import Modal, { fieldInputStyle, toolBtnStyle, toolPrimaryStyle, ghostBtnStyle } from './Modal';
+import Icon from './Icon';
+import Modal, { fieldInputStyle, toolPrimaryStyle, ghostBtnStyle } from './Modal';
 
 // "Calendar link": see your Raptor meetings and tasks in Google Calendar or Outlook. Shows nothing until
 // 2026-11-28_m_calendar_feed.sql has been run.
 
-const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: 12 };
+const small: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: 12 };
 
 export default function CalendarFeedButton() {
   const [installed, setInstalled] = useState(false);
@@ -47,7 +48,7 @@ export default function CalendarFeedButton() {
 
   return (
     <>
-      <button type="button" style={toolBtnStyle} onClick={() => { setCopied(false); setOpen(true); refresh(); }}>Calendar link</button>
+      <button type="button" className="cx-btn" onClick={() => { setCopied(false); setOpen(true); refresh(); }}><Icon name="link" />Calendar link</button>
       <Modal open={open} onClose={() => setOpen(false)} title="Your calendar link" width={520}>
         <div style={small}>
           See your booked meetings, deal meetings and tasks with a due time in Google Calendar or Outlook. It goes one way: what you change

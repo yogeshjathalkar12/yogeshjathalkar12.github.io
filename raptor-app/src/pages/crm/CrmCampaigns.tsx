@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
+import Icon from '../../components/crm/Icon';
+import { Empty, Loading } from '../../components/crm/ui';
 import { supabase } from '../../lib/supabaseClient';
 import { formatCurrency } from '../../lib/crmHelpers';
 import CampaignModal from '../../components/crm/CampaignModal';
 import RowMenu from '../../components/crm/RowMenu';
 import { type PipelineStage, loadPipelineStages, wonStageKeys } from '../../lib/pipelineStages';
 import { selectAll } from '../../lib/selectAll';
+
+const day = (d?: string | null) => (d ? new Date(`${d.slice(0, 10)}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 
 export default function CrmCampaigns() {
   const [campaigns, setCampaigns] = useState<any[]>([]);
@@ -84,78 +88,41 @@ export default function CrmCampaigns() {
     return { totalDeals: campaignDeals.length, wonCount: won.length, wonValue };
   }
 
-  if (loading) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading campaigns…</div>;
-  }
+  if (loading) return <Loading what="campaigns" />;
 
   return (
     <div>
-      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.4rem' }}>
-        <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
-          Group deals under a shared push and track progress against a target.
-        </div>
-        <button
-          onClick={openNew}
-          style={{
-            background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none', flexShrink: 0,
-          }}
-        >
-          + New Campaign
-        </button>
+      <div className="crm-bar">
+        <p className="cx-lead" style={{ margin: 0 }}>Group deals under a shared push and track progress against a target.</p>
+        <div className="cx-push"><button type="button" className="cx-btn primary" onClick={openNew}><Icon name="plus" />New campaign</button></div>
       </div>
 
       {campaigns.length === 0 ? (
-        <div style={{
-          background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px',
-          padding: '3rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.8rem',
-        }}>
-          No campaigns yet. Create one to start tracking sales toward a target.
-        </div>
+        <div className="cx-panel"><Empty icon="tag" title="No campaigns yet">Create one to track sales toward a target.</Empty></div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 14 }}>
           {campaigns.map((c) => {
             const { totalDeals, wonCount, wonValue } = campaignStats(c.id);
             const target = Number(c.target_count) || 0;
             const pct = target > 0 ? Math.min(100, (wonCount / target) * 100) : 0;
             return (
-              <div
-                key={c.id}
-                style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.2rem' }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.8rem' }}>
-                  <div>
-                    <div style={{ fontWeight: 650, fontSize: '1.1rem' }}>{c.name}</div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
-                      {c.product_name || 'No product set'}
-                      {c.product_price ? ` · ${formatCurrency(c.product_price)}` : ''}
-                    </div>
+              <div key={c.id} className="cx-panel" style={{ margin: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
+                  <div style={{ minWidth: 0 }}>
+                    <h3 className="cx-h3" style={{ margin: 0, overflowWrap: 'anywhere' }}>{c.name}</h3>
+                    <div className="cx-note" style={{ margin: 0 }}>{c.product_name || 'No product set'}{c.product_price ? `, ${formatCurrency(c.product_price)} each` : ''}</div>
                   </div>
-                  <RowMenu
-                    actions={[
-                      { label: 'Edit', onClick: () => openEdit(c) },
-                      { label: 'Delete', onClick: () => handleDelete(c), danger: true },
-                    ]}
-                  />
+                  <RowMenu actions={[{ label: 'Edit', onClick: () => openEdit(c) }, { label: 'Delete', onClick: () => handleDelete(c), danger: true }]} />
                 </div>
-
-                <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '0.35rem' }}>
-                  {wonCount} / {target || '—'} sold
-                  {totalDeals > wonCount && <span> · {totalDeals - wonCount} in progress</span>}
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, margin: '14px 0 7px' }}>
+                  <span style={{ fontSize: '1.3rem', fontWeight: 600 }}>{wonCount}</span>
+                  <span className="cx-note" style={{ margin: 0 }}>{target ? `of ${target} sold` : 'sold, no target set'}{totalDeals > wonCount ? `, ${totalDeals - wonCount} not won` : ''}</span>
+                  {target > 0 && <span className="cx-note" style={{ margin: '0 0 0 auto' }}>{Math.round(pct)}%</span>}
                 </div>
-                <div style={{
-                  background: 'var(--surface2)', border: '1px solid var(--border)',
-                  borderRadius: 999, height: 8, overflow: 'hidden', marginBottom: '0.7rem',
-                }}>
-                  <div style={{ width: `${pct}%`, height: '100%', background: 'var(--grad)' }} />
-                </div>
-
-                <div style={{ fontSize: '0.72rem', color: 'var(--dim2)' }}>
-                  {formatCurrency(wonValue)} won
-                  {(c.start_date || c.end_date) && (
-                    <span> · {c.start_date || '—'} → {c.end_date || '—'}</span>
-                  )}
+                <div className="cx-progress"><i style={{ width: `${pct}%` }} /></div>
+                <div className="cx-note" style={{ margin: '10px 0 0', display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
+                  <span><b style={{ color: 'var(--white)', fontWeight: 600 }}>{formatCurrency(wonValue)}</b> won</span>
+                  {(c.start_date || c.end_date) && <span>{c.start_date && c.end_date ? `${day(c.start_date)} to ${day(c.end_date)}` : c.start_date ? `From ${day(c.start_date)}` : `Until ${day(c.end_date)}`}</span>}
                 </div>
               </div>
             );

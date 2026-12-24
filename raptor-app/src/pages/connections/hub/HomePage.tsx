@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CHANNELS } from './channels';
 import type { Channel } from './channels';
 import {
@@ -6,7 +7,7 @@ import {
 import type { HubData } from './insights';
 import { grid } from './pagekit';
 import type { PageProps } from './pagekit';
-import { Card, Empty, InsightList, StatusPill, Tile, TileRow, buttonStyle, note, toneColor } from './ui';
+import { Card, Empty, InsightList, StatusPill, Tile, TileRow, note, toneColor } from './ui';
 
 const DAY = 86400000;
 
@@ -35,29 +36,25 @@ export function headline(key: string, data: HubData, now = Date.now()): { value:
   return null;
 }
 
-function ChannelCard({ channel, props }: { channel: Channel; props: PageProps }) {
+// One channel, one line: what it is, its latest number, and whether it works.
+function ChannelRow({ channel, props }: { channel: Channel; props: PageProps }) {
   const conns = props.data.connections.filter((c) => channel.providers.includes(c.provider));
   const worst = conns.find((c) => c.status === 'error') || conns.find((c) => c.status === 'paused') || conns[0];
   const h = headline(channel.key, props.data);
+  const last = conns.map((c) => c.last_sync_at).filter(Boolean).sort().reverse()[0] as string | undefined;
   return (
-    <div style={{ border: '1px solid var(--border)', borderRadius: 10, padding: 14, background: 'var(--surface)', display: 'flex', flexDirection: 'column', gap: 6 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
-        <strong style={{ color: 'var(--white)', fontSize: 14 }}>{channel.label}</strong>
-        {worst ? <StatusPill status={worst.status} /> : <span style={{ ...note, fontSize: 11 }}>Not connected</span>}
-      </div>
-      {h ? (
-        <div><span style={{ fontSize: 24, color: 'var(--white)' }}>{h.value}</span> <span style={note}>{h.sub}</span></div>
-      ) : <div style={{ ...note, minHeight: 36 }}>{channel.blurb}</div>}
-      {conns.length > 0 && <div style={{ ...note, fontSize: 12 }}>{conns.length === 1 ? conns[0].label : `${conns.length} connections`} · data {fmtAgo(conns.map((c) => c.last_sync_at).filter(Boolean).sort().reverse()[0] as string | undefined)}</div>}
-      <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-        <button type="button" style={buttonStyle(conns.length ? 'ghost' : 'primary')} onClick={() => props.goTo(channel.key)}>{conns.length ? 'Open' : 'Set up'}</button>
-      </div>
+    <div className="hb-chan">
+      <div className="who"><b>{channel.label}</b><span>{conns.length ? `${conns.length === 1 ? conns[0].label : `${conns.length} connections`}${last ? ` · data ${fmtAgo(last)}` : ''}` : channel.blurb}</span></div>
+      <div className="fig">{h ? <><b>{h.value}</b> <span>{h.sub}</span></> : null}</div>
+      <div className="st">{worst ? <StatusPill status={worst.status} /> : null}</div>
+      <button type="button" className="cx-btn small" onClick={() => props.goTo(channel.key)}>{conns.length ? 'Open' : 'Set up'}</button>
     </div>
   );
 }
 
 export default function HomePage(props: PageProps) {
   const { data } = props;
+  const [allFeed, setAllFeed] = useState(false);
   const insights = overviewInsights(data);
   const attention = insights.filter((i) => i.tone === 'warn');
   const connected = new Set(data.connections.filter((c) => c.status === 'connected').map((c) => tabForProvider(c.provider))).size;
@@ -71,15 +68,13 @@ export default function HomePage(props: PageProps) {
   const sessions = latest(ga, 'ga_sessions_28d');
   const hasPay = data.connections.some((c) => ['razorpay', 'stripe', 'webhook'].includes(c.provider));
   const hasGa = data.connections.some((c) => c.provider === 'ga4');
+  const isUsed = (c: Channel) => data.connections.some((x) => c.providers.includes(x.provider));
+  const used = CHANNELS.filter(isUsed);
+  const unused = CHANNELS.filter((c) => !isUsed(c));
   const gaTop = analyticsInsights(ga)[0];
 
   return (
     <div>
-      <h3 style={{ margin: '4px 0 2px', fontSize: 20, color: 'var(--white)' }}>Your channels at a glance</h3>
-      <p style={{ ...note, marginTop: 0, marginBottom: 14 }}>
-        Everything you connect feeds one picture: what is happening across your audience, website, reviews and money, and what needs you today. Pick a channel below to connect it or open its details.
-      </p>
-
       <TileRow>
         <Tile label="Connected channels" value={fmtNum(connected)} sub={`of ${CHANNELS.length} available`} />
         <Tile label="Needs attention" value={fmtNum(attention.length)} tone={attention.length ? 'warn' : 'good'} sub={attention.length ? 'See below' : 'All clear'} />
@@ -88,25 +83,24 @@ export default function HomePage(props: PageProps) {
       </TileRow>
 
       <div style={grid(420)}>
-        <Card title="Needs your attention and what stands out">
+        <Card title="What needs you and what stands out">
           <InsightList items={insights} onOpen={props.goTo} empty="Connect a channel below and its insights appear here." />
         </Card>
-        <Card title="What just happened">
-          {feed.length === 0 ? <Empty>Nothing yet. Payments, reviews, comments, headlines and messages appear here as they arrive.</Empty> : feed.map((a, i) => (
+        <Card title="What just happened" right={feed.length > 7 ? <button type="button" className="cx-link" onClick={() => setAllFeed((v) => !v)}>{allFeed ? 'Show less' : `Show all ${feed.length}`}</button> : undefined}>
+          {feed.length === 0 ? <Empty>Nothing yet. Payments, reviews, comments, headlines and messages appear here as they arrive.</Empty> : (allFeed ? feed : feed.slice(0, 7)).map((a, i) => (
             <div key={a.at + a.text + i} style={{ display: 'flex', gap: 10, padding: '7px 0', borderTop: i ? '1px solid var(--border)' : 'none', alignItems: 'flex-start' }}>
               <span style={{ width: 8, height: 8, borderRadius: 8, background: toneColor(a.tone), marginTop: 7, flex: 'none' }} />
               <div style={{ flex: 1, fontSize: 13, color: 'var(--white)', minWidth: 0 }}>
                 <span style={{ color: toneColor(a.tone) }}>{a.label}</span> · <span style={{ overflowWrap: 'anywhere' }}>{a.text}</span>
-                <div style={{ ...note, fontSize: 11.5 }}>{fmtAgo(a.at)} · <a href="#open" onClick={(e) => { e.preventDefault(); props.goTo(a.tab); }} style={{ color: '#8b5cf6' }}>Open</a></div>
+                <div style={note}>{fmtAgo(a.at)} · <button type="button" className="cx-link" onClick={() => props.goTo(a.tab)}>Open</button></div>
               </div>
             </div>
           ))}
         </Card>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))', gap: 12 }}>
-        {CHANNELS.map((c) => <ChannelCard key={c.key} channel={c} props={props} />)}
-      </div>
+      {used.length > 0 && <Card title="Your channels">{used.map((c) => <ChannelRow key={c.key} channel={c} props={props} />)}</Card>}
+      {unused.length > 0 && <Card title={used.length ? 'More you can connect' : 'Pick a channel to start with'}>{unused.map((c) => <ChannelRow key={c.key} channel={c} props={props} />)}</Card>}
     </div>
   );
 }

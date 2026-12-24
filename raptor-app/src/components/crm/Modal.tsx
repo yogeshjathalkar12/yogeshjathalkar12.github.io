@@ -1,5 +1,6 @@
 import type React from 'react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
+import Icon from './Icon';
 
 interface ModalProps {
   open: boolean;
@@ -7,80 +8,30 @@ interface ModalProps {
   title: string;
   children: ReactNode;
   width?: number;
+  /** A record's window: full height at the right-hand side, its own header (first child), and the buttons in a bar that is always in view. */
+  side?: boolean;
+  footer?: ReactNode;
 }
 
-export default function Modal({ open, onClose, title, children, width = 440 }: ModalProps) {
+export default function Modal({ open, onClose, title, children, width = 480, side = false, footer }: ModalProps) {
+  const box = useRef<HTMLDivElement>(null);
+  // the keyboard starts inside the window, and goes back to where it was afterwards
+  useEffect(() => {
+    if (!open) return undefined;
+    const before = document.activeElement as HTMLElement | null;
+    if (!box.current?.contains(document.activeElement)) box.current?.focus();
+    return () => { if (before?.isConnected) before.focus?.(); };
+  }, [open]);
   if (!open) return null;
 
+  // Closes only via the ✕ button - a stray click on the dimmed area must not throw away a half-filled form.
+  const close = <button type="button" className="cx-btn plain icon close" onClick={onClose} aria-label="Close" title="Close"><Icon name="close" /></button>;
   return (
-    // Closes only via the ✕ button - a stray click on the dimmed area must not
-    // throw away a half-filled form.
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 3000,
-        background: 'rgba(15,12,25,0.5)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '1.5rem',
-      }}
-    >
-      <div
-        className="crm-modal-box"
-        role="dialog"
-        aria-label={title || 'Dialog'}
-        style={{
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
-          maxWidth: width,
-          width: '100%',
-          padding: '1.5rem 1.6rem',
-          maxHeight: '90vh',
-          overflowY: 'auto',
-          position: 'relative',
-          borderRadius: '12px',
-          boxShadow: '0 24px 60px rgba(0,0,0,0.3)',
-        }}
-      >
-        <button
-          onClick={onClose}
-          aria-label="Close"
-          style={{
-            position: 'absolute',
-            top: '0.9rem',
-            right: '0.9rem',
-            width: 30,
-            height: 30,
-            display: 'inline-flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'transparent',
-            border: 'none',
-            borderRadius: 8,
-            color: 'var(--dim)',
-            cursor: 'pointer',
-            fontSize: '1.05rem',
-            lineHeight: 1,
-          }}
-        >
-          ✕
-        </button>
-        {title && (
-          <div
-            style={{
-              fontSize: '1.15rem',
-              fontWeight: 650,
-              letterSpacing: '-0.005em',
-              color: 'var(--white)',
-              margin: '0 2rem 1.2rem 0',
-            }}
-          >
-            {title}
-          </div>
-        )}
-        {children}
+    <div className={`cx-scrim${side ? ' side' : ''}`}>
+      <div ref={box} tabIndex={-1} className={`crm-modal-box${side ? ' cx-drawer' : ''}`} role="dialog" aria-modal="true" aria-label={title || 'Dialog'} style={{ maxWidth: width }}>
+        {side ? <div className="body">{children}</div> : <>{title && <div className="title">{title}</div>}{children}</>}
+        {side && footer && <div className="foot">{footer}</div>}
+        {close}
       </div>
     </div>
   );
@@ -89,50 +40,51 @@ export default function Modal({ open, onClose, title, children, width = 440 }: M
 // Shared field styles so every form across the CRM looks the same.
 export const fieldLabelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: '0.82rem',
+  fontSize: '0.81rem',
   fontWeight: 500,
-  color: 'var(--white)',
-  marginBottom: '0.35rem',
+  color: 'var(--dim)',
+  marginBottom: '0.3rem',
 };
 
 export const fieldInputStyle: React.CSSProperties = {
   width: '100%',
-  padding: '0.6rem 0.8rem',
+  padding: '0.5rem 0.7rem',
+  minHeight: 36,
   background: 'var(--surface2)',
   border: '1px solid var(--border)',
   color: 'var(--white)',
   fontFamily: 'inherit',
-  fontSize: '0.9rem',
-  borderRadius: '6px',
-  marginBottom: '1.1rem',
+  fontSize: '0.86rem',
+  borderRadius: '7px',
+  marginBottom: '0.9rem',
 };
 
 export const primaryBtnStyle: React.CSSProperties = {
-  padding: '0.65rem 1rem',
+  padding: '0.55rem 1rem',
   background: '#7c3aed',
   color: '#fff',
   border: 'none',
   cursor: 'pointer',
   fontFamily: 'inherit',
-  fontSize: '0.88rem',
+  fontSize: '0.85rem',
   fontWeight: 500,
-  borderRadius: '6px',
+  borderRadius: '7px',
   flex: 1,
 };
 
 export const ghostBtnStyle: React.CSSProperties = {
-  padding: '0.65rem 1rem',
+  padding: '0.55rem 1rem',
   background: 'transparent',
   color: 'var(--white)',
   border: '1px solid var(--border)',
   cursor: 'pointer',
   fontFamily: 'inherit',
-  fontSize: '0.88rem',
+  fontSize: '0.85rem',
   fontWeight: 500,
-  borderRadius: '6px',
+  borderRadius: '7px',
   flex: 1,
 };
 
 // the same buttons at their natural size, for toolbars and rows (the two above stretch to share a dialog's bottom bar)
-export const toolBtnStyle: React.CSSProperties = { ...ghostBtnStyle, flex: 'none', padding: '0.45rem 0.75rem', textDecoration: 'none', whiteSpace: 'nowrap' };
-export const toolPrimaryStyle: React.CSSProperties = { ...primaryBtnStyle, flex: 'none', padding: '0.55rem 1rem', whiteSpace: 'nowrap' };
+export const toolBtnStyle: React.CSSProperties = { ...ghostBtnStyle, flex: 'none', padding: '0.42rem 0.75rem', fontSize: '0.82rem', textDecoration: 'none', whiteSpace: 'nowrap' };
+export const toolPrimaryStyle: React.CSSProperties = { ...primaryBtnStyle, flex: 'none', padding: '0.5rem 0.9rem', fontSize: '0.82rem', whiteSpace: 'nowrap' };

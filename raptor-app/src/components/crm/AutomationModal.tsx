@@ -18,7 +18,7 @@ interface AutomationModalProps {
   onSaved: () => void;
 }
 
-const noteStyle: React.CSSProperties = { fontSize: '0.72rem', color: 'var(--dim)', margin: '-0.5rem 0 0.9rem' };
+const noteStyle: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--dim)', margin: '-0.5rem 0 0.9rem' };
 
 export default function AutomationModal({ open, automation, installed, scoring, stages, people, onClose, onSaved }: AutomationModalProps) {
   const [draft, setDraft] = useState<RuleDraft>(emptyDraft);
@@ -82,7 +82,7 @@ export default function AutomationModal({ open, automation, installed, scoring, 
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={automation ? 'Edit Automation' : 'New Automation'}>
+    <Modal open={open} onClose={onClose} title={automation ? 'Edit automation' : 'New automation'}>
       <form onSubmit={handleSubmit} noValidate>
         <label style={fieldLabelStyle} htmlFor="rule-when">When…</label>
         <select id="rule-when" style={fieldInputStyle} value={draft.trigger} onChange={(e) => setDraft((d) => withTrigger(d, e.target.value, installed))}>
@@ -174,13 +174,13 @@ export default function AutomationModal({ open, automation, installed, scoring, 
         </label>
 
         <div style={{
-          background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '4px',
-          padding: '0.8rem 1rem', fontSize: '0.76rem', color: 'var(--dim)', margin: '0.4rem 0 1.1rem', overflowWrap: 'anywhere',
+          background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 7,
+          padding: '0.8rem 1rem', fontSize: '0.8rem', color: 'var(--dim)', margin: '0.4rem 0 1.1rem', overflowWrap: 'anywhere',
         }}>
           When <strong style={{ color: 'var(--white)' }}>{preview.when}</strong>, {preview.then}.
         </div>
 
-        {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '1rem' }}>{error}</div>}
 
         <div style={{ display: 'flex', gap: '0.7rem', marginTop: '0.4rem' }}>
           {automation?.id && (
@@ -195,7 +195,7 @@ export default function AutomationModal({ open, automation, installed, scoring, 
           )}
           <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
           <button type="submit" style={primaryBtnStyle} disabled={saving}>
-            {saving ? 'Saving…' : automation ? 'Save Changes' : 'Create Automation'}
+            {saving ? 'Saving…' : automation ? 'Save changes' : 'Create automation'}
           </button>
         </div>
       </form>

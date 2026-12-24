@@ -62,7 +62,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
     <Modal open={!!contact} onClose={onClose} title="" width={480}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.4rem' }}>
         <div style={{
-          width: 44, height: 44, borderRadius: '50%', background: 'var(--grad)',
+          width: 44, height: 44, borderRadius: '50%', background: 'var(--accent)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontWeight: 650, fontSize: '1rem', color: '#fff', flexShrink: 0,
         }}>
@@ -70,16 +70,16 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         </div>
         <div>
           <div style={{ fontWeight: 650, fontSize: '1.15rem' }}>{contact.name}</div>
-          <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>{contact.companies?.name || 'No company on file'}</div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>{contact.companies?.name || 'No company on file'}</div>
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '1.4rem', fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
+      <div style={{ display: 'flex', gap: '1.4rem', fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
         <div>{contact.email || '—'}</div>
         <div>{contact.phone || '—'}</div>
       </div>
 
-      <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.4rem', display: 'block' }}>
+      <label style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.4rem', display: 'block' }}>
         Status
       </label>
       <select style={fieldInputStyle} value={status} onChange={(e) => handleStatusChange(e.target.value)}>
@@ -88,12 +88,12 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         <option value="hot">Hot</option>
       </select>
 
-      <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
+      <div style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
         Activity
       </div>
-      <div style={{ maxHeight: 220, overflowY: 'auto', marginBottom: '1rem', border: '1px solid var(--border)', borderRadius: '4px', padding: contactActivity.length ? '0.4rem 0.9rem' : 0 }}>
+      <div style={{ maxHeight: 220, overflowY: 'auto', marginBottom: '1rem', border: '1px solid var(--border)', borderRadius: 10, padding: contactActivity.length ? '0.4rem 0.9rem' : 0 }}>
         {contactActivity.length === 0 ? (
-          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1.2rem 0' }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--dim2)', textAlign: 'center', padding: '1.2rem 0' }}>
             Nothing logged for this contact yet
           </div>
         ) : (
@@ -101,9 +101,9 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
             <div key={i.id} style={{ display: 'flex', gap: '0.7rem', padding: '0.7rem 0', borderBottom: '1px solid var(--border)' }}>
               <div>{TYPE_ICON[i.type] || '•'}</div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.72rem', color: 'var(--dim)', textTransform: 'none' }}>{i.type}</div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--dim)', textTransform: 'none' }}>{i.type}</div>
                 <div style={{ fontSize: '0.8rem', margin: '0.2rem 0' }}>{i.content}</div>
-                <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
+                <div style={{ fontSize: '0.78rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
               </div>
             </div>
           ))
@@ -127,7 +127,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
           {saving ? '…' : 'Add'}
         </button>
       </form>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginTop: '0.8rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginTop: '0.8rem' }}>{error}</div>}
     </Modal>
   );
 }

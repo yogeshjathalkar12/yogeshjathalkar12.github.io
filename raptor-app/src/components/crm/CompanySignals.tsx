@@ -7,8 +7,8 @@ import { isNotInstalled } from '../../lib/dbMissing';
 import { SIGNAL_NAMES, problemText, type CompanySignal, type Watch } from '../../lib/companySignals';
 import { useOrg } from '../../hooks/OrgContext';
 
-const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
-const link: React.CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.74rem', padding: 0 };
+const small: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6 };
+const link: React.CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.8rem', padding: 0 };
 
 export function SignalRows({ rows, onDismiss, withCompany }: { rows: CompanySignal[]; onDismiss?: (id: string) => void; withCompany?: boolean }) {
   return (
@@ -67,8 +67,8 @@ export default function CompanySignals({ companyId, website }: { companyId: stri
   const problem = watch ? problemText(watch.last_problem) : '';
 
   return (
-    <div style={{ marginBottom: 14 }}>
-      <label style={{ ...small, color: 'var(--white)', display: 'block', marginBottom: 4 }}>
+    <div className="cx-pc">
+      <label style={{ ...small, color: 'var(--white)', display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
         <input type="checkbox" checked={Boolean(watch)} disabled={busy || !can('edit') || (!watch && !website)} onChange={(e) => toggle(e.target.checked)} /> Watch this company for hiring, funding and other changes
       </label>
       <div style={small}>

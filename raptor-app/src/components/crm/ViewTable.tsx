@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { type ColumnDef, applyView, cycleSort, displayValue, EMPTY_CHOICE, hasFilters, savedChoice, moveColumn, reconcilePrefs, savePrefs, setFilter, toggleColumn, defaultPrefs } from '../../lib/tableView';
 import type { ViewPrefs } from '../../lib/tableView';
 import { pageOf, TABLE_PAGE } from '../../lib/paging';
+import Icon from './Icon';
 
 export interface UiColumn<R> extends ColumnDef<R> {
   /** How the cell looks; without it the plain value is printed (a dash when empty). */
@@ -35,9 +36,6 @@ interface Props<R> {
   };
 }
 
-const small = { fontSize: '0.78rem', color: 'var(--dim)' } as const;
-const barBtn = { background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', padding: '0.35rem 0.7rem', borderRadius: 6, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.78rem', fontWeight: 500 } as const;
-const filterBox = { width: '100%', padding: '0.35rem 0.5rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: 6 } as const;
 const HINT: Record<string, string> = { text: 'contains…', number: '>=100  or  5..20', date: '>=2026-01-01', select: '' };
 
 export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowClick, emptyText, onView, toolbarExtra, bulk, server }: Props<R>) {
@@ -86,39 +84,39 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
   const hidden = columns.filter((c) => !prefs.visible.includes(c.id));
   const filtering = hasFilters(prefs);
 
+  const activeFilters = Object.keys(prefs.filters).length;
+  const count = server ? (server.loading ? 'Loading…' : `${server.total.toLocaleString()} in the list`) : shown.length === rows.length ? `${rows.length.toLocaleString()} in the list` : `${shown.length.toLocaleString()} of ${rows.length.toLocaleString()}`;
+
   return (
     <div>
-      <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', justifyContent: 'flex-end', marginBottom: '0.7rem', position: 'relative', flexWrap: 'wrap' }}>
-        <span style={small}>{server ? (server.loading ? 'Loading…' : `${server.total.toLocaleString()} rows`) : shown.length === rows.length ? `${rows.length} row${rows.length === 1 ? '' : 's'}` : `${shown.length} of ${rows.length} rows`}</span>
-        {filtering && <button type="button" style={barBtn} onClick={() => change({ ...prefs, filters: {} })}>Clear filters</button>}
-        <button type="button" style={{ ...barBtn, color: filtersOpen || filtering ? 'var(--white)' : 'var(--dim)' }} onClick={() => setFiltersOpen((v) => !v)}>Filters</button>
-        <button type="button" style={{ ...barBtn, color: menu ? 'var(--white)' : 'var(--dim)' }} onClick={() => setMenu((v) => !v)}>Columns</button>
+      <div className="vt-bar">
+        <span className="count" role="status">{count}</span>
+        {filtering && <button type="button" className="cx-link" onClick={() => change({ ...prefs, filters: {} })}>Clear filters</button>}
+        <button type="button" className={`cx-btn small${filtersOpen || filtering ? ' on' : ''}`} aria-pressed={filtersOpen} onClick={() => setFiltersOpen((v) => !v)}><Icon name="filter" size={14} />Filters{activeFilters ? ` (${activeFilters})` : ''}</button>
+        <button type="button" className={`cx-btn small${menu ? ' on' : ''}`} aria-expanded={menu} onClick={() => setMenu((v) => !v)}><Icon name="columns" size={14} />Columns</button>
         {toolbarExtra}
         {menu && (
           <>
             <div onClick={() => setMenu(false)} style={{ position: 'fixed', inset: 0, zIndex: 20 }} />
-            <div style={{ position: 'absolute', right: 0, top: '2.2rem', zIndex: 21, width: 300, maxHeight: 420, overflowY: 'auto', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.8rem', boxShadow: '0 12px 30px rgba(0,0,0,0.4)' }}>
-              <div style={{ ...small, marginBottom: '0.5rem' }}>Tick what to show. Use the arrows to reorder. Your choice is remembered for you.</div>
+            <div className="cx-menu-list cx-columns">
+              <div className="head">Tick what to show. The arrows change the order. Your choice is remembered.</div>
               {prefs.visible.map((id, i) => {
                 const c = byId.get(id);
                 if (!c) return null;
                 return (
-                  <div key={id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0', fontSize: '0.8rem' }}>
-                    <input type="checkbox" checked disabled={c.locked} onChange={() => change(toggleColumn(prefs, columns, id))} />
-                    <span style={{ flex: 1 }}>{c.label}</span>
-                    <button type="button" aria-label={`Move ${c.label} up`} disabled={i === 0} style={{ ...barBtn, padding: '0.1rem 0.45rem' }} onClick={() => change(moveColumn(prefs, id, -1))}>↑</button>
-                    <button type="button" aria-label={`Move ${c.label} down`} disabled={i === prefs.visible.length - 1} style={{ ...barBtn, padding: '0.1rem 0.45rem' }} onClick={() => change(moveColumn(prefs, id, 1))}>↓</button>
+                  <div key={id} className="line">
+                    <label><input type="checkbox" checked disabled={c.locked} onChange={() => change(toggleColumn(prefs, columns, id))} /><span>{c.label}</span></label>
+                    <button type="button" className="cx-btn plain icon small" aria-label={`Move ${c.label} up`} disabled={i === 0} onClick={() => change(moveColumn(prefs, id, -1))}><Icon name="up" size={14} /></button>
+                    <button type="button" className="cx-btn plain icon small" aria-label={`Move ${c.label} down`} disabled={i === prefs.visible.length - 1} onClick={() => change(moveColumn(prefs, id, 1))}><Icon name="downArrow" size={14} /></button>
                   </div>
                 );
               })}
-              {hidden.length > 0 && <div style={{ ...small, margin: '0.7rem 0 0.3rem' }}>Not shown</div>}
+              {hidden.length > 0 && <div className="head">Not shown</div>}
               {hidden.map((c) => (
-                <label key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.25rem 0', fontSize: '0.8rem', color: 'var(--dim)', cursor: 'pointer' }}>
-                  <input type="checkbox" checked={false} onChange={() => change(toggleColumn(prefs, columns, c.id))} />
-                  <span>{c.label}</span>
-                </label>
+                <div key={c.id} className="line"><label><input type="checkbox" checked={false} onChange={() => change(toggleColumn(prefs, columns, c.id))} /><span>{c.label}</span></label></div>
               ))}
-              <button type="button" style={{ ...barBtn, marginTop: '0.8rem', width: '100%' }} onClick={() => change(defaultPrefs(columns))}>Back to the standard columns</button>
+              <hr />
+              <button type="button" onClick={() => change(defaultPrefs(columns))}>Back to the standard columns</button>
             </div>
           </>
         )}
@@ -126,42 +124,43 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
 
       {bulk && picked.length > 0 && bulk(picked, () => setTicked(new Set()))}
       {bulk && !server && allTicked && page.pages > 1 && picked.length < shown.length && (
-        <div style={{ ...small, marginBottom: 8 }}>
+        <div className="cx-note">
           The {page.rows.length} on this page are ticked.{' '}
-          <button type="button" style={{ ...barBtn, padding: '0.2rem 0.6rem' }} onClick={() => setTicked(new Set(shown.map(rowKey)))}>Select all {shown.length}</button>
+          <button type="button" className="cx-link" onClick={() => setTicked(new Set(shown.map(rowKey)))}>Select all {shown.length}</button>
         </div>
       )}
 
-      <div className="vt" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontFamily: 'inherit', fontSize: '0.86rem' }}>
+      <div className="vt">
+        <table>
           <thead>
-            <tr style={{ background: 'var(--surface2)', color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
-              {bulk && (
-                <th style={{ padding: '0.6rem 0 0.6rem 0.9rem', width: 28 }}>
-                  <input type="checkbox" aria-label="Select all shown" checked={allTicked} onChange={tickPage} />
-                </th>
-              )}
-              {visible.map((c) => (
-                <th key={c.id} onClick={() => { if (sortable(c.id)) change(cycleSort(prefs, c.id)); }} title={sortable(c.id) ? 'Click to sort' : 'Not sortable in a very large list'} style={{ padding: '0.6rem 0.9rem', fontWeight: 600, fontSize: '0.78rem', cursor: sortable(c.id) ? 'pointer' : 'default', whiteSpace: 'nowrap', userSelect: 'none' }}>
-                  {c.label}{prefs.sort?.id === c.id && sortable(c.id) ? (prefs.sort.dir === 'asc' ? ' ▲' : ' ▼') : ''}
-                </th>
-              ))}
+            <tr>
+              {bulk && <th className="tick"><input type="checkbox" aria-label="Select all shown" checked={allTicked} onChange={tickPage} /></th>}
+              {visible.map((c) => {
+                const sorted = prefs.sort?.id === c.id && sortable(c.id) ? prefs.sort.dir : null;
+                return (
+                  <th key={c.id} className={c.kind === 'number' ? 'num' : undefined} aria-sort={sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : undefined}>
+                    {sortable(c.id) && !c.noExport
+                      ? <button type="button" className="sort" title="Sort by this" onClick={() => change(cycleSort(prefs, c.id))}>{c.label}<Icon name={sorted === 'desc' ? 'downArrow' : 'up'} size={13} /></button>
+                      : <span title={c.noExport ? undefined : 'Not sortable in a very large list'}>{c.label}</span>}
+                  </th>
+                );
+              })}
             </tr>
             {(filtersOpen || filtering) && (
-              <tr style={{ background: 'var(--surface2)', borderBottom: '1px solid var(--border)' }}>
+              <tr className="filters">
                 {bulk && <th />}
                 {visible.map((c) => (
-                  <th key={c.id} style={{ padding: '0.4rem 0.6rem', fontWeight: 'normal' }}>
-                    {server && !server.filterable(c.id) ? (
-                      <input style={{ ...filterBox, opacity: 0.5 }} disabled value="" placeholder="not in large lists" aria-label={`Filter ${c.label}`} />
+                  <th key={c.id}>
+                    {c.noExport ? null : server && !server.filterable(c.id) ? (
+                      <input className="cx-input" style={{ width: '100%', opacity: 0.5 }} disabled value="" placeholder="not in large lists" aria-label={`Filter ${c.label}`} />
                     ) : c.kind === 'select' ? (
-                      <select style={filterBox} value={prefs.filters[c.id] || ''} onChange={(e) => change(setFilter(prefs, c.id, e.target.value))} aria-label={`Filter ${c.label}`}>
+                      <select className="cx-input" style={{ width: '100%' }} value={prefs.filters[c.id] || ''} onChange={(e) => change(setFilter(prefs, c.id, e.target.value))} aria-label={`Filter ${c.label}`}>
                         <option value="">All</option>
                         {(c.options || []).map((o) => <option key={o} value={o}>{o}</option>)}
                         <option value={EMPTY_CHOICE}>(empty)</option>
                       </select>
                     ) : (
-                      <input style={filterBox} value={prefs.filters[c.id] || ''} placeholder={HINT[c.kind]} aria-label={`Filter ${c.label}`} onChange={(e) => change(setFilter(prefs, c.id, e.target.value))} />
+                      <input className="cx-input" style={{ width: '100%' }} value={prefs.filters[c.id] || ''} placeholder={HINT[c.kind]} aria-label={`Filter ${c.label}`} onChange={(e) => change(setFilter(prefs, c.id, e.target.value))} />
                     )}
                   </th>
                 ))}
@@ -170,16 +169,17 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
           </thead>
           <tbody>
             {shown.length === 0 ? (
-              <tr><td colSpan={Math.max(visible.length, 1) + (bulk ? 1 : 0)} style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)' }}>{server?.loading ? 'Loading…' : server && filtering ? 'Nothing matches the filters.' : rows.length === 0 ? emptyText : 'Nothing matches the filters.'}</td></tr>
+              <tr><td colSpan={Math.max(visible.length, 1) + (bulk ? 1 : 0)}><div className="cx-empty">{server?.loading ? 'Loading…' : server && filtering ? 'Nothing matches the filters.' : rows.length === 0 ? emptyText : 'Nothing matches the filters.'}</div></td></tr>
             ) : page.rows.map((row) => (
-              <tr key={rowKey(row)} className="vt-row" onClick={() => onRowClick(row)} style={{ borderBottom: '1px solid var(--border)', cursor: 'pointer' }}>
+              <tr key={rowKey(row)} className={`vt-row${ticked.has(rowKey(row)) ? ' picked' : ''}`} tabIndex={0} onClick={() => onRowClick(row)}
+                onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onRowClick(row); }}>
                 {bulk && (
-                  <td style={{ padding: '0.45rem 0 0.45rem 0.9rem' }} onClick={(e) => e.stopPropagation()}>
+                  <td className="tick" onClick={(e) => e.stopPropagation()}>
                     <input type="checkbox" aria-label="Select this row" checked={ticked.has(rowKey(row))} onChange={() => tick(rowKey(row))} />
                   </td>
                 )}
                 {visible.map((c) => (
-                  <td key={c.id} style={{ padding: '0.45rem 0.9rem', fontWeight: c.bold ? 600 : undefined, color: c.dim ? 'var(--dim)' : undefined, maxWidth: 320, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <td key={c.id} className={[c.kind === 'number' ? 'num' : '', c.bold ? 'bold' : '', c.dim ? 'dim' : ''].filter(Boolean).join(' ') || undefined}>
                     {c.render ? c.render(row) : displayValue(c.kind, c.value(row))}
                   </td>
                 ))}
@@ -189,11 +189,11 @@ export default function ViewTable<R>({ columns, rows, storageKey, rowKey, onRowC
         </table>
       </div>
       {page.pages > 1 && (
-        <nav aria-label="Pages" style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', justifyContent: 'flex-end', marginTop: '0.7rem', flexWrap: 'wrap' }}>
-          <span style={small}>{page.from}–{page.to} of {matching.toLocaleString()}</span>
-          <button type="button" style={barBtn} disabled={page.page === 0 || server?.loading} onClick={() => goTo(page.page - 1)}>Previous</button>
-          <span style={small}>Page {page.page + 1} of {page.pages}</span>
-          <button type="button" style={barBtn} disabled={page.page >= page.pages - 1 || server?.loading} onClick={() => goTo(page.page + 1)}>Next</button>
+        <nav aria-label="Pages" className="vt-pages">
+          <span>{page.from}–{page.to} of {matching.toLocaleString()}</span>
+          <button type="button" className="cx-btn small" disabled={page.page === 0 || server?.loading} onClick={() => goTo(page.page - 1)}><Icon name="left" size={14} />Previous</button>
+          <span>Page {page.page + 1} of {page.pages}</span>
+          <button type="button" className="cx-btn small" disabled={page.page >= page.pages - 1 || server?.loading} onClick={() => goTo(page.page + 1)}>Next<Icon name="right" size={14} /></button>
         </nav>
       )}
     </div>

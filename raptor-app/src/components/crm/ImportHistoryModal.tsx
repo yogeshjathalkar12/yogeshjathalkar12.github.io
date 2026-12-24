@@ -48,13 +48,13 @@ export default function ImportHistoryModal({ open, onClose, onChanged, client }:
             const st = STATUS[r.status] || STATUS.committed;
             const canUndo = r.status !== 'undone';
             return (
-              <div key={r.id} style={{ border: '1px solid var(--border)', borderRadius: 4, padding: '0.8rem 1rem', marginBottom: '0.7rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
+              <div key={r.id} style={{ border: '1px solid var(--border)', borderRadius: 10, padding: '0.8rem 1rem', marginBottom: '0.7rem', display: 'flex', gap: '1rem', alignItems: 'center' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '0.84rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.source_name || r.file_name || 'Import'}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 4 }}>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginTop: 4 }}>
                     {new Date(r.started_at).toLocaleString()} · <span style={{ color: st.color }}>{st.label}</span>{r.counts?.stopped ? ' · stopped early' : ''}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 2 }}>{r.status === 'undone' || r.status === 'undone_partial' ? describeUndoReport(r.undo_report) : summary(r.counts)}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginTop: 2 }}>{r.status === 'undone' || r.status === 'undone_partial' ? describeUndoReport(r.undo_report) : summary(r.counts)}</div>
                 </div>
                 {canUndo && <button type="button" style={{ ...ghostBtnStyle, flex: 'none' }} onClick={() => { setNote(null); setUndoing(r.id); }}>Undo…</button>}
               </div>

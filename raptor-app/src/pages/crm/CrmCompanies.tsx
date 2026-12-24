@@ -2,7 +2,7 @@ import AssigneeSelect from '../../components/crm/AssigneeSelect';
 import { useMemberLabels } from '../../hooks/useDirectory';
 import { shortName } from '../../lib/team';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
 import { formatCurrency } from '../../lib/crmHelpers';
 import Modal, { fieldLabelStyle, fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from '../../components/crm/Modal';
@@ -33,6 +33,8 @@ import { moveToBin } from '../../lib/bulk';
 import { useColumn } from '../../hooks/useColumn';
 import BulkBar from '../../components/crm/BulkBar';
 import { useOrg } from '../../hooks/OrgContext';
+import Icon from '../../components/crm/Icon';
+import { Loading, Menu, MenuItem, RecordTabs, SearchBox, Avatar, Empty, Who } from '../../components/crm/ui';
 import TagsEditor from '../../components/crm/TagsEditor';
 import { DesktopRecordTools, desktopColumns } from '../../lib/desktop';
 
@@ -200,7 +202,7 @@ export default function CrmCompanies() {
   const columns: UiColumn<any>[] = useMemo(() => {
     const importedOptions = [...new Set(Object.values(importLabels))];
     const built: UiColumn<any>[] = [
-      { id: 'name', label: 'Name', kind: 'text', value: (c) => c.name, locked: true, bold: true },
+      { id: 'name', label: 'Name', kind: 'text', value: (c) => c.name, locked: true, bold: true, render: (c) => <Who name={c.name} square /> },
       { id: 'website', label: 'Website', kind: 'text', value: (c) => (c.website_url ? c.website_url.replace(/^https?:\/\//, '') : null), exportValue: (c) => c.website_url, defaultVisible: true, dim: true },
       { id: 'contacts', label: 'Contacts', kind: 'number', value: (c) => (contactsByCompany[c.id] || []).length, defaultVisible: true },
       { id: 'deals', label: 'Deals', kind: 'number', value: (c) => (dealsByCompany[c.id] || []).length, defaultVisible: true },
@@ -236,7 +238,7 @@ export default function CrmCompanies() {
   };
 
   if (loading || size === 'counting') {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading companies…</div>;
+    return <Loading rows={8} what="companies" />;
   }
 
   const q = search.trim().toLowerCase();
@@ -244,51 +246,22 @@ export default function CrmCompanies() {
 
   return (
     <div>
-      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.4rem', flexWrap: 'wrap' }}>
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search companies…"
-          style={{ flex: 1, maxWidth: 320, padding: '0.6rem 0.9rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: '4px' }}
-        />
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <ExportButton data={exportFile.data} columns={exportFile.columns} filename="companies" label="Export CSV (all columns)" load={size === 'large' ? exportAll : undefined} />
-          <OwnerOnly permission="delete">
-            <button
-              onClick={() => setShowDuplicates(true)}
-              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
-            >
-              Find Duplicates
-            </button>
-          </OwnerOnly>
-          <OwnerOnly permission="create">
-            <button
-              onClick={() => setShowImport(true)}
-              style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
-            >
-              Import
-            </button>
-          </OwnerOnly>
-          <button
-            onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
-          >
-            Import History
-          </button>
-          <OwnerOnly permission="create">
-            <button
-              onClick={() => setShowNew(true)}
-              style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
-            >
-              + New Company
-            </button>
-          </OwnerOnly>
+      <div className="crm-bar">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search companies…" />
+        <div className="cx-push">
+          <Menu label="More" icon="more" iconOnly title="Import and export">
+            <OwnerOnly permission="create"><MenuItem icon="upload" onClick={() => setShowImport(true)}>Import</MenuItem></OwnerOnly>
+            <MenuItem icon="history" onClick={() => setShowImportHistory(true)}>Import history</MenuItem>
+            <ExportButton data={exportFile.data} columns={exportFile.columns} filename="companies" label="Export CSV (all columns)" load={size === 'large' ? exportAll : undefined} />
+            <OwnerOnly permission="delete"><MenuItem icon="merge" onClick={() => setShowDuplicates(true)}>Find duplicates</MenuItem></OwnerOnly>
+          </Menu>
+          <OwnerOnly permission="create"><button type="button" className="cx-btn primary" onClick={() => setShowNew(true)}><Icon name="plus" />New company</button></OwnerOnly>
         </div>
       </div>
 
-      {bulkNote && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
-      {size === 'large' && <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time.</div>}
-      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
+      {bulkNote && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
+      {size === 'large' && <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time.</div>}
+      {size === 'large' && big.error && <div role="alert" style={{ fontSize: '0.8rem', color: 'var(--red)', marginBottom: 8 }}>{big.error}</div>}
       <ViewTable
         columns={columns}
         rows={filtered}
@@ -366,11 +339,11 @@ function NewCompanyModal({ open, onClose, onCreated }: { open: boolean; onClose:
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="New Company">
+    <Modal open={open} onClose={onClose} title="New company">
       <form onSubmit={handleCreate}>
         <CompanyFormBoxes form={form} onChange={setForm} />
         <CustomFieldsInputs entityType="company" values={custom} onChange={(id, v) => setCustom((c) => ({ ...c, [id]: v }))} />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '1rem' }}>{error}</div>}
         <div style={{ display: 'flex', gap: '0.7rem' }}>
           <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
           <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
@@ -433,66 +406,80 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
     }
   }
 
+  const details = filledCompanyDetails(company);
+  const site = company.website_url ? company.website_url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
+  const total = deals.reduce((sum, d) => sum + (Number(d.value) || 0), 0);
   return (
-    <Modal open={!!company} onClose={onClose} title={editing ? 'Edit Company' : company.name}>
-      {editing ? (
-        <form onSubmit={handleSaveEdit}>
-          <CompanyFormBoxes form={editForm} onChange={setEditForm} />
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
-          <div style={{ display: 'flex', gap: '0.7rem' }}>
-            <button type="button" style={ghostBtnStyle} onClick={() => setEditing(false)} disabled={saving}>Cancel</button>
-            <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
+    <Modal open={!!company} onClose={onClose} title={company.name} width={940} side>
+      <div className="cx-rec-head">
+        <div className="top">
+          <Avatar name={company.name} size={46} square />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2>{company.name}</h2>
+            <div className="sub">{[company.industry, company.city, site].filter(Boolean).join(' · ') || 'No details yet'}</div>
           </div>
-        </form>
-      ) : (
-        <>
-          <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
-            {company.website_url || '— no website on file'} · added {new Date(company.created_at).toLocaleDateString()}{importLabel ? ` · imported from ${importLabel}` : ''}
-          </div>
+        </div>
+        <div className="cx-facts">
+          <div><div className="l">Contacts</div><div className="v big">{contacts.length}</div></div>
+          <div><div className="l">Deals</div><div className="v big">{deals.length}</div></div>
+          <div><div className="l">Value of all deals</div><div className="v big">{formatCurrency(total)}</div></div>
+        </div>
+        <div className="acts">
+          {!editing && <OwnerOnly permission="edit"><button type="button" className="cx-btn" onClick={() => { setEditForm(companyToForm(company)); setEditing(true); }}><Icon name="edit" />Edit</button></OwnerOnly>}
+          <OwnerOnly permission="delete"><button type="button" className="cx-btn plain danger" onClick={handleDelete} disabled={saving}><Icon name="trash" />Delete</button></OwnerOnly>
+        </div>
+        {error && !editing && <div className="cx-error" style={{ marginTop: 12 }}>{error}</div>}
+      </div>
 
-          {filledCompanyDetails(company).map((d) => (
-            <div key={d.key} style={{ display: 'flex', gap: '1rem', fontSize: '0.8rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)', alignItems: 'flex-start' }}>
-              <span style={{ flex: '0 0 110px', color: 'var(--dim)' }}>{d.label}</span>
-              <span style={{ flex: 1, whiteSpace: d.multiline ? 'pre-wrap' : 'normal', wordBreak: 'break-word' }}>{d.value}</span>
-            </div>
-          ))}
-
+      <div className="cx-rec">
+        <aside>
+          {editing ? (
+            <form onSubmit={handleSaveEdit}>
+              <h4>Edit company</h4>
+              <CompanyFormBoxes form={editForm} onChange={setEditForm} />
+              {error && <div className="cx-error">{error}</div>}
+              <div style={{ display: 'flex', gap: '0.6rem', marginBottom: 20 }}>
+                <button type="button" style={ghostBtnStyle} onClick={() => setEditing(false)} disabled={saving}>Cancel</button>
+                <button type="submit" style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save'}</button>
+              </div>
+            </form>
+          ) : (
+            <>
+              <h4>Details</h4>
+              <dl className="cx-dl">
+                {site && <><dt>Website</dt><dd>{company.website_url}</dd></>}
+                {details.map((d) => <div key={d.key} style={{ display: 'contents' }}><dt>{d.label}</dt><dd style={{ whiteSpace: d.multiline ? 'pre-wrap' : 'normal' }}>{d.value}</dd></div>)}
+                <dt>Added</dt><dd>{new Date(company.created_at).toLocaleDateString()}{importLabel ? `, imported from ${importLabel}` : ''}</dd>
+              </dl>
+            </>
+          )}
           {hasOwner && <AssigneeSelect table="companies" recordId={company.id} value={company.assignee_id ?? null} onChanged={onChanged} />}
-
           <TagsEditor table="companies" recordId={company.id} tags={company.tags} onChanged={onChanged} />
-
           <CustomFieldsSection entityType="company" entity={company} onChanged={onChanged} />
-
-          <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Contacts ({contacts.length})</div>
-          {contacts.length === 0 ? (
-            <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No contacts at this company.</div>
-          ) : contacts.map((c) => (
-            <div key={c.id} style={{ fontSize: '0.8rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>{c.name}</div>
-          ))}
-
-          <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.5rem' }}>Deals ({deals.length})</div>
-          {deals.length === 0 ? (
-            <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginBottom: '1rem' }}>No deals for this company.</div>
-          ) : deals.map((d) => (
-            <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', padding: '0.4rem 0', borderBottom: '1px solid var(--border)' }}>
-              <span>{d.title}</span><span style={{ color: 'var(--purple)' }}>{formatCurrency(d.value)}</span>
-            </div>
-          ))}
-
-          <DesktopRecordTools kind="company" record={company} contacts={contacts} onChanged={onChanged} />
-          <CompanySignals companyId={company.id} website={company.website_url} />
-          <ActivityTimeline companyId={company.id} />
-
-          <RecordHistory table="companies" recordId={company.id} refreshKey={[company.name, company.website_url, company.phone, company.email, company.address, company.city, company.industry, company.description].join('|')} />
-
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', margin: '1rem 0' }}>{error}</div>}
-
-          <div style={{ display: 'flex', gap: '0.7rem', marginTop: '1.2rem' }}>
-            <OwnerOnly permission="edit"><button type="button" style={ghostBtnStyle} onClick={() => { setEditForm(companyToForm(company)); setEditing(true); }}>Edit</button></OwnerOnly>
-            <OwnerOnly permission="delete"><button type="button" style={{ ...ghostBtnStyle, color: 'var(--red)', borderColor: 'rgba(239,68,68,0.3)' }} onClick={handleDelete} disabled={saving}>Delete</button></OwnerOnly>
-          </div>
-        </>
-      )}
+        </aside>
+        <div className="side">
+          <RecordTabs tabs={[
+            { key: 'activity', label: 'Activity', content: (
+              <>
+                <ActivityTimeline companyId={company.id} />
+                <CompanySignals companyId={company.id} website={company.website_url} />
+                <DesktopRecordTools kind="company" record={company} contacts={contacts} onChanged={onChanged} />
+              </>
+            ) },
+            { key: 'contacts', label: 'Contacts', count: contacts.length, content: contacts.length === 0 ? <Empty icon="users" title="No contacts at this company">A contact joins this list when their company is set to {company.name}.</Empty> : (
+              <div>{contacts.map((c) => (
+                <Link key={c.id} className="cx-row" to={`/crm/contacts?open=${c.id}`}><Avatar name={c.name} size={30} /><div className="main"><div className="t">{c.name}</div>{(c.job_title || c.email) && <div className="d">{[c.job_title, c.email].filter(Boolean).join(' · ')}</div>}</div><Icon name="right" size={14} /></Link>
+              ))}</div>
+            ) },
+            { key: 'deals', label: 'Deals', count: deals.length, content: deals.length === 0 ? <Empty icon="board" title="No deals with this company">Deals linked to {company.name} show here.</Empty> : (
+              <div>{deals.map((d) => (
+                <Link key={d.id} className="cx-row" to={`/crm/pipeline?open=${d.id}`}><div className="main"><div className="t">{d.title}</div></div><div className="r" style={{ color: 'var(--white)', fontWeight: 600 }}>{formatCurrency(d.value)}</div><Icon name="right" size={14} /></Link>
+              ))}</div>
+            ) },
+            { key: 'history', label: 'Changes', content: <RecordHistory table="companies" recordId={company.id} refreshKey={[company.name, company.website_url, company.phone, company.email, company.address, company.city, company.industry, company.description].join('|')} /> },
+          ]} />
+        </div>
+      </div>
     </Modal>
   );
 }

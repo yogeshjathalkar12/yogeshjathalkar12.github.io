@@ -5,7 +5,7 @@ import { NETWORKS, conversations, countSeries, dailySeries, fmtAgo, fmtNum, late
 import type { Network } from './insights';
 import { Shell, grid } from './pagekit';
 import type { PageProps } from './pagekit';
-import { Bars, Card, Empty, InsightList, Notice, ReplyComposer, Spark, Tile, TileRow, buttonStyle, note } from './ui';
+import { Bars, Card, Empty, InsightList, Notice, ReplyComposer, Spark, Tile, TileRow, note } from './ui';
 
 // Facebook and Instagram share one screen: a Page or an Instagram professional account has followers, posts, direct messages and comments,
 // and Meta lets a business answer a message only within 24 hours of the person's last one. The server enforces that rule too; the screen
@@ -69,11 +69,11 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
       <div style={grid(420)}>
         <Card title="Messages">
           {convs.length === 0 ? <Empty>No messages yet. When someone writes to your {isFacebook ? 'Page' : 'account'}, the conversation appears here the moment it arrives.</Empty> : convs.slice(0, 12).map((c) => (
-            <div key={c.senderId} style={{ padding: '8px 0', borderTop: '1px solid var(--border)' }}>
-              <div style={{ ...note, fontSize: 12 }}>
+            <div key={c.senderId} className="hb-item">
+              <div style={note}>
                 {c.from} · {fmtAgo(c.at)}{c.count > 1 ? ` · ${c.count} messages` : ''}
-                {c.buying ? <span style={{ color: '#f59e0b' }}> · buying interest</span> : null}
-                {c.replied ? <span style={{ color: '#3ecf8e' }}> · answered</span> : null}
+                {c.buying ? <span style={{ color: 'var(--amber)' }}> · buying interest</span> : null}
+                {c.replied ? <span style={{ color: 'var(--green)' }}> · answered</span> : null}
               </div>
               <div style={{ fontSize: 13.5, color: 'var(--white)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{c.text}</div>
               {canReply && !c.replied && (c.windowOpen ? (open === `m:${c.senderId}` ? (
@@ -81,7 +81,7 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
                   onSend={(text) => send(() => api.action(c.connectionId, 'send_message', { recipient_id: c.senderId, text }), `Reply sent on ${names.label}.`)} />
               ) : (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 6, flexWrap: 'wrap' }}>
-                  <button type="button" style={{ ...buttonStyle('ghost'), padding: '4px 10px' }} onClick={() => setOpen(`m:${c.senderId}`)}>Reply</button>
+                  <button type="button" className="cx-btn small" onClick={() => setOpen(`m:${c.senderId}`)}>Reply</button>
                   <span style={note}>You can reply for {c.hoursLeft} more {c.hoursLeft === 1 ? 'hour' : 'hours'}.</span>
                 </div>
               )) : <div style={{ ...note, marginTop: 4 }}>The 24-hour reply window has closed. {names.label} only allows a reply within 24 hours of their last message.</div>)}
@@ -91,16 +91,16 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
 
         <Card title="Comments on your posts">
           {comments.length === 0 ? <Empty>No comments yet.</Empty> : comments.slice(0, 12).map((c) => (
-            <div key={c.id || c.at} style={{ padding: '8px 0', borderTop: '1px solid var(--border)' }}>
-              <div style={{ ...note, fontSize: 12 }}>
+            <div key={c.id || c.at} className="hb-item">
+              <div style={note}>
                 {c.author} · {fmtAgo(c.at)}
-                {c.buying ? <span style={{ color: '#f59e0b' }}> · buying interest</span> : null}
+                {c.buying ? <span style={{ color: 'var(--amber)' }}> · buying interest</span> : null}
               </div>
               <div style={{ fontSize: 13.5, color: 'var(--white)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{c.text}</div>
               {canReply && c.id && (c.replied ? <div style={note}>You replied.</div> : open === `c:${c.id}` ? (
                 <ReplyComposer limit={isFacebook ? 8000 : 2200} busy={busy} placeholder={`Write your reply. It is posted publicly on ${names.label} when you press Send.`} onCancel={() => setOpen(null)} onDraft={() => api.draftReply(c.connectionId, { text: c.text, author: c.author, kind: 'comment' })}
                   onSend={(text) => send(() => api.action(c.connectionId, 'reply_comment', { comment_id: c.id, text }), `Reply posted on ${names.label}.`)} />
-              ) : <button type="button" style={{ ...buttonStyle('ghost'), marginTop: 6, padding: '4px 10px' }} onClick={() => setOpen(`c:${c.id}`)}>Reply</button>)}
+              ) : <button type="button" className="cx-btn small" onClick={() => setOpen(`c:${c.id}`)}>Reply</button>)}
             </div>
           ))}
         </Card>
@@ -109,7 +109,7 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
       <div style={grid(420)}>
         <Card title="Latest posts">
           {posts.length === 0 ? <Empty>No posts read yet.</Empty> : posts.map((p) => (
-            <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '7px 0', borderTop: '1px solid var(--border)', fontSize: 13 }}>
+            <div key={p.id} className="hb-item line">
               <a href={p.url || '#'} onClick={(e) => { e.preventDefault(); if (p.url) openLink(p.url); }} style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--white)', textDecoration: 'none' }}>{p.title}</a>
               <span style={{ color: 'var(--dim)', whiteSpace: 'nowrap' }}>
                 {isFacebook
@@ -119,7 +119,7 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
             </div>
           ))}
         </Card>
-        <Card title="Messages per day, last 14 days"><Bars points={countSeries(sigs, names.msg, 14)} color="#3ecf8e" /></Card>
+        <Card title="Messages per day, last 14 days"><Bars points={countSeries(sigs, names.msg, 14)} color="var(--green)" /></Card>
       </div>
     </Shell>
   );

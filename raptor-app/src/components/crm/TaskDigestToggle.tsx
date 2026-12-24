@@ -28,9 +28,9 @@ export default function TaskDigestToggle() {
     setOn(next);
   }
 
-  if (on === null) return error ? <span style={{ fontSize: '0.72rem', color: 'var(--red)' }}>{error}</span> : null;
+  if (on === null) return error ? <span style={{ fontSize: '0.8rem', color: 'var(--red)' }}>{error}</span> : null;
   return (
-    <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.76rem', color: 'var(--dim)', cursor: 'pointer' }}
+    <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', color: 'var(--dim)', cursor: 'pointer' }}
       title={`Each morning, a list of your tasks that are overdue or due that day is emailed to ${user?.email || 'you'}. Nothing is sent on a day with nothing due.`}>
       <input type="checkbox" checked={on} disabled={busy} onChange={(e) => change(e.target.checked)} />
       Email me a daily summary

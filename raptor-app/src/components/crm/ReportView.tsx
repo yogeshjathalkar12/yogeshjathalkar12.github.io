@@ -16,7 +16,7 @@ export default function ReportView({ result, chart }: { result: ReportResult; ch
     return (
       <div style={{ padding: '1.4rem 0', textAlign: 'center' }}>
         <div style={{ fontWeight: 650, fontSize: '1.8rem', letterSpacing: 0 }} data-testid="report-number">{shownValue(result, result.total)}</div>
-        <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>{result.measureName}</div>
+        <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>{result.measureName}</div>
       </div>
     );
   }

@@ -4,7 +4,7 @@ import { api } from './env';
 import { countSeries, fmtAgo, fmtNum, leadInsights, leadKey, leadRows } from './insights';
 import { Shell, grid } from './pagekit';
 import type { PageProps } from './pagekit';
-import { Bars, Card, Empty, InsightList, Notice, Tile, TileRow, buttonStyle, note } from './ui';
+import { Bars, Card, Empty, InsightList, Notice, Tile, TileRow, note } from './ui';
 
 const channel = CHANNELS.find((c) => c.key === 'leads')!;
 const DAY = 86400000;
@@ -64,26 +64,26 @@ export default function LeadsPage(props: PageProps) {
 
       <div style={grid(360)}>
         <Card title="What this tells you"><InsightList items={leadInsights(sigs, inCrm)} /></Card>
-        <Card title="Leads per day, last 14 days"><Bars points={countSeries(sigs, 'lead', 14)} color="#3ecf8e" /></Card>
+        <Card title="Leads per day, last 14 days"><Bars points={countSeries(sigs, 'lead', 14)} color="var(--green)" /></Card>
       </div>
 
       {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
 
-      <Card title="Your leads" right={waiting.length > 1 ? <button type="button" style={buttonStyle('primary', busy !== null)} disabled={busy !== null} onClick={() => add(waiting)}>{busy === 'all' ? 'Adding…' : `Add ${waiting.length} to CRM`}</button> : undefined}>
+      <Card title="Your leads" right={waiting.length > 1 ? <button type="button" className="cx-btn primary" disabled={busy !== null} onClick={() => add(waiting)}>{busy === 'all' ? 'Adding…' : `Add ${waiting.length} to CRM`}</button> : undefined}>
         {rows.length === 0 ? <Empty>No leads yet. When someone fills in one of your Facebook or Instagram lead forms, they appear here within seconds.</Empty> : rows.slice(0, 40).map((r) => {
           const saved = !!inCrm && inCrm.has(leadKey(r));
           return (
-            <div key={r.id} style={{ padding: '10px 0', borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
+            <div key={r.id} className="hb-item line">
               <div style={{ minWidth: 0, flex: '1 1 260px' }}>
-                <div style={{ color: 'var(--white)', fontSize: 14.5 }}>{r.name || r.email || r.phone || 'Lead'}{r.company ? <span style={note}> · {r.company}</span> : null}</div>
+                <div style={{ color: 'var(--white)', fontWeight: 600 }}>{r.name || r.email || r.phone || 'Lead'}{r.company ? <span style={note}> · {r.company}</span> : null}</div>
                 <div style={{ ...note, fontSize: 12.5, overflowWrap: 'anywhere' }}>{[r.email, r.phone].filter((x) => x && x !== (r.name || r.email || r.phone)).join(' · ') || (r.name || r.email || r.phone ? '' : 'No contact details left')}</div>
-                <div style={{ ...note, fontSize: 12 }}>
+                <div style={note}>
                   {[r.campaign, r.ad && r.ad !== r.campaign ? r.ad : '', r.platform === 'ig' ? 'Instagram' : r.platform === 'fb' ? 'Facebook' : '', fmtAgo(r.at)].filter(Boolean).join(' · ')}
                 </div>
               </div>
               <div style={{ alignSelf: 'center' }}>
-                {saved ? <span style={{ ...note, color: '#3ecf8e' }}>In your CRM</span> : (
-                  <button type="button" style={buttonStyle('ghost', busy !== null || (!r.email && !r.phone && !r.name))} disabled={busy !== null || (!r.email && !r.phone && !r.name)} onClick={() => add([r])}>
+                {saved ? <span style={{ ...note, color: 'var(--green)' }}>In your CRM</span> : (
+                  <button type="button" className="cx-btn small" disabled={busy !== null || (!r.email && !r.phone && !r.name)} onClick={() => add([r])}>
                     {busy === r.id ? 'Adding…' : 'Add to CRM'}
                   </button>
                 )}

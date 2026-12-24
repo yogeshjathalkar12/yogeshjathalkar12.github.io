@@ -14,8 +14,8 @@ import { emailQuote } from '../../lib/quoteMail';
 
 // CRM > Quotes (db/migrations/2026-11-29_f_quotes.sql): quotes made from the price list, shared by a private link.
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1rem 1.2rem' };
-const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
+const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '1rem 1.2rem' };
+const small: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6 };
 const COLORS: Record<string, string> = { accepted: 'var(--green)', declined: 'var(--red)', sent: 'var(--amber)', draft: 'var(--dim)', cancelled: 'var(--dim2)' };
 
 export default function CrmQuotes() {
@@ -182,7 +182,7 @@ export default function CrmQuotes() {
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignSelf: 'flex-start' }}>
           <button type="button" style={toolBtnStyle} onClick={() => setShowProducts(true)}>Products</button>
           {(isOwner || isAdmin) && <button type="button" style={toolBtnStyle} onClick={openSettings}>Your business details</button>}
-          {can('create') && <button type="button" style={toolPrimaryStyle} onClick={() => { setProblem(''); setEditing({ quote: null, draft: newQuote(activeCurrencyCode()) }); }}>+ New quote</button>}
+          {can('create') && <button type="button" style={toolPrimaryStyle} onClick={() => { setProblem(''); setEditing({ quote: null, draft: newQuote(activeCurrencyCode()) }); }}>New quote</button>}
         </div>
       </div>
       {problem && !editing && !settings && <div role="alert" style={{ ...small, color: 'var(--red)', marginBottom: 10 }}>{problem}</div>}

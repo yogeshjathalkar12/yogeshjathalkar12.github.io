@@ -11,10 +11,12 @@ import { loadPipelineStages, type PipelineStage } from '../../lib/pipelineStages
 import { loadPipelines } from '../../lib/pipelines';
 import { dealProbability } from '../../lib/forecast';
 import { type ReportConfig, type ReportContext, type Source, SOURCE_TABLES, SOURCE_COLUMNS, STARTERS, blankConfig, fieldsOf, readConfig, runReport } from '../../lib/reports';
-import Modal, { fieldInputStyle, fieldLabelStyle, ghostBtnStyle, primaryBtnStyle, toolBtnStyle } from '../../components/crm/Modal';
+import Modal, { fieldInputStyle, fieldLabelStyle, ghostBtnStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import ReportBuilder from '../../components/crm/ReportBuilder';
 import ReportView from '../../components/crm/ReportView';
 import ExportButton from '../../components/crm/ExportButton';
+import Icon from '../../components/crm/Icon';
+import { Loading, Segmented } from '../../components/crm/ui';
 import CrmOverview from './CrmOverview';
 
 // CRM > Dashboard: where the deals stand and what happened last (what used to be the Overview tab), then the organization's own reports
@@ -25,7 +27,7 @@ interface Saved { id: string; name: string; config: any; created_by: string | nu
 const MAIN_DASHBOARD = 'Main';
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '1rem 1.15rem', minWidth: 0 };
-const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
+const small: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6 };
 
 export default function CrmDashboard() {
   const { user } = useAuth();
@@ -141,16 +143,16 @@ export default function CrmDashboard() {
       : { id: null, name: '', dashboard: current, config: blankConfig() });
   };
 
-  if (state === 'loading') return <div style={small}>Loading your dashboard…</div>;
+  if (state === 'loading') return <Loading rows={5} what="your dashboard" />;
   if (state === 'missing') return <div style={card}><div style={small}>Custom reports need a database update first: run <b>2026-11-28_o_reports.sql</b> in Supabase.</div></div>;
   if (state === 'error') return <div style={card}><div style={{ ...small, color: 'var(--red)' }}>Could not load the reports: {message}</div></div>;
 
   return (
-    <div style={{ overflowY: 'auto', height: '100%' }}>
+    <div>
       <CrmOverview actions={(
         <>
-          {reports.length > 0 && <button type="button" style={toolBtnStyle} onClick={() => window.print()}>Print or save as PDF</button>}
-          <button type="button" style={toolBtnStyle} onClick={() => open(null)}>+ New report</button>
+          {reports.length > 0 && <button type="button" className="cx-btn" onClick={() => window.print()}>Print or save as PDF</button>}
+          <button type="button" className="cx-btn" onClick={() => open(null)}><Icon name="plus" />New report</button>
         </>
       )} />
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.8rem', flexWrap: 'wrap', margin: '1.6rem 0 0.9rem' }}>
@@ -158,19 +160,14 @@ export default function CrmDashboard() {
         <span style={{ ...small }}>Built by your team. The numbers cover the records each person may see.</span>
       </div>
       {boards && names.length > 1 && (
-        <div className="no-print" role="tablist" aria-label="Dashboards" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: '1rem' }}>
-          {names.map((n) => (
-            <button key={n} type="button" role="tab" aria-selected={n === current} onClick={() => setBoard(n)}
-              style={{ ...toolBtnStyle, color: n === current ? 'var(--white)' : 'var(--dim)', borderColor: n === current ? 'var(--purple)' : 'var(--border)' }}>{n}</button>
-          ))}
-        </div>
+        <div className="no-print" style={{ marginBottom: '1rem' }}><Segmented label="Dashboards" value={current} onChange={setBoard} choices={names.map((n) => ({ key: n, label: n }))} /></div>
       )}
       {problem && !editing && <div role="alert" style={{ ...small, color: 'var(--red)', marginBottom: 10 }}>{problem}</div>}
 
       {reports.length === 0 && (
         <div style={{ ...card, textAlign: 'center' }}>
           <div style={{ ...small, marginBottom: 12 }}>No reports yet. Build your own, or start with four common ones.</div>
-          <button type="button" style={toolBtnStyle} onClick={addStarters}>Add the four common reports</button>
+          <button type="button" className="cx-btn" onClick={addStarters}>Add the four common reports</button>
         </div>
       )}
 
@@ -190,7 +187,7 @@ export default function CrmDashboard() {
                       columns={[{ key: 'group', label: groupLabel }, ...(result.series || []).map((s, i) => ({ key: `s${i}`, label: s })), { key: 'value', label: result.measureName }, { key: 'records', label: 'Records' }]}
                       filename={`${r.name.replace(/[^\w -]+/g, '').trim() || 'report'}.csv`} label="CSV" />
                   )}
-                  {mine(r) && <button type="button" style={toolBtnStyle} onClick={() => open(r)}>Edit</button>}
+                  {mine(r) && <button type="button" className="cx-btn small" onClick={() => open(r)}>Edit</button>}
                 </div>
               </div>
               {failed[config.source] ? <div style={{ ...small, color: 'var(--red)' }}>Could not load: {failed[config.source]}</div>
@@ -198,7 +195,7 @@ export default function CrmDashboard() {
                   : (
                     <>
                       <ReportView result={result} chart={config.chart} />
-                      <div style={{ fontSize: '0.7rem', color: 'var(--dim)' }}>{result.measureName} · {result.count.toLocaleString()} record{result.count === 1 ? '' : 's'}</div>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>{result.measureName} · {result.count.toLocaleString()} record{result.count === 1 ? '' : 's'}</div>
                     </>
                   )}
             </section>

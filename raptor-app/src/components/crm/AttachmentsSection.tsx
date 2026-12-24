@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { fieldLabelStyle, ghostBtnStyle } from './Modal';
+import Icon from './Icon';
+import { Empty } from './ui';
 import { type Attachment, listAttachments, uploadAttachment, deleteAttachment, getSignedUrl } from '../../lib/attachments';
 import type { CustomFieldEntity } from '../../lib/customFields';
 import { useOrg } from '../../hooks/OrgContext';
@@ -71,23 +72,18 @@ export default function AttachmentsSection({ entityType, entityId }: Attachments
   if (loading) return null;
 
   return (
-    <div style={{ marginTop: '1.2rem', paddingTop: '0.8rem', borderTop: '1px solid var(--border)' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <label style={{ ...fieldLabelStyle, marginBottom: 0 }}>Attachments</label>
-        <OwnerOnly permission="create">
-          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.65rem', padding: '0.2rem 0.6rem' }} onClick={() => fileRef.current?.click()} disabled={busy}>
-            + Upload
-          </button>
-        </OwnerOnly>
-        <input type="file" ref={fileRef} onChange={handleUpload} style={{ display: 'none' }} />
-      </div>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem', marginTop: '0.4rem' }}>{error}</div>}
-      {files.length === 0 && <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.4rem' }}>No files attached.</div>}
+    <div>
+      <OwnerOnly permission="create">
+        <div style={{ marginBottom: 12 }}><button type="button" className="cx-btn" onClick={() => fileRef.current?.click()} disabled={busy}><Icon name="upload" />{busy ? 'Working…' : 'Add a file'}</button></div>
+      </OwnerOnly>
+      <input type="file" ref={fileRef} onChange={handleUpload} style={{ display: 'none' }} />
+      {error && <div className="cx-error">{error}</div>}
+      {files.length === 0 && <Empty icon="file" title="No files yet">Contracts, briefs and other papers for this record.</Empty>}
       {files.map((att) => (
-        <div key={att.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.5rem 0', borderTop: '1px solid var(--border)' }}>
-          <span style={{ fontSize: '0.78rem', flex: 1, cursor: 'pointer', color: 'var(--purple)' }} onClick={() => handleDownload(att)}>{att.file_name}</span>
-          <span style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>{formatSize(att.file_size)}</span>
-          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', fontSize: '0.65rem', padding: '0.2rem 0.5rem' }} onClick={() => handleDelete(att)} disabled={busy}>✕</button>
+        <div key={att.id} className="cx-row">
+          <span className="cx-dot"><Icon name="file" size={15} /></span>
+          <div className="main"><button type="button" className="cx-link" onClick={() => handleDownload(att)}>{att.file_name}</button><div className="d">{formatSize(att.file_size)}</div></div>
+          <button type="button" className="cx-btn plain icon small" aria-label={`Delete ${att.file_name}`} title="Delete" onClick={() => handleDelete(att)} disabled={busy}><Icon name="trash" size={15} /></button>
         </div>
       ))}
     </div>

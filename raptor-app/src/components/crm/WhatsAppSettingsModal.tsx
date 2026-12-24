@@ -108,15 +108,15 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
               <label
                 key={m.value}
                 style={{
-                  display: 'flex', gap: '0.6rem', alignItems: 'flex-start', cursor: 'pointer', padding: '0.7rem 0.8rem', borderRadius: 4,
+                  display: 'flex', gap: '0.6rem', alignItems: 'flex-start', cursor: 'pointer', padding: '0.7rem 0.8rem', borderRadius: 7,
                   border: `1px solid ${mode === m.value ? 'var(--purple)' : 'var(--border)'}`,
-                  background: mode === m.value ? 'rgba(168,85,247,0.08)' : 'transparent',
+                  background: mode === m.value ? 'var(--accent-soft)' : 'transparent',
                 }}
               >
                 <input type="radio" name="wa-mode" checked={mode === m.value} onChange={() => setMode(m.value)} style={{ marginTop: 3 }} />
                 <span>
                   <span style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{m.title}</span>
-                  <span style={{ display: 'block', fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 }}>{m.text}</span>
+                  <span style={{ display: 'block', fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6 }}>{m.text}</span>
                 </span>
               </label>
             ))}
@@ -126,7 +126,7 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
             <>
               <label style={fieldLabelStyle}>Send from this WhatsApp number</label>
               {accounts.length === 0 ? (
-                <div style={{ fontSize: '0.76rem', color: 'var(--red)', marginBottom: '1rem' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--red)', marginBottom: '1rem' }}>
                   No WhatsApp number is connected yet. Connect one under WhatsApp, Connection, then come back.
                 </div>
               ) : (
@@ -137,7 +137,7 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
 
               <label style={fieldLabelStyle}>Template name</label>
               <input style={fieldInputStyle} value={template} placeholder="e.g. intro_offer" onChange={(e) => setTemplate(e.target.value.toLowerCase())} />
-              <div style={{ fontSize: '0.7rem', color: 'var(--dim)', lineHeight: 1.7, margin: '-0.6rem 0 1rem' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.7, margin: '-0.6rem 0 1rem' }}>
                 WhatsApp only lets you start a chat with a template Meta has approved. Type its name exactly as in WhatsApp Manager, Message Templates.
                 Your Meta test number comes with one called <code>hello_world</code>, which has no variables.
               </div>
@@ -158,14 +158,14 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
                   </select>
                 </div>
               ))}
-              <div style={{ fontSize: '0.7rem', color: 'var(--dim)', lineHeight: 1.7, margin: '0.2rem 0 1rem' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.7, margin: '0.2rem 0 1rem' }}>
                 Pick one for each blank in your template, in order. The number of blanks must match your template exactly, or WhatsApp refuses the message.
               </div>
 
               <label style={fieldLabelStyle}>Country code for 10-digit numbers</label>
               <input style={fieldInputStyle} value={countryCode} inputMode="numeric" maxLength={3} onChange={(e) => setCountryCode(e.target.value.replace(/\D/g, ''))} />
 
-              <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: '1rem', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: '1rem', cursor: 'pointer' }}>
                 <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} style={{ marginTop: 2 }} />
                 <span>
                   My contacts agreed to receive WhatsApp messages from me. WhatsApp can ban a number that messages people who did not agree, and I am responsible for who I message.
@@ -173,14 +173,14 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
                 </span>
               </label>
 
-              <div style={{ fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: '1rem' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: '1rem' }}>
                 Messages are sent while Raptor is open in your browser, within your WhatsApp number's business hours and daily limit.
                 Nobody is messaged twice within 30 days, and people who answered STOP are skipped. A Meta test number can only message the phone numbers you added to its allowed list.
               </div>
             </>
           )}
 
-          {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.8rem' }}>{error}</div>}
+          {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '0.8rem' }}>{error}</div>}
           <div style={{ display: 'flex', gap: '0.6rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={onClose}>Cancel</button>
             <button type="button" style={primaryBtnStyle} disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save'}</button>

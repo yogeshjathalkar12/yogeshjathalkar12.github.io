@@ -46,9 +46,9 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Create Audience Segment" width={480}>
+    <Modal open={open} onClose={onClose} title="New audience list" width={480}>
       <form onSubmit={handleCreate}>
-        <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Segment Name *
         </label>
         <input
@@ -59,7 +59,7 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
           required
         />
 
-        <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Description
         </label>
         <input
@@ -71,11 +71,11 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
 
         <div style={{ display: 'flex', gap: '0.8rem' }}>
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
               Contact Status
             </label>
             <select style={fieldInputStyle} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-              <option value="all">All Statuses</option>
+              <option value="all">All statuses</option>
               <option value="hot">Hot</option>
               <option value="active">Active</option>
               <option value="cold">Cold</option>
@@ -83,7 +83,7 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
           </div>
 
           <div style={{ flex: 1 }}>
-            <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+            <label style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
               Minimum Lead Score
             </label>
             <input
@@ -99,7 +99,7 @@ export default function AudienceSegmentModal({ open, onClose, onCreated }: Audie
           <button
             type="button"
             onClick={onClose}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem' }}
+            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1rem', borderRadius: 7, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.8rem' }}
           >
             Cancel
           </button>

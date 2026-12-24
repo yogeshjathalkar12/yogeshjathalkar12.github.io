@@ -37,9 +37,9 @@ export default function SmsSection() {
 
   const props: PageProps = { data, providers, reload, canManage, goTo: () => {} };
   return (
-    <div style={{ padding: '2rem', maxWidth: 1200 }}>
+    <div className="hub">
       {error ? <Notice tone="warn">{error}</Notice> : null}
-      {ready ? <SmsPage {...props} /> : <div style={{ color: 'var(--dim)', fontSize: 13 }}>Loading…</div>}
+      {ready ? <SmsPage {...props} top /> : <div style={{ color: 'var(--dim)', fontSize: 13 }}>Loading…</div>}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { signInService } from './core';
 import type { Connection, ProviderInfo } from './core';
 import { api, hooksBase, openUrl } from './env';
 import { fmtAgo } from './insights';
-import { Card, CopyBox, FieldInput, Notice, StatusPill, Steps, buttonStyle, initialValues, note } from './ui';
+import { Card, CopyBox, FieldInput, Notice, StatusPill, Steps, initialValues, note } from './ui';
 
 // Set up, look after and remove the connections of ONE channel. Every channel tab shows this at the top, so connecting never means
 // leaving the page: the steps, the form and the result are all here. Which fields a connection needs, and its setup steps, come
@@ -29,6 +29,7 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
   const [values, setValues] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<Message>(null);
+  const [managing, setManaging] = useState(false);
   const [eventsDraft, setEventsDraft] = useState<Record<string, string[]>>({});
 
   const info = (provider: string) => providers.find((p) => p.provider === provider);
@@ -79,13 +80,37 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
 
   const eventsOf = (c: Connection, p: ProviderInfo): string[] => eventsDraft[c.id] || (c.config && c.config.events) || (p.extra && p.extra.default_events) || [];
 
+  // While every connection works there is nothing to do here, so they take one line; whatever needs a person opens by itself.
+  const needsYou = mine.length === 0 || mine.some((c) => { const p = info(c.provider); return c.status !== 'connected' || !!c.last_error || (!!p && p.inbound && c.provider !== 'telegram' && !!c.external_id && !c.last_sync_at); });
+  const open = needsYou || managing;
+  const syncable = mine.filter((c) => { const p = info(c.provider); return p && p.syncable && c.status === 'connected'; });
+
+  if (!open) {
+    return (
+      <div className="hb-conns">
+        {intro}
+        {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
+        <div className="line">
+          <StatusPill status="connected" />
+          <span className="names">{mine.map((c) => c.label || (info(c.provider) || { title: c.provider }).title).join(', ')}</span>
+          {mine.some((c) => c.last_sync_at) ? <span style={note}>last data {fmtAgo(mine.map((c) => c.last_sync_at).filter(Boolean).sort().reverse()[0] as string)}</span> : null}
+          <span className="acts">
+            {canManage && syncable.length > 0 ? <button type="button" className="cx-btn small" disabled={busy !== null} onClick={() => run('sync-all', async () => { for (const c of syncable) await api.refresh(c.id); return 'Refreshed.'; })}>{busy === 'sync-all' ? 'Refreshing…' : 'Refresh now'}</button> : null}
+            {canManage ? <button type="button" className="cx-btn small" onClick={() => setManaging(true)}>Manage connection</button> : null}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div style={{ marginBottom: 18 }}>
+    <div className="hb-conns">
+      {!needsYou ? <div className="line"><span className="names">Connection</span><span className="acts"><button type="button" className="cx-btn small" onClick={() => setManaging(false)}>Done</button></span></div> : null}
       {intro}
       {message ? <Notice tone={message.tone}>{message.text}</Notice> : null}
 
       {mine.length > 0 && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: 12, marginBottom: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0 14px' }}>
           {mine.map((c) => {
             const p = info(c.provider);
             const events = p && p.extra && p.extra.events;
@@ -120,7 +145,7 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
                       );
                     })}
                     {eventsDraft[c.id] && (
-                      <button type="button" style={{ ...buttonStyle('ghost', busy !== null), marginTop: 8 }} disabled={busy !== null}
+                      <button type="button" className="cx-btn" style={{ marginTop: 8 }} disabled={busy !== null}
                         onClick={() => run(`events-${c.id}`, async () => { await api.saveSettings(c.id, { events: eventsDraft[c.id] }); setEventsDraft((d) => { const n = { ...d }; delete n[c.id]; return n; }); return 'Alert choices saved.'; })}>
                         Save these choices
                       </button>
@@ -130,24 +155,24 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
 
                 {canManage && (
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-                    {p && p.auth === 'oauth' && c.status === 'error' && <button type="button" style={buttonStyle('primary', busy !== null)} disabled={busy !== null} onClick={() => signIn(p)}>Sign in again</button>}
+                    {p && p.auth === 'oauth' && c.status === 'error' && <button type="button" className="cx-btn primary" disabled={busy !== null} onClick={() => signIn(p)}>Sign in again</button>}
                     {p && p.actions.filter((a) => a.fields.length === 0).map((a) => (
-                      <button key={a.name} type="button" style={buttonStyle('ghost', busy !== null)} disabled={busy !== null || c.status === 'paused'}
+                      <button key={a.name} type="button" className="cx-btn" disabled={busy !== null || c.status === 'paused'}
                         onClick={() => run(`action-${c.id}-${a.name}`, async () => { await api.action(c.id, a.name); return 'Done. Check the other side to see it arrive.'; })}>
                         {busy === `action-${c.id}-${a.name}` ? 'Sending…' : a.label}
                       </button>
                     ))}
                     {p && p.syncable && (
-                      <button type="button" style={buttonStyle('ghost', busy !== null || c.status === 'paused')} disabled={busy !== null || c.status === 'paused'}
+                      <button type="button" className="cx-btn" disabled={busy !== null || c.status === 'paused'}
                         onClick={() => run(`sync-${c.id}`, async () => { await api.refresh(c.id); return 'Refreshed.'; })}>
                         {busy === `sync-${c.id}` ? 'Refreshing…' : 'Refresh now'}
                       </button>
                     )}
-                    <button type="button" style={buttonStyle('ghost', busy !== null)} disabled={busy !== null}
+                    <button type="button" className="cx-btn" disabled={busy !== null}
                       onClick={() => run(`pause-${c.id}`, async () => { await api.pause(c.id, c.status !== 'paused'); return c.status === 'paused' ? 'Resumed.' : 'Paused.'; })}>
                       {c.status === 'paused' ? 'Resume' : 'Pause'}
                     </button>
-                    <button type="button" style={buttonStyle('danger', busy !== null)} disabled={busy !== null}
+                    <button type="button" className="cx-btn danger" disabled={busy !== null}
                       onClick={() => { if (window.confirm(`Disconnect "${c.label}"? Its saved numbers are removed too${p && p.auth === 'oauth' ? `, and Raptor’s saved access to your ${signInService(p.provider)} account is removed` : ''}.`)) run(`del-${c.id}`, async () => { await api.remove(c.id); return 'Disconnected.'; }); }}>
                       Disconnect
                     </button>
@@ -165,7 +190,7 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: adding ? 14 : 0 }}>
             {options.map((p) => (
               <button key={p.provider} type="button" disabled={busy !== null}
-                style={{ ...buttonStyle(adding === p.provider ? 'primary' : 'ghost', busy !== null) }} onClick={() => choose(p.provider)}>
+                className={`cx-btn${adding === p.provider ? ' on' : ''}`} aria-pressed={adding === p.provider} onClick={() => choose(p.provider)}>
                 {p.title}
               </button>
             ))}
@@ -180,13 +205,13 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
               ) : null}
               {p.help.length > 0 && <Steps items={p.help} />}
               {p.auth === 'oauth' ? (
-                <button type="button" style={buttonStyle('primary', !p.available || busy !== null)} disabled={!p.available || busy !== null} onClick={() => signIn(p)}>
+                <button type="button" className="cx-btn primary" disabled={!p.available || busy !== null} onClick={() => signIn(p)}>
                   {busy === `signin-${p.provider}` ? `Opening ${signInService(p.provider)}…` : p.provider.startsWith('meta_') ? 'Connect with Facebook' : 'Sign in with Google'}
                 </button>
               ) : (
                 <form onSubmit={(e) => { e.preventDefault(); submitAdd(p); }} style={{ maxWidth: 560 }}>
                   {p.fields.map((f) => <FieldInput key={f.name} field={f} value={values[f.name] || ''} onChange={(v) => setValues({ ...values, [f.name]: v })} />)}
-                  <button type="submit" style={buttonStyle('primary', !p.available || busy !== null)} disabled={!p.available || busy !== null}>
+                  <button type="submit" className="cx-btn primary" disabled={!p.available || busy !== null}>
                     {busy === `add-${p.provider}` ? 'Connecting…' : 'Connect'}
                   </button>
                 </form>

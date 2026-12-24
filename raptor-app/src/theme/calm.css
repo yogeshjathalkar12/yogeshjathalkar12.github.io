@@ -57,59 +57,9 @@ button[style*="var(--grad)"]:hover, .dash-billing-btn:hover, .dash-billing-btn-p
 /* the CRM's small tabs under the header row */
 .crm-sub { margin-bottom: 1.1rem; }
 
-/* a row of tools above a CRM screen (Deals): one line, one size, one look; it scrolls sideways if the window is too narrow for all of it */
-.crm-toolbar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: safe flex-end; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.crm-toolbar::-webkit-scrollbar { display: none; }
-.crm-toolbar > *, .crm-toolbar button, .crm-toolbar select { flex: none; }
-.crm-toolbar button, .crm-toolbar select, .crm-toolbar a { font-family: inherit !important; font-size: 0.78rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.38rem 0.65rem !important; border-radius: 6px !important; white-space: nowrap; line-height: 1.3; }
-.crm-toolbar button[style*="var(--grad)"] { background: #7c3aed !important; }
-.crm-toolbar > :last-child { position: sticky; right: 0; }
-
 /* the credits pill is not shown in the top bar (the balance is in the menu under the person's name) */
 .dash-credits-pill { display: none !important; }
 .dash-topbar .dash-billing-btn, .dash-topbar .dash-billing-btn-primary, .dash-topbar-right > button { display: none !important; }
-
-/* a bar of tools at the top of a CRM screen (search, filters, buttons): one line, one compact size, one look. Text that describes the screen shrinks
-   first; the buttons never wrap. */
-.crm-bar { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; justify-content: space-between; gap: 10px !important; overflow-x: auto; scrollbar-width: none; }
-.crm-bar::-webkit-scrollbar { display: none; }
-.crm-bar div { flex-wrap: nowrap !important; }
-.crm-bar > div:has(button, select) { flex: none !important; display: flex; gap: 6px !important; align-items: center; align-self: center !important; }
-.crm-bar > div:not(:has(button, select)) { flex: 1 1 0; min-width: 0; }
-.crm-bar > input { flex: 1 1 180px !important; min-width: 140px; max-width: 320px !important; }
-.crm-bar > button, .crm-bar > select { flex: none !important; }
-.crm-bar button, .crm-bar select, .crm-bar input { font-family: inherit !important; font-size: 0.78rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.38rem 0.65rem !important; border-radius: 6px !important; white-space: nowrap; line-height: 1.3; }
-.crm-bar button[style*="var(--grad)"] { background: #7c3aed !important; }
-.crm-bar button:not([style*="var(--grad)"]), .crm-toolbar button:not([style*="var(--grad)"]) { color: var(--white) !important; }
-.crm-bar button:disabled, .crm-toolbar button:disabled { opacity: 0.5; }
-.crm-bar label, .crm-toolbar label { display: inline-flex !important; align-items: center; gap: 6px; white-space: nowrap; font-size: 0.78rem !important; letter-spacing: 0 !important; text-transform: none !important; }
-
-/* the CRM's tables (Contacts, Companies...): a light header, rows about 40 px high, a hover, small buttons in the cells */
-.vt thead tr:first-child { background: var(--surface2) !important; }
-.vt thead th { color: var(--dim); letter-spacing: 0; text-transform: none; }
-.vt tbody tr.vt-row:hover { background: var(--surface2); }
-.vt tbody tr.vt-row:last-child { border-bottom: 0 !important; }
-.vt td button { font-family: inherit !important; font-size: 0.74rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.2rem 0.55rem !important; border-radius: 6px !important; white-space: nowrap; }
-.vt td { font-size: 0.86rem; }
-.vt td button { background: transparent !important; border: 0 !important; color: var(--purple) !important; padding: 0.2rem 0.3rem !important; }
-.vt td button:hover { text-decoration: underline; }
-.crm-bar > input { flex: 1 1 220px !important; min-width: 180px !important; }
-.vt td button { box-shadow: none !important; }
-
-/* Deals: the cards. The Call button is the one solid button, the others are outlined; no hover glow */
-.deal-card { transition: border-color 0.15s; }
-.deal-card:hover { border-color: var(--dim2) !important; }
-.deal-actions button { font-family: inherit !important; font-size: 0.78rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; padding: 0.3rem 0.6rem !important; border-radius: 6px !important; background: transparent !important; color: var(--white) !important; border: 1px solid var(--border) !important; box-shadow: none !important; }
-.deal-actions button:first-child { background: #7c3aed !important; color: #fff !important; border-color: #7c3aed !important; }
-.deal-actions button:disabled { opacity: 0.5; }
-
-/* pop-up dialogs: the dimmed area does not blur the page; the form's own buttons keep to the sizes set in components/crm/Modal.tsx */
-.crm-modal-box h2, .crm-modal-box h3 { font-weight: 650; }
-
-/* Tasks: the list rows */
-.task-row:hover { background: var(--surface2); }
-.task-list .task-row:last-child { border-bottom: 0 !important; }
-.task-row input[type="checkbox"] { width: 17px; height: 17px; }
 
 /* radio buttons and tick boxes keep their natural size (a general full-width rule for inputs must not stretch them) */
 input[type="radio"], input[type="checkbox"] { width: auto !important; padding: 0 !important; flex: none; }

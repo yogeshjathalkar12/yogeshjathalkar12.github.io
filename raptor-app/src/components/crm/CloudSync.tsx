@@ -9,7 +9,7 @@ import { toolBtnStyle, toolPrimaryStyle } from './Modal';
 // calendar. Shows nothing while the server has this switched off.
 
 const API = toolApiBase('cloud-sync');
-const note = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.7 } as const;
+const note = { fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.7 } as const;
 
 async function call(method: string, path: string, body?: unknown) {
   const { data: { session } } = await supabase.auth.getSession();
@@ -73,7 +73,7 @@ export default function CloudSync({ onStatus }: { onStatus?: (status: CloudStatu
   const accounts = status?.accounts || [];
 
   return (
-    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1rem 1.2rem', marginBottom: '1.2rem', display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '1rem 1.2rem', marginBottom: '1.2rem', display: 'flex', flexDirection: 'column', gap: 10 }}>
       <div style={{ fontWeight: 650, fontSize: '1.05rem' }}>Your mail and calendar</div>
       {accounts.map((a) => (
         <div key={a.provider} style={{ borderTop: '1px solid var(--border)', paddingTop: 10 }}>

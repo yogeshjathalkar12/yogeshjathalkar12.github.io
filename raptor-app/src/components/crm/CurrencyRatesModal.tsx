@@ -55,7 +55,7 @@ export default function CurrencyRatesModal({ open, onClose, onChanged }: { open:
 
   return (
     <Modal open={open} onClose={onClose} title="Currencies" width={520}>
-      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: 12, lineHeight: 1.6 }}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: 12, lineHeight: 1.6 }}>
         Totals are in <b>{own}</b>, your organization’s currency (Settings → region). Type the rates yourself: Raptor does not fetch them.
       </div>
       {rates.map((r) => (
@@ -74,8 +74,8 @@ export default function CurrencyRatesModal({ open, onClose, onChanged }: { open:
         <input style={{ ...fieldInputStyle, marginBottom: 0, flex: '1 1 140px', width: 'auto' }} type="number" min="0" step="any" aria-label="Rate" placeholder={`1 unit in ${own}`} value={rate} onChange={(e) => setRate(e.target.value)} />
         <button type="submit" style={toolPrimaryStyle}>Save rate</button>
       </form>
-      {message && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginTop: 10 }}>{message}</div>}
-      {error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginTop: 10 }}>{error}</div>}
+      {message && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--green)', marginTop: 10 }}>{message}</div>}
+      {error && <div role="alert" style={{ fontSize: '0.8rem', color: 'var(--red)', marginTop: 10 }}>{error}</div>}
     </Modal>
   );
 }

@@ -55,39 +55,39 @@ export default function PrivacySection({ contactId, contactName, onErased }: Pri
   return (
     <div style={{ marginTop: '1.6rem', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
       <label style={fieldLabelStyle}>Privacy</label>
-      <div style={{ fontSize: '0.72rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: '0.7rem' }}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6, marginBottom: '0.7rem' }}>
         For a privacy request: download everything held about this person, or erase them completely.
       </div>
       <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-        <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.7rem' }} disabled={busy} onClick={handleExport}>
+        <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.8rem' }} disabled={busy} onClick={handleExport}>
           Download their data
         </button>
         {!confirming && (
-          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.7rem', color: 'var(--red)', borderColor: 'rgba(239,68,68,0.4)' }} disabled={busy} onClick={() => { setConfirming(true); setTyped(''); setError(null); setNotice(null); }}>
+          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.8rem', color: 'var(--red)', borderColor: 'rgba(239,68,68,0.4)' }} disabled={busy} onClick={() => { setConfirming(true); setTyped(''); setError(null); setNotice(null); }}>
             Erase permanently…
           </button>
         )}
       </div>
 
       {confirming && (
-        <div style={{ marginTop: '0.9rem', padding: '0.9rem', border: '1px solid rgba(239,68,68,0.4)', borderRadius: 4 }}>
-          <div style={{ fontSize: '0.74rem', color: 'var(--white)', marginBottom: '0.5rem' }}>This cannot be undone.</div>
-          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: '0.8rem' }}>
+        <div style={{ marginTop: '0.9rem', padding: '0.9rem', border: '1px solid rgba(239,68,68,0.4)', borderRadius: 7 }}>
+          <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '0.5rem' }}>This cannot be undone.</div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: '0.8rem' }}>
             Removes {contactName} and their notes, calls, reminders, tasks, attached files and change history. Their deals are kept but no longer linked to them. WhatsApp and email-list entries are separate and not touched. Download their data first if you need a copy.
           </div>
           <label style={fieldLabelStyle}>Type their name to confirm</label>
           <input style={fieldInputStyle} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={contactName} autoComplete="off" />
           <div style={{ display: 'flex', gap: '0.5rem' }}>
-            <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.7rem' }} disabled={busy} onClick={() => setConfirming(false)}>Cancel</button>
-            <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.7rem', color: 'var(--red)', borderColor: 'rgba(239,68,68,0.4)' }} disabled={busy || !matches} onClick={handleErase}>
+            <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.8rem' }} disabled={busy} onClick={() => setConfirming(false)}>Cancel</button>
+            <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.4rem 0.8rem', fontSize: '0.8rem', color: 'var(--red)', borderColor: 'rgba(239,68,68,0.4)' }} disabled={busy || !matches} onClick={handleErase}>
               {busy ? 'Erasing…' : 'Erase everything'}
             </button>
           </div>
         </div>
       )}
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem', marginTop: '0.6rem' }}>{error}</div>}
-      {notice && <div style={{ color: 'var(--green)', fontSize: '0.72rem', marginTop: '0.6rem' }}>{notice}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginTop: '0.6rem' }}>{error}</div>}
+      {notice && <div style={{ color: 'var(--green)', fontSize: '0.8rem', marginTop: '0.6rem' }}>{notice}</div>}
     </div>
   );
 }

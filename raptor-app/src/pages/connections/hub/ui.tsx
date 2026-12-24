@@ -2,51 +2,41 @@ import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { FieldDef } from './core';
 import type { Insight, Point, Tone } from './insights';
+import { Pill } from '../../../components/crm/ui';
 
-// Small building blocks shared by every Connections screen. Plain inline styles on the colour variables both apps define,
-// and no chart library: a chart here is an SVG of a few lines.
+// Small building blocks shared by every Connections screen. They wear the CRM's look (theme/crm.css, classes cx- and hb-),
+// and use no chart library: a chart here is an SVG of a few lines.
 
 export const dim: CSSProperties = { color: 'var(--dim)' };
-export const note: CSSProperties = { fontSize: 12.5, color: 'var(--dim)', lineHeight: 1.6 };
-const TONE: Record<Tone, string> = { good: '#3ecf8e', warn: '#f59e0b', info: '#8b5cf6' };
+export const note: CSSProperties = { fontSize: 13, color: 'var(--dim)', lineHeight: 1.5 };
+const TONE: Record<Tone, string> = { good: 'var(--green)', warn: 'var(--amber)', info: 'var(--bar)' };
 export const toneColor = (t: Tone): string => TONE[t];
 
 export const inputStyle: CSSProperties = {
-  width: '100%', padding: '9px 11px', background: 'var(--surface2, transparent)', border: '1px solid var(--border)', color: 'var(--white)',
-  fontFamily: 'inherit', fontSize: 13, borderRadius: 5, boxSizing: 'border-box',
+  width: '100%', padding: '8px 11px', background: 'var(--surface)', border: '1px solid var(--line2)', color: 'var(--white)',
+  fontFamily: 'inherit', fontSize: 13.5, borderRadius: 8, boxSizing: 'border-box',
 };
-export const buttonStyle = (variant: 'primary' | 'ghost' | 'danger' = 'primary', disabled = false): CSSProperties => ({
-  padding: '8px 14px', borderRadius: 5, fontSize: 12.5, cursor: disabled ? 'not-allowed' : 'pointer', opacity: disabled ? 0.55 : 1, fontFamily: 'inherit',
-  border: variant === 'primary' ? 'none' : `1px solid ${variant === 'danger' ? 'rgba(239,83,80,0.5)' : 'var(--border)'}`,
-  background: variant === 'primary' ? 'var(--grad, #7c3aed)' : 'transparent',
-  color: variant === 'primary' ? '#fff' : variant === 'danger' ? '#ef5350' : 'var(--white)', flex: 'none', width: 'auto',
-});
 
 export function Card({ title, right, children, style }: { title?: ReactNode; right?: ReactNode; children?: ReactNode; style?: CSSProperties }) {
   return (
-    <div style={{ border: '1px solid var(--border)', borderRadius: 10, padding: 16, background: 'var(--surface)', ...style }}>
-      {(title || right) && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
-          <div style={{ fontSize: 11, letterSpacing: 0, textTransform: 'none', color: 'var(--dim)' }}>{title}</div>
-          {right}
-        </div>
-      )}
+    <section className="cx-panel hb-card" style={style}>
+      {(title || right) && <header>{title ? <h3>{title}</h3> : <span />}{right}</header>}
       {children}
-    </div>
+    </section>
   );
 }
 
 export function Tile({ label, value, sub, tone }: { label: string; value: ReactNode; sub?: ReactNode; tone?: Tone }) {
   return (
-    <div style={{ border: '1px solid var(--border)', borderRadius: 10, padding: '12px 14px', background: 'var(--surface)', minWidth: 130, flex: '1 1 130px' }}>
-      <div style={{ fontSize: 11, color: 'var(--dim)', letterSpacing: 0, textTransform: 'none' }}>{label}</div>
-      <div style={{ fontSize: 24, margin: '4px 0 2px', color: 'var(--white)' }}>{value}</div>
-      {sub ? <div style={{ fontSize: 12, color: tone ? TONE[tone] : 'var(--dim)' }}>{sub}</div> : null}
+    <div>
+      <div className="l">{label}</div>
+      <div className="n">{value}</div>
+      {sub ? <div className="s" style={tone === 'warn' ? { color: TONE.warn } : undefined}>{sub}</div> : null}
     </div>
   );
 }
 
-export const TileRow = ({ children }: { children: ReactNode }) => <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>{children}</div>;
+export const TileRow = ({ children }: { children: ReactNode }) => <div className="cx-figs tight">{children}</div>;
 
 export function Empty({ children }: { children: ReactNode }) {
   return <div style={{ ...note, padding: '14px 0' }}>{children}</div>;
@@ -55,7 +45,7 @@ export function Empty({ children }: { children: ReactNode }) {
 // ───────────── charts ─────────────
 
 /** A line chart of a daily series; days with no data are skipped, not drawn as zero. */
-export function Spark({ points, height = 70, color = '#8b5cf6', format = (n: number) => String(n) }: { points: Point[]; height?: number; color?: string; format?: (n: number) => string }) {
+export function Spark({ points, height = 84, color = 'var(--bar)', format = (n: number) => String(n) }: { points: Point[]; height?: number; color?: string; format?: (n: number) => string }) {
   const real = points.map((p, i) => ({ i, v: p.value, day: p.day })).filter((p) => p.v !== null) as { i: number; v: number; day: string }[];
   if (real.length < 2) return <Empty>The chart appears once there are two or more days of data.</Empty>;
   const w = 600, pad = 6;
@@ -67,7 +57,7 @@ export function Spark({ points, height = 70, color = '#8b5cf6', format = (n: num
   const area = `${line} L${x(real[real.length - 1].i).toFixed(1)},${height - pad} L${x(real[0].i).toFixed(1)},${height - pad} Z`;
   return (
     <svg viewBox={`0 0 ${w} ${height}`} width="100%" height={height} preserveAspectRatio="none" role="img" aria-label="Trend chart">
-      <path d={area} fill={color} opacity={0.12} />
+      <path d={area} fill={color} opacity={0.08} />
       <path d={line} fill="none" stroke={color} strokeWidth={2} vectorEffect="non-scaling-stroke" />
       {real.map((p) => <circle key={p.day} cx={x(p.i)} cy={y(p.v)} r={real.length > 40 ? 0 : 2.5} fill={color}><title>{`${p.day}: ${format(p.v)}`}</title></circle>)}
     </svg>
@@ -75,7 +65,7 @@ export function Spark({ points, height = 70, color = '#8b5cf6', format = (n: num
 }
 
 /** A bar chart of a daily series. */
-export function Bars({ points, height = 80, color = '#3ecf8e', format = (n: number) => String(n) }: { points: Point[]; height?: number; color?: string; format?: (n: number) => string }) {
+export function Bars({ points, height = 80, color = 'var(--green)', format = (n: number) => String(n) }: { points: Point[]; height?: number; color?: string; format?: (n: number) => string }) {
   const values = points.map((p) => p.value || 0);
   const max = Math.max(...values, 0);
   if (!points.length || max === 0) return <Empty>Nothing to chart in this period yet.</Empty>;
@@ -98,7 +88,7 @@ export function Ranked({ items, format = (n: number) => String(n) }: { items: { 
     <div>
       {items.map((it) => (
         <div key={it.label} style={{ position: 'relative', padding: '6px 8px', marginBottom: 4, fontSize: 13, display: 'flex', justifyContent: 'space-between', gap: 10 }}>
-          <div style={{ position: 'absolute', inset: 0, width: `${(it.value / max) * 100}%`, background: 'rgba(139,92,246,0.14)', borderRadius: 4 }} />
+          <div style={{ position: 'absolute', inset: 0, width: `${(it.value / max) * 100}%`, background: 'var(--accent-soft)', borderRadius: 6 }} />
           <span style={{ position: 'relative', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--white)' }}>{it.label}</span>
           <span style={{ position: 'relative', color: 'var(--dim)', whiteSpace: 'nowrap' }}>{format(it.value)}</span>
         </div>
@@ -118,7 +108,7 @@ export function InsightList({ items, onOpen, empty = 'Insights appear here once 
           <span style={{ width: 8, height: 8, borderRadius: 8, background: TONE[it.tone], marginTop: 7, flex: 'none' }} />
           <div style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--white)', flex: 1 }}>
             {it.text}
-            {it.tab && onOpen ? <> <a href="#open" onClick={(e) => { e.preventDefault(); onOpen(it.tab as string); }} style={{ color: '#8b5cf6' }}>Open</a></> : null}
+            {it.tab && onOpen ? <> <button type="button" className="cx-link" onClick={() => onOpen(it.tab as string)}>Open</button></> : null}
           </div>
         </div>
       ))}
@@ -127,19 +117,19 @@ export function InsightList({ items, onOpen, empty = 'Insights appear here once 
 }
 
 export function Notice({ tone, children }: { tone: Tone; children: ReactNode }) {
-  return <div role={tone === 'warn' ? 'alert' : 'status'} style={{ border: `1px solid ${TONE[tone]}55`, background: `${TONE[tone]}14`, borderRadius: 8, padding: '10px 12px', fontSize: 13, lineHeight: 1.55, color: 'var(--white)', margin: '10px 0' }}>{children}</div>;
+  return <div role={tone === 'warn' ? 'alert' : 'status'} className={`hb-note ${tone}`}>{children}</div>;
 }
 
-const STATUS: Record<string, { text: string; color: string }> = {
-  connected: { text: 'Connected', color: '#3ecf8e' }, error: { text: 'Needs attention', color: '#ef5350' }, paused: { text: 'Paused', color: '#9ca3af' }, pending: { text: 'Setting up', color: '#9ca3af' },
+const STATUS: Record<string, { text: string; tone: 'good' | 'bad' | '' }> = {
+  connected: { text: 'Connected', tone: 'good' }, error: { text: 'Needs attention', tone: 'bad' }, paused: { text: 'Paused', tone: '' }, pending: { text: 'Setting up', tone: '' },
 };
 export function StatusPill({ status }: { status: string }) {
   const s = STATUS[status] || STATUS.pending;
-  return <span style={{ fontSize: 11, color: s.color, border: `1px solid ${s.color}66`, borderRadius: 999, padding: '2px 9px' }}>{s.text}</span>;
+  return <Pill tone={s.tone}>{s.text}</Pill>;
 }
 
 export function Stars({ n }: { n: number }) {
-  return <span aria-label={`${n} out of 5 stars`} style={{ color: n <= 2 ? '#ef5350' : n === 3 ? '#f59e0b' : '#3ecf8e', letterSpacing: 0 }}>{'★'.repeat(n)}<span style={{ opacity: 0.25 }}>{'★'.repeat(Math.max(0, 5 - n))}</span></span>;
+  return <span aria-label={`${n} out of 5 stars`} style={{ color: n <= 2 ? 'var(--red)' : n === 3 ? 'var(--amber)' : 'var(--green)' }}>{'★'.repeat(n)}<span style={{ opacity: 0.25 }}>{'★'.repeat(Math.max(0, 5 - n))}</span></span>;
 }
 
 // ───────────── forms ─────────────
@@ -153,8 +143,8 @@ export function CopyBox({ text, label }: { text: string; label?: string }) {
     <div>
       {label ? <div style={{ ...note, marginBottom: 4 }}>{label}</div> : null}
       <div style={{ display: 'flex', gap: 8 }}>
-        <input readOnly value={text} onFocus={(e) => e.target.select()} style={{ ...inputStyle, fontFamily: 'var(--mono, monospace)', fontSize: 12 }} />
-        <button type="button" style={buttonStyle('ghost')} onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+        <input readOnly value={text} onFocus={(e) => e.target.select()} style={{ ...inputStyle, fontSize: 12 }} />
+        <button type="button" className="cx-btn" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       </div>
     </div>
   );
@@ -164,7 +154,7 @@ export function FieldInput({ field, value, onChange }: { field: FieldDef; value:
   const id = `f-${field.name}`;
   return (
     <div style={{ marginBottom: 12 }}>
-      <label htmlFor={id} style={{ display: 'block', fontSize: 11, letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: 4 }}>
+      <label htmlFor={id} style={{ display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--white)', marginBottom: 5 }}>
         {field.label}{field.required ? '' : ' (optional)'}
       </label>
       {field.options ? (
@@ -172,7 +162,7 @@ export function FieldInput({ field, value, onChange }: { field: FieldDef; value:
           {field.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
       ) : field.multiline ? (
-        <textarea id={id} style={{ ...inputStyle, minHeight: 90, fontFamily: field.secret ? 'var(--mono, monospace)' : 'inherit', fontSize: field.secret ? 11 : 13 }} value={value} placeholder={field.placeholder} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} />
+        <textarea id={id} style={{ ...inputStyle, minHeight: 90, fontFamily: field.secret ? 'var(--mono, monospace)' : 'inherit', fontSize: field.secret ? 12 : 13.5 }} value={value} placeholder={field.placeholder} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} />
       ) : (
         <input id={id} style={inputStyle} type={field.secret ? 'password' : 'text'} value={value} placeholder={field.placeholder} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} />
       )}
@@ -225,11 +215,11 @@ export function ReplyComposer({ placeholder, busy, limit, onSend, onCancel, onDr
   return (
     <div style={{ marginTop: 6 }}>
       <textarea style={{ ...inputStyle, minHeight: 70, marginBottom: 8 }} maxLength={limit} value={text} placeholder={placeholder} onChange={(e) => setText(e.target.value)} />
-      {hint ? <div style={{ ...note, marginBottom: 8, color: hint.tone === 'warn' ? '#f59e0b' : 'var(--dim)' }}>{hint.text}</div> : null}
+      {hint ? <div style={{ ...note, marginBottom: 8, color: hint.tone === 'warn' ? 'var(--amber)' : 'var(--dim)' }}>{hint.text}</div> : null}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        <button type="button" style={buttonStyle('primary', stuck || !text.trim())} disabled={stuck || !text.trim()} onClick={() => onSend(text)}>{busy ? 'Sending…' : 'Send reply'}</button>
-        {onDraft ? <button type="button" style={buttonStyle('ghost', stuck)} disabled={stuck} onClick={draft}>{drafting ? 'Drafting…' : text.trim() ? 'Draft again with AI' : 'Draft with AI'}</button> : null}
-        <button type="button" style={buttonStyle('ghost', stuck)} disabled={stuck} onClick={onCancel}>Cancel</button>
+        <button type="button" className="cx-btn primary" disabled={stuck || !text.trim()} onClick={() => onSend(text)}>{busy ? 'Sending…' : 'Send reply'}</button>
+        {onDraft ? <button type="button" className="cx-btn" disabled={stuck} onClick={draft}>{drafting ? 'Drafting…' : text.trim() ? 'Draft again with AI' : 'Draft with AI'}</button> : null}
+        <button type="button" className="cx-btn" disabled={stuck} onClick={onCancel}>Cancel</button>
       </div>
     </div>
   );

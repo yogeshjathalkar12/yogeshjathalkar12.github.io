@@ -78,9 +78,9 @@ export default function CampaignModal({ open, campaign, onClose, onSaved }: Camp
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={campaign ? 'Edit Campaign' : 'New Campaign'}>
+    <Modal open={open} onClose={onClose} title={campaign ? 'Edit campaign' : 'New campaign'}>
       <form onSubmit={handleSubmit}>
-        <label style={fieldLabelStyle}>Campaign Name</label>
+        <label style={fieldLabelStyle}>Campaign name</label>
         <input
           style={fieldInputStyle}
           value={name}
@@ -119,21 +119,21 @@ export default function CampaignModal({ open, campaign, onClose, onSaved }: Camp
 
         <div style={{ display: 'flex', gap: '0.8rem' }}>
           <div style={{ flex: 1 }}>
-            <label style={fieldLabelStyle}>Start Date</label>
+            <label style={fieldLabelStyle}>Start date</label>
             <input style={fieldInputStyle} type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} />
           </div>
           <div style={{ flex: 1 }}>
-            <label style={fieldLabelStyle}>End Date</label>
+            <label style={fieldLabelStyle}>End date</label>
             <input style={fieldInputStyle} type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} />
           </div>
         </div>
 
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '1rem' }}>{error}</div>}
 
         <div style={{ display: 'flex', gap: '0.7rem', marginTop: '0.4rem' }}>
           <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
           <button type="submit" style={primaryBtnStyle} disabled={saving}>
-            {saving ? 'Saving…' : campaign ? 'Save Changes' : 'Create Campaign'}
+            {saving ? 'Saving…' : campaign ? 'Save changes' : 'Create campaign'}
           </button>
         </div>
       </form>

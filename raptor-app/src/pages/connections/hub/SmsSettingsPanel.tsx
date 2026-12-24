@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { SmsApi, SmsNumber, SmsSequence, SmsSettings } from './smsApi';
 import { DEFAULT_SETTINGS, TAGS, TIME_ZONES, characters } from './smsApi';
-import { Notice, buttonStyle, inputStyle, note } from './ui';
+import { Notice, inputStyle, note } from './ui';
 import IndiaSmsSettings from './IndiaSmsSettings';
 import { useCustomTags } from '../../../hooks/useCustomTags';
 
@@ -66,15 +66,15 @@ export default function SmsSettingsPanel({ api, onSaved, onCancel }: { api: SmsA
 
   if (loading) return <div style={note}>Loading…</div>;
   const field: React.CSSProperties = { marginBottom: 14 };
-  const label: React.CSSProperties = { display: 'block', fontSize: 12, color: 'var(--white)', marginBottom: 5 };
+  const label: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 500, color: 'var(--white)', marginBottom: 5 };
 
   return (
     <div style={{ maxWidth: 620 }}>
       <div style={{ ...field }}>
         <span style={label}>When should the pipeline text?</span>
         {MODES.map((m) => (
-          <label key={m.value} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer', padding: '9px 11px', borderRadius: 6, marginBottom: 6,
-            border: `1px solid ${settings.mode === m.value ? 'var(--purple, #8b5cf6)' : 'var(--border)'}`, background: settings.mode === m.value ? 'rgba(139,92,246,0.08)' : 'transparent' }}>
+          <label key={m.value} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', cursor: 'pointer', padding: '9px 11px', borderRadius: 9, marginBottom: 6,
+            border: `1px solid ${settings.mode === m.value ? 'var(--accent)' : 'var(--border)'}`, background: settings.mode === m.value ? 'var(--accent-soft)' : 'transparent' }}>
             <input type="radio" name="sms-mode" checked={settings.mode === m.value} onChange={() => set('mode', m.value)} style={{ marginTop: 3 }} />
             <span><span style={{ fontSize: 13, color: 'var(--white)' }}>{m.title}</span><span style={{ ...note, display: 'block' }}>{m.text}</span></span>
           </label>
@@ -162,8 +162,8 @@ export default function SmsSettingsPanel({ api, onSaved, onCancel }: { api: SmsA
       {error ? <Notice tone="warn">{error}</Notice> : null}
       {saved ? <Notice tone="good">Saved.</Notice> : null}
       <div style={{ display: 'flex', gap: 8 }}>
-        {onCancel ? <button type="button" style={buttonStyle('ghost')} onClick={onCancel}>Close</button> : null}
-        <button type="button" style={buttonStyle('primary', saving)} disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save settings'}</button>
+        {onCancel ? <button type="button" className="cx-btn" onClick={onCancel}>Close</button> : null}
+        <button type="button" className="cx-btn primary" disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save settings'}</button>
       </div>
       <IndiaSmsSettings api={api} />
     </div>

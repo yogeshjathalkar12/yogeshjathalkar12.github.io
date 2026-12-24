@@ -4,7 +4,7 @@ import { api } from './env';
 import { commentRows, countSeries, dailySeries, fmtAgo, fmtNum, latest, videoTable, youtubeInsights } from './insights';
 import { Shell, grid } from './pagekit';
 import type { PageProps } from './pagekit';
-import { Bars, Card, Empty, InsightList, Notice, ReplyComposer, Spark, Tile, TileRow, buttonStyle, note } from './ui';
+import { Bars, Card, Empty, InsightList, Notice, ReplyComposer, Spark, Tile, TileRow, note } from './ui';
 
 const channel = CHANNELS.find((c) => c.key === 'youtube')!;
 
@@ -51,7 +51,7 @@ export default function YouTubePage(props: PageProps) {
 
       <div style={grid(360)}>
         <Card title="Subscribers, last 30 days"><Spark points={subs} format={fmtNum} /></Card>
-        <Card title="Total views, last 30 days"><Spark points={views} color="#3ecf8e" format={fmtNum} /></Card>
+        <Card title="Total views, last 30 days"><Spark points={views} color="var(--green)" format={fmtNum} /></Card>
       </div>
 
       <Card title="What this tells you"><InsightList items={youtubeInsights(sigs, signedIn)} /></Card>
@@ -59,7 +59,7 @@ export default function YouTubePage(props: PageProps) {
       <div style={grid(420)}>
         <Card title="Latest videos">
           {videos.length === 0 ? <Empty>No videos read yet.</Empty> : videos.map((v) => (
-            <div key={v.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, padding: '7px 0', borderTop: '1px solid var(--border)', fontSize: 13 }}>
+            <div key={v.id} className="hb-item line">
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: 'var(--white)' }}>{v.title}</span>
               <span style={{ color: 'var(--dim)', whiteSpace: 'nowrap' }}>{fmtNum(v.views || 0)} views · {fmtNum(v.likes || 0)} likes · {fmtNum(v.comments || 0)} comments</span>
             </div>
@@ -69,16 +69,16 @@ export default function YouTubePage(props: PageProps) {
         <Card title="Latest comments">
           {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
           {comments.length === 0 ? <Empty>No comments read yet.</Empty> : comments.map((c) => (
-            <div key={c.id || c.at} style={{ padding: '8px 0', borderTop: '1px solid var(--border)' }}>
-              <div style={{ ...note, fontSize: 12 }}>
+            <div key={c.id || c.at} className="hb-item">
+              <div style={note}>
                 {c.author}{c.video ? ` on “${c.video}”` : ''} · {fmtAgo(c.at)}
-                {c.buying ? <span style={{ color: '#f59e0b' }}> · buying interest</span> : null}
+                {c.buying ? <span style={{ color: 'var(--amber)' }}> · buying interest</span> : null}
               </div>
               <div style={{ fontSize: 13.5, color: 'var(--white)', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{c.text}</div>
               {signedIn && props.canManage && c.id && (c.replied ? <div style={note}>You replied.</div> : open === c.id ? (
                 <ReplyComposer limit={10000} busy={busy} placeholder="Write your reply. It is posted on YouTube as your channel when you press Send." onCancel={() => setOpen(null)}
                   onDraft={() => api.draftReply(c.connectionId, { text: c.text, author: c.author, context: c.video, kind: 'comment' })} onSend={(text) => send(c.connectionId, c.id, text)} />
-              ) : <button type="button" style={{ ...buttonStyle('ghost'), marginTop: 6, padding: '4px 10px' }} onClick={() => setOpen(c.id)}>Reply</button>)}
+              ) : <button type="button" className="cx-btn small" onClick={() => setOpen(c.id)}>Reply</button>)}
             </div>
           ))}
         </Card>

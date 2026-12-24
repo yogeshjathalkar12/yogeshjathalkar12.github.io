@@ -65,17 +65,17 @@ export default function DuplicatesModal({ kind, open, onClose, onMerged }: Dupli
 
   return (
     <Modal open={open} onClose={onClose} title={`Duplicate ${kind === 'contact' ? 'contacts' : 'companies'}`} width={560}>
-      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
         {kind === 'contact' ? 'Grouped by matching email address.' : 'Grouped by matching name.'} Pick which record to keep - the others
         are merged into it and removed.
       </div>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '1rem' }}>{error}</div>}
 
-      {groups === null && <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>Scanning…</div>}
-      {groups !== null && groups.length === 0 && <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>No duplicates found.</div>}
+      {groups === null && <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>Scanning…</div>}
+      {groups !== null && groups.length === 0 && <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>No duplicates found.</div>}
 
       {groups && groups.map((group, idx) => (
-        <div key={idx} style={{ border: '1px solid var(--border)', borderRadius: '4px', padding: '0.9rem', marginBottom: '0.8rem' }}>
+        <div key={idx} style={{ border: '1px solid var(--border)', borderRadius: 10, padding: '0.9rem', marginBottom: '0.8rem' }}>
           {group.map((r) => (
             <label key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.3rem 0', fontSize: '0.8rem' }}>
               <input
@@ -84,10 +84,10 @@ export default function DuplicatesModal({ kind, open, onClose, onMerged }: Dupli
                 checked={primaryByGroup[idx] === r.id}
                 onChange={() => setPrimaryByGroup((p) => ({ ...p, [idx]: r.id }))}
               />
-              {r.name} <span style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>{cfg.sub(r) ? `· ${cfg.sub(r)}` : ''}</span>
+              {r.name} <span style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>{cfg.sub(r) ? `· ${cfg.sub(r)}` : ''}</span>
             </label>
           ))}
-          <button type="button" style={{ ...primaryBtnStyle, flex: 'none', fontSize: '0.72rem', padding: '0.4rem 0.8rem', marginTop: '0.6rem' }} disabled={busy} onClick={() => handleMerge(group, idx)}>
+          <button type="button" style={{ ...primaryBtnStyle, flex: 'none', fontSize: '0.8rem', padding: '0.4rem 0.8rem', marginTop: '0.6rem' }} disabled={busy} onClick={() => handleMerge(group, idx)}>
             Merge into selected
           </button>
         </div>

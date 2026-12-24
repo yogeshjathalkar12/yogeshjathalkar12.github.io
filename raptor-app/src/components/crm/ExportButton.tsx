@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toCSV, downloadCSV } from '../../lib/csvUtils';
 import { useOrg } from '../../hooks/OrgContext';
 import { isExportVerified, logAudit } from '../../lib/team';
+import Icon from './Icon';
 import OtpGateModal from '../team/OtpGateModal';
 
 interface ExportButtonProps {
@@ -54,14 +55,9 @@ export default function ExportButton({ data, columns, filename, label = 'Export 
         type="button"
         onClick={handleClick}
         disabled={!ready || working}
-        style={{
-          background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)',
-          padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: ready ? 'pointer' : 'not-allowed',
-          fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none',
-          opacity: ready && !working ? 1 : 0.5,
-        }}
+        className="cx-btn"
       >
-        {working ? 'Preparing…' : label}
+        <Icon name="download" />{working ? 'Preparing…' : label}
       </button>
       <OtpGateModal open={askingOtp} onClose={() => setAskingOtp(false)} onVerified={runExport} />
     </>

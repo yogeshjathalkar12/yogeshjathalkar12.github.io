@@ -2,26 +2,26 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { mmss, type Card } from '../../lib/calls/measuresView';
 
-export const card: CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '1rem', marginBottom: '1rem' };
-export const heading: CSSProperties = { fontSize: '0.56rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', fontFamily: 'inherit', marginBottom: 6 };
-export const small: CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
-export const body: CSSProperties = { fontSize: '0.74rem', color: 'var(--white)', lineHeight: 1.6 };
-export const table: CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' };
-export const th: CSSProperties = { textAlign: 'left', padding: '0.5rem', borderBottom: '1px solid var(--border)', color: 'var(--dim)', fontWeight: 500, whiteSpace: 'nowrap' };
-export const td: CSSProperties = { padding: '0.5rem', borderBottom: '1px solid var(--border)', color: 'var(--white)', verticalAlign: 'top' };
+export const card: CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '16px 18px', marginBottom: 14 };
+export const heading: CSSProperties = { fontSize: '0.95rem', fontWeight: 600, color: 'var(--white)', fontFamily: 'inherit', marginBottom: 8, lineHeight: 1.35 };
+export const small: CSSProperties = { fontSize: '0.83rem', color: 'var(--dim)', lineHeight: 1.55 };
+export const body: CSSProperties = { fontSize: '0.88rem', color: 'var(--white)', lineHeight: 1.6 };
+export const table: CSSProperties = { width: '100%', borderCollapse: 'collapse', fontSize: '0.86rem' };
+export const th: CSSProperties = { textAlign: 'left', padding: '8px 12px 8px 0', borderBottom: '1px solid var(--border)', color: 'var(--dim)', fontWeight: 500, whiteSpace: 'nowrap' };
+export const td: CSSProperties = { padding: '10px 12px 10px 0', borderBottom: '1px solid var(--border)', color: 'var(--white)', verticalAlign: 'top' };
 export const chip = (on = false): CSSProperties => ({
   background: on ? 'rgba(168,85,247,0.18)' : 'transparent', border: `1px solid ${on ? 'var(--purple)' : 'var(--border)'}`, color: 'var(--white)',
-  borderRadius: 14, padding: '0.25rem 0.7rem', fontSize: '0.74rem', cursor: 'pointer',
+  borderRadius: 7, padding: '5px 11px', minHeight: 30, fontSize: '0.83rem', fontWeight: 500, boxShadow: 'none', cursor: 'pointer',
 });
-export const link: CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.74rem', padding: 0 };
+export const link: CSSProperties = { background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.85rem', padding: 0, boxShadow: 'none' };
 
 const TONES = { good: 'var(--green, #22c55e)', watch: 'var(--amber, #f59e0b)', plain: 'var(--white)' };
 
-export const Problem = ({ text }: { text: string }) => (text ? <div role="alert" style={{ color: 'var(--red)', fontSize: '0.66rem', margin: '6px 0' }}>{text}</div> : null);
+export const Problem = ({ text }: { text: string }) => (text ? <div role="alert" style={{ color: 'var(--red)', fontSize: '0.86rem', margin: '6px 0' }}>{text}</div> : null);
 export const Needs = ({ file }: { file: string }) => <div style={{ ...small, ...card }}>This part needs the database update {file} (run it once in Supabase).</div>;
 
 export function Page({ children }: { children: ReactNode }) {
-  return <div style={{ flex: 1, overflowY: 'auto', minHeight: 0, paddingRight: 4 }}>{children}</div>;
+  return <div className="hub" style={{ flex: 1, overflowY: 'auto', minHeight: 0, paddingRight: 4 }}>{children}</div>;
 }
 
 export function MeasureCards({ cards, selected, onSelect }: { cards: Card[]; selected: string; onSelect: (key: string, lines: number[]) => void }) {
@@ -30,11 +30,11 @@ export function MeasureCards({ cards, selected, onSelect }: { cards: Card[]; sel
       {cards.map((c) => (
         <button
           key={c.key} type="button" disabled={!c.lines.length} aria-pressed={selected === c.key} onClick={() => onSelect(c.key, c.lines)}
-          style={{ textAlign: 'left', background: 'var(--surface)', border: `1px solid ${selected === c.key ? 'var(--purple)' : 'var(--border)'}`, borderRadius: 6, padding: '0.6rem', cursor: c.lines.length ? 'pointer' : 'default' }}
+          style={{ textAlign: 'left', background: 'transparent', boxShadow: 'none', font: 'inherit', border: `1px solid ${selected === c.key ? 'var(--purple)' : 'var(--border)'}`, borderRadius: 8, padding: '10px 12px', cursor: c.lines.length ? 'pointer' : 'default' }}
         >
-          <span style={{ display: 'block', fontSize: '0.54rem', color: 'var(--dim)' }}>{c.label}</span>
+          <span style={{ display: 'block', fontSize: '0.79rem', color: 'var(--dim)' }}>{c.label}</span>
           <strong style={{ display: 'block', fontSize: '1.05rem', color: TONES[c.tone] }}>{c.value}</strong>
-          {c.hint && <span style={{ display: 'block', fontSize: '0.54rem', color: 'var(--dim)' }}>{c.hint}</span>}
+          {c.hint && <span style={{ display: 'block', fontSize: '0.79rem', color: 'var(--dim)' }}>{c.hint}</span>}
         </button>
       ))}
     </div>
@@ -81,7 +81,7 @@ export function Transcript({ lines, marked, onLine }: { lines: ShownLine[]; mark
       {lines.map((l, i) => (
         <div
           key={i} data-line={i} data-marked={marked.includes(i) ? 'yes' : undefined} onClick={onLine ? () => onLine(i) : undefined}
-          style={{ display: 'flex', gap: 8, fontSize: '0.8rem', lineHeight: 1.7, borderRadius: 4, cursor: onLine ? 'pointer' : 'default', background: marked.includes(i) ? 'rgba(168,85,247,0.18)' : undefined }}
+          style={{ display: 'flex', gap: 8, fontSize: '0.88rem', lineHeight: 1.65, borderRadius: 4, cursor: onLine ? 'pointer' : 'default', background: marked.includes(i) ? 'rgba(168,85,247,0.18)' : undefined }}
         >
           <span style={{ color: 'var(--dim2)', minWidth: 34, fontVariantNumeric: 'tabular-nums' }}>{mmss(l.at)}</span>
           <span style={{ color: 'var(--dim)' }}>

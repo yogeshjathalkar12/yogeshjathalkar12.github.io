@@ -27,7 +27,7 @@ export default function PaymentsPage(props: PageProps) {
   const rows = sigs.filter((s) => ['payment_received', 'payment_failed', 'refund'].includes(s.name)).sort((a, b) => time(b) - time(a)).slice(0, 15);
   const events = sigs.filter((s) => s.name === 'webhook_event' || s.name === 'lead_created').sort((a, b) => time(b) - time(a)).slice(0, 8);
   const label: Record<string, string> = { payment_received: 'Paid', payment_failed: 'Failed', refund: 'Refunded' };
-  const color: Record<string, string> = { payment_received: '#3ecf8e', payment_failed: '#ef5350', refund: '#f59e0b' };
+  const color: Record<string, string> = { payment_received: 'var(--green)', payment_failed: 'var(--red)', refund: 'var(--amber)' };
 
   return (
     <Shell channel={channel} props={props}>
@@ -44,14 +44,14 @@ export default function PaymentsPage(props: PageProps) {
         <Tile label="Failed, 30 days" value={fmtNum(failed)} tone={failed ? 'warn' : undefined} sub={failed ? 'See the reasons below' : undefined} />
         <Tile label="Refunded, 30 days" value={money(refunds)} tone={refunds ? 'warn' : undefined} />
       </TileRow>
-      <div style={{ margin: '14px 0' }}>
+      <div>
         <Card title={`Revenue per day, last 30 days (${cur})`}><Bars points={revenueSeries(sigs, 30, cur)} format={money} /></Card>
       </div>
       <Card title="What this tells you"><InsightList items={paymentInsights(sigs)} /></Card>
       <div style={grid(420)}>
         <Card title="Recent payments">
           {rows.length === 0 ? <Empty>Nothing yet.</Empty> : rows.map((s) => (
-            <div key={s.occurred_at + s.name + s.value + ((s.entity && s.entity.id) || '')} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '7px 0', borderTop: '1px solid var(--border)', fontSize: 13, flexWrap: 'wrap' }}>
+            <div key={s.occurred_at + s.name + s.value + ((s.entity && s.entity.id) || '')} className="hb-item line">
               <span style={{ color: 'var(--white)' }}><span style={{ color: color[s.name] }}>{label[s.name]}</span> · {fmtMoney(s.value || 0, (s.entity && s.entity.currency) || 'INR')}{s.entity && s.entity.email ? ` · ${s.entity.email}` : ''}{s.entity && s.entity.reason ? ` · ${s.entity.reason}` : ''}</span>
               <span style={note}>{fmtAgo(s.occurred_at)}</span>
             </div>
@@ -59,7 +59,7 @@ export default function PaymentsPage(props: PageProps) {
         </Card>
         <Card title="Other events sent by webhook">
           {events.length === 0 ? <Empty>Nothing yet. Anything you send that is not a payment shows up here.</Empty> : events.map((s) => (
-            <div key={s.occurred_at + (s.text_value || '')} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '7px 0', borderTop: '1px solid var(--border)', fontSize: 13 }}>
+            <div key={s.occurred_at + (s.text_value || '')} className="hb-item line">
               <span style={{ color: 'var(--white)' }}>{(s.entity && s.entity.event) || 'event'}{s.text_value ? ` · ${s.text_value}` : ''}</span>
               <span style={note}>{fmtAgo(s.occurred_at)}</span>
             </div>

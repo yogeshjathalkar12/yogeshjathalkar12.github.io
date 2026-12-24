@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Empty, Loading, Segmented, Who } from '../../components/crm/ui';
 import { formatCurrency } from '../../lib/crmHelpers';
 import { type TeamReportRow, loadTeamReport, shortName } from '../../lib/team';
 
@@ -20,14 +21,6 @@ function rangeFor(key: RangeKey, customFrom: string, customTo: string): { from: 
   const to = customTo ? new Date(startOfDay(new Date(customTo)).getTime() + 86400000) : tomorrow;
   return { from, to, label: 'Custom range' };
 }
-
-const pill = (active: boolean): React.CSSProperties => ({
-  padding: '0.35rem 0.8rem', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 500, borderRadius: 6, cursor: 'pointer',
-  background: active ? 'var(--surface2)' : 'transparent', color: active ? 'var(--white)' : 'var(--dim)', border: `1px solid ${active ? 'var(--purple)' : 'var(--border)'}`,
-});
-
-const th: React.CSSProperties = { padding: '0.8rem 0.9rem', whiteSpace: 'nowrap', textAlign: 'right' };
-const td: React.CSSProperties = { padding: '0.85rem 0.9rem', textAlign: 'right', whiteSpace: 'nowrap' };
 
 // A manager's view of how the team is doing: what each person added, won,
 // logged and left overdue in a chosen period. The numbers are counted through
@@ -61,86 +54,55 @@ export default function CrmReports() {
 
   const winRate = (w: number, l: number) => (w + l === 0 ? '—' : `${Math.round((w / (w + l)) * 100)}%`);
 
+  const line = (x: Omit<TeamReportRow, 'user_id' | 'email' | 'tasks_open'>) => (
+    <>
+      <td className="num bold">{x.deals_won || '—'}</td>
+      <td className="num bold">{x.won_value ? formatCurrency(x.won_value) : '—'}</td>
+      <td className="num dim">{x.deals_lost || '—'}</td>
+      <td className="num">{winRate(x.deals_won, x.deals_lost)}</td>
+      <td className="num"><div className="two">{formatCurrency(x.open_value)}<small>{x.open_deals} deal{x.open_deals === 1 ? '' : 's'}</small></div></td>
+      <td className="num dim">{x.contacts_added || '—'}</td>
+      <td className="num dim">{x.deals_created || '—'}</td>
+      <td className="num dim"><div className="two">{x.calls_made || '—'}{x.call_minutes ? <small>{x.call_minutes} min</small> : null}</div></td>
+      <td className="num dim">{x.notes_logged || '—'}</td>
+      <td className="num dim">{x.tasks_done || '—'}</td>
+      <td className={`num ${x.tasks_overdue ? 'late' : 'dim'}`}>{x.tasks_overdue || '—'}</td>
+    </>
+  );
+
   return (
-    <div style={{ overflowY: 'auto', height: '100%' }}>
-      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center', marginBottom: '0.6rem' }}>
-        {([['week', 'This week'], ['month', 'This month'], ['lastmonth', 'Last month'], ['last30', 'Last 30 days'], ['custom', 'Custom']] as [RangeKey, string][]).map(([k, label]) => (
-          <button key={k} style={pill(range === k)} onClick={() => setRange(k)}>{label}</button>
-        ))}
+    <div>
+      <div className="crm-bar">
+        <Segmented label="Period" value={range} onChange={setRange} choices={[{ key: 'week', label: 'This week' }, { key: 'month', label: 'This month' }, { key: 'lastmonth', label: 'Last month' }, { key: 'last30', label: 'Last 30 days' }, { key: 'custom', label: 'Custom' }]} />
         {range === 'custom' && (
           <>
-            <input type="date" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} style={{ padding: '0.4rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: 4 }} />
-            <span style={{ color: 'var(--dim)', fontSize: '0.76rem' }}>to</span>
-            <input type="date" value={customTo} onChange={(e) => setCustomTo(e.target.value)} style={{ padding: '0.4rem 0.6rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.76rem', borderRadius: 4 }} />
+            <input type="date" aria-label="From" value={customFrom} onChange={(e) => setCustomFrom(e.target.value)} />
+            <span className="cx-note" style={{ margin: 0 }}>to</span>
+            <input type="date" aria-label="To" value={customTo} onChange={(e) => setCustomTo(e.target.value)} />
           </>
         )}
       </div>
-      <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '1.2rem', lineHeight: 1.6 }}>
-        Contacts, deals and notes are credited to whoever created them; deals won or lost and open pipeline to whoever they&rsquo;re assigned to. Open pipeline and open tasks are as of today.
-      </div>
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
-      {!rows && !error && <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>Loading…</div>}
-      {rows && rows.length === 0 && <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>No data for this period yet.</div>}
+      {error && <div role="alert" className="cx-error">{error}</div>}
+      {!rows && !error && (range === 'custom' && !customFrom ? <p className="cx-note">Choose a first day.</p> : <Loading what="the report" />)}
+      {rows && rows.length === 0 && <div className="cx-panel"><Empty icon="users" title="No figures for this period">Try a longer one.</Empty></div>}
 
       {rows && rows.length > 0 && (
-        <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'inherit', fontSize: '0.82rem' }}>
-            <thead>
-              <tr style={{ background: 'var(--surface2)', color: 'var(--dim)', borderBottom: '1px solid var(--border)' }}>
-                <th style={{ ...th, textAlign: 'left' }}>Person</th>
-                <th style={th}>Deals won</th>
-                <th style={th}>Revenue won</th>
-                <th style={th}>Deals lost</th>
-                <th style={th}>Win rate</th>
-                <th style={th}>Open pipeline</th>
-                <th style={th}>Contacts added</th>
-                <th style={th}>Deals created</th>
-                <th style={th}>Calls</th>
-                <th style={th}>Call time</th>
-                <th style={th}>Notes</th>
-                <th style={th}>Tasks done</th>
-                <th style={th}>Overdue</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((x) => (
-                <tr key={x.user_id} style={{ borderBottom: '1px solid var(--border)' }}>
-                  <td style={{ ...td, textAlign: 'left', color: 'var(--white)' }}>{shortName(x.email)}</td>
-                  <td style={td}>{x.deals_won}</td>
-                  <td style={{ ...td, color: 'var(--green)' }}>{formatCurrency(x.won_value)}</td>
-                  <td style={td}>{x.deals_lost}</td>
-                  <td style={td}>{winRate(x.deals_won, x.deals_lost)}</td>
-                  <td style={td}>{x.open_deals} · {formatCurrency(x.open_value)}</td>
-                  <td style={td}>{x.contacts_added}</td>
-                  <td style={td}>{x.deals_created}</td>
-                  <td style={td}>{x.calls_made}</td>
-                  <td style={td}>{x.call_minutes} min</td>
-                  <td style={td}>{x.notes_logged}</td>
-                  <td style={td}>{x.tasks_done}</td>
-                  <td style={{ ...td, color: x.tasks_overdue ? 'var(--red)' : 'var(--dim)' }}>{x.tasks_overdue}</td>
-                </tr>
-              ))}
-              {rows.length > 1 && (
-                <tr style={{ background: 'var(--surface2)', fontWeight: 'bold' }}>
-                  <td style={{ ...td, textAlign: 'left' }}>Total</td>
-                  <td style={td}>{total.deals_won}</td>
-                  <td style={{ ...td, color: 'var(--green)' }}>{formatCurrency(total.won_value)}</td>
-                  <td style={td}>{total.deals_lost}</td>
-                  <td style={td}>{winRate(total.deals_won, total.deals_lost)}</td>
-                  <td style={td}>{total.open_deals} · {formatCurrency(total.open_value)}</td>
-                  <td style={td}>{total.contacts_added}</td>
-                  <td style={td}>{total.deals_created}</td>
-                  <td style={td}>{total.calls_made}</td>
-                  <td style={td}>{total.call_minutes} min</td>
-                  <td style={td}>{total.notes_logged}</td>
-                  <td style={td}>{total.tasks_done}</td>
-                  <td style={td}>{total.tasks_overdue}</td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+        <>
+          <div className="vt">
+            <table>
+              <thead><tr>
+                <th>Person</th><th className="num">Won</th><th className="num">Value won</th><th className="num">Lost</th><th className="num">Win rate</th><th className="num">Open now</th>
+                <th className="num">New contacts</th><th className="num">New deals</th><th className="num">Calls</th><th className="num">Notes</th><th className="num">Tasks done</th><th className="num">Overdue</th>
+              </tr></thead>
+              <tbody>
+                {rows.map((x) => <tr key={x.user_id} className="vt-row static"><td><Who name={shortName(x.email)} /></td>{line(x)}</tr>)}
+                {rows.length > 1 && <tr className="total"><td>Total</td>{line(total)}</tr>}
+              </tbody>
+            </table>
+          </div>
+          <p className="cx-note" style={{ margin: '10px 0 0' }}>Contacts, deals and notes are credited to whoever created them; deals won or lost and open deals to whoever they&rsquo;re assigned to. Open deals and overdue tasks are as of today.</p>
+        </>
       )}
     </div>
   );

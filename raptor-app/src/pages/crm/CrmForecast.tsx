@@ -7,13 +7,10 @@ import { loadPipelineStages, type PipelineStage } from '../../lib/pipelineStages
 import { buildForecast, dealProbability, type ForecastDeal, type ForecastRow } from '../../lib/forecast';
 import { useColumn } from '../../hooks/useColumn';
 import { useAuth } from '../../hooks/AuthContext';
+import { Loading } from '../../components/crm/ui';
 import AssigneeFilter, { applyAssigneeFilter, useAssigneeFilter } from '../../components/crm/AssigneeFilter';
 
 // CRM > Forecast: what is likely to close, month by month (lib/forecast.ts; db/migrations/2026-11-28_b_forecast.sql).
-
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.3rem' };
-const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
-const cell: React.CSSProperties = { padding: '0.55rem 0.7rem', textAlign: 'right', whiteSpace: 'nowrap' };
 
 const monthName = (key: string) => new Date(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
 
@@ -36,9 +33,9 @@ export default function CrmForecast() {
     }).catch((e) => setError(e.message || 'Could not load the deals.'));
   }, []);
 
-  if (error) return <div style={{ ...small, color: 'var(--red)' }}>{error}</div>;
-  if (installed === false) return <div style={card}><div style={small}>The forecast needs a database update first: run <b>2026-11-28_b_forecast.sql</b> in Supabase.</div></div>;
-  if (!deals) return <div style={small}>Loading the forecast…</div>;
+  if (error) return <div role="alert" className="cx-error">{error}</div>;
+  if (installed === false) return <div className="cx-panel cx-lead">The forecast needs a database update first: run <b>2026-11-28_b_forecast.sql</b> in Supabase.</div>;
+  if (!deals) return <Loading what="the forecast" />;
 
   const shown = applyAssigneeFilter(deals, assignee, user?.id) as ForecastDeal[];
   const f = buildForecast(shown, stages);
@@ -52,37 +49,31 @@ export default function CrmForecast() {
   const needDates = [...f.overdueDeals, ...f.undatedDeals];
 
   return (
-    <div style={{ overflowY: 'auto' }}>
-      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-        <div style={{ ...small, maxWidth: 560 }}>
-          <b>Likely</b> is each open deal's value times its chance of closing. <b>If all close</b> is the full value. <b>Won</b> is what has already closed that month.
-        </div>
-        <AssigneeFilter value={assignee} onChange={setAssignee} />
+    <div>
+      <div className="crm-bar">
+        <p className="cx-lead" style={{ margin: 0 }}><b>Likely</b> is each open deal&rsquo;s value times its chance of closing. <b>If all close</b> is the full value.</p>
+        <div className="cx-push"><AssigneeFilter value={assignee} onChange={setAssignee} /></div>
       </div>
 
-      <div style={{ ...card, overflowX: 'auto', marginBottom: '1.2rem' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' }}>
-          <thead>
-            <tr style={{ color: 'var(--dim)' }}>
-              <th style={{ ...cell, textAlign: 'left' }}>Month</th><th style={cell}>Open deals</th><th style={cell}>If all close</th><th style={cell}>Likely</th><th style={cell}>Won</th><th style={{ ...cell, width: '30%' }} aria-label="Likely and won, compared" />
-            </tr>
-          </thead>
+      <div className="vt" style={{ marginBottom: 14 }}>
+        <table>
+          <thead><tr>
+            <th>Month</th><th className="num">Open deals</th><th className="num">If all close</th><th className="num">Likely</th><th className="num">Won</th>
+            <th style={{ width: '32%' }}><span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><i style={{ width: 9, height: 9, borderRadius: 2, background: '#22a35a' }} />Won<i style={{ width: 9, height: 9, borderRadius: 2, background: '#8b5cf6', marginLeft: 8 }} />Likely</span></th>
+          </tr></thead>
           <tbody>
             {rows.map(([name, r]) => (
-              <tr key={r.key} style={{ borderTop: '1px solid var(--border)' }}>
-                <td style={{ ...cell, textAlign: 'left', color: r.key === 'overdue' ? 'var(--red)' : 'var(--white)' }}>{name}</td>
-                <td style={cell}>{r.deals}</td>
-                <td style={cell}>{formatCurrency(r.total)}</td>
-                <td style={{ ...cell, color: 'var(--purple)' }}>{formatCurrency(Math.round(r.weighted))}</td>
-                <td style={{ ...cell, color: 'var(--green)' }}>{r.won ? formatCurrency(r.won) : '—'}</td>
-                <td style={cell}>
-                  {f.months.includes(r) && (
-                    <div style={{ display: 'flex', height: 8, borderRadius: 4, overflow: 'hidden', background: 'var(--border)' }}>
-                      <div style={{ width: `${(r.won / best) * 100}%`, background: 'var(--green)' }} />
-                      <div style={{ width: `${(r.weighted / best) * 100}%`, background: 'var(--purple)' }} />
-                    </div>
-                  )}
-                </td>
+              <tr key={r.key} className="vt-row static">
+                <td className={`bold${r.key === 'overdue' ? ' late' : ''}`}>{name}</td>
+                <td className="num dim">{r.deals || '—'}</td>
+                <td className="num dim">{r.total ? formatCurrency(r.total) : '—'}</td>
+                <td className="num bold">{r.weighted ? formatCurrency(Math.round(r.weighted)) : '—'}</td>
+                <td className="num">{r.won ? formatCurrency(r.won) : <span style={{ color: 'var(--dim)' }}>—</span>}</td>
+                <td>{f.months.includes(r) && (
+                  <div className="cx-progress" style={{ height: 10 }} title={`Won ${formatCurrency(r.won)}, likely ${formatCurrency(Math.round(r.weighted))}`}>
+                    {r.won > 0 && <i className="won" style={{ width: `${(r.won / best) * 100}%` }} />}{r.weighted > 0 && <i style={{ width: `${(r.weighted / best) * 100}%` }} />}
+                  </div>
+                )}</td>
               </tr>
             ))}
           </tbody>
@@ -90,15 +81,15 @@ export default function CrmForecast() {
       </div>
 
       {needDates.length > 0 && (
-        <div style={card}>
-          <div style={{ fontSize: '0.82rem', color: 'var(--white)', marginBottom: 8 }}>Open deals that need a close date ({needDates.length})</div>
+        <div className="cx-panel">
+          <h3>{needDates.length} open deal{needDates.length === 1 ? ' needs' : 's need'} a close date</h3>
           {needDates.slice(0, 50).map((d: any) => (
-            <div key={d.id} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, borderTop: '1px solid var(--border)', padding: '0.45rem 0', fontSize: '0.78rem' }}>
-              <Link style={{ color: 'var(--purple)' }} to={`/crm/pipeline?open=${d.id}`}>{d.title}</Link>
-              <span style={{ color: 'var(--dim)' }}>{d.companies?.name || ''}{d.expected_close ? ` · was ${new Date(`${d.expected_close}T00:00:00`).toLocaleDateString()}` : ''} · {formatCurrency(d.value)} · {dealProbability(d, stages)}%</span>
-            </div>
+            <Link key={d.id} className="cx-row" to={`/crm/pipeline?open=${d.id}`}>
+              <div className="main"><div className="t">{d.title}</div><div className="d">{d.companies?.name || 'No company'}{d.expected_close ? <> · <span className="late">was {new Date(`${d.expected_close}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</span></> : ''}</div></div>
+              <span className="r"><b style={{ color: 'var(--white)', fontWeight: 600 }}>{formatCurrency(d.value)}</b> · {dealProbability(d, stages)}%</span>
+            </Link>
           ))}
-          {needDates.length > 50 && <div style={small}>…and {needDates.length - 50} more.</div>}
+          {needDates.length > 50 && <p className="cx-note" style={{ margin: '8px 0 0' }}>…and {needDates.length - 50} more.</p>}
         </div>
       )}
     </div>

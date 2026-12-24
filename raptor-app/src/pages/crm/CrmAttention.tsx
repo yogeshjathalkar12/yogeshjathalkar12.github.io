@@ -10,14 +10,13 @@ import { useOrg } from '../../hooks/OrgContext';
 import { useAuth } from '../../hooks/AuthContext';
 import { SignalRows } from '../../components/crm/CompanySignals';
 import type { CompanySignal } from '../../lib/companySignals';
+import Icon, { type IconName } from '../../components/crm/Icon';
+import { Empty, Loading, Segmented } from '../../components/crm/ui';
 import AssigneeFilter, { applyAssigneeFilter, useAssigneeFilter } from '../../components/crm/AssigneeFilter';
 
 // CRM > Needs attention: open deals with something overdue, quiet or unanswered (lib/dealWarnings.ts).
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.8rem 1rem', marginBottom: 8 };
-const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
-const button: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: 4, padding: '0.3rem 0.7rem', fontSize: '0.74rem', cursor: 'pointer', whiteSpace: 'nowrap' };
-const COLOURS = { 3: 'var(--red)', 2: 'var(--amber, #f59e0b)', 1: 'var(--dim)' } as const;
+const ICONS: Record<WarningKind, IconName> = { quiet: 'clock', no_next_step: 'right', concern: 'message', competitor: 'users', task_overdue: 'check', close_passed: 'calendar' };
 const FILTERS: Array<[WarningKind | '', string]> = [['', 'Everything'], ['quiet', 'Gone quiet'], ['no_next_step', 'No next step'], ['concern', 'Unanswered concerns'], ['competitor', 'Competitor mentioned'], ['task_overdue', 'Overdue tasks'], ['close_passed', 'Close date passed']];
 const SHOWN = 50;
 
@@ -33,10 +32,10 @@ function RecentSignals({ mayDismiss }: { mayDismiss: boolean }) {
   if (!rows.length) return null;
   const dismiss = (id: string) => { Promise.resolve(supabase.from('company_signals').update({ status: 'dismissed' }).eq('id', id)).then(load).catch(() => {}); };
   return (
-    <div style={card}>
-      <div style={{ ...small, textTransform: 'none', letterSpacing: 0, marginBottom: 6 }}>News from companies you watch, last 30 days</div>
+    <section className="ui-panel tight" style={{ marginBottom: '1.1rem' }}>
+      <div className="ui-ph"><h3>News from companies you watch, last 30 days</h3></div>
       <SignalRows rows={rows} onDismiss={mayDismiss ? dismiss : undefined} withCompany />
-    </div>
+    </section>
   );
 }
 
@@ -61,8 +60,8 @@ export default function CrmAttention() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
-  if (error && !data) return <div style={{ ...small, color: 'var(--red)' }}>{error}</div>;
-  if (!data) return <div style={small}>Loading…</div>;
+  if (error && !data) return <div role="alert" className="cx-error">{error}</div>;
+  if (!data) return <Loading rows={5} what="deals" />;
 
   const all: DealAttention[] = dealsNeedingAttention(applyAssigneeFilter(data.deals, assignee, user?.id), data.stages, data);
   const list = kind ? all.filter((r) => r.warnings.some((w) => w.kind === kind)) : all;
@@ -80,36 +79,38 @@ export default function CrmAttention() {
     setAdded((a) => ({ ...a, [row.deal.id]: true }));
   }
 
+  const worth = list.reduce((sum, r) => sum + (Number(r.deal.value) || 0), 0);
   return (
-    <div style={{ flex: 1, overflowY: 'auto', minHeight: 0, paddingRight: 4 }}>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginBottom: 10 }}>
+    <div>
+      <div className="crm-bar">
+        <Segmented label="Show" value={kind || 'all'} onChange={(k) => { setKind(k === 'all' ? '' : k as WarningKind); setShown(SHOWN); }}
+          choices={FILTERS.map(([v, l]) => ({ key: v || 'all', label: l, count: v ? all.filter((r) => r.warnings.some((w) => w.kind === v)).length : all.length })).filter((c) => c.count || c.key === (kind || 'all'))} />
         <AssigneeFilter value={assignee} onChange={setAssignee} />
-        <select aria-label="Show" value={kind} onChange={(e) => { setKind(e.target.value as WarningKind | ''); setShown(SHOWN); }} style={{ ...button, background: 'var(--surface)' }}>
-          {FILTERS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-        <span style={small}>{list.length} open deal{list.length === 1 ? '' : 's'}</span>
       </div>
-      {error && <div role="alert" style={{ ...small, color: 'var(--red)', marginBottom: 8 }}>{error}</div>}
+      {error && <div role="alert" className="cx-error">{error}</div>}
+      {list.length > 0 && <div className="cx-totals"><span><b>{formatCurrency(worth)}</b> in {list.length} open deal{list.length === 1 ? '' : 's'} that need{list.length === 1 ? 's' : ''} a look</span></div>}
       {!kind && <RecentSignals mayDismiss={can('edit')} />}
-      {data.missing.length > 0 && <div style={{ ...small, marginBottom: 8 }}>Not checked because it is not set up yet: {data.missing.join(', ')}.</div>}
-      {list.length === 0 && <div style={card}><div style={small}>Nothing needs attention here. A deal appears when a date has passed, nothing has happened for two weeks, or its last call left something open.</div></div>}
-      {list.slice(0, shown).map((row) => (
-        <div key={row.deal.id} style={card}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-            <div style={{ flex: '1 1 220px' }}>
-              <div style={{ color: 'var(--white)', fontSize: '0.78rem' }}>{row.deal.title}</div>
-              <div style={small}>{(row.deal as any).companies?.name ? `${(row.deal as any).companies.name} · ` : ''}{formatCurrency(row.deal.value || 0)}</div>
-              {row.warnings.map((w, i) => (
-                <div key={i} style={{ fontSize: '0.78rem', lineHeight: 1.7, color: COLOURS[w.level] }}>
-                  {w.text}{w.callId && <> <Link to={`/calls/${w.callId}${w.line === undefined ? '' : `?line=${w.line}`}`} style={{ color: 'var(--purple)' }}>See the call</Link></>}
-                </div>
-              ))}
+      {data.missing.length > 0 && <p className="cx-note">Not checked because it is not set up yet: {data.missing.join(', ')}.</p>}
+      {list.length === 0 && <div className="cx-list"><Empty icon="check" title="Nothing needs attention">A deal shows here when a date has passed, nothing has happened for two weeks, or its last call left something open.</Empty></div>}
+      {list.length > 0 && (
+        <div className="cx-list">
+          {list.slice(0, shown).map((row) => (
+            <div key={row.deal.id} className="cx-att">
+              <div className="who">
+                <Link to={`/crm/pipeline?open=${row.deal.id}`} className="t">{row.deal.title}</Link>
+                <div className="d">{(row.deal as any).companies?.name ? `${(row.deal as any).companies.name} · ` : ''}<b>{formatCurrency(row.deal.value || 0)}</b></div>
+              </div>
+              <div className="why">
+                {row.warnings.map((w, i) => (
+                  <div key={i} className={`l${w.level}`}><Icon name={ICONS[w.kind]} size={15} /><span>{w.text}{w.callId && <> <Link className="cx-link" to={`/calls/${w.callId}${w.line === undefined ? '' : `?line=${w.line}`}`}>See the call</Link></>}</span></div>
+                ))}
+              </div>
+              {can('create') && <button type="button" className="cx-btn small" disabled={added[row.deal.id]} onClick={() => addTask(row)}><Icon name={added[row.deal.id] ? 'check' : 'plus'} size={14} />{added[row.deal.id] ? 'Task added' : 'Task for tomorrow'}</button>}
             </div>
-            {can('create') && <button type="button" style={button} disabled={added[row.deal.id]} onClick={() => addTask(row)}>{added[row.deal.id] ? 'Task added for tomorrow' : 'Add a task for tomorrow'}</button>}
-          </div>
+          ))}
         </div>
-      ))}
-      {list.length > shown && <button type="button" style={button} onClick={() => setShown(shown + SHOWN)}>Show more</button>}
+      )}
+      {list.length > shown && <button type="button" className="cx-btn" onClick={() => setShown(shown + SHOWN)}>Show more</button>}
     </div>
   );
 }

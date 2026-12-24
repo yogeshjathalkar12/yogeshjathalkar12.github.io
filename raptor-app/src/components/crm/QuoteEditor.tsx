@@ -63,7 +63,7 @@ export default function QuoteEditor({ draft, onChange, picks, products }: { draf
 
       <div style={fieldLabelStyle}>Lines</div>
       {draft.lines.map((line, i) => (
-        <div key={i} style={{ border: '1px solid var(--border)', borderRadius: 4, padding: '0.6rem', marginBottom: 8 }}>
+        <div key={i} style={{ border: '1px solid var(--border)', borderRadius: 10, padding: '0.6rem', marginBottom: 8 }}>
           <div style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
             <input style={{ ...cell, flex: 1 }} aria-label={`Line ${i + 1} name`} placeholder="Item" value={line.name} maxLength={160} onChange={(e) => setLine(i, { name: e.target.value })} />
             <button type="button" style={toolBtnStyle} aria-label={`Remove line ${i + 1}`} disabled={draft.lines.length === 1} onClick={() => set({ lines: draft.lines.filter((_, n) => n !== i) })}>✕</button>
@@ -71,7 +71,7 @@ export default function QuoteEditor({ draft, onChange, picks, products }: { draf
           <input style={{ ...cell, marginBottom: 6 }} aria-label={`Line ${i + 1} description`} placeholder="Description (optional)" value={line.description} maxLength={1000} onChange={(e) => setLine(i, { description: e.target.value })} />
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: 8, alignItems: 'end' }}>
             {([['quantity', 'Quantity'], ['unit_price', 'Price'], ['discount_percent', 'Discount %'], ['tax_percent', 'Tax %']] as const).map(([key, label]) => (
-              <label key={key} style={{ fontSize: '0.68rem', color: 'var(--dim)' }}>{label}
+              <label key={key} style={{ fontSize: '0.78rem', color: 'var(--dim)' }}>{label}
                 <input style={cell} inputMode="decimal" aria-label={`Line ${i + 1} ${label}`} value={line[key]} onChange={(e) => setLine(i, { [key]: e.target.value })} />
               </label>
             ))}

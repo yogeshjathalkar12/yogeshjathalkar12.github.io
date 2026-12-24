@@ -1,53 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { formatCurrency } from '../../lib/crmHelpers';
 import ExportButton from '../../components/crm/ExportButton';
 import { type PipelineStage, loadPipelineStages } from '../../lib/pipelineStages';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  CartesianGrid,
-} from 'recharts';
+import { Empty, Loading } from '../../components/crm/ui';
 import { selectAll } from '../../lib/selectAll';
 import { averageDaysToClose, salesVelocity as velocityOf } from '../../lib/salesVelocity';
-import { activeCurrencyCode } from '../../lib/currency';
 import { DesktopOutreachNumbers } from '../../lib/desktop';
 
-const COLORS = ['#3b82f6', '#eab308', '#f97316', '#22c55e', '#ef4444'];
-
-// Simple Error Boundary to catch Recharts rendering failures
-class ChartErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean }> {
-  constructor(props: { children: React.ReactNode }) {
-    super(props);
-    this.state = { hasError: false };
-  }
-
-  static getDerivedStateFromError() {
-    return { hasError: true };
-  }
-
-  componentDidCatch(error: any) {
-    console.error('Chart error caught by boundary:', error);
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div style={{ padding: '2rem', color: 'var(--dim)', textAlign: 'center', fontSize: '0.84rem' }}>
-          Chart visualization unavailable.
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
+const STATUS_ORDER = ['hot', 'active', 'new', 'cold'];
+const capital = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export default function CrmAnalytics() {
   const [deals, setDeals] = useState<any[]>([]);
@@ -90,13 +52,7 @@ export default function CrmAnalytics() {
     }
   }
 
-  if (loading) {
-    return (
-      <div style={{ padding: '2rem', color: 'var(--dim)', fontFamily: 'inherit' }}>
-        Loading analytics dashboard…
-      </div>
-    );
-  }
+  if (loading) return <Loading what="analytics" />;
 
   const safeDeals = Array.isArray(deals) ? deals : [];
   const safeContacts = Array.isArray(contacts) ? contacts : [];
@@ -134,10 +90,9 @@ export default function CrmAnalytics() {
     statusDataMap[st] = (statusDataMap[st] || 0) + 1;
   });
 
-  const leadStatusPieData = Object.keys(statusDataMap).map((k) => ({
-    name: k.toUpperCase(),
-    value: statusDataMap[k],
-  }));
+  const statusRows = Object.entries(statusDataMap).sort(([a], [b]) => (STATUS_ORDER.indexOf(a) + 9) % 9 - (STATUS_ORDER.indexOf(b) + 9) % 9);
+  const biggestStage = Math.max(1, ...pipelineChartData.map((d) => d.value));
+  const biggestStatus = Math.max(1, ...statusRows.map(([, n]) => n));
 
   const exportSummary = [
     { Metric: 'Conversion Rate', Value: `${conversionRate}%` },
@@ -149,147 +104,44 @@ export default function CrmAnalytics() {
     { Metric: 'Total Contacts', Value: safeContacts.length },
   ];
 
-  const cardStyle: React.CSSProperties = {
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: '6px',
-    padding: '1.4rem',
-  };
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.6rem', color: 'var(--white)', fontFamily: 'inherit' }}>
-      {errorMsg && (
-        <div style={{ padding: '0.8rem 1rem', background: 'rgba(239,68,68,0.1)', border: '1px solid var(--red)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.84rem' }}>
-          {errorMsg}
-        </div>
-      )}
-
-      {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <div style={{ fontWeight: 650, fontSize: '1.2rem', letterSpacing: 0 }}>
-            Analytics & Performance
-          </div>
-          <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
-            Real-time metrics for sales velocity, conversion efficiency, and pipeline distribution.
-          </div>
-        </div>
-
-        <ExportButton
-          data={exportSummary}
-          columns={[
-            { key: 'Metric', label: 'Metric Name' },
-            { key: 'Value', label: 'Value' },
-          ]}
-          filename="crm-analytics-summary"
-        />
-      </div>
-
-      {/* Metrics Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.2rem' }}>
-        <div style={cardStyle}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
-            Win Conversion Rate
-          </div>
-          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--green)', marginTop: '0.4rem' }}>
-            {conversionRate}%
-          </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
-            {wonDeals.length} won / {closedDeals.length} closed
-          </div>
-        </div>
-
-        <div style={cardStyle}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
-            Average Deal Value
-          </div>
-          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--white)', marginTop: '0.4rem' }}>
-            {formatCurrency(avgDealSize)}
-          </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
-            Across all won opportunities
-          </div>
-        </div>
-
-        <div style={cardStyle}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
-            Sales Velocity
-          </div>
-          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--purple)', marginTop: '0.4rem' }}>
-            {salesVelocity === null ? '—' : `${formatCurrency(salesVelocity)}/day`}
-          </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
-            {avgDaysToClose === null
-              ? 'Shows once a won deal has a close date'
-              : `Expected daily pipeline output · deals take ${Math.round(avgDaysToClose)} day${Math.round(avgDaysToClose) === 1 ? '' : 's'} to win`}
-          </div>
-        </div>
-
-        <div style={cardStyle}>
-          <div style={{ fontSize: '0.7rem', color: 'var(--dim)', textTransform: 'none', letterSpacing: 0 }}>
-            Total Won Revenue
-          </div>
-          <div style={{ fontWeight: 650, fontSize: '1.6rem', color: 'var(--green)', marginTop: '0.4rem' }}>
-            {formatCurrency(totalWonValue)}
-          </div>
-          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', marginTop: '0.2rem' }}>
-            From {wonDeals.length} closed deals
-          </div>
+    <div>
+      {errorMsg && <div role="alert" className="cx-error">{errorMsg}</div>}
+      <div className="crm-bar">
+        <p className="cx-lead" style={{ margin: 0 }}>Every deal and contact you may see, for all time.</p>
+        <div className="cx-push">
+          <ExportButton data={exportSummary} columns={[{ key: 'Metric', label: 'Metric Name' }, { key: 'Value', label: 'Value' }]} filename="crm-analytics-summary" />
         </div>
       </div>
 
-      {/* Visual Charts Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.4rem' }}>
-        <div style={cardStyle}>
-          <div style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '1rem' }}>
-            Pipeline Value by Stage ({activeCurrencyCode()})
-          </div>
-          <div style={{ width: '100%', height: 260 }}>
-            <ChartErrorBoundary>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={pipelineChartData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                  <XAxis dataKey="name" stroke="var(--dim)" fontSize={11} />
-                  <YAxis stroke="var(--dim)" fontSize={11} />
-                  <Tooltip
-                    contentStyle={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '4px' }}
-                    formatter={(val: any) => formatCurrency(Number(val))}
-                  />
-                  <Bar dataKey="value" fill="var(--purple)" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </ChartErrorBoundary>
-          </div>
-        </div>
+      <div className="cx-figs">
+        <div><div className="l">Win rate</div><div className="n">{closedDeals.length ? `${conversionRate}%` : '—'}</div><div className="s">{closedDeals.length ? `${wonDeals.length} won of ${closedDeals.length} closed` : 'Shows once a deal is won or lost'}</div></div>
+        <div><div className="l">Won in total</div><div className="n">{formatCurrency(totalWonValue)}</div><div className="s">From {wonDeals.length} deal{wonDeals.length === 1 ? '' : 's'}</div></div>
+        <div><div className="l">Average won deal</div><div className="n">{wonDeals.length ? formatCurrency(Math.round(avgDealSize)) : '—'}</div></div>
+        <div><div className="l">Sales velocity</div><div className="n">{salesVelocity === null ? '—' : `${formatCurrency(Math.round(salesVelocity))} a day`}</div>
+          <div className="s">{avgDaysToClose === null ? 'Shows once a won deal has a close date' : `Deals take ${Math.round(avgDaysToClose)} day${Math.round(avgDaysToClose) === 1 ? '' : 's'} to win`}</div></div>
+      </div>
 
-        <div style={cardStyle}>
-          <div style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '1rem' }}>
-            Contact Status Breakdown
-          </div>
-          <div style={{ width: '100%', height: 260 }}>
-            <ChartErrorBoundary>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={leadStatusPieData.length > 0 ? leadStatusPieData : [{ name: 'NO DATA', value: 1 }]}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={50}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                  >
-                    {leadStatusPieData.map((_, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    contentStyle={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: '4px' }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
-            </ChartErrorBoundary>
-          </div>
+      <div className="cx-two">
+        <div className="cx-panel">
+          <h3>Deal value by stage</h3>
+          {safeDeals.length === 0 ? <Empty icon="board" title="No deals yet" /> : (
+            <div className="cx-bars">
+              {pipelineChartData.map((d) => (
+                <div key={d.name} title={`${d.name}: ${formatCurrency(d.value)} in ${d.count} deals`}><span>{d.name}</span><span className="track"><i className="bar" style={{ width: `${(d.value / biggestStage) * 100}%` }} /></span><span className="v">{formatCurrency(d.value)}</span><span className="c">{d.count} deal{d.count === 1 ? '' : 's'}</span></div>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="cx-panel">
+          <h3>Contacts by status</h3>
+          {safeContacts.length === 0 ? <Empty icon="users" title="No contacts yet" /> : (
+            <div className="cx-bars">
+              {statusRows.map(([name, n]) => (
+                <div key={name} title={`${capital(name)}: ${n} of ${safeContacts.length}`}><span>{capital(name)}</span><span className="track"><i className="bar" style={{ width: `${(n / biggestStatus) * 100}%` }} /></span><span className="v">{n}</span><span className="c">{Math.round((n / safeContacts.length) * 100)}%</span></div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
       <DesktopOutreachNumbers />

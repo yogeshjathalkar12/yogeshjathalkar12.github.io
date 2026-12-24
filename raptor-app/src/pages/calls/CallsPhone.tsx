@@ -74,10 +74,12 @@ export default function CallsPhone() {
 
   return (
     <Page>
-      <div style={{ ...small, marginBottom: 12 }}>
-        Connect the phone service your company already uses. Every call it handles is filed on the contact in the CRM (who, when, how long, answered or missed), and when it
-        recorded the call, a Raptor desktop app writes it down on that computer. Raptor never keeps the audio. You pay your phone provider as before; Raptor is not a phone company.
-      </div>
+      <h1 className="ui-title">Phone provider</h1>
+      <p className="ui-sub">Connect the phone service your company already uses. Every call it handles is filed on the contact in the CRM: who, when, how long, answered or missed.</p>
+      <details style={{ ...small, margin: '-6px 0 16px' }}>
+        <summary style={{ cursor: 'pointer' }}>How this works</summary>
+        <p style={{ margin: '6px 0 0', maxWidth: 760 }}>When your provider recorded the call, a Raptor desktop app writes it down on that computer. Raptor never keeps the audio. You pay your phone provider as before; Raptor is not a phone company.</p>
+      </details>
       <Problem text={error} />
       {note && <div role="status" style={{ ...small, color: 'var(--white)', margin: '6px 0' }}>{note}</div>}
       {!ready && <div style={{ ...small, ...card }}>Phone connections are not switched on for this server yet. Ask the Raptor team to set it up.</div>}
@@ -87,7 +89,7 @@ export default function CallsPhone() {
         return (
           <div key={c.id} style={card}>
             <div style={{ display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap' }}>
-              <strong style={{ ...body, fontSize: '0.9rem' }}>{c.label || info?.label || c.provider}</strong>
+              <strong style={{ ...body, fontSize: '0.98rem', fontWeight: 600 }}>{c.label || info?.label || c.provider}</strong>
               <span style={small}>{info?.label}</span>
               <span style={{ ...small, marginLeft: 'auto' }}>{c.last_event_at ? `Last call heard ${new Date(c.last_event_at).toLocaleString()}` : 'No call heard yet'}</span>
             </div>
@@ -95,7 +97,7 @@ export default function CallsPhone() {
               <div style={{ ...small, margin: '8px 0' }}>
                 {setupText(info, c.hook_url).split('{url}').join(c.hook_url)}
                 <div style={{ marginTop: 6 }}>
-                  <input readOnly value={c.hook_url} aria-label="Webhook address" onFocus={(e) => e.currentTarget.select()} style={{ ...fieldInputStyle, marginBottom: 0, fontSize: '0.7rem' }} />
+                  <input readOnly value={c.hook_url} aria-label="Webhook address" onFocus={(e) => e.currentTarget.select()} style={{ ...fieldInputStyle, marginBottom: 0, fontSize: '0.84rem' }} />
                   <span style={{ display: 'block', marginTop: 4 }}>Keep this address private: anyone who has it can add calls to your list.</span>
                 </div>
                 {liveSetupText(c) && <div style={{ marginTop: 8, wordBreak: 'break-all' }}>{liveSetupText(c)}</div>}
@@ -112,7 +114,7 @@ export default function CallsPhone() {
         );
       })}
 
-      {canManage && !form && ready && <button type="button" style={toolPrimaryStyle} onClick={() => setForm({ ...BLANK })}>Connect a phone provider</button>}
+      {canManage && !form && ready && <button type="button" className="cx-btn primary" style={{ marginBottom: 14 }} onClick={() => setForm({ ...BLANK })}>Connect a phone provider</button>}
       {!canManage && !(connections || []).length && <div style={small}>Only an owner or admin can connect a phone provider.</div>}
 
       {form && (
@@ -130,7 +132,7 @@ export default function CallsPhone() {
               <input aria-label="Name" placeholder="A name for this connection (optional)" value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} style={fieldInputStyle} />
               {provider.credential_fields.map((f) => (
                 <label key={f.name} style={{ display: 'block' }}>
-                  <span style={small}>{f.label}{f.required ? '' : ' (optional)'}{f.secret && form.id ? ' — leave empty to keep the saved one' : ''}</span>
+                  <span style={small}>{f.label}{f.required ? '' : ' (optional)'}{f.secret && form.id ? ', leave empty to keep the saved one' : ''}</span>
                   <input type={f.secret ? 'password' : 'text'} autoComplete="off" value={form.credentials[f.name] || ''} onChange={(e) => setForm({ ...form, credentials: { ...form.credentials, [f.name]: e.target.value } })} style={fieldInputStyle} />
                   {f.help && <span style={{ ...small, display: 'block', marginTop: -12, marginBottom: 12 }}>{f.help}</span>}
                 </label>
@@ -207,9 +209,9 @@ export default function CallsPhone() {
             <tbody>
               {calls.map((c) => (
                 <tr key={c.id}>
-                  <td style={td}>{c.started_at ? new Date(c.started_at).toLocaleString() : '—'}</td>
-                  <td style={td}>{c.contact_id ? <Link to={`/crm/contacts?open=${c.contact_id}`} style={{ color: 'var(--purple)' }}>{c.customer_number || 'Contact'}</Link> : (c.customer_number || '—')}</td>
-                  <td style={td}>{c.direction === 'inbound' ? 'Incoming' : c.direction === 'outbound' ? 'Outgoing' : '—'}</td>
+                  <td style={td}>{c.started_at ? new Date(c.started_at).toLocaleString() : 'Not known'}</td>
+                  <td style={td}>{c.contact_id ? <Link to={`/crm/contacts?open=${c.contact_id}`} style={{ color: 'var(--purple)' }}>{c.customer_number || 'Contact'}</Link> : (c.customer_number || 'Not known')}</td>
+                  <td style={td}>{c.direction === 'inbound' ? 'Incoming' : c.direction === 'outbound' ? 'Outgoing' : 'Not known'}</td>
                   <td style={td}>{STATUS_TEXT[c.status] || c.status}</td>
                   <td style={td}>{lengthText(c.talk_seconds || c.duration_seconds)}</td>
                   <td style={td}>{transcriptText(c)}</td>

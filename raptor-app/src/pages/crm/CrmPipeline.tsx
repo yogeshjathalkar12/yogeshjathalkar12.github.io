@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
 import ImportWizardModal from '../../components/crm/ImportWizardModal';
 import ImportHistoryModal from '../../components/crm/ImportHistoryModal';
@@ -21,7 +21,7 @@ import { startCall } from '../../lib/calls';
 import PhoneCallButton from '../../components/crm/PhoneCallButton';
 import { useAuth } from '../../hooks/AuthContext';
 import { type PipelineStage, loadPipelineStages, stageByKey } from '../../lib/pipelineStages';
-import { formatCurrency } from '../../lib/crmHelpers';
+import { formatCurrency, relativeTime } from '../../lib/crmHelpers';
 import { money as moneyIn } from '../../lib/quotes';
 import { checkTeamOverlap, noteTeamContact, reachedOut } from '../../lib/teamContactGuard';
 import { selectAll } from '../../lib/selectAll';
@@ -30,12 +30,14 @@ import LoadingMore from '../../components/crm/LoadingMore';
 import CurrencyRatesModal from '../../components/crm/CurrencyRatesModal';
 import { COLUMN_STEP } from '../../lib/paging';
 import BulkBar from '../../components/crm/BulkBar';
-import { toolBtnStyle } from '../../components/crm/Modal';
 import { useOrg } from '../../hooks/OrgContext';
 import PipelinesModal from '../../components/crm/PipelinesModal';
 import { type Pipeline, MAIN, MAIN_NAME, loadPipelines, stageChoices, stagesOf } from '../../lib/pipelines';
 import { useColumn } from '../../hooks/useColumn';
-import { chipStyle } from '../../components/crm/TagsEditor';
+import { dealProbability } from '../../lib/forecast';
+import Icon, { type IconName } from '../../components/crm/Icon';
+import ViewTable, { type UiColumn } from '../../components/crm/ViewTable';
+import { Avatar, Loading, Menu, MenuItem, SearchBox, Segmented, StagePill, Toast, Who, useFillHeight } from '../../components/crm/ui';
 import { openCallScreen, reportDealOutcome } from '../../lib/desktop';
 
 // What the email on a deal card is doing. Statuses come from deal_outreach (see db/migrations/2026-10-14_crm_outreach.sql).
@@ -80,6 +82,22 @@ const SMS_STATUS: Record<string, { text: string; color: string }> = {
   skipped: { text: 'Text not sent', color: '#eab308' },
 };
 const SMS_IN_PROGRESS_OR_DONE = ['pending', 'sending', 'sent', 'delivered', 'replied'];
+
+const remembered = (key: string) => { try { return localStorage.getItem(key); } catch { return null; } };
+const remember = (key: string, value: string) => { try { localStorage.setItem(key, value); } catch { /* not remembered */ } };
+const DAY = 86400000;
+const QUIET_DAYS = 14;                                  // the same limit as Needs attention
+const unchangedDays = (deal: any) => Math.floor((Date.now() - Date.parse(deal.updated_at || deal.created_at)) / DAY);
+const closeText = (day: string) => new Date(`${day}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(day.slice(0, 4) === String(new Date().getFullYear()) ? {} : { year: 'numeric' }) });
+const isLate = (deal: any) => !!deal.expected_close && deal.expected_close < new Date().toISOString().slice(0, 10);
+const tone = (color: string) => (color.includes('green') ? 'good' : color.includes('red') ? 'bad' : color === '#eab308' ? 'warn' : '');
+/** What an email, WhatsApp or text on a card is doing, in words. */
+function outcome(kind: { status: string; error: string | null } | undefined, words: Record<string, { text: string; color: string }>, fine: string[]) {
+  const info = kind && words[kind.status];
+  if (!kind || !info) return null;
+  if (kind.status === 'pending' && kind.error) return { text: `Waiting: ${kind.error}`, tone: 'warn' };
+  return { text: `${info.text}${kind.error && !fine.includes(kind.status) ? `: ${kind.error}` : ''}`, tone: tone(info.color) };
+}
 
 export default function CrmPipeline() {
   const { session } = useAuth();
@@ -137,31 +155,14 @@ export default function CrmPipeline() {
   const [showSmsSettings, setShowSmsSettings] = useState(false);
   const [smsSendingDealId, setSmsSendingDealId] = useState<string | null>(null);
 
-  // The board's own scrollbar sits at the very bottom, far from view on a long
-  // board, so a mirrored one is shown on top and the two are kept in step.
-  const boardRef = useRef<HTMLDivElement>(null);
-  const topBarRef = useRef<HTMLDivElement>(null);
-  const [boardScrollWidth, setBoardScrollWidth] = useState(0);
-  const syncing = useRef(false);
-  // The two scroll bars follow each other. Nothing is set when they already agree, and the other one's echo is ignored for two frames, so a
-  // small difference in their widths can never make them push each other back and forth (that showed as a shaking board).
-  const mirrorScroll = (from: HTMLDivElement | null, to: HTMLDivElement | null) => {
-    if (!from || !to || syncing.current) return;
-    if (Math.abs(to.scrollLeft - from.scrollLeft) < 1) return;
-    syncing.current = true;
-    to.scrollLeft = from.scrollLeft;
-    requestAnimationFrame(() => requestAnimationFrame(() => { syncing.current = false; }));
-  };
-  useEffect(() => {
-    const board = boardRef.current;
-    if (!board) return;
-    const measure = () => setBoardScrollWidth(board.scrollWidth > board.clientWidth ? board.scrollWidth : 0);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(board);
-    Array.from(board.children).forEach((c) => ro.observe(c));
-    return () => ro.disconnect();
-  }, [stages, deals, loading]);
+  const [search, setSearch] = useState('');
+  const [view, setView] = useState<'board' | 'list'>(() => (remembered('crm-deals-view') === 'list' ? 'list' : 'board'));
+  const [folded, setFolded] = useState<string[]>(() => (remembered('crm-deals-folded') || '').split('|').filter(Boolean));
+  const [dragging, setDragging] = useState<string | null>(null);
+  const [over, setOver] = useState<string | null>(null);
+  const { box: boardRef, height: boardHeight } = useFillHeight();
+  const chooseView = (v: 'board' | 'list') => { setView(v); setPicking(false); setPicked(new Set()); remember('crm-deals-view', v); };
+  const fold = (key: string) => { const next = folded.includes(key) ? folded.filter((k) => k !== key) : [...folded, key]; setFolded(next); remember('crm-deals-folded', next.join('|')); };
 
   const bulkStage = useRef<{ key: string; type: string | undefined } | null>(null);
 
@@ -376,10 +377,13 @@ export default function CrmPipeline() {
 
   const handleDragStart = (e: React.DragEvent, dealId: string) => {
     e.dataTransfer.setData('dealId', dealId);
+    setDragging(dealId);
   };
 
   const handleDrop = async (e: React.DragEvent, newStage: string) => {
     e.preventDefault();
+    setOver(null);
+    setDragging(null);
     const dealId = e.dataTransfer.getData('dealId');
     const dealToUpdate = deals.find(d => d.id === dealId);
 
@@ -413,15 +417,13 @@ export default function CrmPipeline() {
     }
   };
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-  };
-
   if (loading) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Syncing pipeline...</div>;
+    return <Loading rows={6} what="deals" />;
   }
 
-  const shownDeals = applyAssigneeFilter(deals, assigneeFilter, session?.user?.id);
+  const q = search.trim().toLowerCase();
+  const shownDeals = applyAssigneeFilter(deals, assigneeFilter, session?.user?.id)
+    .filter((d: any) => !q || [d.title, d.companies?.name, d.contacts?.name, ...(d.tags || [])].some((v) => (v || '').toLowerCase().includes(q)));
   // a remembered pipeline that is gone falls back to the main one
   const pipelineId = pipelines.some((p) => p.id === chosenPipeline) ? chosenPipeline : MAIN;
   const boardStages = pipelines.length ? stagesOf(stages, pipelineId) : stages;
@@ -436,304 +438,203 @@ export default function CrmPipeline() {
     contact: d.contacts?.name || '',
   }));
 
+  const typeOf = Object.fromEntries(boardStages.map((st) => [st.key, st.type]));
+  const labelOf = Object.fromEntries(boardStages.map((st) => [st.key, st.label]));
+  const boardDeals = shownDeals.filter((d: any) => typeOf[d.stage]);
+  const openDeals = boardDeals.filter((d: any) => typeOf[d.stage] === 'open');
+  const sum = (rows: any[]) => rows.reduce((total, d) => total + (Number(d.value) || 0), 0);
+  const likely = openDeals.reduce((total: number, d: any) => total + (Number(d.value) || 0) * (dealProbability(d, stages) / 100), 0);
+  const late = openDeals.filter(isLate).length;
+  const mayChange = can('edit') || can('delete');
+  const modes = [outreachMode, waMode, smsMode].filter((m) => m !== 'off').length;
+
+  const bulkBar = (ids: string[], done: () => void) => (
+    <BulkBar table="deals" ids={ids} assign
+      choices={[{
+        label: 'Move to stage', options: stageChoices(stages, pipelines),
+        patch: (key) => {
+          const type = stageByKey(stages, key)?.type;
+          bulkStage.current = { key, type };
+          const now = new Date().toISOString();
+          return { stage: key, updated_at: now, ...(type === 'won' || type === 'lost' ? { closed_at: now } : {}) };
+        },
+      }]}
+      onDone={(message) => {
+        const ended = bulkStage.current;               // set only when the action was a stage move
+        bulkStage.current = null;
+        if (ended) shownDeals.filter((d: any) => ids.includes(d.id) && d.stage !== ended.key).forEach((d: any) => reportDealOutcome(d, ended.type));
+        setBulkNote(message); done(); fetchDeals();
+      }} />
+  );
+
+  const card = (deal: any, stage: PipelineStage) => {
+    const email = dealEmail[deal.id], wa = dealWa[deal.id], sms = dealSms[deal.id];
+    const hasAddress = !!deal.contacts?.email, hasPhone = !!deal.contacts?.phone;
+    const canEmail = outreachMode !== 'off' && !(email && EMAIL_IN_PROGRESS_OR_DONE.includes(email.status));
+    const canWa = waMode !== 'off' && !(wa && WA_IN_PROGRESS_OR_DONE.includes(wa.status));
+    const canSms = smsMode !== 'off' && !(sms && SMS_IN_PROGRESS_OR_DONE.includes(sms.status));
+    const states: [IconName, { text: string; tone: string } | null][] = [
+      ['mail', outcome(email, EMAIL_STATUS, ['sent', 'replied', 'queued', 'accepted'])],
+      ['message', outcome(sms, SMS_STATUS, ['pending', 'sent', 'delivered', 'replied'])],
+      ['whatsapp', outcome(wa, WA_STATUS, ['pending', 'sent', 'delivered', 'read', 'replied'])],
+    ];
+    const quiet = stage.type === 'open' ? unchangedDays(deal) : 0;
+    const owner = deal.assignee_id ? shortName(assigneeLabels[deal.assignee_id]) : null;
+    const isPicked = picked.has(deal.id);
+    const open = () => {
+      if (!picking) { setActiveDeal(deal); return; }
+      setPicked((old) => { const next = new Set(old); if (next.has(deal.id)) next.delete(deal.id); else next.add(deal.id); return next; });
+    };
+    return (
+      <div key={deal.id} className={`cx-card${isPicked ? ' picked' : ''}${dragging === deal.id ? ' dragging' : ''}`} draggable={!picking}
+        onDragStart={(e) => handleDragStart(e, deal.id)} onDragEnd={() => { setDragging(null); setOver(null); }} onClick={open}>
+        <button type="button" className="open" aria-pressed={picking ? isPicked : undefined} onClick={(e) => { e.stopPropagation(); open(); }}><span className="title">{deal.title}</span></button>
+        <div className="sub">{[deal.companies?.name, deal.contacts?.name || 'No contact'].filter(Boolean).join(' · ')}</div>
+        <div className="money">
+          <b>{formatCurrency(deal.value)}</b>
+          {deal.expected_close && stage.type === 'open' && <span className={isLate(deal) ? 'late' : undefined}>{isLate(deal) ? 'Was due' : 'Closes'} {closeText(deal.expected_close)}</span>}
+        </div>
+        {deal.currency && <div className="sub">{moneyIn(deal.amount, deal.currency)}</div>}
+        {deal.tags?.length > 0 && <div className="tags">{deal.tags.map((t: string) => <span key={t} className="cx-tag">{t}</span>)}</div>}
+        {states.map(([icon, st]) => st && <div key={icon} className={`state ${st.tone}`}><Icon name={icon} size={14} /><span>{st.text}</span></div>)}
+        <div className="foot">
+          <Avatar name={owner} size={23} title={owner ? `Assigned to ${owner}` : 'Unassigned'} />
+          <span className="age soon" title={quiet >= QUIET_DAYS ? `Nothing on this deal has changed for ${quiet} days` : undefined}>{quiet >= QUIET_DAYS ? `Quiet ${quiet}d` : ''}</span>
+          {deal.contacts?.id && (
+            <>
+              {canEmail && (
+                <button type="button" className="cx-btn plain icon small" onClick={(e) => handleEmail(e, deal)} disabled={emailingDealId === deal.id || !hasAddress} aria-label={email ? 'Retry email' : 'Email'}
+                  title={!hasAddress ? 'This contact has no email address' : emailingDealId === deal.id ? 'Queuing…' : `${email ? 'Try again: send' : 'Send'} your email template to this contact`}><Icon name="mail" /></button>
+              )}
+              {canWa && (
+                <button type="button" className="cx-btn plain icon small" onClick={(e) => handleWhatsApp(e, deal)} disabled={wasendingDealId === deal.id || !hasPhone} aria-label={wa ? 'Retry WhatsApp' : 'WhatsApp'}
+                  title={!hasPhone ? 'This contact has no phone number' : wasendingDealId === deal.id ? 'Queuing…' : `${wa ? 'Try again: send' : 'Send'} your WhatsApp template to this contact`}><Icon name="whatsapp" /></button>
+              )}
+              {canSms && (
+                <button type="button" className="cx-btn plain icon small" onClick={(e) => handleSms(e, deal)} disabled={smsSendingDealId === deal.id || !hasPhone} aria-label={sms ? 'Retry SMS' : 'SMS'}
+                  title={!hasPhone ? 'This contact has no phone number' : smsSendingDealId === deal.id ? 'Queuing…' : `${sms ? 'Try again: send' : 'Send'} your text message to this contact`}><Icon name="message" /></button>
+              )}
+              <button type="button" className="cx-btn plain small call" onClick={(e) => handleCall(e, deal)} disabled={callingDealId === deal.id}><Icon name="phone" size={14} />{callingDealId === deal.id ? 'Connecting…' : 'Call'}</button>
+              <PhoneCallButton contactId={deal.contacts.id} hasPhone={hasPhone} style={{}} label="Company line" />
+            </>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const columns: UiColumn<any>[] = [
+    { id: 'title', label: 'Deal', kind: 'text', value: (d) => d.title, locked: true, bold: true },
+    { id: 'company', label: 'Company', kind: 'text', value: (d) => d.companies?.name, defaultVisible: true, dim: true },
+    { id: 'contact', label: 'Contact', kind: 'text', value: (d) => d.contacts?.name, defaultVisible: true, dim: true },
+    { id: 'stage', label: 'Stage', kind: 'select', value: (d) => labelOf[d.stage], options: boardStages.map((st) => st.label), defaultVisible: true, render: (d) => <StagePill label={labelOf[d.stage]} type={typeOf[d.stage]} /> },
+    { id: 'value', label: 'Value', kind: 'number', value: (d) => Number(d.value) || 0, defaultVisible: true, render: (d) => formatCurrency(d.value) },
+    { id: 'close', label: 'Expected close', kind: 'date', value: (d) => d.expected_close, defaultVisible: true, dim: true, render: (d) => (d.expected_close ? <span className={typeOf[d.stage] === 'open' && isLate(d) ? 'late' : undefined}>{closeText(d.expected_close)}</span> : '—') },
+    { id: 'owner', label: 'Assigned to', kind: 'text', value: (d) => (d.assignee_id ? shortName(assigneeLabels[d.assignee_id]) : null), defaultVisible: true, render: (d) => <Who name={d.assignee_id ? shortName(assigneeLabels[d.assignee_id]) : null} /> },
+    { id: 'changed', label: 'Last change', kind: 'date', value: (d) => d.updated_at, defaultVisible: true, dim: true, render: (d) => relativeTime(d.updated_at) },
+    { id: 'chance', label: 'Chance (%)', kind: 'number', value: (d) => dealProbability(d, stages) },
+    { id: 'tags', label: 'Tags', kind: 'text', value: (d) => (d.tags || []).join(', ') },
+    { id: 'created', label: 'Added', kind: 'date', value: (d) => d.created_at, dim: true },
+  ];
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-      <div className="crm-toolbar" style={{ marginBottom: '1rem', flexShrink: 0 }}>
+    <div>
+      <div className="crm-bar">
+        <SearchBox value={search} onChange={setSearch} placeholder="Search deals…" />
         {pipelines.length > 0 && (
-          <select aria-label="Pipeline" value={pipelineId} onChange={(e) => choosePipeline(e.target.value)}
-            style={{ background: 'var(--surface)', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 4, padding: '0.45rem 0.6rem', fontFamily: 'inherit', fontSize: '0.76rem' }}>
+          <select aria-label="Pipeline" value={pipelineId} onChange={(e) => choosePipeline(e.target.value)}>
             <option value={MAIN}>{MAIN_NAME}</option>
             {pipelines.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
         )}
-        {hasCurrencies && (isOwner || isAdmin) && <button type="button" style={toolBtnStyle} onClick={() => setShowRates(true)}>Currencies</button>}
-        {hasPipelines && can('manage_pipeline') && <button type="button" style={toolBtnStyle} onClick={() => setShowPipelines(true)}>Pipelines</button>}
         <AssigneeFilter value={assigneeFilter} onChange={setAssigneeFilter} />
-        {(can('edit') || can('delete')) && (
-          <button type="button" style={{ ...toolBtnStyle, color: picking ? 'var(--white)' : 'var(--dim)', borderColor: picking ? 'var(--purple)' : 'var(--border)' }}
-            onClick={() => { setPicking((on) => !on); setPicked(new Set()); setBulkNote(''); }}>
-            {picking ? 'Stop selecting' : 'Select'}
-          </button>
-        )}
-        <ExportButton
-          data={partial ? [] : exportRows}
-          columns={[
-            { key: 'title', label: 'Title' },
-            { key: 'value', label: 'Value' },
-            { key: 'stage', label: 'Stage' },
-            { key: 'company', label: 'Company' },
-            { key: 'contact', label: 'Contact' },
-          ]}
-          filename="deals"
-        />
-        <button
-          onClick={() => setShowOutreach(true)}
-          title="Email automation for the pipeline"
-          style={{
-            background: outreachMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: outreachMode === 'off' ? 'var(--dim)' : 'var(--white)',
-            border: `1px solid ${outreachMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none',
-          }}
-        >
-          ✉ Email: {MODE_LABEL[outreachMode]}
-        </button>
-        <button
-          onClick={() => setShowWaSettings(true)}
-          title="WhatsApp automation for the pipeline"
-          style={{
-            background: waMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: waMode === 'off' ? 'var(--dim)' : 'var(--white)',
-            border: `1px solid ${waMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none',
-          }}
-        >
-          ◉ WhatsApp: {MODE_LABEL[waMode]}
-        </button>
-        <button
-          onClick={() => setShowSmsSettings(true)}
-          title="Text message (SMS) automation for the pipeline"
-          style={{
-            background: smsMode === 'off' ? 'transparent' : 'rgba(168,85,247,0.12)', color: smsMode === 'off' ? 'var(--dim)' : 'var(--white)',
-            border: `1px solid ${smsMode === 'off' ? 'var(--border)' : 'var(--purple)'}`, padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none',
-          }}
-        >
-          ✆ SMS: {MODE_LABEL[smsMode]}
-        </button>
-        <OwnerOnly><button
-          onClick={() => setShowImport(true)}
-          style={{
-            background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none',
-          }}
-        >
-          Import
-        </button></OwnerOnly>
-        <button
-            onClick={() => setShowImportHistory(true)}
-            style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}
-          >
-            Import History
-          </button>
-        <OwnerOnly permission="manage_pipeline"><button
-          onClick={() => setShowStageManager(true)}
-          style={{
-            background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none',
-          }}
-        >
-          Customize Pipeline
-        </button></OwnerOnly>
-        <OwnerOnly permission="create"><button
-          onClick={() => setShowNewDeal(true)}
-          style={{
-            background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none',
-          }}
-        >
-          + New Deal
-        </button></OwnerOnly>
+        <Segmented label="View" value={view} onChange={chooseView} choices={[{ key: 'board', label: 'Board', icon: 'board' }, { key: 'list', label: 'List', icon: 'list' }]} />
+        <div className="cx-push">
+          <Menu label={modes ? `Outreach: ${modes} on` : 'Outreach'} icon="bolt" title="What Raptor sends from the deal cards">
+            <div className="head">Messages from the deal cards</div>
+            <MenuItem icon="mail" side={MODE_LABEL[outreachMode]} onClick={() => setShowOutreach(true)}>Email</MenuItem>
+            <MenuItem icon="whatsapp" side={MODE_LABEL[waMode]} onClick={() => setShowWaSettings(true)}>WhatsApp</MenuItem>
+            <MenuItem icon="message" side={MODE_LABEL[smsMode]} onClick={() => setShowSmsSettings(true)}>SMS</MenuItem>
+          </Menu>
+          <Menu label="More" icon="more" iconOnly title="Import, export and set up">
+            {view === 'board' && mayChange && <MenuItem icon="check" onClick={() => { setPicking((on) => !on); setPicked(new Set()); setBulkNote(''); }}>{picking ? 'Stop selecting' : 'Select deals'}</MenuItem>}
+            <OwnerOnly><MenuItem icon="upload" onClick={() => setShowImport(true)}>Import</MenuItem></OwnerOnly>
+            <MenuItem icon="history" onClick={() => setShowImportHistory(true)}>Import history</MenuItem>
+            <ExportButton
+              data={partial ? [] : exportRows}
+              columns={[
+                { key: 'title', label: 'Title' },
+                { key: 'value', label: 'Value' },
+                { key: 'stage', label: 'Stage' },
+                { key: 'company', label: 'Company' },
+                { key: 'contact', label: 'Contact' },
+              ]}
+              filename="deals"
+            />
+            <OwnerOnly permission="manage_pipeline"><hr /></OwnerOnly>
+            <OwnerOnly permission="manage_pipeline"><MenuItem icon="settings" onClick={() => setShowStageManager(true)}>Edit stages</MenuItem></OwnerOnly>
+            {hasPipelines && can('manage_pipeline') && <MenuItem icon="board" onClick={() => setShowPipelines(true)}>Pipelines</MenuItem>}
+            {hasCurrencies && (isOwner || isAdmin) && <MenuItem icon="coins" onClick={() => setShowRates(true)}>Currencies</MenuItem>}
+          </Menu>
+          <OwnerOnly permission="create"><button type="button" className="cx-btn primary" onClick={() => setShowNewDeal(true)}><Icon name="plus" />New deal</button></OwnerOnly>
+        </div>
+      </div>
+
+      <div className="cx-totals">
+        <span><b>{formatCurrency(sum(openDeals))}</b> in {openDeals.length} open deal{openDeals.length === 1 ? '' : 's'}</span>
+        {openDeals.length > 0 && <span title="Each open deal's value times its chance of closing"><b>{formatCurrency(Math.round(likely))}</b> weighted by chance</span>}
+        {late > 0 && <Link className="cx-link" to="/crm/attention"><span className="late">{late} past the expected close date</span></Link>}
       </div>
 
       <LoadingMore count={partial} />
-      {bulkNote && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
-      {picking && picked.size === 0 && <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: 8 }}>Click deals to select them.</div>}
-      {picked.size > 0 && (
-        <BulkBar table="deals" ids={shownDeals.filter((d) => picked.has(d.id)).map((d) => d.id)} assign
-          choices={[{
-            label: 'Move to stage', options: stageChoices(stages, pipelines),
-            patch: (key) => {
-              const type = stageByKey(stages, key)?.type;
-              bulkStage.current = { key, type };
-              const now = new Date().toISOString();
-              return { stage: key, updated_at: now, ...(type === 'won' || type === 'lost' ? { closed_at: now } : {}) };
-            },
-          }]}
-          onDone={(message) => {
-            const ended = bulkStage.current;               // set only when the action was a stage move
-            bulkStage.current = null;
-            if (ended) shownDeals.filter((d) => picked.has(d.id) && d.stage !== ended.key).forEach((d) => reportDealOutcome(d, ended.type));
-            setBulkNote(message); setPicked(new Set()); setPicking(false); fetchDeals();
-          }} />
-      )}
+      {bulkNote && <div role="status" className="cx-note" style={{ color: 'var(--green)' }}>{bulkNote}</div>}
+      {picking && picked.size === 0 && <div className="cx-note">Click deals to select them. <button type="button" className="cx-link" onClick={() => setPicking(false)}>Stop selecting</button></div>}
+      {picked.size > 0 && bulkBar(shownDeals.filter((d: any) => picked.has(d.id)).map((d: any) => d.id), () => { setPicked(new Set()); setPicking(false); })}
 
-      <div
-        ref={topBarRef}
-        className="pipeline-board pipeline-board-top"
-        onScroll={() => mirrorScroll(topBarRef.current, boardRef.current)}
-        style={{ overflowX: 'auto', overflowY: 'hidden', display: boardScrollWidth ? 'block' : 'none', marginBottom: '0.6rem', position: 'sticky', top: 'var(--crm-sticky-top, 64px)', zIndex: 5, background: 'var(--black)', paddingBottom: '0.3rem' }}
-      >
-        <div style={{ width: boardScrollWidth, height: 1 }} />
-      </div>
-      <div ref={boardRef} onScroll={() => mirrorScroll(boardRef.current, topBarRef.current)} className="pipeline-board pipeline-board-main" style={{ display: 'flex', gap: '1rem', overflowX: 'auto', paddingBottom: '1rem', flex: 1, minHeight: 0, minWidth: 0 }}>
-        {boardStages.map(stage => {
-          const stageDeals = shownDeals.filter(d => d.stage === stage.key);
-          const stageValue = stageDeals.reduce((sum, d) => sum + (Number(d.value) || 0), 0);
-
-          return (
-            <div
-              key={stage.key}
-              onDrop={(e) => handleDrop(e, stage.key)}
-              onDragOver={handleDragOver}
-              style={{
-                background: 'var(--surface2)',
-                border: '1px solid var(--border)',
-                minWidth: '270px',
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                borderRadius: '10px'
-              }}
-            >
-              <div style={{ padding: '0.8rem 1rem', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--white)' }}>
-                  {stage.label}
-                </span>
-                <span style={{ fontSize: '0.76rem', color: 'var(--dim)', background: 'var(--surface)', padding: '0.15rem 0.55rem', border: '1px solid var(--border)', borderRadius: 999 }}>
-                  {stageDeals.length} · {formatCurrency(stageValue)}
-                </span>
-              </div>
-
-              <div style={{ padding: '0.7rem', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                {stageDeals.length === 0 ? (
-                  <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>No deals here</div>
-                ) : (
-                  stageDeals.slice(0, columnLimit[stage.key] || COLUMN_STEP).map(deal => (
-                    <div
-                      key={deal.id}
-                      className="deal-card"
-                      draggable
-                      onDragStart={(e) => handleDragStart(e, deal.id)}
-                      onClick={() => {
-                        if (!picking) { setActiveDeal(deal); return; }
-                        setPicked((old) => { const next = new Set(old); if (next.has(deal.id)) next.delete(deal.id); else next.add(deal.id); return next; });
-                      }}
-                      aria-pressed={picking ? picked.has(deal.id) : undefined}
-                      style={{
-                        background: 'var(--surface)',
-                        border: picked.has(deal.id) ? '2px solid var(--purple)' : '1px solid var(--border)',
-                        padding: '0.85rem',
-                        borderRadius: 8,
-                        cursor: picking ? 'pointer' : 'grab',
-                        position: 'relative'
-                      }}
-                    >
-                      <div style={{ fontSize: '1.1rem', fontWeight: 650, color: stage.type === 'won' ? 'var(--green)' : 'inherit' }}>
-                        {formatCurrency(deal.value)}
-                      </div>
-                      {deal.currency && <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>{moneyIn(deal.amount, deal.currency)}</div>}
-                      <div style={{ fontSize: '0.92rem', fontWeight: 500, color: 'var(--white)', margin: '0.25rem 0 0.2rem', lineHeight: 1.35 }}>{deal.title}</div>
-                      {deal.expected_close && stage.type === 'open' && (
-                        <div style={{ fontSize: '0.76rem', marginBottom: '0.35rem', color: deal.expected_close < new Date().toISOString().slice(0, 10) ? 'var(--red)' : 'var(--dim)' }}>
-                          Closes {new Date(`${deal.expected_close}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}
-                        </div>
-                      )}
-                      <div style={{ fontSize: '0.82rem', color: 'var(--dim)', marginBottom: '0.35rem' }}>{deal.companies?.name || '—'}</div>
-                      {deal.tags?.length > 0 && <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: '0.45rem' }}>{deal.tags.map((t: string) => <span key={t} style={chipStyle}>{t}</span>)}</div>}
-                      <div style={{ fontSize: '0.78rem', color: 'var(--dim)', marginBottom: deal.contacts?.id ? '0.5rem' : 0 }}>
-                        {deal.contacts?.name || 'No contact'}
-                      </div>
-                      {deal.assignee_id && (
-                        <div style={{ fontSize: '0.76rem', color: 'var(--purple)', margin: '0 0 0.4rem' }}>&rarr; {shortName(assigneeLabels[deal.assignee_id])}</div>
-                      )}
-                      {deal.contacts?.id && (() => {
-                        const email = dealEmail[deal.id];
-                        const canEmail = outreachMode !== 'off' && !(email && EMAIL_IN_PROGRESS_OR_DONE.includes(email.status));
-                        const hasAddress = !!deal.contacts?.email;
-                        const info = email ? EMAIL_STATUS[email.status] : null;
-                        const wa = dealWa[deal.id];
-                        const canWa = waMode !== 'off' && !(wa && WA_IN_PROGRESS_OR_DONE.includes(wa.status));
-                        const hasPhone = !!deal.contacts?.phone;
-                        const waInfo = wa ? WA_STATUS[wa.status] : null;
-                        const sms = dealSms[deal.id];
-                        const canSms = smsMode !== 'off' && !(sms && SMS_IN_PROGRESS_OR_DONE.includes(sms.status));
-                        const smsInfo = sms ? SMS_STATUS[sms.status] : null;
-                        return (
-                          <>
-                            <div className="deal-actions" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-                              <button
-                                onClick={(e) => handleCall(e, deal)}
-                                disabled={callingDealId === deal.id}
-                                style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
-                              >
-                                {callingDealId === deal.id ? 'Connecting…' : 'Call'}
-                              </button>
-                              <PhoneCallButton contactId={deal.contacts?.id} hasPhone={hasPhone} />
-                              {canEmail && (
-                                <button
-                                  onClick={(e) => handleEmail(e, deal)}
-                                  disabled={emailingDealId === deal.id || !hasAddress}
-                                  title={hasAddress ? 'Send your email template to this contact' : 'This contact has no email address'}
-                                  style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
-                                >
-                                  {emailingDealId === deal.id ? 'Queuing…' : email ? 'Retry email' : 'Email'}
-                                </button>
-                              )}
-                              {canWa && (
-                                <button
-                                  onClick={(e) => handleWhatsApp(e, deal)}
-                                  disabled={wasendingDealId === deal.id || !hasPhone}
-                                  title={hasPhone ? 'Send your WhatsApp template to this contact' : 'This contact has no phone number'}
-                                  style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
-                                >
-                                  {wasendingDealId === deal.id ? 'Queuing…' : wa ? 'Retry WhatsApp' : 'WhatsApp'}
-                                </button>
-                              )}
-                              {canSms && (
-                                <button
-                                  onClick={(e) => handleSms(e, deal)}
-                                  disabled={smsSendingDealId === deal.id || !hasPhone}
-                                  title={hasPhone ? 'Send your text message to this contact' : 'This contact has no phone number'}
-                                  style={{ fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
-                                >
-                                  {smsSendingDealId === deal.id ? 'Queuing…' : sms ? 'Retry SMS' : 'SMS'}
-                                </button>
-                              )}
-                            </div>
-                            {info && (
-                              <div style={{ fontSize: '0.74rem', color: info.color, marginTop: '0.45rem', lineHeight: 1.5 }}>
-                                ✉ {info.text}{email.error && !['sent', 'replied', 'queued', 'accepted'].includes(email.status) ? `: ${email.error}` : ''}
-                              </div>
-                            )}
-                            {smsInfo && sms && (
-                              <div style={{ fontSize: '0.74rem', color: smsInfo.color, marginTop: '0.35rem', lineHeight: 1.5 }}>
-                                ✆ {sms.status === 'pending' && sms.error ? `Waiting: ${sms.error}` : smsInfo.text}
-                                {sms.error && !['pending', 'sent', 'delivered', 'replied'].includes(sms.status) ? `: ${sms.error}` : ''}
-                              </div>
-                            )}
-                            {waInfo && (
-                              <div style={{ fontSize: '0.74rem', color: waInfo.color, marginTop: '0.35rem', lineHeight: 1.5 }}>
-                                ◉ {wa.status === 'pending' && wa.error ? `Waiting: ${wa.error}` : waInfo.text}
-                                {wa.error && !['pending', 'sent', 'delivered', 'read', 'replied'].includes(wa.status) ? `: ${wa.error}` : ''}
-                              </div>
-                            )}
-                          </>
-                        );
-                      })()}
-                    </div>
-                  ))
-                )}
-                {stageDeals.length > (columnLimit[stage.key] || COLUMN_STEP) && (
-                  <button type="button" style={toolBtnStyle} onClick={() => setColumnLimit((old) => ({ ...old, [stage.key]: (old[stage.key] || COLUMN_STEP) + COLUMN_STEP }))}>
-                    Show more ({stageDeals.length - (columnLimit[stage.key] || COLUMN_STEP)} more)
-                  </button>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {callError && (
-        <div style={{ position: 'fixed', bottom: '1rem', right: '1rem', background: '#2d0d0d', border: '1px solid #4d1a1a', color: '#ff8888', padding: '0.8rem 1rem', borderRadius: '4px', fontSize: '0.76rem', zIndex: 1000 }}>
-          {callError}
+      {view === 'list' ? (
+        <ViewTable columns={columns} rows={boardDeals} storageKey={`deals:${session?.user?.id || 'anon'}`} rowKey={(d) => d.id} onRowClick={(d) => setActiveDeal(d)}
+          emptyText={deals.length === 0 ? 'No deals yet.' : 'No deals match your search.'}
+          bulk={mayChange ? (rows, clear) => bulkBar(rows.map((d) => d.id), clear) : undefined} />
+      ) : (
+        <div ref={boardRef} className="cx-board" style={{ height: boardHeight, marginBottom: -34 }}>
+          {boardStages.map((stage) => {
+            const stageDeals = boardDeals.filter((d: any) => d.stage === stage.key);
+            const limit = columnLimit[stage.key] || COLUMN_STEP;
+            const drop = {
+              onDrop: (e: React.DragEvent) => handleDrop(e, stage.key),
+              onDragOver: (e: React.DragEvent) => { e.preventDefault(); if (over !== stage.key) setOver(stage.key); },
+              onDragLeave: (e: React.DragEvent) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(null); },
+            };
+            if (folded.includes(stage.key)) {
+              return (
+                <section key={stage.key} className={`cx-col folded${over === stage.key ? ' over' : ''}`} aria-label={stage.label} {...drop}>
+                  <button type="button" className="strip" title={`Open ${stage.label}`} onClick={() => fold(stage.key)}>{stage.label} <span>{stageDeals.length} · {formatCurrency(sum(stageDeals))}</span></button>
+                </section>
+              );
+            }
+            return (
+              <section key={stage.key} className={`cx-col${over === stage.key ? ' over' : ''}`} aria-label={stage.label} {...drop}>
+                <header>
+                  <div>
+                    <div className="name">{stage.label}<span>{stageDeals.length}</span></div>
+                    <div className="sum">{formatCurrency(sum(stageDeals))}</div>
+                  </div>
+                  <button type="button" className="cx-btn plain icon small" title="Fold this stage away" aria-label={`Fold ${stage.label}`} onClick={() => fold(stage.key)}><Icon name="fold" size={15} /></button>
+                </header>
+                <div className="stack">
+                  {stageDeals.length === 0 && <div className="none">{dragging ? 'Drop it here' : 'No deals here'}</div>}
+                  {stageDeals.slice(0, limit).map((deal: any) => card(deal, stage))}
+                  {stageDeals.length > limit && (
+                    <button type="button" className="cx-btn small" onClick={() => setColumnLimit((old) => ({ ...old, [stage.key]: limit + COLUMN_STEP }))}>Show more ({stageDeals.length - limit} more)</button>
+                  )}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
+
+      <Toast text={callError} onClose={() => setCallError(null)} />
 
       {activeCall && session?.access_token && (
         <LiveCallPanel

@@ -11,7 +11,7 @@ import { WhatsAppDispatcher } from '../components/crm/WhatsAppDispatcher';
 import { SmsDispatcher } from '../components/crm/SmsDispatcher';
 import TaskReminders from '../components/crm/TaskReminders';
 import { SECTION_NAME } from '../pages/connections/hub/channels';
-import { hasFeature, isPaid, planKey } from '../lib/plans';
+import { hasFeature, isPaid, planKey, planTitle } from '../lib/plans';
 import GoToBox from '../components/GoToBox';
 
 // Profile photo from the sign-in provider (Google sends `picture`/`avatar_url`).
@@ -105,7 +105,7 @@ export function DashboardLayout() {
             <div>
               <div className="dash-credits-label">Available Credits</div>
               <div className="dash-credits-value">{credits ?? '—'}</div>
-              <div className="dash-credits-sub">of {totalCredits} credits · {plan}</div>
+              <div className="dash-credits-sub">of {totalCredits} credits · {planTitle(plan)}</div>
             </div>
           </div>
 
@@ -147,7 +147,7 @@ export function DashboardLayout() {
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span style={{ color: 'var(--dim)' }}>Plan</span>
-                  <strong style={{ color: 'var(--white)' }}>{plan}</strong>
+                  <strong style={{ color: 'var(--white)' }}>{planTitle(plan)}</strong>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
                   <span style={{ color: 'var(--dim)' }}>Credits</span>
@@ -249,7 +249,7 @@ export function DashboardLayout() {
 
           <div style={{ padding: '1rem', borderTop: '1px solid var(--border)' }}>
             <div style={{ fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.6rem' }}>
-              {plan} Plan · {totalCredits} Credits/mo
+              {planTitle(plan)} plan · {totalCredits} Credits/mo
             </div>
             {planKey(plan) !== 'brain' && (
               <NavLink to="/settings" className="dash-billing-btn-primary" style={{ display: 'block', width: '100%', textAlign: 'center', textDecoration: 'none', marginBottom: '0.4rem' }}>

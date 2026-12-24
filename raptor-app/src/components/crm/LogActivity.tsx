@@ -1,3 +1,4 @@
+import { kindName } from './Icon';
 // Writing down a note, call, meeting or message by hand against a contact (the CRM's Activity page).
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
@@ -5,8 +6,8 @@ import { supabase } from '../../lib/supabaseClient';
 import { selectAll } from '../../lib/selectAll';
 
 export const LOG_TYPES = ['note', 'call', 'meeting', 'email', 'whatsapp'];
-const field = { width: '100%', padding: '0.55rem 0.7rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: 4 } as const;
-const label = { display: 'block', fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '0.7rem 0 0.3rem' } as const;
+const field = { width: '100%', padding: '0.55rem 0.7rem', background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--white)', fontFamily: 'inherit', fontSize: '0.8rem', borderRadius: 7 } as const;
+const label = { display: 'block', fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '0.7rem 0 0.3rem' } as const;
 
 export default function LogActivity({ onLogged, onClose }: { onLogged: () => void; onClose: () => void }) {
   const [contacts, setContacts] = useState<any[]>([]);
@@ -48,7 +49,7 @@ export default function LogActivity({ onLogged, onClose }: { onLogged: () => voi
   }
 
   return (
-    <form onSubmit={save} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.4rem', marginBottom: '1.4rem' }}>
+    <form onSubmit={save} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '1.1rem 1.4rem', marginBottom: '1.4rem' }}>
       <div style={{ display: 'flex', gap: '0.8rem', flexWrap: 'wrap' }}>
         <div style={{ flex: 2, minWidth: 200 }}>
           <label style={label} htmlFor="log-contact">Contact</label>
@@ -60,24 +61,24 @@ export default function LogActivity({ onLogged, onClose }: { onLogged: () => voi
         <div style={{ flex: 1, minWidth: 120 }}>
           <label style={label} htmlFor="log-type">Type</label>
           <select id="log-type" style={field} value={type} onChange={(e) => setType(e.target.value)}>
-            {LOG_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
+            {LOG_TYPES.map((t) => <option key={t} value={t}>{kindName(t)}</option>)}
           </select>
         </div>
         <div style={{ flex: 1, minWidth: 120 }}>
           <label style={label} htmlFor="log-direction">Direction (optional)</label>
           <select id="log-direction" style={field} value={direction} onChange={(e) => setDirection(e.target.value)}>
-            <option value="">not said</option>
-            <option value="inbound">inbound</option>
-            <option value="outbound">outbound</option>
+            <option value="">Not said</option>
+            <option value="inbound">They contacted us</option>
+            <option value="outbound">We contacted them</option>
           </select>
         </div>
       </div>
       <label style={label} htmlFor="log-content">What happened</label>
       <textarea id="log-content" style={field} rows={3} value={content} onChange={(e) => setContent(e.target.value)} required />
-      {message && <div role={message.ok ? 'status' : 'alert'} style={{ fontSize: '0.76rem', color: message.ok ? 'var(--green)' : 'var(--red)', marginTop: '0.6rem' }}>{message.text}</div>}
+      {message && <div role={message.ok ? 'status' : 'alert'} style={{ fontSize: '0.8rem', color: message.ok ? 'var(--green)' : 'var(--red)', marginTop: '0.6rem' }}>{message.text}</div>}
       <div style={{ display: 'flex', gap: '0.6rem', marginTop: '0.8rem' }}>
-        <button type="submit" disabled={busy} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.55rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', textTransform: 'none', letterSpacing: 0 }}>{busy ? 'Logging…' : 'Log it'}</button>
-        <button type="button" onClick={onClose} style={{ background: 'transparent', color: 'var(--dim)', border: '1px solid var(--border)', padding: '0.55rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', textTransform: 'none', letterSpacing: 0 }}>Close</button>
+        <button type="submit" className="cx-btn primary" disabled={busy}>{busy ? 'Logging…' : 'Log it'}</button>
+        <button type="button" className="cx-btn" onClick={onClose}>Close</button>
       </div>
     </form>
   );

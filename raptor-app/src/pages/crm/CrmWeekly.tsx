@@ -5,13 +5,12 @@ import { isNotInstalled } from '../../lib/dbMissing';
 import { loadPipelineStages } from '../../lib/pipelineStages';
 import { formatCurrency } from '../../lib/crmHelpers';
 import { buildReport, change, reportText, weekStart, type ReportData } from '../../lib/weeklyReport';
+import Icon from '../../components/crm/Icon';
+import { Loading } from '../../components/crm/ui';
 import WeeklyEmailSwitch from '../../components/crm/WeeklyEmailSwitch';
 
 // CRM > Weekly results: one week against the week before, to print or paste for a client (lib/weeklyReport.ts).
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.9rem 1.1rem', marginBottom: 10 };
-const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
-const button: React.CSSProperties = { background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)', borderRadius: 4, padding: '0.35rem 0.8rem', fontSize: '0.64rem', cursor: 'pointer' };
 const PRINT = `@media print {
   body * { visibility: hidden; }
   .weekly, .weekly * { visibility: visible; color: #000 !important; background: #fff !important; }
@@ -76,45 +75,47 @@ export default function CrmWeekly() {
   };
 
   return (
-    <div className="weekly" style={{ flex: 1, overflowY: 'auto', minHeight: 0, paddingRight: 4 }}>
+    <div className="weekly">
       <style>{PRINT}</style>
-      <div className="no-print" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
-        <select aria-label="Week" value={back} onChange={(e) => setBack(Number(e.target.value))} style={{ ...button, background: 'var(--surface)' }}>
+      <div className="crm-bar no-print">
+        <select aria-label="Week" value={back} onChange={(e) => setBack(Number(e.target.value))}>
           {weeks.map((n) => <option key={n} value={n}>{n === 0 ? 'This week so far' : n === 1 ? 'Last week' : `Week of ${day(weekStart(new Date(), n))}`}</option>)}
         </select>
-        <input aria-label="Report title" placeholder="Title, for example the client's name" value={title} onChange={(e) => setTitle(e.target.value.slice(0, 120))} style={{ ...button, cursor: 'text', flex: '1 1 200px' }} />
-        <button type="button" style={button} disabled={!report} onClick={copy}>{copied ? 'Copied' : 'Copy as text'}</button>
-        <button type="button" style={button} disabled={!report} onClick={() => window.print()}>Print or save as PDF</button>
+        <input aria-label="Report title" placeholder="Title, for example the client's name" value={title} onChange={(e) => setTitle(e.target.value.slice(0, 120))} />
+        <div className="cx-push">
+          <button type="button" className="cx-btn" disabled={!report} onClick={copy}><Icon name={copied ? 'check' : 'note'} />{copied ? 'Copied' : 'Copy as text'}</button>
+          <button type="button" className="cx-btn" disabled={!report} onClick={() => window.print()}><Icon name="download" />Print or save as PDF</button>
+        </div>
       </div>
-      <WeeklyEmailSwitch />
-      {error && <div role="alert" style={{ ...small, color: 'var(--red)', marginBottom: 8 }}>{error}</div>}
-      {!report && !error && <div style={small}>Loading…</div>}
+      {error && <div role="alert" className="cx-error">{error}</div>}
+      {!report && !error && <Loading what="the week" />}
       {report && (
         <>
-          <h2 style={{ margin: '0 0 2px', fontSize: '1.15rem', color: 'var(--white)' }}>{heading}</h2>
-          <div style={{ ...small, marginBottom: 10 }}>{day(report.from)} to {day(new Date(report.to.getTime() - 86400000))}</div>
+          <h2 style={{ margin: '0 0 2px', fontSize: '1.25rem', fontWeight: 600, letterSpacing: '-0.01em', color: 'var(--white)', fontFamily: 'inherit', textTransform: 'none' }}>{heading}</h2>
+          <p className="cx-note" style={{ marginBottom: 16 }}>{day(report.from)} to {day(new Date(report.to.getTime() - 86400000))}, against the week before</p>
           {report.sections.map((s) => (
-            <div key={s.title} style={card}>
-              <div style={{ fontSize: '0.56rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', fontFamily: 'inherit', marginBottom: 8 }}>{s.title}</div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 10 }}>
+            <section key={s.title} style={{ marginBottom: 20 }}>
+              <h3 className="cx-h3" style={{ marginBottom: 8 }}>{s.title}</h3>
+              <div className="cx-figs" style={{ marginBottom: 6 }}>
                 {s.figures.map((f) => (
                   <div key={f.label}>
-                    <div style={small}>{f.label}</div>
-                    <div style={{ fontSize: '1.15rem', color: 'var(--white)' }}>{f.money ? formatCurrency(f.now) : f.now}</div>
-                    <div style={small}>{f.money && f.now !== f.before ? `${f.now > f.before ? 'up' : 'down'} from ${formatCurrency(f.before)}` : change(f)}</div>
+                    <div className="l">{f.label}</div>
+                    <div className="n">{f.money ? formatCurrency(f.now) : f.now}</div>
+                    <div className="s">{f.money && f.now !== f.before ? `${f.now > f.before ? 'up' : 'down'} from ${formatCurrency(f.before)}` : change(f)}</div>
                   </div>
                 ))}
               </div>
-              {(s.names || []).filter((n) => n.list.length).map((n) => <div key={n.label} style={{ ...small, marginTop: 8 }}><span style={{ color: 'var(--white)' }}>{n.label}:</span> {n.list.slice(0, 30).join(', ')}{n.list.length > 30 ? ` and ${n.list.length - 30} more` : ''}</div>)}
-              {s.note && <div style={{ ...small, marginTop: 8 }}>{s.note}</div>}
-            </div>
+              {(s.names || []).filter((n) => n.list.length).map((n) => <p key={n.label} className="cx-note" style={{ margin: '6px 0 0' }}><b style={{ color: 'var(--white)', fontWeight: 600 }}>{n.label}:</b> {n.list.slice(0, 30).join(', ')}{n.list.length > 30 ? ` and ${n.list.length - 30} more` : ''}</p>)}
+              {s.note && <p className="cx-note" style={{ margin: '6px 0 0' }}>{s.note}</p>}
+            </section>
           ))}
-          <div className="no-print" style={small}>
+          <p className="no-print cx-note">
             Counted from what is saved online and what you are allowed to see. Outreach sent from the PC app appears after it has synced.
             {report.missing.length ? ` Not included because it is not set up: ${report.missing.join(', ')}.` : ''}
-          </div>
+          </p>
         </>
       )}
+      <WeeklyEmailSwitch />
     </div>
   );
 }

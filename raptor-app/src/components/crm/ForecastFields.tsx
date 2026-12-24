@@ -15,8 +15,8 @@ export default function ForecastFields({ closeDate, probability, stageChance, on
         <input id="deal-close-date" style={fieldInputStyle} type="date" value={closeDate} onChange={(e) => onCloseDate(e.target.value)} />
       </div>
       <div style={{ flex: '1 1 120px' }}>
-        <label style={fieldLabelStyle} htmlFor="deal-probability">Chance of closing (%)</label>
-        <input id="deal-probability" style={fieldInputStyle} type="number" min="0" max="100" value={probability} placeholder={`${stageChance} (from the stage)`} onChange={(e) => onProbability(e.target.value)} />
+        <label style={fieldLabelStyle} htmlFor="deal-probability">Chance (%)</label>
+        <input id="deal-probability" style={fieldInputStyle} type="number" min="0" max="100" value={probability} placeholder={`${stageChance}, by stage`} onChange={(e) => onProbability(e.target.value)} />
       </div>
     </div>
   );

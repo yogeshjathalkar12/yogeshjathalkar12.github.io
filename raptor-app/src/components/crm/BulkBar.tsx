@@ -5,7 +5,6 @@ import { useDirectory } from '../../hooks/useDirectory';
 import { useColumn } from '../../hooks/useColumn';
 import { shortName } from '../../lib/team';
 import { type RecordKind, bulkMessage, bulkUpdate, moveToBin } from '../../lib/bulk';
-import { fieldInputStyle, toolBtnStyle } from './Modal';
 
 // What can be done to the records ticked in a list: change a value, hand them to someone, delete them.
 
@@ -76,12 +75,11 @@ export default function BulkBar({ table, ids, choices = [], assign = false, byRu
     });
   }
 
-  const select = { ...fieldInputStyle, width: 'auto', marginBottom: 0, padding: '0.4rem 0.5rem' } as const;
   return (
-    <div role="region" aria-label="Selected records" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', border: '1px solid var(--purple)', borderRadius: 6, padding: '0.6rem 0.8rem', marginBottom: '0.7rem', fontSize: '0.78rem' }}>
+    <div role="region" aria-label="Selected records" className="cx-bulk">
       <strong>{ids.length} selected</strong>
       {can('edit') && choices.map((c) => (
-        <select key={c.label} style={select} aria-label={c.label} disabled={busy} value="" onChange={(e) => {
+        <select key={c.label} className="cx-input" aria-label={c.label} disabled={busy} value="" onChange={(e) => {
           const value = e.target.value;
           if (value && window.confirm(`${c.label}: ${c.options.find(([v]) => v === value)?.[1]} for ${ids.length} selected?`)) change(c.patch(value));
         }}>
@@ -90,7 +88,7 @@ export default function BulkBar({ table, ids, choices = [], assign = false, byRu
         </select>
       ))}
       {can('edit') && assign && people.length > 0 && (
-        <select style={select} aria-label="Assign to" disabled={busy} value="" onChange={(e) => {
+        <select className="cx-input" aria-label="Assign to" disabled={busy} value="" onChange={(e) => {
           const value = e.target.value;
           const who = people.find((p) => p.user_id === value);
           if (value && window.confirm(`Assign ${ids.length} selected to ${shortName(who?.email || '')}?`)) change({ assignee_id: value });
@@ -99,7 +97,7 @@ export default function BulkBar({ table, ids, choices = [], assign = false, byRu
           {people.map((p) => <option key={p.user_id} value={p.user_id}>{shortName(p.email)}</option>)}
         </select>
       )}
-      {byRules && <button type="button" style={toolBtnStyle} disabled={busy} onClick={() => {
+      {byRules && <button type="button" className="cx-btn small" disabled={busy} onClick={() => {
         if (!window.confirm(`Assign ${ids.length} selected by your assignment rules? Contacts no rule matches stay as they are.`)) return;
         run(async () => {
           const { data, error: failed } = await supabase.rpc('crm_assign_by_rules', { p_ids: ids });
@@ -107,9 +105,9 @@ export default function BulkBar({ table, ids, choices = [], assign = false, byRu
           return `${Number(data) || 0} of ${ids.length} selected were given to someone new.`;
         });
       }}>Assign by rules</button>}
-      {can('edit') && hasTags && <button type="button" style={toolBtnStyle} disabled={busy} onClick={() => tag(true)}>Add tag</button>}
-      {can('edit') && hasTags && <button type="button" style={toolBtnStyle} disabled={busy} onClick={() => tag(false)}>Remove tag</button>}
-      {can('delete') && <button type="button" style={{ ...toolBtnStyle, color: 'var(--red)' }} disabled={busy} onClick={remove}>Delete</button>}
+      {can('edit') && hasTags && <button type="button" className="cx-btn small" disabled={busy} onClick={() => tag(true)}>Add tag</button>}
+      {can('edit') && hasTags && <button type="button" className="cx-btn small" disabled={busy} onClick={() => tag(false)}>Remove tag</button>}
+      {can('delete') && <button type="button" className="cx-btn small danger" disabled={busy} onClick={remove}>Delete</button>}
       {busy && <span style={{ color: 'var(--dim)' }}>Working…</span>}
       {error && <span style={{ color: 'var(--red)' }}>{error}</span>}
     </div>

@@ -24,8 +24,8 @@ export default function AnalyticsPage(props: PageProps) {
         {tile('Engaged sessions', 'ga_engagement_rate', (v) => `${(v * 100).toFixed(0)}%`)}
         {tile('Key events', 'ga_key_events')}
       </TileRow>
-      <div style={{ margin: '14px 0' }}>
-        <Card title="Sessions per day, last 28 days"><Bars points={dailySeries(sigs, 'ga_sessions_day', 28, 'last')} color="#8b5cf6" format={fmtNum} /></Card>
+      <div>
+        <Card title="Sessions per day, last 28 days"><Bars points={dailySeries(sigs, 'ga_sessions_day', 28, 'last')} color="var(--bar)" format={fmtNum} /></Card>
       </div>
       <Card title="What this tells you"><InsightList items={analyticsInsights(sigs)} empty="Insights appear after the first full day of data." /></Card>
       <div style={grid(360)}>

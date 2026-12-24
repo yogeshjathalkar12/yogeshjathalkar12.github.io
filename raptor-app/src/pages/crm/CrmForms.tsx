@@ -12,8 +12,8 @@ import { type LeadForm, type LeadFormDraft, NEW_FORM, embedCode, formLink, formP
 
 interface Submission { id: string; form_id: string; contact_id: string | null; data: Record<string, string>; problem: string | null; created_at: string; }
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.3rem' };
-const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.6 };
+const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '1.1rem 1.3rem' };
+const small: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6 };
 const check: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.8rem', marginBottom: 8 };
 
 export default function CrmForms() {
@@ -95,7 +95,7 @@ export default function CrmForms() {
           Put a form on your website. Each message becomes a contact (or a note on the one with that email) and a follow-up task.
           No deal is created and nothing is sent to the visitor.
         </div>
-        {manage && <button style={{ ...toolPrimaryStyle, alignSelf: 'flex-start' }} onClick={() => { setProblem(null); setEditing({ id: null, draft: { ...NEW_FORM } }); }}>+ New form</button>}
+        {manage && <button style={{ ...toolPrimaryStyle, alignSelf: 'flex-start' }} onClick={() => { setProblem(null); setEditing({ id: null, draft: { ...NEW_FORM } }); }}>New form</button>}
       </div>
 
       {forms.length === 0 && <div style={{ ...card, textAlign: 'center' }}><div style={small}>No forms yet.</div></div>}

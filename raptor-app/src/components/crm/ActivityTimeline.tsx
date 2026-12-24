@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { selectAll } from '../../lib/selectAll';
-import { relativeTime, TYPE_ICON } from '../../lib/crmHelpers';
+import { relativeTime } from '../../lib/crmHelpers';
 import { useColumn } from '../../hooks/useColumn';
 import { useOrg } from '../../hooks/OrgContext';
 import { type ActivityLine, chunks, mergeActivity, newLine, whereFrom } from '../../lib/timeline';
-import { fieldInputStyle, fieldLabelStyle, toolPrimaryStyle } from './Modal';
+import { fieldInputStyle } from './Modal';
+import Icon, { kindIcon, kindName } from './Icon';
+import { Empty, Loading } from './ui';
 
 // Notes, calls, meetings and messages of one deal or one company, with a box to add a line. Shows nothing until
 // 2026-11-28_d_record_activity.sql has been run.
@@ -80,35 +82,36 @@ export default function ActivityTimeline({ dealId, contactId, companyId }: Props
 
   const shown = all ? lines || [] : (lines || []).slice(0, SHOW_AT_FIRST);
   return (
-    <div style={{ borderTop: '1px solid var(--border)', paddingTop: '1rem', marginTop: '1rem' }}>
-      <div style={{ ...fieldLabelStyle, marginBottom: 8 }}>Activity</div>
+    <div>
       {can('create') && (
         // not a <form>: this sits inside dialogs that have forms of their own
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 10 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 14 }}>
           <select aria-label="Kind of activity" style={{ ...fieldInputStyle, width: 'auto', marginBottom: 0 }} value={type} onChange={(e) => setType(e.target.value)}>
             {TYPES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
           <textarea aria-label="What happened" placeholder="What happened?" style={{ ...fieldInputStyle, flex: '1 1 220px', minHeight: 38, marginBottom: 0 }} value={content} onChange={(e) => setContent(e.target.value)} />
-          <button type="button" style={toolPrimaryStyle} disabled={saving || !content.trim()} onClick={add}>{saving ? 'Adding…' : 'Add'}</button>
+          <button type="button" className="cx-btn primary" disabled={saving || !content.trim()} onClick={add}>{saving ? 'Adding…' : 'Add'}</button>
         </div>
       )}
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.74rem', marginBottom: 8 }}>{error}</div>}
-      {lines === null && !error && <div style={{ fontSize: '0.74rem', color: 'var(--dim)' }}>Loading…</div>}
-      {lines?.length === 0 && <div style={{ fontSize: '0.74rem', color: 'var(--dim2)' }}>Nothing recorded yet.</div>}
-      {shown.map((line) => {
-        const from = whereFrom(line, { dealId, companyId }, names);
-        return (
-          <div key={line.id} style={{ display: 'flex', gap: 10, padding: '0.5rem 0', borderTop: '1px solid var(--border)', fontSize: '0.66rem' }}>
-            <span aria-hidden="true">{TYPE_ICON[line.type] || '•'}</span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }} dir="auto">{line.content}</div>
-              {callOf(line) && <a href={`#/calls/${callOf(line)}`} style={{ color: 'var(--purple)', fontSize: '0.7rem' }}>Open the call</a>}
-              <div style={{ color: 'var(--dim2)', fontSize: '0.56rem' }}>{line.type}{from ? ` · ${from}` : ''} · {relativeTime(line.created_at)}</div>
+      {error && <div className="cx-error">{error}</div>}
+      {lines === null && !error && <Loading rows={3} what="activity" />}
+      {lines?.length === 0 && <Empty icon="history" title="Nothing recorded yet">Notes, calls and messages show here, newest first.</Empty>}
+      <div className="cx-time">
+        {shown.map((line) => {
+          const from = whereFrom(line, { dealId, companyId }, names);
+          return (
+            <div key={line.id} className="cx-ev">
+              <span className="cx-dot"><Icon name={kindIcon(line.type)} size={15} /></span>
+              <div className="main">
+                <div className="x" dir="auto">{line.content}</div>
+                {callOf(line) && <a href={`#/calls/${callOf(line)}`} className="cx-link">Open the call</a>}
+                <div className="m">{kindName(line.type)}{from ? ` · ${from}` : ''} · {relativeTime(line.created_at)}</div>
+              </div>
             </div>
-          </div>
-        );
-      })}
-      {!all && (lines?.length || 0) > SHOW_AT_FIRST && <button type="button" style={{ background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontSize: '0.74rem', padding: 0, marginTop: 6 }} onClick={() => setAll(true)}>Show all {lines?.length}</button>}
+          );
+        })}
+      </div>
+      {!all && (lines?.length || 0) > SHOW_AT_FIRST && <button type="button" className="cx-link" onClick={() => setAll(true)}>Show all {lines?.length}</button>}
     </div>
   );
 }

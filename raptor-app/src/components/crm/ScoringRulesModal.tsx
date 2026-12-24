@@ -44,10 +44,10 @@ export default function ScoringRulesModal({ open, rules, defs, onClose, onChange
   const select = { ...fieldInputStyle, marginBottom: 8 };
   return (
     <Modal open={open} onClose={onClose} title="Lead scoring" width={520}>
-      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1rem' }}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '1rem' }}>
         A contact's score is the sum of the rules it matches. Add the "Score" column in the contacts list to sort by it.
       </div>
-      {rules.length === 0 && <div style={{ fontSize: '0.76rem', color: 'var(--dim2)', marginBottom: 8 }}>No rules yet.</div>}
+      {rules.length === 0 && <div style={{ fontSize: '0.8rem', color: 'var(--dim2)', marginBottom: 8 }}>No rules yet.</div>}
       {rules.map((r) => (
         <div key={r.id} style={{ display: 'flex', gap: 8, alignItems: 'center', borderTop: '1px solid var(--border)', padding: '0.45rem 0', fontSize: '0.8rem' }}>
           <span style={{ flex: 1, color: r.points < 0 ? 'var(--red)' : 'var(--white)' }}>{describeRule(r, label(r.field))}</span>
@@ -65,7 +65,7 @@ export default function ScoringRulesModal({ open, rules, defs, onClose, onChange
         {needsValue(op) && <input aria-label="Value" style={select} value={value} maxLength={120} placeholder={fieldKind(field) === 'number' ? 'e.g. 30' : 'e.g. director'} onChange={(e) => setValue(e.target.value)} />}
         <label style={fieldLabelStyle} htmlFor="rule-points">Points (negative to take away)</label>
         <input id="rule-points" type="number" style={select} value={points} min={-100} max={100} onChange={(e) => setPoints(e.target.value)} />
-        {error && <div style={{ color: 'var(--red)', fontSize: '0.74rem', marginBottom: 8 }}>{error}</div>}
+        {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: 8 }}>{error}</div>}
         <button type="button" style={toolPrimaryStyle} disabled={busy} onClick={add}>Add rule</button>
       </div>
     </Modal>

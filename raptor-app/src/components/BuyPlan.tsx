@@ -86,7 +86,7 @@ export default function BuyPlan({ onBought }: { onBought?: () => void }) {
       {error && <div role="alert" style={{ fontSize: '0.76rem', color: 'var(--red)', marginTop: 8 }}>{error}</div>}
       {done && <div role="status" style={{ fontSize: '0.76rem', color: 'var(--green, #22c55e)', marginTop: 8 }}>{done}</div>}
       <div style={{ fontSize: '0.74rem', color: 'var(--dim)', marginTop: 8 }}>
-        One payment for the period chosen: nothing renews by itself. Buying the same plan again adds the time after your current end date. For SDR, Brain,
+        One payment for the period chosen: nothing renews by itself. Buying the same plan again adds the time after your current end date. For SDR, AI Sales Manager,
         extra users or a change of plan before yours ends, write to us.
       </div>
     </div>

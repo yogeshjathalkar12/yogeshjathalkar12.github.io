@@ -3,7 +3,7 @@ import { type HistoryEntry, type HistoryTable, loadRecordHistory, shortName } fr
 import { useMemberLabels } from '../../hooks/useDirectory';
 import { loadPipelineStages } from '../../lib/pipelineStages';
 import { formatCurrency, relativeTime } from '../../lib/crmHelpers';
-import { fieldLabelStyle } from './Modal';
+import { Avatar, Empty, Loading } from './ui';
 
 const FIELD_LABELS: Record<string, string> = {
   name: 'Name', email: 'Email', phone: 'Phone', status: 'Status', lead_score: 'Lead score', title: 'Title',
@@ -12,7 +12,7 @@ const FIELD_LABELS: Record<string, string> = {
   company_id: 'Company', contact_id: 'Contact', campaign_id: 'Campaign', custom_fields: 'Custom fields', assigned_to: 'Assigned to (note)',
 };
 const ID_FIELDS = new Set(['company_id', 'contact_id', 'campaign_id']);
-const SHOWN_AT_FIRST = 6;
+const SHOWN_AT_FIRST = 12;
 
 interface RecordHistoryProps {
   table: HistoryTable;
@@ -64,45 +64,32 @@ export default function RecordHistory({ table, recordId, refreshKey }: RecordHis
     return String(v);
   };
 
-  if (error) return null;
-  if (entries === null) return null;
-  if (entries.length === 0) return null;
+  if (error) return <div className="cx-error">{error}</div>;
+  if (entries === null) return <Loading rows={3} what="changes" />;
+  if (entries.length === 0) return <Empty icon="history" title="No changes recorded">Who changed what on this record shows here.</Empty>;
 
   const visible = showAll ? entries : entries.slice(0, SHOWN_AT_FIRST);
 
   return (
-    <div style={{ marginTop: '1.2rem', paddingTop: '0.8rem', borderTop: '1px solid var(--border)' }}>
-      <label style={fieldLabelStyle}>History</label>
-      {visible.map((e) => (
-        <div key={e.id} style={{ padding: '0.5rem 0', borderTop: '1px solid var(--border)', fontSize: '0.64rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.8rem' }}>
-            <span style={{ color: 'var(--white)' }}>
-              {who(e.actor_id)}{' '}
-              <span style={{ color: 'var(--dim)' }}>
-                {e.action === 'create' ? 'created this' : e.action === 'delete' ? 'deleted this' : 'changed'}
-              </span>
-            </span>
-            <span style={{ color: 'var(--dim2)', flexShrink: 0 }}>{relativeTime(e.created_at)}</span>
-          </div>
-          {e.action === 'update' && Object.entries(e.changes || {}).map(([field, ch]) => (
-            <div key={field} style={{ color: 'var(--dim)', marginTop: '0.2rem', paddingLeft: '0.6rem' }}>
-              {FIELD_LABELS[field] || field}
-              {ID_FIELDS.has(field) || field === 'custom_fields'
-                ? ' updated'
-                : <>: {show(field, ch.from)} <span style={{ color: 'var(--dim2)' }}>&rarr;</span> <span style={{ color: 'var(--white)' }}>{show(field, ch.to)}</span></>}
+    <div>
+      <div className="cx-time">
+        {visible.map((e) => (
+          <div key={e.id} className="cx-ev">
+            <Avatar name={e.actor_id ? shortName(people[e.actor_id]) : 'R'} size={29} />
+            <div className="main">
+              <div><b style={{ fontWeight: 600 }}>{who(e.actor_id)}</b> {e.action === 'create' ? 'created this' : e.action === 'delete' ? 'deleted this' : 'changed'}</div>
+              {e.action === 'update' && Object.entries(e.changes || {}).map(([field, ch]) => (
+                <div key={field}>
+                  {FIELD_LABELS[field] || field}
+                  {ID_FIELDS.has(field) || field === 'custom_fields' ? ' updated' : <>: <span style={{ color: 'var(--dim)' }}>{show(field, ch.from)}</span> to {show(field, ch.to)}</>}
+                </div>
+              ))}
+              <div className="m">{relativeTime(e.created_at)}</div>
             </div>
-          ))}
-        </div>
-      ))}
-      {entries.length > SHOWN_AT_FIRST && (
-        <button
-          type="button"
-          onClick={() => setShowAll((v) => !v)}
-          style={{ marginTop: '0.5rem', background: 'none', border: 'none', color: 'var(--purple)', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.7rem', padding: 0 }}
-        >
-          {showAll ? 'Show less' : `Show all ${entries.length}`}
-        </button>
-      )}
+          </div>
+        ))}
+      </div>
+      {entries.length > SHOWN_AT_FIRST && <button type="button" className="cx-link" onClick={() => setShowAll((v) => !v)}>{showAll ? 'Show less' : `Show all ${entries.length}`}</button>}
     </div>
   );
 }

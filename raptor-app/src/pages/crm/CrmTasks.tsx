@@ -11,17 +11,14 @@ import CalendarFeedButton from '../../components/crm/CalendarFeedButton';
 import TaskDigestToggle from '../../components/crm/TaskDigestToggle';
 import AssigneeFilter, { applyAssigneeFilter, useAssigneeFilter } from '../../components/crm/AssigneeFilter';
 import { selectAll } from '../../lib/selectAll';
+import Icon from '../../components/crm/Icon';
+import { Avatar, Empty, Loading, Segmented } from '../../components/crm/ui';
 import { TABLE_PAGE } from '../../lib/paging';
 
 type Tab = 'open' | 'today' | 'overdue' | 'done';
 type View = 'list' | 'calendar';
 
 interface Meeting { id: string; title: string; meeting_at: string }
-
-const pill = (active: boolean): React.CSSProperties => ({
-  padding: '0.35rem 0.8rem', fontFamily: 'inherit', fontSize: '0.8rem', fontWeight: 500, borderRadius: 6, cursor: 'pointer',
-  background: active ? 'var(--surface2)' : 'transparent', color: active ? 'var(--white)' : 'var(--dim)', border: `1px solid ${active ? 'var(--purple)' : 'var(--border)'}`,
-});
 
 export default function CrmTasks() {
   const { user } = useAuth();
@@ -109,104 +106,104 @@ export default function CrmTasks() {
   const todayKey = dayKey(new Date());
   const picked = pickedDay ? byDay[pickedDay] : null;
 
-  if (loading) return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading tasks…</div>;
+  // what is still to do, by when: late first, then today, tomorrow, this week, later, and without a date
+  const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+  const groupOf = (t: Task) => {
+    if (!t.due_at) return 'No date';
+    if (isOverdue(t)) return 'Overdue';
+    const days = Math.floor((new Date(t.due_at).getTime() - midnight.getTime()) / 86400000);
+    return days <= 0 ? 'Today' : days === 1 ? 'Tomorrow' : days < 7 ? 'In the next 7 days' : 'Later';
+  };
+  const order = ['Overdue', 'Today', 'Tomorrow', 'In the next 7 days', 'Later', 'No date'];
+  const cut = shown.slice(0, limit);
+  const groups = tab === 'open' ? order.map((name) => ({ name, rows: cut.filter((t) => groupOf(t) === name), all: shown.filter((t) => groupOf(t) === name).length })).filter((g) => g.rows.length) : [{ name: '', rows: cut, all: shown.length }];
+  const time = (at: string) => new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+
+  const taskRow = (t: Task) => (
+    <div key={t.id} className={`cx-task${t.done_at ? ' done' : ''}`}>
+      <input type="checkbox" aria-label={`${t.title}: done`} checked={!!t.done_at} onChange={() => toggle(t)} disabled={!can('edit')} />
+      <div className="main" role="button" tabIndex={0} onClick={() => setEditing(t)} onKeyDown={(e) => { if (e.key === 'Enter') setEditing(t); }}>
+        <div className="t">{t.title}</div>
+        {(t.contacts?.name || t.deals?.title) && <div className="d">{[t.contacts?.name, t.deals?.title].filter(Boolean).join(' · ')}</div>}
+      </div>
+      <span className={`due${isOverdue(t) ? ' late' : ''}`}>{formatDue(t.due_at)}</span>
+      <Avatar name={t.assignee_id ? shortName(byId[t.assignee_id]?.email) : null} size={25} title={who(t.assignee_id)} />
+    </div>
+  );
+
+  if (loading) return <Loading rows={6} what="tasks" />;
 
   return (
-    <div style={{ overflowY: 'auto', height: '100%' }}>
-      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginBottom: '1.2rem', flexWrap: 'wrap' }}>
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button style={pill(view === 'list')} onClick={() => setView('list')}>List</button>
-          <button style={pill(view === 'calendar')} onClick={() => setView('calendar')}>Calendar</button>
-          <AssigneeFilter value={filter} onChange={setFilter} />
+    <div>
+      <div className="crm-bar">
+        <Segmented label="View" value={view} onChange={setView} choices={[{ key: 'list', label: 'List', icon: 'list' }, { key: 'calendar', label: 'Calendar', icon: 'calendar' }]} />
+        {view === 'list' && (
+          <Segmented label="Which tasks" value={tab} onChange={setTab} choices={[
+            { key: 'open', label: 'To do' }, { key: 'today', label: 'Today', count: counts.today }, { key: 'overdue', label: 'Overdue', count: counts.overdue, bad: true }, { key: 'done', label: 'Done' },
+          ]} />
+        )}
+        <AssigneeFilter value={filter} onChange={setFilter} />
+        <div className="cx-push">
           <CalendarFeedButton />
           <TaskDigestToggle />
+          {can('create') && <button type="button" className="cx-btn primary" onClick={() => setShowNew(true)}><Icon name="plus" />New task</button>}
         </div>
-        {can('create') && (
-          <button onClick={() => setShowNew(true)} style={{ background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem', borderRadius: 4, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem', letterSpacing: 0, textTransform: 'none' }}>
-            + New Task
-          </button>
-        )}
       </div>
 
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
+      {error && <div role="alert" className="cx-error">{error}</div>}
 
       {view === 'list' ? (
         <>
-          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
-            <button style={pill(tab === 'open')} onClick={() => setTab('open')}>To do</button>
-            <button style={pill(tab === 'today')} onClick={() => setTab('today')}>Today{counts.today ? ` (${counts.today})` : ''}</button>
-            <button style={{ ...pill(tab === 'overdue'), ...(counts.overdue && tab !== 'overdue' ? { color: 'var(--red)' } : {}) }} onClick={() => setTab('overdue')}>Overdue{counts.overdue ? ` (${counts.overdue})` : ''}</button>
-            <button style={pill(tab === 'done')} onClick={() => setTab('done')}>Done</button>
-          </div>
-          <div className="task-list" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, overflow: 'hidden' }}>
-            {shown.length === 0 ? (
-              <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.84rem' }}>
-                {tasks.length === 0 ? 'No tasks yet. Add a follow-up so nothing slips.' : tab === 'done' ? 'Nothing completed yet.' : 'Nothing here — you’re clear.'}
-              </div>
-            ) : shown.slice(0, limit).map((t) => (
-              <div key={t.id} className="task-row" style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', padding: '0.7rem 1rem', borderBottom: '1px solid var(--border)' }}>
-                <input type="checkbox" checked={!!t.done_at} onChange={() => toggle(t)} disabled={!can('edit')} style={{ cursor: 'pointer' }} />
-                <div style={{ flex: 1, minWidth: 0, cursor: 'pointer' }} onClick={() => setEditing(t)}>
-                  <div style={{ fontSize: '0.92rem', fontWeight: 500, color: t.done_at ? 'var(--dim)' : 'var(--white)', textDecoration: t.done_at ? 'line-through' : 'none' }}>{t.title}</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginTop: 2 }}>
-                    {t.contacts?.name && <>Contact: {t.contacts.name} · </>}
-                    {t.deals?.title && <>Deal: {t.deals.title} · </>}
-                    {who(t.assignee_id)}
-                  </div>
-                </div>
-                <div style={{ fontSize: '0.82rem', color: isOverdue(t) ? 'var(--red)' : 'var(--dim)', whiteSpace: 'nowrap' }}>{isOverdue(t) ? 'Overdue · ' : ''}{formatDue(t.due_at)}</div>
-              </div>
-            ))}
-            {shown.length > limit && (
-              <div style={{ padding: '0.8rem', textAlign: 'center' }}>
-                <button style={pill(false)} onClick={() => setLimit(limit + TABLE_PAGE)}>Show more ({shown.length - limit} more)</button>
-              </div>
-            )}
-          </div>
+          {shown.length === 0 && (
+            <div className="cx-list">
+              {tasks.length === 0 ? <Empty icon="check" title="No tasks yet">Add a follow-up so nothing is forgotten.</Empty>
+                : tab === 'done' ? <Empty icon="check" title="Nothing completed yet">Finished tasks show here.</Empty>
+                  : <Empty icon="check" title="You are up to date">{tab === 'overdue' ? 'Nothing is overdue.' : tab === 'today' ? 'Nothing is due today.' : 'Nothing is waiting.'}</Empty>}
+            </div>
+          )}
+          {shown.length > 0 && groups.map((g) => (
+            <section key={g.name || 'all'} aria-label={g.name || 'Tasks'}>
+              {g.name && <h3 className="cx-group"><b className={g.name === 'Overdue' ? 'late' : undefined} style={{ fontWeight: 'inherit' }}>{g.name}</b><span>{g.all}</span></h3>}
+              <div className="cx-list">{g.rows.map(taskRow)}</div>
+            </section>
+          ))}
+          {shown.length > limit && <button type="button" className="cx-btn" onClick={() => setLimit(limit + TABLE_PAGE)}>Show more ({shown.length - limit} more)</button>}
         </>
       ) : (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
-            <button style={pill(false)} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>←</button>
-            <div style={{ fontSize: '1.1rem', fontWeight: 650, minWidth: 170, textAlign: 'center' }}>
-              {month.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
-            </div>
-            <button style={pill(false)} onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>→</button>
-            <button style={pill(false)} onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>Today</button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
+            <button type="button" className="cx-btn icon" aria-label="Earlier month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}><Icon name="left" /></button>
+            <button type="button" className="cx-btn icon" aria-label="Later month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}><Icon name="right" /></button>
+            <button type="button" className="cx-btn" onClick={() => { const d = new Date(); setMonth(new Date(d.getFullYear(), d.getMonth(), 1)); }}>Today</button>
+            <h3 style={{ margin: '0 0 0 8px', fontSize: '1.05rem', fontWeight: 600 }}>{month.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h3>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1, background: 'var(--border)', border: '1px solid var(--border)', borderRadius: 6, overflow: 'hidden' }}>
-            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => (
-              <div key={d} style={{ background: 'var(--surface2)', padding: '0.5rem', fontSize: '0.78rem', fontWeight: 600, color: 'var(--dim)' }}>{d}</div>
-            ))}
+          <div className="cx-cal">
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <div key={d} className="dow">{d}</div>)}
             {cells.map((d, i) => {
-              if (!d) return <div key={`b${i}`} style={{ background: 'var(--surface)', minHeight: 78 }} />;
+              if (!d) return <div key={`b${i}`} className="cell blank" />;
               const k = dayKey(d);
               const entry = byDay[k];
-              const open = entry?.tasks.filter((t) => !t.done_at).length || 0;
-              const done = entry?.tasks.filter((t) => t.done_at).length || 0;
-              const meets = entry?.meetings.length || 0;
+              const items = [
+                ...(entry?.meetings || []).map((m) => ({ id: m.id, text: `${time(m.meeting_at)} ${m.title}`, cls: 'meet' })),
+                ...(entry?.tasks || []).map((t) => ({ id: t.id, text: t.title, cls: t.done_at ? 'done' : isOverdue(t) ? 'late' : '' })),
+              ];
               return (
-                <div key={k} onClick={() => setPickedDay(k === pickedDay ? null : k)} style={{ background: k === pickedDay ? 'var(--surface2)' : 'var(--surface)', minHeight: 78, padding: '0.4rem 0.5rem', cursor: 'pointer', outline: k === todayKey ? '1px solid var(--purple)' : 'none', outlineOffset: -1 }}>
-                  <div style={{ fontSize: '0.85rem', fontWeight: k === todayKey ? 650 : 400, color: k === todayKey ? 'var(--purple)' : 'var(--dim)' }}>{d.getDate()}</div>
-                  {meets > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--green)', marginTop: 3 }}>● {meets} meeting{meets > 1 ? 's' : ''}</div>}
-                  {open > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--white)', marginTop: 3 }}>● {open} to do</div>}
-                  {done > 0 && <div style={{ fontSize: '0.78rem', color: 'var(--dim)', marginTop: 3 }}>✓ {done} done</div>}
+                <div key={k} role="button" tabIndex={0} aria-pressed={k === pickedDay} aria-label={`${d.toLocaleDateString()}: ${items.length || 'nothing'} planned`} className={`cell${k === pickedDay ? ' picked' : ''}${k === todayKey ? ' today' : ''}`}
+                  onClick={() => setPickedDay(k === pickedDay ? null : k)} onKeyDown={(e) => { if (e.key === 'Enter') setPickedDay(k === pickedDay ? null : k); }}>
+                  <span className="num">{d.getDate()}</span>
+                  {items.slice(0, 3).map((it) => <div key={it.id} className={`item ${it.cls}`} title={it.text}>{it.text}</div>)}
+                  {items.length > 3 && <div style={{ marginTop: 3, color: 'var(--dim)' }}>{items.length - 3} more</div>}
                 </div>
               );
             })}
           </div>
+          {pickedDay && !picked && <p className="cx-note" style={{ marginTop: 12 }}>Nothing planned on this day.</p>}
           {picked && (
-            <div style={{ marginTop: '1rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.6rem 1rem' }}>
+            <div className="cx-list" style={{ marginTop: 14 }}>
               {picked.meetings.map((m) => (
-                <div key={m.id} style={{ fontSize: '0.82rem', padding: '0.5rem 0', borderBottom: '1px solid var(--border)', color: 'var(--green)' }}>
-                  Meeting · {m.title} · {new Date(m.meeting_at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}
-                </div>
+                <div key={m.id} className="cx-task"><span className="cx-dot"><Icon name="meeting" size={15} /></span><div className="main" style={{ cursor: 'default' }}><div className="t">{m.title}</div><div className="d">Meeting</div></div><span className="due">{time(m.meeting_at)}</span></div>
               ))}
-              {picked.tasks.map((t) => (
-                <div key={t.id} onClick={() => setEditing(t)} style={{ fontSize: '0.82rem', padding: '0.5rem 0', borderBottom: '1px solid var(--border)', cursor: 'pointer', color: t.done_at ? 'var(--dim2)' : 'var(--white)' }}>
-                  {t.done_at ? '✓ ' : ''}{t.title} · {new Date(t.due_at!).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })} · {who(t.assignee_id)}
-                </div>
-              ))}
+              {picked.tasks.map(taskRow)}
             </div>
           )}
         </>

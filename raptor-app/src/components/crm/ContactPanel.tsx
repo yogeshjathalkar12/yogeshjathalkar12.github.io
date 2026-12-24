@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import Modal, { fieldLabelStyle, fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from '../../components/crm/Modal';
-import { initials, relativeTime, TYPE_ICON } from '../../lib/crmHelpers';
+import { relativeTime } from '../../lib/crmHelpers';
+import Icon, { kindIcon, kindName } from './Icon';
+import { Avatar, Empty, RecordTabs, Score, Segmented } from './ui';
 import { toolApiBase } from '../../lib/config';
 import { findOrCreateCompany } from '../../lib/crmContacts';
 import CustomFieldsSection from './CustomFieldsSection';
@@ -290,317 +292,120 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
   }
 
   return (
-    <Modal open={!!contact} onClose={onClose} title="" width={480}>
-      {editing ? (
-        <form onSubmit={handleSaveEdit} style={{ marginBottom: '1.4rem' }}>
-          <label style={fieldLabelStyle}>Name</label>
-          <input style={fieldInputStyle} value={editName} onChange={(e) => setEditName(e.target.value)} required placeholder="e.g. Jane Doe" />
-
-          <label style={fieldLabelStyle}>Email</label>
-          <input style={fieldInputStyle} type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} placeholder="jane@acme.com" />
-
-          <label style={fieldLabelStyle}>Phone</label>
-          <input style={fieldInputStyle} value={editPhone} onChange={(e) => setEditPhone(e.target.value)} placeholder="+1 555 000 0000" />
-
-          {hasJobTitle && (
-
-            <>
-
-              <label style={fieldLabelStyle}>Job title</label>
-
-              <input style={fieldInputStyle} value={editJobTitle} maxLength={160} onChange={(e) => setEditJobTitle(e.target.value)} />
-
-            </>
-
-          )}
-
-          <label style={fieldLabelStyle}>Company</label>
-          <input style={fieldInputStyle} value={editCompanyName} onChange={(e) => setEditCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
-
-          {editError && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{editError}</div>}
-
-          <div style={{ display: 'flex', gap: '0.7rem' }}>
-            <button type="button" style={ghostBtnStyle} onClick={() => setEditing(false)} disabled={editSaving}>Cancel</button>
-            <button type="submit" style={primaryBtnStyle} disabled={editSaving}>{editSaving ? 'Saving…' : 'Save'}</button>
+    <Modal open={!!contact} onClose={onClose} title={contact.name || 'Contact'} width={940} side>
+      <div className="cx-rec-head">
+        <div className="top">
+          <Avatar name={contact.name} size={46} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2>{contact.name}</h2>
+            <div className="sub">{[contact.job_title, contact.companies?.name || 'No company'].filter(Boolean).join(' · ')}</div>
           </div>
-        </form>
-      ) : (
-        <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.4rem' }}>
-            <div
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: '50%',
-                background: 'var(--grad)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 650,
-                fontSize: '1rem',
-                color: '#fff',
-                flexShrink: 0,
-              }}
-            >
-              {initials(contact.name)}
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 650, fontSize: '1.15rem' }}>{contact.name}</div>
-              <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>{contact.job_title ? `${contact.job_title} · ` : ''}{contact.companies?.name || 'No company on file'}</div>
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-              <OwnerOnly permission="edit"><button
-                onClick={startEditing}
-                style={{
-                  background: 'transparent',
-                  color: 'var(--dim)',
-                  border: '1px solid var(--border)',
-                  padding: '0.4rem 0.8rem',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                  fontSize: '0.72rem',
-                  letterSpacing: 0,
-                  textTransform: 'none',
-                }}
-              >
-                Edit
-              </button></OwnerOnly>
-              <OwnerOnly permission="delete"><button
-                onClick={handleDelete}
-                style={{
-                  background: 'transparent',
-                  color: 'var(--red)',
-                  border: '1px solid rgba(239,68,68,0.3)',
-                  padding: '0.4rem 0.8rem',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontFamily: 'inherit',
-                  fontSize: '0.72rem',
-                  letterSpacing: 0,
-                  textTransform: 'none',
-                }}
-              >
-                Delete
-              </button></OwnerOnly>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', gap: '1.4rem', fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
-            <div>{contact.email || '— no email on file'}</div>
-            <div>{contact.phone || '— no phone on file'}</div>
-          </div>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
-            <PhoneCallButton contactId={contact.id} hasPhone={!!contact.phone} style={{ fontSize: '0.78rem', padding: '0.4rem 0.8rem' }} />
-          </div>
-        </>
-      )}
-
-      <label
-        style={{
-          fontSize: '0.68rem',
-          letterSpacing: 0,
-          textTransform: 'none',
-          color: 'var(--dim)',
-          marginBottom: '0.4rem',
-          display: 'block',
-        }}
-      >
-        Status
-      </label>
-      <select style={fieldInputStyle} value={status} onChange={(e) => handleStatusChange(e.target.value)}>
-        <option value="cold">Cold</option>
-        <option value="active">Active</option>
-        <option value="hot">Hot</option>
-      </select>
-
-      <AssigneeSelect table="contacts" recordId={contact.id} value={contact.assignee_id ?? null} onChanged={onChanged} />
-      <TagsEditor table="contacts" recordId={contact.id} tags={contact.tags} onChanged={onChanged} />
-      <DesktopRecordTools kind="contact" record={contact} onChanged={onChanged} />
-      <CustomFieldsSection entityType="contact" entity={contact} onChanged={onChanged} />
-      <TasksSection contactId={contact.id} />
-
-      <AttachmentsSection entityType="contact" entityId={contact.id} />
-      <RecordHistory
-        table="contacts"
-        recordId={contact.id}
-        refreshKey={[contact.updated_at, contact.assignee_id, contact.status, contact.name, contact.email, contact.phone, contact.company_id].join('|')}
-      />
-
-      <PrivacySection contactId={contact.id} contactName={contact.name || ''} onErased={() => { onChanged(); onClose(); }} />
-
-      {/* --- WhatsApp thread --- */}
-      <div
-        style={{
-          fontSize: '0.68rem',
-          letterSpacing: 0,
-          textTransform: 'none',
-          color: 'var(--dim)',
-          margin: '1.2rem 0 0.6rem',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <span>WhatsApp</span>
-        {waLinks.length > 1 && (
-          <select
-            value={waAccountId}
-            onChange={(e) => setWaAccountId(e.target.value)}
-            style={{
-              background: 'var(--surface2)',
-              color: 'var(--dim)',
-              border: '1px solid var(--border)',
-              borderRadius: '4px',
-              fontSize: '0.68rem',
-              padding: '0.2rem 0.4rem',
-            }}
-          >
-            {waLinks.map((l) => (
-              <option key={l.account_id} value={l.account_id}>
-                {l.whatsapp_accounts?.label || l.account_id}
-              </option>
-            ))}
-          </select>
-        )}
+        </div>
+        <div className="cx-facts">
+          <div><div className="l">Email</div><div className="v">{contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : 'Not known'}</div></div>
+          <div><div className="l">Phone</div><div className="v">{contact.phone || 'Not known'}</div></div>
+          <div><div className="l">Last contact</div><div className="v">{contact.last_interaction_at ? relativeTime(contact.last_interaction_at) : 'Never'}</div></div>
+          {contact.lead_score !== null && contact.lead_score !== undefined && <div><div className="l">Lead score</div><div className="v"><Score value={contact.lead_score} /></div></div>}
+        </div>
+        <div className="acts">
+          <Segmented label="Status" value={status} onChange={handleStatusChange} choices={[{ key: 'cold', label: 'Cold' }, { key: 'active', label: 'Active' }, { key: 'hot', label: 'Hot' }]} />
+          <PhoneCallButton contactId={contact.id} hasPhone={!!contact.phone} style={{ fontSize: '0.82rem', padding: '0.42rem 0.8rem' }} />
+          {!editing && <OwnerOnly permission="edit"><button type="button" className="cx-btn" onClick={startEditing}><Icon name="edit" />Edit</button></OwnerOnly>}
+          <OwnerOnly permission="delete"><button type="button" className="cx-btn plain danger" onClick={handleDelete}><Icon name="trash" />Delete</button></OwnerOnly>
+        </div>
       </div>
 
-      {!contact.phone ? (
-        <div
-          style={{
-            fontSize: '0.72rem',
-            color: 'var(--dim2)',
-            textAlign: 'center',
-            padding: '1rem 0',
-            border: '1px solid var(--border)',
-            borderRadius: '4px',
-            marginBottom: '1rem',
-          }}
-        >
-          No phone number on file — add one to enable WhatsApp.
-        </div>
-      ) : waLinks.length === 0 ? (
-        <div
-          style={{
-            fontSize: '0.72rem',
-            color: 'var(--dim2)',
-            textAlign: 'center',
-            padding: '1rem 0',
-            border: '1px solid var(--border)',
-            borderRadius: '4px',
-            marginBottom: '1rem',
-          }}
-        >
-          Not linked to a WhatsApp number yet — connect one under WhatsApp → Connection.
-        </div>
-      ) : (
-        <>
-          <div
-            style={{
-              maxHeight: 220,
-              overflowY: 'auto',
-              marginBottom: '0.7rem',
-              border: '1px solid var(--border)',
-              borderRadius: '4px',
-              padding: '0.6rem 0.8rem',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.5rem',
-            }}
-          >
-            {waLoading ? (
-              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>Loading…</div>
-            ) : waMessages.length === 0 ? (
-              <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1rem 0' }}>No messages yet.</div>
-            ) : (
-              waMessages.map((e) => (
-                <div key={e.id} style={{ display: 'flex', justifyContent: e.direction === 'inbound' ? 'flex-start' : 'flex-end' }}>
-                  <div
-                    style={{
-                      maxWidth: '78%',
-                      background: e.direction === 'inbound' ? 'var(--surface2)' : 'var(--grad)',
-                      color: e.direction === 'inbound' ? 'var(--white)' : '#fff',
-                      borderRadius: '10px',
-                      padding: '0.5rem 0.7rem',
-                      fontSize: '0.78rem',
-                    }}
-                  >
-                    <div>{e.body_text || <em style={{ opacity: 0.7 }}>[template message]</em>}</div>
-                    <div style={{ fontSize: '0.52rem', opacity: 0.65, marginTop: '0.2rem', textAlign: 'right' }}>
-                      {relativeTime(e.created_at)}
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-          <form onSubmit={handleSendWaReply} style={{ display: 'flex', gap: '0.6rem', marginBottom: '0.4rem' }}>
-            <input
-              style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }}
-              placeholder="Reply on WhatsApp…"
-              value={waReply}
-              onChange={(e) => setWaReply(e.target.value)}
-            />
-            <button type="submit" style={{ ...primaryBtnStyle, flex: '0 0 auto' }} disabled={waSending}>
-              {waSending ? '…' : 'Send'}
-            </button>
-          </form>
-          {waError && <div style={{ color: 'var(--red)', fontSize: '0.72rem', marginBottom: '0.6rem' }}>{waError}</div>}
-          <div style={{ fontSize: '0.68rem', color: 'var(--dim2)', marginBottom: '1rem' }}>
-            Free-text replies only work within 24 hours of their last message to you.
-          </div>
-        </>
-      )}
-
-      <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', margin: '1rem 0 0.6rem' }}>
-        Activity
-      </div>
-      <div
-        style={{
-          maxHeight: 220,
-          overflowY: 'auto',
-          marginBottom: '1rem',
-          border: '1px solid var(--border)',
-          borderRadius: '4px',
-          padding: contactActivity.length ? '0.4rem 0.9rem' : 0,
-        }}
-      >
-        {contactActivity.length === 0 ? (
-          <div style={{ fontSize: '0.72rem', color: 'var(--dim2)', textAlign: 'center', padding: '1.2rem 0' }}>
-            Nothing logged for this contact yet
-          </div>
-        ) : (
-          contactActivity.map((i) => (
-            <div key={i.id} style={{ display: 'flex', gap: '0.7rem', padding: '0.7rem 0', borderBottom: '1px solid var(--border)' }}>
-              <div>{TYPE_ICON[i.type] || '•'}</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: '0.72rem', color: 'var(--dim)', textTransform: 'none' }}>{i.type}</div>
-                <div style={{ fontSize: '0.8rem', margin: '0.2rem 0' }}>{i.content}</div>
-                <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>{relativeTime(i.created_at)}</div>
+      <div className="cx-rec">
+        <aside>
+          {editing && (
+            <form onSubmit={handleSaveEdit} style={{ marginBottom: '1.4rem' }}>
+              <h4>Edit contact</h4>
+              <label style={fieldLabelStyle}>Name</label>
+              <input style={fieldInputStyle} value={editName} onChange={(e) => setEditName(e.target.value)} required autoFocus placeholder="e.g. Jane Doe" />
+              <label style={fieldLabelStyle}>Email</label>
+              <input style={fieldInputStyle} type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} placeholder="jane@acme.com" />
+              <label style={fieldLabelStyle}>Phone</label>
+              <input style={fieldInputStyle} value={editPhone} onChange={(e) => setEditPhone(e.target.value)} placeholder="+1 555 000 0000" />
+              {hasJobTitle && (
+                <>
+                  <label style={fieldLabelStyle}>Job title</label>
+                  <input style={fieldInputStyle} value={editJobTitle} maxLength={160} onChange={(e) => setEditJobTitle(e.target.value)} />
+                </>
+              )}
+              <label style={fieldLabelStyle}>Company</label>
+              <input style={fieldInputStyle} value={editCompanyName} onChange={(e) => setEditCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
+              {editError && <div className="cx-error">{editError}</div>}
+              <div style={{ display: 'flex', gap: '0.6rem' }}>
+                <button type="button" style={ghostBtnStyle} onClick={() => setEditing(false)} disabled={editSaving}>Cancel</button>
+                <button type="submit" style={primaryBtnStyle} disabled={editSaving}>{editSaving ? 'Saving…' : 'Save'}</button>
               </div>
-            </div>
-          ))
-        )}
+            </form>
+          )}
+          <div className="cx-sec"><AssigneeSelect table="contacts" recordId={contact.id} value={contact.assignee_id ?? null} onChanged={onChanged} /></div>
+          <TagsEditor table="contacts" recordId={contact.id} tags={contact.tags} onChanged={onChanged} />
+          <CustomFieldsSection entityType="contact" entity={contact} onChanged={onChanged} />
+          <PrivacySection contactId={contact.id} contactName={contact.name || ''} onErased={() => { onChanged(); onClose(); }} />
+        </aside>
+        <div className="side">
+          <RecordTabs tabs={[
+            { key: 'activity', label: 'Activity', count: contactActivity.length, content: (
+              <div>
+                <form onSubmit={handleLogActivity} style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+                  <select className="cx-input" aria-label="Kind of activity" value={activityType} onChange={(e) => setActivityType(e.target.value)}>
+                    <option value="note">Note</option>
+                    <option value="email">Email</option>
+                    <option value="call">Call</option>
+                    <option value="meeting">Meeting</option>
+                  </select>
+                  <input className="cx-input" style={{ flex: 1, minWidth: 0 }} aria-label="What happened" placeholder="What happened?" value={content} onChange={(e) => setContent(e.target.value)} />
+                  <button type="submit" className="cx-btn primary" disabled={saving || !content.trim()}>{saving ? 'Adding…' : 'Add'}</button>
+                </form>
+                {error && <div className="cx-error">{error}</div>}
+                {contactActivity.length === 0 ? <Empty icon="history" title="Nothing recorded yet">Notes, calls and messages with this person show here.</Empty> : (
+                  <div className="cx-time">{contactActivity.map((i) => (
+                    <div key={i.id} className="cx-ev">
+                      <span className="cx-dot"><Icon name={kindIcon(i.type)} size={15} /></span>
+                      <div className="main"><div className="x" dir="auto">{i.content}</div><div className="m">{kindName(i.type)} · {relativeTime(i.created_at)}</div></div>
+                    </div>
+                  ))}</div>
+                )}
+                <DesktopRecordTools kind="contact" record={contact} onChanged={onChanged} />
+              </div>
+            ) },
+            { key: 'tasks', label: 'Tasks', content: <TasksSection contactId={contact.id} /> },
+            { key: 'whatsapp', label: 'WhatsApp', count: waMessages.length, content: (
+              <div>
+                {waLinks.length > 1 && (
+                  <select className="cx-input" aria-label="WhatsApp number" style={{ marginBottom: 12 }} value={waAccountId} onChange={(e) => setWaAccountId(e.target.value)}>
+                    {waLinks.map((l) => <option key={l.account_id} value={l.account_id}>{l.whatsapp_accounts?.label || l.account_id}</option>)}
+                  </select>
+                )}
+                {!contact.phone ? <Empty icon="whatsapp" title="No phone number">Add one to use WhatsApp with this person.</Empty>
+                  : waLinks.length === 0 ? <Empty icon="whatsapp" title="No WhatsApp conversation yet">Connect a number under WhatsApp, Connection. Messages with this person then show here.</Empty> : (
+                    <>
+                      <div className="cx-chat">
+                        {waLoading ? <div className="cx-empty">Loading…</div> : waMessages.length === 0 ? <div className="cx-empty">No messages yet.</div> : waMessages.map((e) => (
+                          <div key={e.id} className={`bubble${e.direction === 'inbound' ? '' : ' me'}`}>
+                            <div dir="auto">{e.body_text || <em>Template message</em>}</div>
+                            <div className="when">{relativeTime(e.created_at)}</div>
+                          </div>
+                        ))}
+                      </div>
+                      <form onSubmit={handleSendWaReply} style={{ display: 'flex', gap: 8, marginBottom: 6 }}>
+                        <input className="cx-input" style={{ flex: 1, minWidth: 0 }} aria-label="Reply on WhatsApp" placeholder="Reply on WhatsApp…" value={waReply} onChange={(e) => setWaReply(e.target.value)} />
+                        <button type="submit" className="cx-btn primary" disabled={waSending || !waReply.trim()}>{waSending ? 'Sending…' : 'Send'}</button>
+                      </form>
+                      {waError && <div className="cx-error">{waError}</div>}
+                      <p className="cx-note">You can write freely for 24 hours after their last message.</p>
+                    </>
+                  )}
+              </div>
+            ) },
+            { key: 'files', label: 'Files', content: <AttachmentsSection entityType="contact" entityId={contact.id} /> },
+            { key: 'history', label: 'Changes', content: <RecordHistory table="contacts" recordId={contact.id} refreshKey={[contact.updated_at, contact.assignee_id, contact.status, contact.name, contact.email, contact.phone, contact.company_id].join('|')} /> },
+          ]} />
+        </div>
       </div>
-
-      <form onSubmit={handleLogActivity} style={{ display: 'flex', gap: '0.6rem' }}>
-        <select style={{ ...fieldInputStyle, marginBottom: 0, width: 120, flexShrink: 0 }} value={activityType} onChange={(e) => setActivityType(e.target.value)}>
-          <option value="note">Note</option>
-          <option value="email">Email</option>
-          <option value="call">Call</option>
-          <option value="meeting">Meeting</option>
-        </select>
-        <input
-          style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }}
-          placeholder="Log an update…"
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-        />
-        <button type="submit" style={{ ...primaryBtnStyle, flex: '0 0 auto' }} disabled={saving}>
-          {saving ? '…' : 'Add'}
-        </button>
-      </form>
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginTop: '0.8rem' }}>{error}</div>}
     </Modal>
   );
 }

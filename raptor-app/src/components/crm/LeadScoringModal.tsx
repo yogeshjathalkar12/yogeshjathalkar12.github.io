@@ -55,13 +55,13 @@ export default function LeadScoringModal({
     <Modal open={open} onClose={onClose} title={`Lead Assignment: ${contact.name}`} width={440}>
       <form onSubmit={handleSave}>
         <div style={{ marginBottom: '1.2rem', background: 'var(--surface2)', padding: '1rem', borderRadius: '6px' }}>
-          <div style={{ fontSize: '0.72rem', color: 'var(--dim)', textTransform: 'none' }}>Current Lead Score</div>
+          <div style={{ fontSize: '0.8rem', color: 'var(--dim)', textTransform: 'none' }}>Current lead score</div>
           <div style={{ fontWeight: 650, fontSize: '1.5rem', color: 'var(--purple)' }}>
             {contact.lead_score || 0} pts
           </div>
         </div>
 
-        <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Assign Owner
         </label>
         <select style={fieldInputStyle} value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>
@@ -72,7 +72,7 @@ export default function LeadScoringModal({
           ))}
         </select>
 
-        <label style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
+        <label style={{ fontSize: '0.78rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', display: 'block', marginBottom: '0.3rem' }}>
           Add Score Adjustment (Bonus / Penalty)
         </label>
         <input
@@ -87,12 +87,12 @@ export default function LeadScoringModal({
           <button
             type="button"
             onClick={onClose}
-            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem' }}
+            style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.6rem 1rem', borderRadius: 7, cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.8rem' }}
           >
             Cancel
           </button>
           <button type="submit" style={primaryBtnStyle} disabled={saving}>
-            {saving ? 'Updating…' : 'Save Changes'}
+            {saving ? 'Updating…' : 'Save changes'}
           </button>
         </div>
       </form>

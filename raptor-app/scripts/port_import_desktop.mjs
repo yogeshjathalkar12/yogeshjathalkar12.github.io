@@ -50,6 +50,7 @@ for (const name of ['Modal', 'ImportUndoPanel', 'ImportHistoryModal', 'ImportWiz
   js = js.replace(/(['"])\.\.\/\.\.\/hooks\/OrgContext\1/g, "'../../../OrgContext'");                  // the desktop's own useOrg()
   js = js.replace(/(['"])\.\.\/\.\.\/(hooks\/useDirectory|lib\/team)\1/g, "'../../../webapp/$2'");         // made by port_web_screens.mjs
   js = js.replace(/(['"])\.\.\/\.\.\/lib\/supabaseClient\1/g, "'../../../supabaseClient'");                 // the desktop's own database client
+  js = js.replace(/(['"])\.\/(Icon|ui)\1/g, "'../../../webapp/components/crm/$2'");                          // made by port_web_screens.mjs
   js = js.replace(/ *\/\/ eslint-disable-line react-hooks\/exhaustive-deps/g, '');                          // the desktop's lint setup does not know that rule
   js = js.replace(/var\(--red\)/g, 'var(--red, #ef4444)').replace(/var\(--green\)/g, 'var(--green, #22c55e)');   // the desktop theme has no red/green variables
   written.push(write(`${name}.js`, js));

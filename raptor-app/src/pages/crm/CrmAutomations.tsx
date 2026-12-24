@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import Icon from '../../components/crm/Icon';
+import { Empty, Loading } from '../../components/crm/ui';
 import { supabase } from '../../lib/supabaseClient';
 import { describeRule } from '../../lib/automationRules';
 import AutomationModal from '../../components/crm/AutomationModal';
@@ -74,89 +76,27 @@ export default function CrmAutomations() {
     setModalOpen(true);
   }
 
-  if (loading) {
-    return <div style={{ padding: '2rem', color: 'var(--dim)' }}>Loading automations…</div>;
-  }
+  if (loading) return <Loading what="automations" />;
 
   return (
     <div>
-      <div className="crm-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.4rem' }}>
-        <div style={{ fontSize: '0.76rem', color: 'var(--dim)' }}>
-          Rules run automatically in the background as your pipeline and contacts change.
-        </div>
-        <button
-          onClick={openNew}
-          style={{
-            background: 'var(--grad)', color: '#fff', border: 'none', padding: '0.6rem 1.1rem',
-            borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.76rem',
-            letterSpacing: 0, textTransform: 'none', flexShrink: 0,
-          }}
-        >
-          + New Automation
-        </button>
+      <div className="crm-bar">
+        <p className="cx-lead" style={{ margin: 0 }}>Rules that act by themselves as your deals and contacts change.</p>
+        <div className="cx-push"><button type="button" className="cx-btn primary" onClick={openNew}><Icon name="plus" />New automation</button></div>
       </div>
 
       {automations.length === 0 ? (
-        <div style={{
-          background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px',
-          padding: '3rem', textAlign: 'center', color: 'var(--dim)', fontSize: '0.8rem',
-        }}>
-          No automations yet. Create one to start acting on your pipeline automatically.
-        </div>
+        <div className="cx-panel"><Empty icon="bolt" title="No automations yet">For example: when a deal sits in one stage for two weeks, make a task.</Empty></div>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+        <div className="cx-list">
           {automations.map((a) => {
             const { when, then } = describeRule(a, names);
+            const on = a.enabled !== false;
             return (
-              <div
-                key={a.id}
-                style={{
-                  background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px',
-                  padding: '1.1rem 1.4rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  gap: '1rem', opacity: a.enabled === false ? 0.5 : 1,
-                }}
-              >
-                <div style={{ cursor: 'pointer', flex: 1 }} onClick={() => openEdit(a)}>
-                  <div style={{ fontSize: '0.84rem' }}>
-                    When <strong>{when}</strong>, {then}.
-                  </div>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', flexShrink: 0 }}>
-                  <span style={{
-                    fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none',
-                    color: a.enabled === false ? 'var(--dim2)' : 'var(--green)',
-                  }}>
-                    {a.enabled === false ? 'Paused' : 'Active'}
-                  </span>
-                  <label style={{ position: 'relative', display: 'inline-block', width: 34, height: 18, cursor: 'pointer' }}>
-                    <input
-                      type="checkbox"
-                      checked={a.enabled !== false}
-                      onChange={() => toggleEnabled(a)}
-                      style={{ opacity: 0, width: 0, height: 0 }}
-                    />
-                    <span style={{
-                      position: 'absolute', inset: 0, borderRadius: 999,
-                      background: a.enabled === false ? 'var(--surface2)' : 'var(--grad)',
-                      border: '1px solid var(--border)', transition: 'background 0.15s',
-                    }} />
-                    <span style={{
-                      position: 'absolute', top: 2, left: a.enabled === false ? 2 : 18,
-                      width: 12, height: 12, borderRadius: '50%', background: '#fff', transition: 'left 0.15s',
-                    }} />
-                  </label>
-                  <button
-                    onClick={() => openEdit(a)}
-                    style={{
-                      background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)',
-                      padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer',
-                      fontFamily: 'inherit', fontSize: '0.72rem', textTransform: 'none', letterSpacing: 0,
-                    }}
-                  >
-                    Edit
-                  </button>
-                </div>
+              <div key={a.id} className="cx-task" style={{ padding: '13px 16px' }}>
+                <span className="cx-switch"><input type="checkbox" role="switch" aria-label={`${when}: ${on ? 'on' : 'paused'}`} checked={on} onChange={() => toggleEnabled(a)} /></span>
+                <div className="main" onClick={() => openEdit(a)} style={{ opacity: on ? 1 : 0.6 }}><div className="t">When {when.charAt(0).toLowerCase() + when.slice(1)}</div><div className="d">{then.charAt(0).toUpperCase() + then.slice(1)}{on ? '' : ' (paused)'}</div></div>
+                <button type="button" className="cx-btn small" onClick={() => openEdit(a)}>Edit</button>
               </div>
             );
           })}

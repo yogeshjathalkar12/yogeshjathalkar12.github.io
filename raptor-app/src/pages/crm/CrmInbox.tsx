@@ -5,13 +5,14 @@ import { INBOX_SQL, INTENT_NAMES, inboxList, mailDraft, type InboxView, type Rep
 import { useAuth } from '../../hooks/AuthContext';
 import { useDirectory, useMemberLabels } from '../../hooks/useDirectory';
 import { shortName } from '../../lib/team';
-import { fieldInputStyle, toolBtnStyle } from '../../components/crm/Modal';
+import { relativeTime } from '../../lib/crmHelpers';
+import { useNarrow } from '../../hooks/useNarrow';
+import Icon from '../../components/crm/Icon';
+import { Avatar, Empty, Loading, Pill, Segmented, type Tone } from '../../components/crm/ui';
 
 // CRM > Team inbox: replies to outreach, shared by the PC app of whoever switched it on.
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '0.8rem 1rem', marginBottom: 8 };
-const small: React.CSSProperties = { fontSize: '0.74rem', color: 'var(--dim)', lineHeight: 1.6 };
-const text: React.CSSProperties = { fontSize: '0.82rem', color: 'var(--white)', lineHeight: 1.7, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
+const TONES: Record<string, Tone> = { meeting_request: 'good', interested: 'good', question: 'info', objection: 'warn', not_interested: 'bad', unsubscribe: 'bad' };
 const VIEWS: Array<[InboxView, string]> = [['open', 'Open'], ['mine', 'Mine'], ['unassigned', 'Unassigned'], ['done', 'Done']];
 const SHOWN = 50;
 
@@ -31,13 +32,14 @@ function Notes({ replyId, who }: { replyId: string; who: (id: string | null) => 
     load();
   };
   return (
-    <div style={{ marginTop: 10 }}>
-      {notes.map((n) => <div key={n.id} style={small}><span style={{ color: 'var(--white)' }}>{who(n.created_by)}</span>: <span dir="auto">{n.body}</span></div>)}
-      <form onSubmit={(e) => { e.preventDefault(); add(); }} style={{ display: 'flex', gap: 8, marginTop: 4 }}>
-        <input aria-label="Add a note for the team" placeholder="Note for the team (not sent to the customer)" value={typed} onChange={(e) => setTyped(e.target.value)} style={{ ...fieldInputStyle, marginBottom: 0 }} />
-        <button type="submit" style={toolBtnStyle} disabled={!typed.trim()}>Add</button>
+    <div style={{ marginTop: 18 }}>
+      <h3 className="cx-h3" style={{ marginBottom: 6 }}>Notes for the team</h3>
+      {notes.map((n) => <div key={n.id} className="cx-row"><Avatar name={who(n.created_by)} size={24} /><div className="main"><div className="d">{who(n.created_by)} · {relativeTime(n.created_at)}</div><div dir="auto">{n.body}</div></div></div>)}
+      <form onSubmit={(e) => { e.preventDefault(); add(); }} style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+        <input className="cx-input" aria-label="Add a note for the team" placeholder="The customer does not see this" value={typed} onChange={(e) => setTyped(e.target.value)} style={{ flex: 1, minWidth: 0 }} />
+        <button type="submit" className="cx-btn" disabled={!typed.trim()}>Add note</button>
       </form>
-      {error && <div role="alert" style={{ ...small, color: 'var(--red)' }}>{error}</div>}
+      {error && <div role="alert" className="cx-error" style={{ marginTop: 8 }}>{error}</div>}
     </div>
   );
 }
@@ -45,6 +47,7 @@ function Notes({ replyId, who }: { replyId: string; who: (id: string | null) => 
 export default function CrmInbox() {
   const { user } = useAuth();
   const { entries } = useDirectory();
+  const narrow = useNarrow();
   const [rows, setRows] = useState<TeamReply[] | null>(null);
   const [installed, setInstalled] = useState(true);
   const [view, setView] = useState<InboxView>('open');
@@ -79,54 +82,67 @@ export default function CrmInbox() {
     load();
   };
 
-  if (!installed) return <div style={card}><div style={small}>The team inbox needs a database update first: run <b>{INBOX_SQL}</b> in Supabase.</div></div>;
+  if (!installed) return <div className="cx-panel cx-lead">The team inbox needs a database update first: run <b>{INBOX_SQL}</b> in Supabase.</div>;
   const list = inboxList(rows || [], view, user?.id);
+  const r = list.find((x) => x.id === openId) || null;
+  const tone = (intent: string): Tone => TONES[intent] ?? '';
 
   return (
-    <div style={{ flex: 1, overflowY: 'auto', minHeight: 0, paddingRight: 4 }}>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }}>
-        {VIEWS.map(([v, label]) => (
-          <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); setShown(SHOWN); }} style={{ ...toolBtnStyle, borderColor: view === v ? 'var(--purple)' : 'var(--border)' }}>
-            {label} {rows ? inboxList(rows, v, user?.id).length : ''}
-          </button>
-        ))}
-        <button type="button" style={toolBtnStyle} onClick={load}>Refresh</button>
+    <div>
+      <div className="crm-bar">
+        <Segmented label="Which replies" value={view} onChange={(v) => { setView(v); setShown(SHOWN); }} choices={VIEWS.map(([key, label]) => ({ key, label, count: rows ? inboxList(rows, key, user?.id).length : undefined }))} />
+        <button type="button" className="cx-btn cx-push" onClick={load}><Icon name="history" />Refresh</button>
       </div>
-      {error && <div role="alert" style={{ ...small, color: 'var(--red)', marginBottom: 8 }}>{error}</div>}
-      {rows === null && <div style={small}>Loading…</div>}
+      {error && <div role="alert" className="cx-error">{error}</div>}
+      {rows === null && <Loading what="replies" />}
       {rows !== null && list.length === 0 && (
-        <div style={card}><div style={small}>Nothing here. Replies appear when someone switches on “Share replies with the team inbox” in the Raptor PC app, under Email &gt; Mailbox.</div></div>
+        <div className="cx-panel">
+          <Empty title={view === 'open' ? 'No replies are waiting' : 'Nothing here'}>Replies appear when someone switches on “Share replies with the team inbox” in the Raptor PC app, under Email &gt; Mailbox.</Empty>
+        </div>
       )}
-      {list.slice(0, shown).map((r) => {
-        const opened = openId === r.id;
-        return (
-          <div key={r.id} style={card}>
-            <button type="button" aria-expanded={opened} onClick={() => setOpenId(opened ? '' : r.id)} style={{ background: 'none', border: 'none', padding: 0, width: '100%', textAlign: 'left', cursor: 'pointer' }}>
-              <span style={{ ...text, display: 'block' }}><strong>{r.from_name || r.from_email}</strong>{r.company_name ? ` · ${r.company_name}` : ''} · <span style={{ color: 'var(--purple)' }}>{INTENT_NAMES[r.intent] || 'Not sorted'}</span></span>
-              <span dir="auto" style={{ ...small, display: 'block' }}>{r.subject} {r.summary ? `— ${r.summary}` : ''}</span>
-              <span style={{ ...small, display: 'block' }}>{new Date(r.received_at).toLocaleString()} · from {who(r.created_by)}’s mailbox{r.assignee_id ? ` · with ${who(r.assignee_id)}` : ''}{r.status === 'done' && r.handled_by ? ` · done by ${who(r.handled_by)}` : ''}</span>
-            </button>
-            {opened && (
-              <div style={{ marginTop: 8 }}>
-                <div style={small}>{r.from_email}</div>
-                <div dir="auto" style={text}>{r.body || 'No text.'}</div>
-                {r.draft && <><div style={{ ...small, marginTop: 8 }}>Suggested answer (check it before sending)</div><div dir="auto" style={{ ...text, borderLeft: '2px solid var(--border)', paddingLeft: 8 }}>{r.draft}</div></>}
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8, alignItems: 'center' }}>
-                  <a href={mailDraft(r)} style={{ ...toolBtnStyle, textDecoration: 'none', display: 'inline-block' }}>Answer in my mail program</a>
-                  <select aria-label="Assigned to" value={r.assignee_id || ''} onChange={(e) => change(r, { assignee_id: e.target.value || null })} style={{ ...fieldInputStyle, width: 'auto', marginBottom: 0 }}>
-                    <option value="">Nobody</option>
-                    {entries.map((e) => <option key={e.user_id} value={e.user_id}>{e.is_me ? 'Me' : shortName(e.email)}</option>)}
-                  </select>
-                  <button type="button" style={toolBtnStyle} onClick={() => change(r, { status: r.status === 'open' ? 'done' : 'open' })}>{r.status === 'open' ? 'Mark done' : 'Reopen'}</button>
-                </div>
-                <div style={{ ...small, marginTop: 4 }}>The person whose mailbox received it can also answer from the PC app, which keeps the email thread.</div>
-                <Notes replyId={r.id} who={who} />
+      {list.length > 0 && (
+        <div className={`cx-split${narrow ? ' one' : ''}`}>
+          {(!narrow || !r) && (
+            <div className="cx-list">
+              {list.slice(0, shown).map((m) => (
+                <button key={m.id} type="button" className="cx-mailrow" aria-current={openId === m.id} onClick={() => setOpenId(m.id)}>
+                  <Avatar name={m.from_name || m.from_email} size={32} />
+                  <span className="main">
+                    <span className="l"><span className="n">{m.from_name || m.from_email}</span><span className="w" title={new Date(m.received_at).toLocaleString()}>{relativeTime(m.received_at)}</span></span>
+                    {m.company_name && <span className="s d">{m.company_name}</span>}
+                    <span className="s" dir="auto">{m.summary || m.subject}</span>
+                    <span className="p"><Pill tone={tone(m.intent)}>{INTENT_NAMES[m.intent] || 'Not sorted'}</Pill>{m.assignee_id ? `With ${who(m.assignee_id)}` : m.status === 'done' ? (m.handled_by ? `Done by ${who(m.handled_by)}` : 'Done') : 'Nobody has it yet'}</span>
+                  </span>
+                </button>
+              ))}
+              {list.length > shown && <div style={{ padding: 10 }}><button type="button" className="cx-btn" onClick={() => setShown(shown + SHOWN)}>Show more</button></div>}
+            </div>
+          )}
+          {r ? (
+            <div className="cx-panel cx-read">
+              {narrow && <button type="button" className="cx-btn small" style={{ marginBottom: 12 }} onClick={() => setOpenId('')}><Icon name="left" />Back to the list</button>}
+              <h2 dir="auto">{r.subject || '(no subject)'}</h2>
+              <div className="cx-row" style={{ paddingBottom: 0 }}>
+                <Avatar name={r.from_name || r.from_email} size={34} />
+                <div className="main"><div className="t">{r.from_name || r.from_email}{r.company_name ? `, ${r.company_name}` : ''}</div><div className="d">{r.from_email} · {new Date(r.received_at).toLocaleString()} · came to {r.created_by === user?.id ? 'my' : `${who(r.created_by)}’s`} mailbox</div></div>
+                <Pill tone={tone(r.intent)}>{INTENT_NAMES[r.intent] || 'Not sorted'}</Pill>
               </div>
-            )}
-          </div>
-        );
-      })}
-      {list.length > shown && <button type="button" style={toolBtnStyle} onClick={() => setShown(shown + SHOWN)}>Show more</button>}
+              <div dir="auto" className="words">{r.body || 'No text.'}</div>
+              {r.draft && <><h3 className="cx-h3" style={{ marginBottom: 6 }}>Suggested answer</h3><p className="cx-note" style={{ marginBottom: 8 }}>Check it before sending.</p><div dir="auto" className="draft">{r.draft}</div></>}
+              <div className="acts">
+                <a href={mailDraft(r)} className="cx-btn primary"><Icon name="mail" />Answer in my mail program</a>
+                <select className="cx-input" aria-label="Assigned to" value={r.assignee_id || ''} onChange={(e) => change(r, { assignee_id: e.target.value || null })}>
+                  <option value="">Nobody</option>
+                  {entries.map((e) => <option key={e.user_id} value={e.user_id}>{e.is_me ? 'Me' : shortName(e.email)}</option>)}
+                </select>
+                <button type="button" className="cx-btn" onClick={() => change(r, { status: r.status === 'open' ? 'done' : 'open' })}>{r.status === 'open' ? <><Icon name="check" />Mark done</> : 'Reopen'}</button>
+              </div>
+              <p className="cx-note" style={{ margin: '10px 0 0' }}>The person whose mailbox received it can also answer from the PC app, which keeps the email thread.</p>
+              <Notes key={r.id} replyId={r.id} who={who} />
+            </div>
+          ) : !narrow && <div className="cx-panel cx-read"><Empty icon="mail" title="Choose a reply to read it" /></div>}
+        </div>
+      )}
     </div>
   );
 }

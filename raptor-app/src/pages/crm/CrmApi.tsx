@@ -8,9 +8,9 @@ import { fieldLabelStyle, fieldInputStyle, toolBtnStyle, toolPrimaryStyle } from
 
 // CRM > API: keys that let other programs read and write the CRM (db/migrations/2026-11-28_n_api_keys.sql).
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '1.1rem 1.3rem', marginBottom: '1rem' };
-const small: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--dim)', lineHeight: 1.7 };
-const code: React.CSSProperties = { display: 'block', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 4, padding: '0.6rem 0.8rem', fontFamily: 'inherit', fontSize: '0.74rem', color: 'var(--white)', overflowX: 'auto', whiteSpace: 'pre', marginTop: 4 };
+const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 10, padding: '1.1rem 1.3rem', marginBottom: '1rem' };
+const small: React.CSSProperties = { fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.7 };
+const code: React.CSSProperties = { display: 'block', background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 10, padding: '0.6rem 0.8rem', fontFamily: 'inherit', fontSize: '0.8rem', color: 'var(--white)', overflowX: 'auto', whiteSpace: 'pre', marginTop: 4 };
 
 export default function CrmApi() {
   const { isOwner, isAdmin, loading: orgLoading } = useOrg();

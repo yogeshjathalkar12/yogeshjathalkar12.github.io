@@ -40,12 +40,12 @@ export default function PhoneCallButton({ contactId, hasPhone, style, label = 'C
       <button
         type="button" onClick={call} disabled={busy || !hasPhone}
         title={hasPhone ? 'Your phone provider rings you first, then this contact' : 'This contact has no phone number'}
-        style={style || { fontSize: '0.68rem', padding: '0.3rem 0.6rem', flex: 1 }}
+        style={style || { fontSize: '0.78rem', padding: '0.3rem 0.6rem', flex: 1 }}
       >
         {busy ? 'Calling…' : label}
       </button>
       {message && (
-        <div role={message.bad ? 'alert' : 'status'} style={{ flexBasis: '100%', fontSize: '0.7rem', lineHeight: 1.5, color: message.bad ? 'var(--red)' : 'var(--dim)' }}>{message.text}</div>
+        <div role={message.bad ? 'alert' : 'status'} style={{ flexBasis: '100%', fontSize: '0.8rem', lineHeight: 1.5, color: message.bad ? 'var(--red)' : 'var(--dim)' }}>{message.text}</div>
       )}
     </>
   );

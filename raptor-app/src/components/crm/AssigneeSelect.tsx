@@ -44,7 +44,7 @@ export default function AssigneeSelect({ table, recordId, value, onChanged }: As
   }
 
   return (
-    <div style={{ marginTop: '1.2rem' }}>
+    <div style={{ marginTop: '0.2rem', marginBottom: '0.9rem' }}>
       <label style={fieldLabelStyle}>Assigned to</label>
       {editable ? (
         <select style={{ ...fieldInputStyle, marginBottom: '0.4rem' }} value={value || ''} onChange={handleChange} disabled={saving}>
@@ -57,7 +57,7 @@ export default function AssigneeSelect({ table, recordId, value, onChanged }: As
       ) : (
         <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '0.4rem' }}>{currentLabel}</div>
       )}
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.72rem' }}>{error}</div>}
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem' }}>{error}</div>}
     </div>
   );
 }
