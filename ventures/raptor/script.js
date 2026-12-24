@@ -51,6 +51,7 @@ document.querySelectorAll('[data-delay]').forEach(el => staggerObs.observe(el));
 
 // 5. Professional AI Chat Agent - FIXED LOGIC
 document.addEventListener('DOMContentLoaded', () => {
+    if (document.body.dataset.chat === 'raptor') return; // this page has its own chat: raptor-chat.js
     const avatar = document.getElementById('pro-agent-avatar');
     const bubble = document.getElementById('pro-speech-bubble');
     const chatHistory = document.getElementById('pro-chat-history');
