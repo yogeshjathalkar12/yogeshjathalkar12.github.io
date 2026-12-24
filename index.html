@@ -100,7 +100,7 @@
           <p class="kind"><b>Marketing AI</b></p>
           <h3>Raptor</h3>
           <p class="tagline">The AI Sales Brain</p>
-          <button type="button" class="media" data-film="images/raptor-demo.webm" data-title="Raptor demo" aria-label="Open the Raptor demo"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-raptor.webp" data-src="images/raptor-demo.webm" tabindex="-1" aria-hidden="true"></video><span>Watch the demo</span></button>
+          <button type="button" class="media" data-film="images/raptor-demo-2026-12.webm" data-title="Raptor demo" aria-label="Open the Raptor demo"><video muted loop playsinline preload="none" width="960" height="540" poster="images/poster-raptor-demo-2026-12.webp" data-src="images/raptor-demo-2026-12.webm" tabindex="-1" aria-hidden="true"></video><span>Watch the demo</span></button>
           <p class="lead">Every sales tool on the market is a specialist: one finds leads, another sends emails, another tracks calls, and none of them talk to each other. Raptor is one brain that owns the entire loop and gets smarter every time it closes a deal.</p>
           <div class="go"><a class="btn" href="ventures/raptor/">Explore Raptor</a><a class="link" href="ventures/raptor/tools/">Use Free Tools</a><a class="link" href="ventures/raptor/#login">Log in</a></div>
           <details><summary>What it does</summary><div class="more"><p>It learns your company, hunts prospects, scores each one across 100+ parameters, writes the pitch, coaches you live on the call and learns from every outcome. The learning runs on your own computer, so your sales data stays yours.</p><ul><li>Autonomous prospecting that maps markets in real time</li><li>A custom approach for every prospect category</li><li>Live call intelligence: the right words at the right time</li><li>Free CRM, email and WhatsApp automation under one login</li></ul><p><strong>When you log in:</strong> your free CRM, free email and WhatsApp automation, and 20+ sales tools, all under one login.</p></div></details>
@@ -262,5 +262,7 @@
   <div id="warningScreen"><h2>⚠ CRITICAL MASS STABILITY LOSS ⚠</h2><p>SINGULARITY IMMINENT...</p></div>
   <script src="home/game.js" defer></script>
   <script type="module" src="home/home.js?v=1"></script>
+  <!-- pointing at a Raptor link gets that page ready, so it opens at once (browsers without this ignore it) -->
+  <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/ventures/raptor/"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

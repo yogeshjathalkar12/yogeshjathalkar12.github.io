@@ -110,14 +110,18 @@
 </script>
 
 
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<!-- What the first section needs starts loading at once. The font list is written here (copied from Google Fonts) so the page does not wait for another server. -->
+<link rel="preload" href="https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="redesign.js?v=20261225">
+<link rel="modulepreload" href="assets/raptor-head.js">
+<link rel="modulepreload" href="brain-train.js">
+<style>@font-face {font-family: 'Hanken Grotesk';font-style: normal;font-weight: 400 900;font-display: swap;src: url(https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpQ59CjCQ.woff2) format('woff2');unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}@font-face {font-family: 'Hanken Grotesk';font-style: normal;font-weight: 400 900;font-display: swap;src: url(https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpS59CjCQ.woff2) format('woff2');unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;}@font-face {font-family: 'Hanken Grotesk';font-style: normal;font-weight: 400 900;font-display: swap;src: url(https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpT59CjCQ.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}@font-face {font-family: 'Hanken Grotesk';font-style: normal;font-weight: 400 900;font-display: swap;src: url(https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
 <link rel="stylesheet" href="/fonts/jost.css">
 <link rel="stylesheet" href="download.css?v=2">
 <link rel="stylesheet" href="redesign.css?v=20261224b">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <link rel="icon" type="image/x-icon" href="icon.ico">
 
-<script src="release.js?v=1"></script>
+<script src="release.js?v=1" defer></script>
 <script src="download.js?v=5" defer></script>
 </head>
 <body class="home-short" data-chat="raptor">
@@ -125,7 +129,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" id="nav" aria-label="Main">
-  <a class="nav-logo" href="/ventures/raptor/" aria-label="Raptor AI: free AI sales automation software, home" title="Raptor AI sales automation"><img src="logo.png" alt="Raptor logo" width="44" height="44"><span>Raptor</span><small>AI</small></a>
+  <a class="nav-logo" href="/ventures/raptor/" aria-label="Raptor AI: free AI sales automation software, home" title="Raptor AI sales automation"><img src="logo-144.webp" alt="Raptor logo" width="44" height="44"><span>Raptor</span><small>AI</small></a>
   <ul class="nav-links">
     <li><a href="/ventures/raptor/features/">Features</a></li>
     <li><a href="/ventures/raptor/pricing/">Pricing</a></li>
@@ -158,7 +162,7 @@
     </p>
   </div>
   <div class="app" role="group" aria-label="Example of Raptor at work: a deal moving through the sales pipeline">
-    <div class="app-bar"><img src="logo.png" alt="" width="26" height="26"><b>Raptor</b><i class="here">Deals</i><i>Prospects</i><i>Calls</i><i>Email</i><small>Example data</small></div>
+    <div class="app-bar"><img src="logo-144.webp" alt="" width="26" height="26"><b>Raptor</b><i class="here">Deals</i><i>Prospects</i><i>Calls</i><i>Email</i><small>Example data</small></div>
     <div class="board" id="board"><div class="col"><h2>New lead</h2><div class="deal"><b>Harbour Dental Group</b><span>₹2,40,000</span><em>84</em></div><div class="deal"><b>Brightline Clinics</b><span>₹1,10,000</span><em>62</em></div></div><div class="col"><h2>Contacted</h2><div class="deal"><b>Meridian Realty</b><span>₹3,60,000</span><em>78</em></div><div class="deal"><b>Tidewater Shipping</b><span>₹1,90,000</span><em>71</em></div></div><div class="col"><h2>Meeting</h2><div class="deal"><b>Oakline Consulting</b><span>₹5,00,000</span><em>88</em></div><div class="deal"><b>Fernhill Schools</b><span>₹3,20,000</span><em>80</em></div></div><div class="col"><h2>Won</h2><div class="deal"><b>Kestrel Foods</b><span>₹2,80,000</span><em>93</em></div><div class="deal"><b>Bluepeak Software</b><span>₹6,10,000</span><em>90</em></div></div></div>
     <div class="agent">
       <canvas id="heroHead" aria-hidden="true"></canvas>
@@ -172,7 +176,7 @@
 <!-- THE SPECIALISTS -->
 <section class="office" aria-label="Why one AI sales manager">
   <div class="office-photo">
-    <img src="cyber-bg.webp" width="1408" height="768" alt="An open-plan office where every employee is a dinosaur in a suit: one at a laptop, one with a tablet, one at two screens, two talking by the water cooler" loading="lazy">
+    <img src="cyber-bg.webp" srcset="cyber-bg-800.webp 800w, cyber-bg.webp 1408w" sizes="(max-width: 1000px) 92vw, 640px" width="1408" height="768" alt="An open-plan office where every employee is a dinosaur in a suit: one at a laptop, one with a tablet, one at two screens, two talking by the water cooler" loading="lazy">
     <span class="tag t1" aria-hidden="true">One finds leads.</span>
     <span class="tag t2" aria-hidden="true">Another sends emails.</span>
     <span class="tag t3" aria-hidden="true">Another tracks calls.</span>
@@ -192,7 +196,7 @@
       </div>
       <figure>
         <div class="demo-film">
-          <video id="demoFilm" autoplay loop muted playsinline preload="metadata" width="1920" height="1080" poster="/images/poster-raptor-demo-2026-12.webp" aria-label="Raptor demo with voice-over: finding prospects, sending the first email, replies, deals and a live call"><source src="/images/raptor-demo-2026-12.webm" type="video/webm"></video>
+          <video id="demoFilm" loop muted playsinline preload="none" width="1920" height="1080" data-poster="/images/poster-raptor-demo-2026-12.webp" aria-label="Raptor demo with voice-over: finding prospects, sending the first email, replies, deals and a live call"><source src="/images/raptor-demo-2026-12.webm" type="video/webm"></video>
           <button type="button" class="btn" id="demoSound">Play with sound</button>
         </div>
         <figcaption>Raptor in one minute, shown with sample data</figcaption>
@@ -391,7 +395,9 @@
     lastWidth = viewport.clientWidth;
   }
 
-  Promise.all(VIDEOS.map(check)).then(function (found) {
+  // the pictures come from YouTube: ask once the page itself has loaded
+  var loaded = new Promise(function (go) { if (document.readyState === 'complete') go(); else window.addEventListener('load', go); });
+  loaded.then(function () { return Promise.all(VIDEOS.map(check)); }).then(function (found) {
     ready = found.filter(Boolean);
     if (!ready.length) return;
     section.hidden = false;
@@ -448,7 +454,7 @@
 <footer class="rx-footer">
   <div class="rx-footer-grid">
     <div class="rx-col rx-col-brand">
-      <a class="rx-brand-link" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="40" height="40"><span class="rx-footer-wordmark">Raptor</span></a>
+      <a class="rx-brand-link" href="/ventures/raptor/"><img src="/ventures/raptor/logo-144.webp" alt="" width="40" height="40"><span class="rx-footer-wordmark">Raptor</span></a>
       <p class="rx-tagline">The self-learning AI sales manager for sales teams.</p>
       <p class="rx-byline">By Shoonya Origins &middot; Pune, India</p>
       <div class="rx-socials">
@@ -538,6 +544,7 @@
   <div data-id="hello">Hello! Ask me anything about Raptor, or pick a question below.</div>
   <div data-id="unknown">I don't have an answer for that yet. Pick a question below, or write to <a href="mailto:contact@shoonyaorigins.com">contact@shoonyaorigins.com</a>.</div>
 </template>
+<script type="module" src="redesign.js?v=20261225"></script>
 <script src="raptor-chat.js?v=20261224" defer></script>
 
 <div class="auth-overlay" id="authOverlay">
@@ -697,7 +704,9 @@
 </div>
 
 
-<script src="script.js?v=20261224"></script>
+<!-- sign-in: loads alongside the page, never in front of it -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+<script src="script.js?v=20261224" defer></script>
 <script>
 // Chat icon: a slow pulse ring, and one friendly greeting per visit (after 8 seconds or 40% of the way down the page).
 (function () {
@@ -787,7 +796,6 @@ form.addEventListener('submit',function(e){
 })();
 </script>
 <!-- DEMO:END -->
-<script type="module" src="redesign.js?v=20261224"></script>
 <script>
 /* A link ending in #login (for example from the Shoonya Origins home page) opens this page's sign-in popup. */
 (function () {
@@ -803,6 +811,10 @@ form.addEventListener('submit',function(e){
 <script>
 /* the demo film loops silently; the button plays it once from the start with its voice-over, then it goes back to looping silently */
 (function(){var v=document.getElementById('demoFilm'),b=document.getElementById('demoSound');if(!v||!b)return;
+/* its picture loads when the page is up or the reader gets near; redesign.js plays it while it is on screen */
+function pic(){if(v.dataset.poster){v.poster=v.dataset.poster;delete v.dataset.poster;}}
+if(window.IntersectionObserver)new IntersectionObserver(function(e,o){if(e[e.length-1].isIntersecting){pic();o.disconnect();}},{rootMargin:'900px'}).observe(v);
+addEventListener('load',function(){setTimeout(pic,300);});
 b.addEventListener('click',function(){v.muted=false;v.volume=1;v.loop=false;v.controls=true;v.currentTime=0;b.hidden=true;v.play();v.focus();});
 v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.controls=false;b.hidden=false;v.currentTime=0;v.play();});})();
 </script>

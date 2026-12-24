@@ -5,7 +5,7 @@ const css = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- colours the canvases need, read again when the theme changes ---- */
-let C = {};
+let C = {}, year; // year: the head in the learning section, made after the first section is up
 function readColours() { C = { headInk: css('--head-ink'), heroShadow: css('--hero-shadow'), wire: css('--wire'), eye: css('--spot') }; }
 readColours();
 
@@ -47,7 +47,7 @@ show(calm ? 1 : 0);
 new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; plan(); }, { threshold: 0.4 }).observe(app);
 
 /* ---- theme lamp (script.js does the switching) ---- */
-new MutationObserver(() => { readColours(); head.wake(); year.wake(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+new MutationObserver(() => { readColours(); head.wake(); year?.wake(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 /* ---- six ways: tabs with arrow keys ---- */
 const tabs = [...document.querySelectorAll('.six-tabs [role=tab]')];
@@ -72,8 +72,23 @@ wheel.innerHTML = '<g>' + steps.map((_, i) => { const a = i * 60 - 29, b = i * 6
 const ringG = wheel.firstChild;
 follow(steps, (i) => { ringG.style.transform = `rotate(${-60 * i}deg)`; [...ringG.children].forEach((el, k) => el.classList.toggle('on', Math.floor(k / 3) === i)); word.textContent = steps[i].dataset.phase; });
 
+/* ---- the chase: runs only while you can see it, with new screams each lap ---- */
+const chase = $('chase'), lane = chase.firstElementChild, says = [...chase.querySelectorAll('.em-says')];
+const SCREAMS = [['AAAAH!', 'RUN!', "IT'S HERE!"], ['MANUAL WORK!', 'NOOO!', 'RUN!!'], ["IT WON'T STOP!", 'AAAAH!', 'AUTOMATE!']];
+let lap = 0; const shout = () => says.forEach((el, k) => { el.textContent = SCREAMS[lap % 3][k]; }); shout();
+lane.addEventListener('animationiteration', (e) => { if (e.target === lane) { lap++; shout(); } });
+new IntersectionObserver((e) => chase.classList.toggle('go', e[e.length - 1].isIntersecting)).observe(chase);
+
+/* ---- nav turns solid once the page moves ---- */
+const nav = $('nav'), solid = () => nav.classList.toggle('stuck', scrollY > 20); addEventListener('scroll', solid, { passive: true }); solid();
+/* ---- the demo recording only plays while it is on screen, and not at all if motion is off ---- */
+const vid = document.querySelector('.caps video');
+if (vid) { if (calm) { vid.removeAttribute('autoplay'); vid.pause(); vid.controls = true; } else new IntersectionObserver((e) => { e[e.length - 1].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe(vid); }
+
+/* ---- everything below is far down the page: it starts once the browser has drawn the first section ---- */
+(window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 1200 }) : (f) => setTimeout(f, 200))(() => {
 /* ---- the brain: a small model trains on 400 made-up deals while you watch ---- */
-const year = new RaptorHead($('yearHead'), { fill: 0.08, scale: 0.5, cx: 0.5, cy: 0.52, colors: () => ({ ink: null, pupil: '#1c0e2a', wire: C.wire, dot: '#fff', eye: C.eye }) });
+year = new RaptorHead($('yearHead'), { fill: 0.08, scale: 0.5, cx: 0.5, cy: 0.52, colors: () => ({ ink: null, pupil: '#1c0e2a', wire: C.wire, dot: '#fff', eye: C.eye }) });
 const MARKS = [1, 15, 50, 120, 230, TOTAL], marks = [...$('when').children], stage = $('yearStage'), trainGo = $('trainGo');
 const CORNERS = [[-0.6, -0.35], [0.55, -0.3], [-0.5, 0.5], [0.3, 0.4]];
 const makeBars = (el) => { el.innerHTML = LESSONS.map((l) => `<p><span>${l}</span><i></i></p>`).join(''); return [...el.querySelectorAll('i')]; };
@@ -120,16 +135,4 @@ const wakeTraining = () => { clearTimeout(trainTimer); if (!calm && mine.n < TOT
 new IntersectionObserver((e) => { const now = e[e.length - 1].isIntersecting; if (now !== onScreen) { onScreen = now; wakeTraining(); } }, { rootMargin: '-15%' }).observe(document.querySelector('.year'));
 document.addEventListener('visibilitychange', wakeTraining);
 if (!calm) stage.addEventListener('pointermove', (e) => { const r = stage.getBoundingClientRect(); year.look((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
-
-/* ---- the chase: runs only while you can see it, with new screams each lap ---- */
-const chase = $('chase'), lane = chase.firstElementChild, says = [...chase.querySelectorAll('.em-says')];
-const SCREAMS = [['AAAAH!', 'RUN!', "IT'S HERE!"], ['MANUAL WORK!', 'NOOO!', 'RUN!!'], ["IT WON'T STOP!", 'AAAAH!', 'AUTOMATE!']];
-let lap = 0; const shout = () => says.forEach((el, k) => { el.textContent = SCREAMS[lap % 3][k]; }); shout();
-lane.addEventListener('animationiteration', (e) => { if (e.target === lane) { lap++; shout(); } });
-new IntersectionObserver((e) => chase.classList.toggle('go', e[e.length - 1].isIntersecting)).observe(chase);
-
-/* ---- nav turns solid once the page moves ---- */
-const nav = $('nav'), solid = () => nav.classList.toggle('stuck', scrollY > 20); addEventListener('scroll', solid, { passive: true }); solid();
-/* ---- the demo recording only plays while it is on screen, and not at all if motion is off ---- */
-const vid = document.querySelector('.caps video');
-if (vid) { if (calm) { vid.removeAttribute('autoplay'); vid.pause(); vid.controls = true; } else new IntersectionObserver((e) => { e[e.length - 1].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }).observe(vid); }
+});
