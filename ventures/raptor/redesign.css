@@ -327,3 +327,6 @@ section{padding-block:clamp(64px,7.5vw,112px)}
 .vows{margin-top:16px;font-size:clamp(1.45rem,2.5vw,2.1rem);font-weight:750;line-height:1.25;letter-spacing:-.025em;color:#ff9fd1}.vows span{display:block}
 .stays{display:grid;grid-template-columns:1.1fr 1fr;gap:16px clamp(24px,5vw,80px);align-items:center;margin-top:clamp(40px,5vw,72px);padding-top:clamp(32px,4vw,56px);border-top:1px solid #ffffff24}.copy .stays .lede{margin:0}
 @media(max-width:1000px){.stays{grid-template-columns:minmax(0,1fr)}}
+/* demo film with its sound button */
+.demo-film{position:relative}.demo-film video{display:block;height:auto}.demo-film .btn{position:absolute;left:14px;bottom:14px}.demo-film .btn[hidden]{display:none}
+@media(max-width:720px){.demo-film .btn{position:static;width:100%;margin-top:10px}}

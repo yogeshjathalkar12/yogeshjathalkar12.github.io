@@ -113,7 +113,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/jost.css">
 <link rel="stylesheet" href="download.css?v=2">
-<link rel="stylesheet" href="redesign.css?v=20261224">
+<link rel="stylesheet" href="redesign.css?v=20261224b">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <link rel="icon" type="image/x-icon" href="icon.ico">
 
@@ -191,8 +191,11 @@
         <h2>One Unified. AI Sales Manager.</h2>
       </div>
       <figure>
-        <video autoplay loop muted playsinline preload="metadata" aria-label="Raptor demo: the autonomous prospecting engine at work"><source src="https://shoonyaorigins.com/images/raptor-demo.webm" type="video/webm"></video>
-        <figcaption>Raptor searching prospects and deriving intelligence</figcaption>
+        <div class="demo-film">
+          <video id="demoFilm" autoplay loop muted playsinline preload="metadata" width="1920" height="1080" poster="/images/poster-raptor-demo-2026-12.webp" aria-label="Raptor demo with voice-over: finding prospects, sending the first email, replies, deals and a live call"><source src="/images/raptor-demo-2026-12.webm" type="video/webm"></video>
+          <button type="button" class="btn" id="demoSound">Play with sound</button>
+        </div>
+        <figcaption>Raptor in one minute, shown with sample data</figcaption>
       </figure>
     </div>
 
@@ -796,6 +799,12 @@ form.addEventListener('submit',function(e){
   window.addEventListener('load', function () { setTimeout(openLogin, 400); });
   window.addEventListener('hashchange', openLogin);
 })();
+</script>
+<script>
+/* the demo film loops silently; the button plays it once from the start with its voice-over, then it goes back to looping silently */
+(function(){var v=document.getElementById('demoFilm'),b=document.getElementById('demoSound');if(!v||!b)return;
+b.addEventListener('click',function(){v.muted=false;v.volume=1;v.loop=false;v.controls=true;v.currentTime=0;b.hidden=true;v.play();v.focus();});
+v.addEventListener('ended',function(){v.muted=true;v.loop=true;v.controls=false;b.hidden=false;v.currentTime=0;v.play();});})();
 </script>
 </body>
 </html>
