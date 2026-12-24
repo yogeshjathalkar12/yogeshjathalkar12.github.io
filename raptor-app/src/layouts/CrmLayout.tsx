@@ -1,3 +1,4 @@
+import { RELEASED } from '../lib/released';
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
@@ -14,7 +15,7 @@ export const SECTIONS: Section[] = [
   { name: 'Companies', screens: [{ name: 'Companies', path: '/crm/companies' }] },
   { name: 'Tasks', screens: [{ name: 'Tasks', path: '/crm/tasks' }, { name: 'Activity', path: '/crm/activity' }] },
   { name: 'Needs attention', screens: [{ name: 'Needs attention', path: '/crm/attention' }] },
-  { name: 'Inbox', screens: [{ name: 'Team inbox', path: '/crm/inbox' }, { name: 'Company mail', path: '/crm/mail' }, { name: 'Tickets', path: '/crm/tickets' }] },
+  { name: 'Inbox', screens: [{ name: 'Team inbox', path: '/crm/inbox' }, ...(RELEASED.companyMail ? [{ name: 'Company mail', path: '/crm/mail' }] : []), { name: 'Tickets', path: '/crm/tickets' }] },
   { name: 'Marketing', screens: [{ name: 'Campaigns', path: '/crm/campaigns' }, { name: 'Web forms', path: '/crm/forms' }, { name: 'Booking', path: '/crm/booking' }, { name: 'Marketing', path: '/crm/marketing' }] },
   { name: 'Automation', screens: [{ name: 'Automations', path: '/crm/automations' }] },
   { name: 'Reports', screens: [{ name: 'Reports', path: '/crm/reports' }, { name: 'Forecast', path: '/crm/forecast' }, { name: 'Weekly results', path: '/crm/weekly' }, { name: 'Analytics', path: '/crm/analytics' }] },
@@ -51,10 +52,17 @@ export default function CrmLayout() {
     return () => { document.removeEventListener('mousedown', outside); document.removeEventListener('keydown', escape); };
   }, [setupOpen]);
 
+  const row = useRef<HTMLDivElement>(null);
+  // on a phone the row is wider than the screen: bring the section you are in into view
+  useEffect(() => {
+    const on = row.current?.querySelector<HTMLElement>('.crm-tab.on');
+    if (row.current && on) row.current.scrollLeft = on.offsetLeft - row.current.offsetLeft - 40;
+  }, [section]);
+
   return (
     <div className="crm-shell">
       <nav className="crm-tabs">
-        <div className="crm-tabs-main">
+        <div className="crm-tabs-main" ref={row}>
           {SECTIONS.map((s) => (
             <NavLink key={s.name} to={s.screens[0].path} className={() => `crm-tab${section === s ? ' on' : ''}`}>
               {s.name}

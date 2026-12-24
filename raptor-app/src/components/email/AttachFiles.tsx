@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { RELEASED } from '../../lib/released';
 import { supabase } from '../../lib/supabaseClient';
 import { MAX_FILES, removeRelayFiles, sizeText, uploadRelayFile, type RelayFile } from '../../lib/relayAttachments';
 
@@ -9,7 +10,7 @@ export default function AttachFiles({ files, onChange, accountProvider }: { file
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const addedHere = useRef(new Set<string>());
-  const canAttach = accountProvider === 'desktop' || accountProvider === 'smtp';
+  const canAttach = accountProvider === 'desktop' || (RELEASED.serverFiles && accountProvider === 'smtp');
 
   async function add(e: React.ChangeEvent<HTMLInputElement>) {
     const picked = e.target.files?.[0];
@@ -33,6 +34,7 @@ export default function AttachFiles({ files, onChange, accountProvider }: { file
     if (addedHere.current.has(file.path)) await removeRelayFiles([file]).catch(() => undefined);
   }
 
+  if (!RELEASED.flowFiles) return null;
   return (
     <div style={{ fontSize: '0.78rem', lineHeight: 1.6, margin: '0 0 0.8rem' }} data-testid="attach-files">
       <strong>Files to attach (optional)</strong>

@@ -1,3 +1,4 @@
+import { RELEASED } from '../../lib/released';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
@@ -48,7 +49,7 @@ export default function EmailCampaigns() {
   const [uploading, setUploading] = useState(false);
   const accountProvider = accounts.find((a) => a.id === accountId)?.provider;
   const desktopAccount = accountProvider === 'desktop';
-  const canAttach = desktopAccount || accountProvider === 'smtp';
+  const canAttach = desktopAccount || (RELEASED.serverFiles && accountProvider === 'smtp');
 
   async function addFile(e: React.ChangeEvent<HTMLInputElement>) {
     const picked = e.target.files?.[0];
@@ -411,7 +412,7 @@ export default function EmailCampaigns() {
           <div style={{ fontSize: '0.78rem', lineHeight: 1.6 }} data-testid="campaign-files">
             <strong>Files to attach (optional)</strong>
             {!canAttach && <div style={{ color: 'var(--text-dim)' }}>This account cannot carry files, so none can be added.</div>}
-            {accountProvider === 'smtp' && <div style={{ color: 'var(--text-dim)' }}>Sent from the server: about 600 KB of files in all. For bigger files, send through your desktop app.</div>}
+            {RELEASED.serverFiles && accountProvider === 'smtp' && <div style={{ color: 'var(--text-dim)' }}>Sent from the server: about 600 KB of files in all. For bigger files, send through your desktop app.</div>}
             {files.map((f) => (
               <div key={f.path}>{f.name} <span style={{ color: 'var(--text-dim)' }}>{sizeText(f.size)}</span>{' '}
                 <button type="button" onClick={() => dropFile(f)} style={{ fontSize: '0.8rem' }}>Remove</button></div>

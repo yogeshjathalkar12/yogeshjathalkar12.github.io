@@ -72,3 +72,9 @@ input[type="radio"], input[type="checkbox"] { align-self: flex-start; height: au
 @media (max-width: 1400px) { .crm-tab { font-size: 0.92rem !important; } }
 @media (max-width: 1250px) { .crm-tab { font-size: 0.86rem !important; } }
 @media (max-width: 1100px) { .crm-tabs-main { overflow-x: auto !important; } }
+
+/* narrow windows: the CRM's section names keep their width and the row slides sideways instead of piling up */
+@media (max-width: 1100px) {
+  .crm-shell .crm-tabs-main { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .crm-shell .crm-tabs-main .crm-tab { flex: none; white-space: nowrap; }
+}
