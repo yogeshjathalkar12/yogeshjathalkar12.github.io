@@ -1,0 +1,212 @@
+/* Kept from the earlier Coral page: its colours (light and dark), the sign-in window and the rover street for the game. */
+:root {
+  --bg:        #F0F7F9;
+  --surface:   rgba(224, 242, 254, 0.45);
+  --card:      rgba(255, 255, 255, 0.72);
+  --border:    rgba(8, 145, 178, 0.13);
+  --border2:   rgba(8, 145, 178, 0.28);
+  --accent:    #0891B2;
+  --accent2:   #0F172A;
+  --accent3:   #334155;
+  --steel:     #1E3A5F;
+  --text:      #1E293B;
+  --muted:     #64748B;
+  --dim:       #94A3B8;
+  --safe:      #059669;
+  --warning:   #B45309;
+  --danger:    #9F1239;
+  --heading:       #0F172A;
+  --header-bg:     rgba(240, 247, 249, 0.88);
+  --accent-tint:   rgba(8, 145, 178, 0.05);
+  --accent-tint2:  rgba(8, 145, 178, 0.10);
+  --glow-sm:       rgba(8, 145, 178, 0.18);
+  --glow-lg:       rgba(8, 145, 178, 0.32);
+  --city-ghost:    rgba(8, 145, 178, 0.05);
+  --pipe-section:  rgba(8, 145, 178, 0.02);
+  --promise-grad:  linear-gradient(180deg, transparent, rgba(8,145,178,0.04), transparent);
+  --form-input-bg: rgba(255, 255, 255, 0.7);
+  --form-focus-bg: #ffffff;
+  --form-focus-sh: rgba(8, 145, 178, 0.10);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Plus Jakarta Sans', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   DARK MODE
+   ═══════════════════════════════════════════════════════════════ */
+html[data-theme="dark"] {
+  --bg:        #090E1A;
+  --surface:   #0D1626;
+  --card:      rgba(13, 22, 38, 0.85);
+  --border:    rgba(0, 212, 255, 0.10);
+  --border2:   rgba(0, 212, 255, 0.20);
+  --accent:    #00D4FF;
+  --accent2:   #0A1628;
+  --accent3:   #1B3A5C;
+  --steel:     #2C4A6E;
+  --text:      #E2EAF0;
+  --muted:     #6B8EAD;
+  --dim:       #3D5A7A;
+  --safe:      #10B981;
+  --warning:   #F59E0B;
+  --danger:    #EF4444;
+  --heading:       #ffffff;
+  --header-bg:     rgba(9, 14, 26, 0.88);
+  --accent-tint:   rgba(0, 212, 255, 0.04);
+  --accent-tint2:  rgba(0, 212, 255, 0.08);
+  --glow-sm:       rgba(0, 212, 255, 0.25);
+  --glow-lg:       rgba(0, 212, 255, 0.45);
+  --city-ghost:    rgba(0, 212, 255, 0.04);
+  --pipe-section:  rgba(0, 212, 255, 0.02);
+  --promise-grad:  linear-gradient(180deg, transparent, rgba(0,212,255,0.03), transparent);
+  --form-input-bg: rgba(255, 255, 255, 0.04);
+  --form-focus-bg: rgba(0, 212, 255, 0.04);
+  --form-focus-sh: rgba(0, 212, 255, 0.08);
+}
+/* ─── AUTH MODAL ─────────────────────────────────────────────── */
+.auth-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(9, 14, 26, 0.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.auth-overlay.active { opacity: 1; pointer-events: auto; }
+.auth-modal {
+  position: relative; width: 100%; max-width: 420px;
+  max-height: 90vh; overflow-y: auto;
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: 18px; padding: 44px 36px 36px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.2,0.8,0.2,1);
+}
+.auth-overlay.active .auth-modal { transform: translateY(0) scale(1); }
+.auth-close {
+  position: absolute; top: 18px; right: 18px;
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--muted); font-size: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s ease;
+}
+.auth-close:hover { color: var(--accent); border-color: var(--accent); }
+.auth-view { display: none; }
+.auth-view.active { display: block; }
+.auth-eyebrow {
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  color: var(--accent); letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.auth-title {
+  font-family: var(--font-display); font-size: 30px; font-weight: 700;
+  color: var(--heading); margin-bottom: 8px; line-height: 1.15;
+}
+.auth-sub { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 26px; }
+.auth-sub strong { color: var(--accent); font-weight: 700; }
+.auth-error {
+  display: none; font-size: 12px; color: var(--danger);
+  background: rgba(159,18,57,0.08); border: 1px solid rgba(159,18,57,0.25);
+  border-radius: 8px; padding: 10px 14px; margin-bottom: 18px;
+}
+.auth-error.show { display: block; }
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+.auth-field { display: flex; flex-direction: column; gap: 6px; }
+.auth-label {
+  font-family: var(--font-body); font-size: 10px; font-weight: 800;
+  color: var(--dim); letter-spacing: 2px; text-transform: uppercase;
+}
+.auth-input {
+  background: var(--form-input-bg); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--font-body); font-size: 14px;
+  padding: 12px 16px; width: 100%; border-radius: 8px;
+  transition: all 0.3s ease; outline: none;
+}
+.auth-input:focus { border-color: var(--accent); background: var(--form-focus-bg); box-shadow: 0 0 0 4px var(--form-focus-sh); }
+.auth-row-between { display: flex; align-items: center; justify-content: space-between; margin-top: -6px; }
+.auth-link {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font-family: var(--font-body); font-size: 12px; color: var(--muted);
+  text-decoration: underline; transition: color 0.2s ease;
+}
+.auth-link.accent { color: var(--accent); font-weight: 600; }
+.auth-link:hover { color: var(--accent); }
+.auth-submit {
+  font-family: var(--font-body); font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 14px 24px; border-radius: 8px;
+  background: var(--accent); color: #fff; border: none;
+  cursor: pointer; transition: all 0.3s ease;
+  box-shadow: 0 0 24px var(--glow-sm); margin-top: 4px;
+}
+.auth-submit:hover { transform: translateY(-2px); box-shadow: 0 0 40px var(--glow-lg); }
+.auth-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+.auth-divider {
+  display: flex; align-items: center; gap: 12px; margin: 22px 0;
+  font-family: var(--font-mono); font-size: 10px; color: var(--dim);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.auth-google-btn {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--text);
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px; cursor: pointer; transition: all 0.25s ease;
+}
+.auth-google-btn:hover { border-color: var(--border2); background: var(--accent-tint); }
+.auth-google-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.auth-switch { text-align: center; font-size: 13px; color: var(--muted); margin-top: 22px; }
+.auth-back-row {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  letter-spacing: 0.5px; cursor: pointer; margin-bottom: 18px;
+  transition: color 0.2s ease;
+}
+.auth-back-row:hover { color: var(--accent); }
+.otp-row { display: flex; gap: 8px; }
+.otp-box {
+  width: 100%; aspect-ratio: 1; text-align: center;
+  font-family: var(--font-mono); font-size: 18px; font-weight: 700;
+  background: var(--form-input-bg); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; outline: none;
+  transition: all 0.25s ease;
+}
+.otp-box:focus { border-color: var(--accent); background: var(--form-focus-bg); box-shadow: 0 0 0 4px var(--form-focus-sh); }
+.auth-success-icon {
+  width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 20px;
+  background: rgba(5,150,105,0.10); color: var(--safe);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 700;
+}
+
+/* ROVER ON THE STREET (the same scene as the Shoonya Origins home page, in Coral's colours) */
+.street { --street-speed: 1; position: relative; height: 340px; margin: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%); }
+.street-sky { position: absolute; inset: 0 0 64px 0; }
+.skyline { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent);
+  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; -webkit-mask-position: 0 100%; mask-position: 0 100%;
+  -webkit-mask-size: 1200px auto; mask-size: 1200px auto; animation: streetSlide linear infinite; }
+.skyline-far  { height: 220px; opacity: 0.12; -webkit-mask-image: url('/images/skyline-far.svg');  mask-image: url('/images/skyline-far.svg');  animation-duration: calc(90s / var(--street-speed)); }
+.skyline-mid  { height: 190px; opacity: 0.22; -webkit-mask-image: url('/images/skyline-mid.svg');  mask-image: url('/images/skyline-mid.svg');  animation-duration: calc(45s / var(--street-speed)); }
+.skyline-near { height: 150px; opacity: 0.42; -webkit-mask-image: url('/images/skyline-near.svg'); mask-image: url('/images/skyline-near.svg'); animation-duration: calc(22s / var(--street-speed)); }
+.street-sky::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 0%, transparent 70%); }
+.street-road { position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  background: linear-gradient(to bottom, rgba(71, 85, 105, 0.5), rgba(51, 65, 85, 0.75));
+  border-top: 3px solid rgba(100, 116, 139, 0.45); }
+.street-lane { position: absolute; left: 0; right: 0; top: 50%; height: 4px;
+  background: repeating-linear-gradient(to right, rgba(255, 255, 255, 0.85) 0 46px, transparent 46px 110px);
+  background-size: 220px 4px; animation: laneSlide linear infinite; animation-duration: calc(1.2s / var(--street-speed)); }
+.street-rover { position: absolute; left: 50%; bottom: 22px; width: 150px; transform: translateX(-50%); z-index: 2; }
+.street-rover img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: roverDrive 0.7s ease-in-out infinite; }
+.rover-shadow { position: absolute; left: 12%; right: 12%; bottom: -6px; height: 12px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35); filter: blur(4px); z-index: -1; animation: roverShadow 0.7s ease-in-out infinite; }
+@keyframes streetSlide { to { -webkit-mask-position: -1200px 100%; mask-position: -1200px 100%; } }
+@keyframes laneSlide { to { background-position: -220px 0; } }
+@keyframes roverDrive { 0%, 100% { transform: translateY(0) rotate(-0.6deg); } 50% { transform: translateY(-5px) rotate(0.6deg); } }
+@keyframes roverShadow { 0%, 100% { transform: scaleX(1); opacity: 0.35; } 50% { transform: scaleX(0.92); opacity: 0.25; } }
+@media (max-width: 768px) { .street { height: 280px; } .street-rover { width: 120px; } }
+@media (prefers-reduced-motion: reduce) { .skyline, .street-lane, .street-rover img, .rover-shadow { animation: none; } }
