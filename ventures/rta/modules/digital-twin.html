@@ -2,93 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>RTA | Digital Twin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* THEME: Industrial Light */
-        :root { --bg: #f3f4f6; --accent: #fbbf24; --dark: #374151; --glass: rgba(255,255,255,0.8); }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: var(--bg); color: var(--dark); }
-        
-        nav { padding: 1.5rem 5%; display: flex; justify-content: space-between; background: var(--glass); backdrop-filter: blur(10px); border-bottom: 2px solid #e5e7eb; }
-        .brand { font-weight: 800; text-transform: uppercase; color: var(--dark); }
-        .back-link { text-decoration: none; color: #6b7280; font-weight: 600; }
-
-        /* SPLIT HERO */
-        .split-hero {
-            display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh;
-        }
-        .hero-left {
-            padding: 6rem 5%; display: flex; flex-direction: column; justify-content: center;
-            border-right: 1px solid #e5e7eb;
-        }
-        .hero-right {
-            background: #e5e7eb; padding: 6rem 5%; display: flex; flex-direction: column; justify-content: center;
-            position: relative; overflow: hidden;
-        }
-        
-        /* Typography */
-        h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; text-transform: uppercase; }
-        .subtitle { font-size: 1.2rem; line-height: 1.6; color: #6b7280; margin-bottom: 2rem; }
-        .badge { background: var(--accent); color: var(--dark); padding: 0.5rem 1rem; font-weight: 800; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem; border-radius: 4px; }
-
-        /* Comparison Box */
-        .comparison-box {
-            background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            margin-top: 2rem;
-        }
-        .comp-row { display: flex; justify-content: space-between; border-bottom: 1px solid #f3f4f6; padding: 1rem 0; }
-        .comp-label { font-weight: 700; color: var(--dark); }
-        .comp-val { color: #6b7280; }
-
-    </style>
+    <title>Digital Twin | RTA</title>
     <link rel="stylesheet" href="../rta-footer.css">
 <link rel="stylesheet" href="/fonts/jost.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/rta/rta-inner.css?v=1">
 </head>
 <body>
-
-    <nav>
-        <div class="brand">RTA / M-07</div>
-        <a href="../index.html" class="back-link">← CLOSE</a>
+<header class="r-bar">
+    <a class="r-name" href="/ventures/rta/">RTA <span lang="sa">(ऋत)</span> <small>Physical AI</small></a>
+    <nav class="r-links" id="rLinks" aria-label="Main">
+        <a href="/ventures/rta/#lifecycle-section" aria-current="true">Ten modules</a>
+        <a href="/ventures/rta/#downloads">Free apps</a>
+        <a href="/ventures/rta/tools/">Free tools</a>
+        <a href="/ventures/rta/#login">Log in</a>
+        <a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a>
     </nav>
-
-    <div class="split-hero">
-        
-        <div class="hero-left">
-            <span class="badge">PROTOTYPE (BETA)</span>
-            <h1>The Living Mirror</h1>
-            <p class="subtitle">Construction has a "Reality Gap." What is on the blueprint is rarely what gets built. We close that gap by overlaying the 3D BIM model directly onto the physical site.</p>
-            
-            <div class="comparison-box">
-                <div class="comp-row">
-                    <span class="comp-label">Conflict Detection</span>
-                    <span class="comp-val">Automated Clash Tests</span>
-                </div>
-                <div class="comp-row">
-                    <span class="comp-label">Progress Tracking</span>
-                    <span class="comp-val">4D Timeline Replay</span>
-                </div>
-                <div class="comp-row">
-                    <span class="comp-label">Remote Visit</span>
-                    <span class="comp-val">VR Site Walkthrough</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="hero-right">
-            <h2 style="font-size: 2rem; opacity: 0.5; margin-bottom: 2rem;">USE CASE: THE PLUMBING CLASH</h2>
-            <div style="background: var(--dark); color: white; padding: 2rem; border-radius: 8px; margin-bottom: 1rem;">
-                <h3>Without RTA</h3>
-                <p style="color: #9ca3af; margin-top: 0.5rem;">HVAC duct hits a beam. Work stops. The duct is made again.</p>
-            </div>
-            <div style="background: white; padding: 2rem; border-radius: 8px; border-left: 5px solid var(--accent);">
-                <h3>With Digital Twin</h3>
-                <p style="color: #6b7280; margin-top: 0.5rem;">The clash shows in the virtual model first. The design is changed before anything is built.</p>
-            </div>
-        </div>
-
+    <button class="r-btn line" type="button" id="rMenu" aria-expanded="false" aria-controls="rLinks">Menu</button>
+</header>
+<button class="r-lamp" type="button" id="rLamp" aria-pressed="false" aria-label="Light or dark" title="Pull for light or dark"><i></i></button>
+<main>
+<section class="m-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/rta/stills/twin-tall.webp"><img src="/ventures/rta/stills/twin.webp" alt="" width="1440" height="900" fetchpriority="high"></picture>
+    <div class="m-say">
+        <p class="m-crumb"><a href="/ventures/rta/">RTA</a> / <a href="/ventures/rta/#lifecycle-section">Ten modules</a></p>
+        <h1>The Living Mirror</h1>
+        <p>Construction has a "Reality Gap." What is on the blueprint is rarely what gets built. We close that gap by overlaying the 3D BIM model directly onto the physical site.</p>
+        <p class="m-state">Prototype (beta)</p>
+        <div class="m-acts"><a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a><a class="r-btn line" href="/ventures/rta/#lifecycle-section">All ten modules</a></div>
     </div>
-
+</section>
+<section class="m-wrap m-fix"><figure><img src="/ventures/rta/images/digital-twin.webp" alt="Digital Twin" loading="lazy"></figure><div><div><p class="m-label">Conflict Detection</p><h3>Automated Clash Tests</h3></div><div><p class="m-label">Progress Tracking</p><h3>4D Timeline Replay</h3></div><div><p class="m-label">Remote Visit</p><h3>VR Site Walkthrough</h3></div></div></section>
+<section class="m-wrap"><h2>The plumbing clash</h2><div class="m-two"><div><h3>Without RTA</h3><p>HVAC duct hits a beam. Work stops. The duct is made again.</p></div><div><h3>With Digital Twin</h3><p>The clash shows in the virtual model first. The design is changed before anything is built.</p></div></div></section>
+<section class="m-wrap"><h2>The other nine</h2><div class="m-more"><a href="oracle.html"><img src="/ventures/rta/images/predictive-oracle.webp" alt="" loading="lazy"><b>Predictive Oracle</b></a><a href="quantum.html"><img src="/ventures/rta/images/quantum-logistics.webp" alt="" loading="lazy"><b>Quantum Logistics</b></a><a href="safety.html"><img src="/ventures/rta/images/sentinel-safety.webp" alt="" loading="lazy"><b>Sentinel Safety</b></a><a href="bio.html"><img src="/ventures/rta/images/bio-ergonomics.webp" alt="" loading="lazy"><b>Bio-Ergonomics</b></a><a href="reality.html"><img src="/ventures/rta/images/reality-capture.webp" alt="" loading="lazy"><b>Reality Capture</b></a><a href="vortex.html"><img src="/ventures/rta/images/vortex-neural-engine.webp" alt="" loading="lazy"><b>Vortex Neural Engine</b></a><a href="rover.html"><img src="/ventures/rta/images/rover.webp" alt="" loading="lazy"><b>RTA Rover</b></a><a href="spectra.html"><img src="/ventures/rta/images/spectra-quality.webp" alt="" loading="lazy"><b>Spectra Quality</b></a><a href="eco.html"><img src="/ventures/rta/images/eco-recovery.webp" alt="" loading="lazy"><b>Eco Recovery</b></a></div></section>
+</main>
 <footer class="rta-footer">
         <div class="rta-footer-grid">
             <div class="rta-col rta-brand">
@@ -143,5 +89,6 @@
         </div>
     </footer>
 
+<script src="/ventures/rta/rta-inner.js?v=1"></script>
 </body>
 </html>

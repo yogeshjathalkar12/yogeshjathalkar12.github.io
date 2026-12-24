@@ -254,101 +254,28 @@
     </style>
     <link rel="stylesheet" href="../rta-footer.css">
 <link rel="stylesheet" href="/fonts/jost.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/rta/rta-inner.css?v=1">
 </head>
-<body>
-
-<header class="site-header"></header>
-<div class="brand">RTA<span>.OS</span></div>
-<a href="https://shoonyaorigins.com/ventures/rta/" class="back-link">← Terminal Exit</a>
-
-<div class="lamp-container" onclick="document.body.classList.toggle('dark-mode')">
-    <div class="wire"></div>
-    <div class="bulb"></div>
-    <div class="pull-string"></div>
-</div>
-
-<aside class="sys-monitor">
-    <div class="sys-header">
-        <span>SYSTEM_READY</span>
-        <span class="sys-status">● ACTIVE</span>
-    </div>
-    <nav class="sys-list">
-        <a href="#t01" class="sys-item">01_BUDGET_RISK</a>
-        <a href="#t02" class="sys-item">02_SAFETY_COST</a>
-        <a href="#t03" class="sys-item">03_MATERIAL_WASTE</a>
-        <a href="#t04" class="sys-item">04_FATIGUE_INDEX</a>
-        <a href="#t05" class="sys-item">05_PROJECT_ROI</a>
-        <a href="#t06" class="sys-item">06_DELAY_CASCADE</a>
-        <a href="#t07" class="sys-item">07_VEND_SCORER</a>
-        <a href="#t08" class="sys-item">08_EQUIP_UTIL</a>
-        <a href="#t09" class="sys-item">09_GREEN_COMPLY</a>
-        <a href="#t10" class="sys-item">10_SQUAD_SIZING</a>
+<body class="r-tools">
+<header class="r-bar">
+    <a class="r-name" href="/ventures/rta/">RTA <span lang="sa">(ऋत)</span> <small>Physical AI</small></a>
+    <nav class="r-links" id="rLinks" aria-label="Main">
+        <a href="/ventures/rta/#lifecycle-section">Ten modules</a>
+        <a href="/ventures/rta/#downloads">Free apps</a>
+        <a href="/ventures/rta/tools/" aria-current="page">Free tools</a>
+        <a href="/ventures/rta/#login">Log in</a>
+        <a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a>
     </nav>
-    <div class="sys-details">
-        <span class="detail-label">Data Node</span>
-        <div class="detail-value">Local_Secure</div>
-        <span class="detail-label">Module Count</span>
-        <div class="detail-value">10/10 Loaded</div>
-    </div>
-</aside>
-
-<main class="main-content">
-    
-    <section class="hero">
-        <div class="hero-sys">// SITE INTELLIGENCE SUITE V1.0</div>
-        <h1>Diagnostic <em>Toolkit</em></h1>
-        <p class="hero-sub">Ten tactical diagnostic tools built to automate complex project management audits. Calculated locally, no signups, zero cost. Protect your margins through data visibility.</p>
-        
-        <div class="hero-stats">
-            <div class="hero-stat">
-                <span class="hero-stat-val">10</span>
-                <span class="hero-stat-label">Active Modules</span>
-            </div>
-            <div class="hero-stat">
-                <span class="hero-stat-val">₹0</span>
-                <span class="hero-stat-label">Access Cost</span>
-            </div>
-            <div class="hero-stat">
-                <span class="hero-stat-val">Local</span>
-                <span class="hero-stat-label">Data Privacy</span>
-            </div>
-        </div>
-    </section>
-
-    <div class="tool-grid">
-        <a href="#t01" class="tool-card">
-            <span class="tc-id">RTA-T01</span>
-            <div class="tc-title">Budget Overrun</div>
-            <p class="tc-desc">Risk probability and expected cost bleed metrics.</p>
-            <div class="tc-status">● ONLINE</div>
-        </a>
-        <a href="#t02" class="tool-card">
-            <span class="tc-id">RTA-T02</span>
-            <div class="tc-title">Safety Incident</div>
-            <p class="tc-desc">Full financial breakdown of site accidents.</p>
-            <div class="tc-status">● ONLINE</div>
-        </a>
-        <a href="#t03" class="tool-card">
-            <span class="tc-id">RTA-T03</span>
-            <div class="tc-title">Material Waste</div>
-            <p class="tc-desc">Efficiency benchmarks vs industry actuals.</p>
-            <div class="tc-status">● ONLINE</div>
-        </a>
-        <a href="#t04" class="tool-card">
-            <span class="tc-id">RTA-T04</span>
-            <div class="tc-title">Fatigue Index</div>
-            <p class="tc-desc">Heat index impact on trade productivity.</p>
-            <div class="tc-status">● ONLINE</div>
-        </a>
-        <a href="#t05" class="tool-card">
-            <span class="tc-id">RTA-T05</span>
-            <div class="tc-title">Project ROI</div>
-            <p class="tc-desc">Break-even and margin sensitivity analysis.</p>
-            <div class="tc-status">● ONLINE</div>
-        </a>
-    </div>
-
-    <div class="tool-block" id="t01">
+    <button class="r-btn line" type="button" id="rMenu" aria-expanded="false" aria-controls="rLinks">Menu</button>
+</header>
+<button class="r-lamp" type="button" id="rLamp" aria-pressed="false" aria-label="Light or dark" title="Pull for light or dark"><i></i></button>
+<main>
+<section class="m-hero" style="min-height:min(74vh,700px)"><picture><source media="(max-width: 640px)" srcset="/ventures/rta/stills/plan-tall.webp"><img src="/ventures/rta/stills/plan.webp" alt="" width="1440" height="900" fetchpriority="high"></picture>
+    <div class="m-say"><p class="m-crumb"><a href="/ventures/rta/">RTA</a> / Free tools</p><h1>Diagnostic Toolkit</h1><p>Ten tactical diagnostic tools built to automate complex project management audits. Calculated locally, no signups, zero cost. Protect your margins through data visibility.</p></div>
+</section>
+<nav class="t-list" aria-label="The ten tools"><a href="#t01"><b>Budget Overrun</b><p>Risk probability and expected cost bleed metrics.</p></a><a href="#t02"><b>Safety Incident</b><p>Full financial breakdown of site accidents.</p></a><a href="#t03"><b>Material Waste</b><p>Efficiency benchmarks vs industry actuals.</p></a><a href="#t04"><b>Fatigue Index</b><p>Heat index impact on trade productivity.</p></a><a href="#t05"><b>Project ROI</b><p>Break-even and margin sensitivity analysis.</p></a><a href="#t06"><b>Delay Cascade Estimator</b><p>A 10-day delay in structure isn't 10 days.</p></a><a href="#t07"><b>Contractor Performance Scorer</b><p>Remove gut-feel from renewals.</p></a><a href="#t08"><b>Equipment Utilisation Audit</b><p>Idle machines are cash burn events.</p></a><a href="#t09"><b>Green Compliance Checker</b><p>Score your project across IGBC/GRIHA dimensions.</p></a><a href="#t10"><b>Workforce Sizing Tool</b><p>Audit your labor requirements.</p></a></nav>
+<div class="tool-block" id="t01">
         <div class="tool-header">
             <div>
                 <div class="hero-sys">ORACLE MODULE // FINANCIAL</div>
@@ -356,11 +283,11 @@
                 <p class="th-desc">Indian construction projects overrun by 20-40% on average. Input your project parameters to identify your specific exposure.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Overrun probability (%)<br>
-                > Expected cost bleed (₹)<br>
-                > Top 3 risk factors ranked<br>
-                > Mitigation action plan
+                <strong>You get</strong><br>
+                Overrun probability (%)<br>
+                Expected cost bleed (₹)<br>
+                Top 3 risk factors ranked<br>
+                Mitigation action plan
             </div>
         </div>
         <div class="calc-shell">
@@ -408,7 +335,7 @@
                     <button class="calc-btn" onclick="calcOverrun()">Run Risk Analysis</button>
                 </div>
                 <div class="calc-outputs" id="or-out">
-                    <div style="text-align:center; padding-top:100px; color:var(--text-light); font-size:0.8rem; font-family:'Jost'">[ STANDBY: DATA_ENTRY_REQUIRED ]</div>
+                    <div style="text-align:center; padding-top:100px; color:var(--text-light); font-size:0.8rem; font-family:'Jost'">Fill in the form to see your result.</div>
                 </div>
             </div>
         </div>
@@ -422,11 +349,11 @@
                 <p class="th-desc">Safety incidents cost 4-10x more than just the compensation. This engine tracks the "iceberg" of indirect costs.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Direct vs Indirect breakdown<br>
-                > Site shutdown impact<br>
-                > Regulatory legal exposure<br>
-                > Insurance impact
+                <strong>You get</strong><br>
+                Direct vs Indirect breakdown<br>
+                Site shutdown impact<br>
+                Regulatory legal exposure<br>
+                Insurance impact
             </div>
         </div>
         <div class="calc-shell">
@@ -472,11 +399,11 @@
                 <p class="th-desc">Compare your consumption actuals vs global benchmarks to reveal recoverable capital from scrap and shrinkage.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Recoverable capital (₹)<br>
-                > Benchmark variance (%)<br>
-                > Material-wise breakdown<br>
-                > Eco recovery score
+                <strong>You get</strong><br>
+                Recoverable capital (₹)<br>
+                Benchmark variance (%)<br>
+                Material-wise breakdown<br>
+                Eco recovery score
             </div>
         </div>
         <div class="calc-shell">
@@ -522,11 +449,11 @@
                 <p class="th-desc">Temperature and humidity aren't just weather—they are productivity killers. Calculate the output bleed.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Productivity retained (%)<br>
-                > Daily output loss (₹)<br>
-                > Safe work window (hrs)<br>
-                > Medical risk rating
+                <strong>You get</strong><br>
+                Productivity retained (%)<br>
+                Daily output loss (₹)<br>
+                Safe work window (hrs)<br>
+                Medical risk rating
             </div>
         </div>
         <div class="calc-shell">
@@ -564,11 +491,11 @@
                 <p class="th-desc">Know your real gross development margin. Audit the sensitivity of your profits to construction delays.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Break-even per sqft<br>
-                > Delayed scenario ROI<br>
-                > Overrun impact on margin<br>
-                > Financing cost audit
+                <strong>You get</strong><br>
+                Break-even per sqft<br>
+                Delayed scenario ROI<br>
+                Overrun impact on margin<br>
+                Financing cost audit
             </div>
         </div>
         <div class="calc-shell">
@@ -610,11 +537,11 @@
                 <p class="th-desc">A 10-day delay in structure isn't 10 days. It's a cascade. Calculate the downstream financial damage.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Total cascade days<br>
-                > Finance cost addition<br>
-                > Penalty clause exposure<br>
-                > Recovery playbook
+                <strong>You get</strong><br>
+                Total cascade days<br>
+                Finance cost addition<br>
+                Penalty clause exposure<br>
+                Recovery playbook
             </div>
         </div>
         <div class="calc-shell">
@@ -657,11 +584,11 @@
                 <p class="th-desc">Remove gut-feel from renewals. Score contractors across 5 critical dimensions with weighted analytics.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Performance score /100<br>
-                > Rework exposure (₹)<br>
-                > Renewal recommendation<br>
-                > Risk flag summary
+                <strong>You get</strong><br>
+                Performance score /100<br>
+                Rework exposure (₹)<br>
+                Renewal recommendation<br>
+                Risk flag summary
             </div>
         </div>
         <div class="calc-shell">
@@ -699,11 +626,11 @@
                 <p class="th-desc">Idle machines are cash burn events. Calculate the rent vs own break-even for your heavy assets.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Daily idle cost (₹)<br>
-                > Rent vs Own break-even<br>
-                > Monthly utility loss<br>
-                > Deployment target
+                <strong>You get</strong><br>
+                Daily idle cost (₹)<br>
+                Rent vs Own break-even<br>
+                Monthly utility loss<br>
+                Deployment target
             </div>
         </div>
         <div class="calc-shell">
@@ -741,11 +668,11 @@
                 <p class="th-desc">Score your project across IGBC/GRIHA dimensions. Identify the gaps to official certification.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Estimated IGBC score<br>
-                > Certification band<br>
-                > Priority action gaps<br>
-                > Compliance cost estimate
+                <strong>You get</strong><br>
+                Estimated IGBC score<br>
+                Certification band<br>
+                Priority action gaps<br>
+                Compliance cost estimate
             </div>
         </div>
         <div class="calc-shell">
@@ -768,11 +695,11 @@
                 <p class="th-desc">Audit your labor requirements. Calculate trade-wise headcount and monthly wage burn projections.</p>
             </div>
             <div class="th-specs">
-                <strong>// OUTPUT TELEMETRY</strong><br>
-                > Peak workforce count<br>
-                > Monthly wage burn (₹)<br>
-                > Trade-wise breakdown<br>
-                > Staffing curve audit
+                <strong>You get</strong><br>
+                Peak workforce count<br>
+                Monthly wage burn (₹)<br>
+                Trade-wise breakdown<br>
+                Staffing curve audit
             </div>
         </div>
         <div class="calc-shell">
@@ -1045,5 +972,6 @@ function calcWorkforce(){
     `);
 }
 </script>
+<script src="/ventures/rta/rta-inner.js?v=1"></script>
 </body>
 </html>

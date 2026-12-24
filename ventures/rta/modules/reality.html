@@ -2,89 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>RTA | Reality Capture</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg: #f3f4f6; --accent: #fbbf24; --dark: #374151; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        body { background: var(--bg); color: var(--dark); padding-bottom: 4rem; }
-        
-        nav { padding: 1.5rem 5%; display: flex; justify-content: space-between; background: white; border-bottom: 2px solid #e5e7eb; }
-        .brand { font-weight: 800; text-transform: uppercase; }
-        .back-link { text-decoration: none; color: #6b7280; font-weight: 600; }
-
-        /* HERO */
-        .header-sec { text-align: center; padding: 6rem 5% 4rem; }
-        h1 { font-size: 4rem; margin-bottom: 1rem; text-transform: uppercase; color: var(--dark); }
-        .lead { font-size: 1.5rem; color: #6b7280; max-width: 800px; margin: 0 auto; }
-
-        /* TIMELINE STEPS */
-        .process-container { max-width: 1000px; margin: 0 auto 5rem; display: grid; gap: 2rem; }
-        
-        .step-card {
-            background: white; padding: 2rem; border-radius: 12px; display: flex; align-items: center; gap: 2rem;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: transform 0.2s;
-        }
-        .step-card:hover { transform: translateX(10px); }
-        
-        .step-num { 
-            font-size: 3rem; font-weight: 800; color: #e5e7eb; min-width: 80px; 
-        }
-        .step-content h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-        .step-content p { color: #6b7280; line-height: 1.6; }
-        
-        /* DATA STATS ROW */
-        .stats-row { 
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1000px; margin: 4rem auto 0; 
-        }
-        .stat-box { text-align: center; background: var(--dark); color: white; padding: 2rem; border-radius: 12px; }
-        .stat-val { font-size: 2.5rem; font-weight: 800; color: var(--accent); display: block; margin-bottom: 0.5rem; }
-        .stat-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
-
-    </style>
+    <title>Reality Capture | RTA</title>
     <link rel="stylesheet" href="../rta-footer.css">
 <link rel="stylesheet" href="/fonts/jost.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/rta/rta-inner.css?v=1">
 </head>
 <body>
-
-    <nav>
-        <div class="brand">RTA / M-08</div>
-        <a href="../index.html" class="back-link">← CLOSE</a>
+<header class="r-bar">
+    <a class="r-name" href="/ventures/rta/">RTA <span lang="sa">(ऋत)</span> <small>Physical AI</small></a>
+    <nav class="r-links" id="rLinks" aria-label="Main">
+        <a href="/ventures/rta/#lifecycle-section" aria-current="true">Ten modules</a>
+        <a href="/ventures/rta/#downloads">Free apps</a>
+        <a href="/ventures/rta/tools/">Free tools</a>
+        <a href="/ventures/rta/#login">Log in</a>
+        <a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a>
     </nav>
-
-    <header class="header-sec">
+    <button class="r-btn line" type="button" id="rMenu" aria-expanded="false" aria-controls="rLinks">Menu</button>
+</header>
+<button class="r-lamp" type="button" id="rLamp" aria-pressed="false" aria-label="Light or dark" title="Pull for light or dark"><i></i></button>
+<main>
+<section class="m-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/rta/stills/reality-tall.webp"><img src="/ventures/rta/stills/reality.webp" alt="" width="1440" height="900" fetchpriority="high"></picture>
+    <div class="m-say">
+        <p class="m-crumb"><a href="/ventures/rta/">RTA</a> / <a href="/ventures/rta/#lifecycle-section">Ten modules</a></p>
         <h1>Reality Capture</h1>
-        <p class="lead">Instant Site Mapping. We turn physical space into digital data in minutes, not days.</p>
-    </header>
-
-    <div class="process-container">
+        <p>Instant Site Mapping. We turn physical space into digital data in minutes, not days.</p>
         
-        <div class="step-card">
-            <div class="step-num">01</div>
-            <div class="step-content">
-                <h3>LIDAR Scan</h3>
-                <p>Our portable SLAM unit scans the site as you walk. It builds a dense 3D cloud of the terrain.</p>
-            </div>
-        </div>
-
-        <div class="step-card">
-            <div class="step-num">02</div>
-            <div class="step-content">
-                <h3>Edge Processing</h3>
-                <p>Data is processed locally on the device. No need to upload huge files to the cloud. The point cloud is aligned and cleaned in real-time.</p>
-            </div>
-        </div>
-
-        <div class="step-card">
-            <div class="step-num">03</div>
-            <div class="step-content">
-                <h3>Volumetric Analysis</h3>
-                <p>Select a stockpile of soil or gravel on the screen. The system calculates its volume and weight for billing.</p>
-            </div>
-        </div>
-
+        <div class="m-acts"><a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a><a class="r-btn line" href="/ventures/rta/#lifecycle-section">All ten modules</a></div>
     </div>
-
+</section>
+<section class="m-wrap"><div class="m-row"><div><b class="n">1</b><h3>LIDAR Scan</h3><p>Our portable SLAM unit scans the site as you walk. It builds a dense 3D cloud of the terrain.</p></div><div><b class="n">2</b><h3>Edge Processing</h3><p>Data is processed locally on the device. No need to upload huge files to the cloud. The point cloud is aligned and cleaned in real-time.</p></div><div><b class="n">3</b><h3>Volumetric Analysis</h3><p>Select a stockpile of soil or gravel on the screen. The system calculates its volume and weight for billing.</p></div></div></section>
+<section class="m-wrap" style="padding-top:0"><div class="m-fix" style="display:block;max-width:900px"><figure><img src="/ventures/rta/images/reality-capture.webp" alt="Reality Capture" loading="lazy"></figure></div></section>
+<section class="m-wrap"><h2>The other nine</h2><div class="m-more"><a href="vortex.html"><img src="/ventures/rta/images/vortex-neural-engine.webp" alt="" loading="lazy"><b>Vortex Neural Engine</b></a><a href="rover.html"><img src="/ventures/rta/images/rover.webp" alt="" loading="lazy"><b>RTA Rover</b></a><a href="spectra.html"><img src="/ventures/rta/images/spectra-quality.webp" alt="" loading="lazy"><b>Spectra Quality</b></a><a href="eco.html"><img src="/ventures/rta/images/eco-recovery.webp" alt="" loading="lazy"><b>Eco Recovery</b></a><a href="digital-twin.html"><img src="/ventures/rta/images/digital-twin.webp" alt="" loading="lazy"><b>Digital Twin</b></a><a href="oracle.html"><img src="/ventures/rta/images/predictive-oracle.webp" alt="" loading="lazy"><b>Predictive Oracle</b></a><a href="quantum.html"><img src="/ventures/rta/images/quantum-logistics.webp" alt="" loading="lazy"><b>Quantum Logistics</b></a><a href="safety.html"><img src="/ventures/rta/images/sentinel-safety.webp" alt="" loading="lazy"><b>Sentinel Safety</b></a><a href="bio.html"><img src="/ventures/rta/images/bio-ergonomics.webp" alt="" loading="lazy"><b>Bio-Ergonomics</b></a></div></section>
+</main>
 <footer class="rta-footer">
         <div class="rta-footer-grid">
             <div class="rta-col rta-brand">
@@ -139,5 +89,6 @@
         </div>
     </footer>
 
+<script src="/ventures/rta/rta-inner.js?v=1"></script>
 </body>
 </html>

@@ -11,40 +11,37 @@
 <meta property="og:title" content="Medications | Vapus">
 <meta property="og:description" content="Record what you have been prescribed and tick off what you have taken.">
 <meta property="og:url" content="https://shoonyaorigins.com/ventures/vapus/features/medications.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-site.css">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-footer.css">
 <script src="/ventures/vapus/assets/aura-site.js"></script>
 
 <!-- VAPUS-BRAND:START -->
 <link rel="icon" href="/ventures/vapus/assets/vapus-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/ventures/vapus/assets/vapus-favicon-32.png">
 <link rel="apple-touch-icon" href="/ventures/vapus/assets/vapus-apple-touch-icon.png">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-brand.css">
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/vapus/assets/vapus-share.png">
 <!-- VAPUS-BRAND:END -->
+<link rel="preload" href="/ventures/vapus/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ventures/vapus/assets/vapus-pages.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ambient" aria-hidden="true"></div>
-<header class="site-nav">
-  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img class="vapus-logo" src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
-  <nav class="nav-links" aria-label="Main"><a href="/ventures/vapus/features/">Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/contact.html">Contact</a></nav>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
+  <div class="links"><a href="/ventures/vapus/features/" aria-current=page>Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/body/">3D body</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/tools/">Free tools</a></div>
   <div class="nav-right">
-    <a class="btn-link" href="/ventures/vapus/?auth=login">Log in</a>
-    <a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">☾</button>
+    <a class="plain" href="/ventures/vapus/?auth=login">Log in</a>
+    <a class="btn" href="/ventures/vapus/?auth=signup">Create your vault</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark"></button>
   </div>
-</header>
+</nav>
 <main id="main">
-  <section class="hero">
+  <section class="hero"><div class="hero-in"><div class="words">
     <div class="crumbs"><a href="/ventures/vapus/">Vapus</a> / <a href="/ventures/vapus/features/">Features</a> / Medications</div>
-    <div class="eyebrow">Your Vault · Medications</div>
-    <h1>What you take, in one <em>list</em><span class="badge live">Available in the app</span></h1>
+    <h1>What you take, in one <em>list</em></h1>
+    <span class="badge live">Available in the app</span>
     <p class="lead">Add each medicine with its dose and how often you take it, then tick it off. Your record is ready when a doctor asks what you are on.</p>
     <div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/app/#/timeline">Open my vault</a></div>
-  </section>
+  </div><div class="view has-card"><img src="/ventures/vapus/assets/views/blood.webp" alt="" width="1000" height="1000"><div class="card"><ul class="meds"><li class="on"><i></i><span><b>Paracetamol</b>500 mg, when needed</span></li><li class="on"><i></i><span><b>Vitamin D3</b>60,000 IU, once a week</span></li><li><i></i><span><b>Metformin</b>500 mg, twice daily</span></li></ul><p class="eg">Example record</p></div></div></div><p class="model-credit">Educational 3D model. <a href="/ventures/vapus/body/#credits">Credits and licence</a></p></section>
+  <div class="sheet">
   <div class="container">
 <h2>What it does</h2>
 <ul class="checklist"><li>Add a medicine with <strong>name, dosage and frequency</strong>.</li><li>Tick a medicine as <strong>taken today</strong> with one tap.</li><li>Remove a medicine when the course is finished.</li><li>Helpers with the right access can add medicines for you.</li><li>Include your medication list in a doctor share link, or leave it out.</li></ul>
@@ -53,6 +50,7 @@
 <ol class="steps"><li><strong>Open Medications</strong>Choose Medications in the sidebar.</li><li><strong>Add each medicine</strong>For example Metformin, 500 mg, twice daily.</li><li><strong>Tick it off</strong>Mark it taken when you have taken it.</li><li><strong>Keep it current</strong>Remove medicines you no longer take so the list stays accurate.</li></ol>
 <div class="cta-band"><h2>Start your vault</h2><p>Two minutes to create. Free to keep, for as long as you need it.</p><div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/features/">See all features</a></div></div>
   </div>
+</div>
 </main>
 <!-- AURA-FOOTER:START -->
 <footer class="aura-footer" role="contentinfo">

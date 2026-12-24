@@ -11,40 +11,37 @@
 <meta property="og:title" content="Nutrition Analytics | Vapus">
 <meta property="og:description" content="Nutrition Analytics recognises food from a photo and logs estimated calories and nutrients to your record.">
 <meta property="og:url" content="https://shoonyaorigins.com/ventures/vapus/services/nutrition.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-site.css">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-footer.css">
 <script src="/ventures/vapus/assets/aura-site.js"></script>
 
 <!-- VAPUS-BRAND:START -->
 <link rel="icon" href="/ventures/vapus/assets/vapus-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/ventures/vapus/assets/vapus-favicon-32.png">
 <link rel="apple-touch-icon" href="/ventures/vapus/assets/vapus-apple-touch-icon.png">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-brand.css">
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/vapus/assets/vapus-share.png">
 <!-- VAPUS-BRAND:END -->
+<link rel="preload" href="/ventures/vapus/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ventures/vapus/assets/vapus-pages.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ambient" aria-hidden="true"></div>
-<header class="site-nav">
-  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img class="vapus-logo" src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
-  <nav class="nav-links" aria-label="Main"><a href="/ventures/vapus/features/">Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/contact.html">Contact</a></nav>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
+  <div class="links"><a href="/ventures/vapus/features/" aria-current=page>Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/body/">3D body</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/tools/">Free tools</a></div>
   <div class="nav-right">
-    <a class="btn-link" href="/ventures/vapus/?auth=login">Log in</a>
-    <a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">☾</button>
+    <a class="plain" href="/ventures/vapus/?auth=login">Log in</a>
+    <a class="btn" href="/ventures/vapus/?auth=signup">Create your vault</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark"></button>
   </div>
-</header>
+</nav>
 <main id="main">
-  <section class="hero">
+  <section class="hero"><div class="hero-in"><div class="words">
     <div class="crumbs"><a href="/ventures/vapus/">Vapus</a> / <a href="/ventures/vapus/features/">Features</a> / Nutrition Analytics</div>
-    <div class="eyebrow">Intelligence · Nutrition</div>
-    <h1>Log a meal with a <em>photo</em><span class="badge">In development</span></h1>
+    <h1>Log a meal with a <em>photo</em></h1>
+    <span class="badge">In development</span>
     <p class="lead">Estimate calories and nutrients from a picture of your food, and keep them beside your symptoms.</p>
     <div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/features/">All features</a></div>
-  </section>
+  </div><div class="view"><img src="/ventures/vapus/assets/views/gut.webp" alt="" width="1000" height="1000"></div></div><p class="model-credit">Educational 3D model. <a href="/ventures/vapus/body/#credits">Credits and licence</a></p></section>
+  <div class="sheet">
   <div class="container">
 <h2>What it is designed to do</h2>
 <ul class="checklist"><li>Recognise common foods from a photo using computer vision.</li><li>Estimate <strong>calories and key nutrients</strong> per meal.</li><li>Log meals to your timeline, so you can see if a food and a symptom go together.</li><li>Let you correct any guess before it is saved.</li></ul>
@@ -54,6 +51,7 @@
 <div class="note warn"><h3>What it is not</h3><p>Estimates from a photo are rough and will be wrong, especially for mixed dishes and portions. It is not dietary advice, and must not be used to make medication decisions, for example insulin dosing. Vapus's insights are informational. They are not a diagnosis and are not a substitute for a clinician's judgement.</p></div>
 <div class="cta-band"><h2>Start with the vault</h2><p>Every module builds on the record you keep. It is free to start.</p><div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/features/">All features</a></div></div>
   </div>
+</div>
 </main>
 <!-- AURA-FOOTER:START -->
 <footer class="aura-footer" role="contentinfo">

@@ -22,35 +22,32 @@
 <link rel="stylesheet" href="../basis-site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shoonyaorigins.com/ventures/coral/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://shoonyaorigins.com/ventures/coral/features/"}, {"@type": "ListItem", "position": 3, "name": "Government Briefs"}]}</script>
 <script>try{if(localStorage.getItem('basis-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="stylesheet" href="/ventures/coral/coral-pages.css?v=1">
 </head>
 <body class="bx">
 <a class="skip-link" href="#main">Skip to content</a>
-<nav class="bx-nav" aria-label="Main">
-  <a class="bx-logo" href="../" aria-label="Coral"><img class="alaka-logo-img" src="../coral-logo.png" alt="Coral" width="215" height="40"></a>
-  <ul class="bx-links" id="bxLinks">
-    <li><a href="../features/" aria-current="page">Features</a></li>
-    <li><a href="../why-basis.html">Why Coral</a></li>
-    <li><a href="../features/free-tools.html">Free Tools</a></li>
-    <li><a href="../#report">Report an Issue</a></li>
-    <li class="bx-mobile-only"><a href="../?auth=login">Sign in</a></li>
-  </ul>
-  <div class="bx-actions">
-    <button class="bx-toggle" id="themeToggle" type="button" aria-pressed="false" title="Toggle theme">&#127769;</button>
-    <a class="bx-signin" href="../?auth=login">Sign in</a>
-    <button class="bx-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="bxLinks">Menu</button>
-  </div>
-</nav>
+<header class="c-bar">
+  <a href="/ventures/coral/" class="c-logo" aria-label="Coral home"><img class="alaka-logo-img" src="/ventures/coral/coral-logo.png" alt="Coral" width="182" height="34"></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="/ventures/coral/features/" aria-current="page">Features</a>
+    <div class="c-more"><button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Free tools</button><div class="c-drop" id="toolsMenu" hidden><a href="/ventures/coral/safety_tools/">Safety and structure</a><a href="/ventures/coral/environment_tools/">Environment and resources</a><a href="/ventures/coral/civic_tools/">Civic questions</a></div></div>
+    <a href="/ventures/coral/why-basis.html">Why Coral</a>
+    <a href="/ventures/coral/?auth=login" id="navSignIn">Sign in</a>
+  </nav>
+  <a class="c-btn" href="/ventures/coral/#report" aria-label="Report an issue">Report<span>&nbsp;an issue</span></a>
+  <button class="c-round" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+  <button class="c-round" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</header>
 <main id="main">
-<div class="wrap"><div class="breadcrumb"><a href="../">Home</a> / <a href="../features/">Features</a> / Government Briefs</div></div>
-<header class="wrap hero-x">
-  <div class="label">Feature 08 &middot; Roadmap &middot; <span class="pill pill-planned">Planned</span></div>
+<header class="p-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/coral/stills/brief-tall.webp"><img src="/ventures/coral/stills/brief.webp" alt="" width="1613" height="1008" fetchpriority="high"></picture><div class="p-say"><div class="breadcrumb"><a href="../">Home</a> / <a href="../features/">Features</a> / Government Briefs</div>
   <h1 class="big-title">Government Briefs</h1>
   <p class="lede">The goal of Coral is not to collect complaints, it is to make them impossible to ignore. Government Briefs will turn clusters of verified reports into structured summaries for the civic bodies that can act on them.</p>
   <div class="hero-cta">
     <a class="btn-main" href="../#report">Report an issue</a>
     <a class="btn-ghost" href="../features/">All features</a>
   </div>
-</header>
+  <p style="margin-top:1rem"><span class="pill pill-planned">Planned</span></p>
+</div></header>
 <section class="sec"><div class="wrap">
   <div class="label">The problem</div>
   <p class="problem reveal">One report gets filed and forgotten. A hundred from the same junction is a case.<small>Briefs are how isolated frustration becomes evidence: where, how bad, how often, with photographs.</small></p>
@@ -143,6 +140,6 @@
     <p>This venture is incubated under Shoonya Origins.</p>
   </div>
 </footer>
-<script src="../basis-site.js"></script>
+<script src="/ventures/coral/coral-pages.js?v=1"></script>
 </body>
 </html>

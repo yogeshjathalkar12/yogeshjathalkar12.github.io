@@ -11,40 +11,37 @@
 <meta property="og:title" content="Share with a Doctor | Vapus">
 <meta property="og:description" content="Create a read-only link that expires on its own, so a doctor sees what they need and nothing lingers in their inbox.">
 <meta property="og:url" content="https://shoonyaorigins.com/ventures/vapus/features/sharing.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-site.css">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-footer.css">
 <script src="/ventures/vapus/assets/aura-site.js"></script>
 
 <!-- VAPUS-BRAND:START -->
 <link rel="icon" href="/ventures/vapus/assets/vapus-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/ventures/vapus/assets/vapus-favicon-32.png">
 <link rel="apple-touch-icon" href="/ventures/vapus/assets/vapus-apple-touch-icon.png">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-brand.css">
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/vapus/assets/vapus-share.png">
 <!-- VAPUS-BRAND:END -->
+<link rel="preload" href="/ventures/vapus/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ventures/vapus/assets/vapus-pages.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ambient" aria-hidden="true"></div>
-<header class="site-nav">
-  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img class="vapus-logo" src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
-  <nav class="nav-links" aria-label="Main"><a href="/ventures/vapus/features/">Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/contact.html">Contact</a></nav>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
+  <div class="links"><a href="/ventures/vapus/features/" aria-current=page>Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/body/">3D body</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/tools/">Free tools</a></div>
   <div class="nav-right">
-    <a class="btn-link" href="/ventures/vapus/?auth=login">Log in</a>
-    <a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">☾</button>
+    <a class="plain" href="/ventures/vapus/?auth=login">Log in</a>
+    <a class="btn" href="/ventures/vapus/?auth=signup">Create your vault</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark"></button>
   </div>
-</header>
+</nav>
 <main id="main">
-  <section class="hero">
+  <section class="hero"><div class="hero-in"><div class="words">
     <div class="crumbs"><a href="/ventures/vapus/">Vapus</a> / <a href="/ventures/vapus/features/">Features</a> / Share with a Doctor</div>
-    <div class="eyebrow">Your Vault · Sharing</div>
-    <h1>Show your doctor exactly what <em>matters</em><span class="badge live">Available in the app</span></h1>
+    <h1>Show your doctor exactly what <em>matters</em></h1>
+    <span class="badge live">Available in the app</span>
     <p class="lead">A share link opens a read-only view of the parts of your record you choose. Your doctor needs no account, and the link stops working when it expires.</p>
     <div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/app/#/timeline">Open my vault</a></div>
-  </section>
+  </div><div class="view has-card"><img src="/ventures/vapus/assets/views/heart.webp" alt="" width="1000" height="1000"><div class="card"><p>For <b>Dr. Mehta, Cardiologist</b></p><p style="margin:12px 0 8px"><b>Include</b></p><span class="chip"><span style=background:var(--ink);color:var(--paper)>Timeline</span></span><span class="chip"><span style=background:var(--ink);color:var(--paper)>Medications</span></span><span class="chip"><span>Document list</span></span><p style="margin:8px 0"><b>Expires in</b></p><span class="chip"><span>24 hours</span></span><span class="chip"><span style=background:var(--ink);color:var(--paper)>48 hours</span></span><span class="chip"><span>3 days</span></span><span class="chip"><span>7 days</span></span><p class="eg">Example record</p></div></div></div><p class="model-credit">Educational 3D model. <a href="/ventures/vapus/body/#credits">Credits and licence</a></p></section>
+  <div class="sheet">
   <div class="container">
 <h2>What it does</h2>
 <ul class="checklist"><li>Choose what to include: <strong>timeline, medications, document list</strong>.</li><li>Set the expiry: <strong>24 hours, 48 hours, 3 days or 7 days</strong>.</li><li>Label it (for example "Dr. Mehta, Cardiologist") so you remember who has it.</li><li>Doctors open it with <strong>no account and no app</strong>.</li><li>Revoke a link early and it stops working immediately.</li><li>See every link you have created.</li></ul>
@@ -54,6 +51,7 @@
 <div class="note info"><h3>Credits</h3><p>Building your record is always free. A share credit is used only when you create a link. See <a href="/ventures/vapus/pricing.html">Pricing</a>.</p></div>
 <div class="cta-band"><h2>Start your vault</h2><p>Two minutes to create. Free to keep, for as long as you need it.</p><div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/features/">See all features</a></div></div>
   </div>
+</div>
 </main>
 <!-- AURA-FOOTER:START -->
 <footer class="aura-footer" role="contentinfo">

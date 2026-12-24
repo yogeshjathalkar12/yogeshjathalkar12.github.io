@@ -11,40 +11,37 @@
 <meta property="og:title" content="Medical Cabinet | Vapus">
 <meta property="og:description" content="Keep prescriptions, lab reports and scans in one private cabinet instead of scattered folders and chat photos.">
 <meta property="og:url" content="https://shoonyaorigins.com/ventures/vapus/features/documents.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-site.css">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-footer.css">
 <script src="/ventures/vapus/assets/aura-site.js"></script>
 
 <!-- VAPUS-BRAND:START -->
 <link rel="icon" href="/ventures/vapus/assets/vapus-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/ventures/vapus/assets/vapus-favicon-32.png">
 <link rel="apple-touch-icon" href="/ventures/vapus/assets/vapus-apple-touch-icon.png">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-brand.css">
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/vapus/assets/vapus-share.png">
 <!-- VAPUS-BRAND:END -->
+<link rel="preload" href="/ventures/vapus/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ventures/vapus/assets/vapus-pages.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ambient" aria-hidden="true"></div>
-<header class="site-nav">
-  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img class="vapus-logo" src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
-  <nav class="nav-links" aria-label="Main"><a href="/ventures/vapus/features/">Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/contact.html">Contact</a></nav>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
+  <div class="links"><a href="/ventures/vapus/features/" aria-current=page>Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/body/">3D body</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/tools/">Free tools</a></div>
   <div class="nav-right">
-    <a class="btn-link" href="/ventures/vapus/?auth=login">Log in</a>
-    <a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">☾</button>
+    <a class="plain" href="/ventures/vapus/?auth=login">Log in</a>
+    <a class="btn" href="/ventures/vapus/?auth=signup">Create your vault</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark"></button>
   </div>
-</header>
+</nav>
 <main id="main">
-  <section class="hero">
+  <section class="hero"><div class="hero-in"><div class="words">
     <div class="crumbs"><a href="/ventures/vapus/">Vapus</a> / <a href="/ventures/vapus/features/">Features</a> / Medical Cabinet</div>
-    <div class="eyebrow">Your Vault · Documents</div>
-    <h1>One cabinet, not a dozen <em>folders</em><span class="badge live">Available in the app</span></h1>
+    <h1>One cabinet, not a dozen <em>folders</em></h1>
+    <span class="badge live">Available in the app</span>
     <p class="lead">Upload prescriptions, lab reports, discharge summaries and scans. They live in private storage that only your account can open.</p>
     <div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/app/#/timeline">Open my vault</a></div>
-  </section>
+  </div><div class="view has-card"><img src="/ventures/vapus/assets/views/bones.webp" alt="" width="1000" height="1000"><div class="card"><span class="film"><img src="/ventures/vapus/assets/vapus-knee-film.webp" alt="Example picture of knee bones, drawn from the 3D model" width="640" height="420"></span><ul class="rows"><li><b>Right knee</b><span>Scan</span></li><li><b>Blood test</b><span>Lab report</span></li></ul><p class="eg">Example record</p></div></div></div><p class="model-credit">Educational 3D model. <a href="/ventures/vapus/body/#credits">Credits and licence</a></p></section>
+  <div class="sheet">
   <div class="container">
 <h2>What it does</h2>
 <ul class="checklist"><li>Upload <strong>PDF, JPG, PNG or WebP</strong> files up to <strong>20 MB</strong> each.</li><li>Label each file: Prescription, Lab report, Discharge summary, Scan or Other, plus a short note.</li><li>Files are stored <strong>privately</strong>. Nobody can open one without being signed in with permission.</li><li>Opening a document uses a link that <strong>expires after 60 seconds</strong>, so a copied link stops working almost at once.</li><li>Deleting a document removes the record <strong>and the stored file</strong>.</li></ul>
@@ -54,6 +51,7 @@
 <div class="note warn"><h3>Keep your originals</h3><p>Vapus is a convenient copy, not an archive service. Keep the original paper or digital record wherever your clinic issued it.</p></div>
 <div class="cta-band"><h2>Start your vault</h2><p>Two minutes to create. Free to keep, for as long as you need it.</p><div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/features/">See all features</a></div></div>
   </div>
+</div>
 </main>
 <!-- AURA-FOOTER:START -->
 <footer class="aura-footer" role="contentinfo">

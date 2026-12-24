@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coral — Urban Safety & Structure Tools</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
-<style>@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Space+Mono&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Space+Mono&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/coral/basis-site.css">
+<script>try{if(localStorage.getItem('basis-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<style>700&family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Space+Mono&display=swap');
+700&family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Space+Mono&display=swap');
 
-:root {
+.old-root {
     /* --- OCEANIC PROFESSIONAL PALETTE --- */
     --bg: #F0F7F9;             /* Soft Arctic Mist */
     --surface: rgba(224, 242, 254, 0.3); /* Translucent Sea Foam */
@@ -67,7 +70,7 @@ body::after {
 .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
 /* HEADER */
-header {
+.old-header {
     border-bottom: 1px solid var(--border);
     padding: 24px 0;
     position: sticky;
@@ -84,7 +87,7 @@ header {
     justify-content: space-between;
 }
 
-.logo {
+.old-logo {
     font-family: 'Space Mono', monospace;
     font-size: 14px;
     color: var(--accent2);
@@ -93,7 +96,7 @@ header {
     text-transform: uppercase;
 }
 
-.logo span { color: var(--accent); }
+.old-logo span { color: var(--accent); }
 
 .page-tag {
     font-family: 'Space Mono', monospace;
@@ -327,7 +330,7 @@ input[type="range"] {
 }
 
 /* FOOTER */
-footer {
+.old-footer {
     border-top: 1px solid var(--border);
     padding: 60px 0;
     background: rgba(255, 255, 255, 0.3);
@@ -355,33 +358,32 @@ footer {
 }
 
 </style>
+<link rel="stylesheet" href="/ventures/coral/coral-pages.css?v=1">
 <link rel="stylesheet" href="../basis-footer.css" />
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
-<body>
+<body class="bx c-tools">
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="container header-inner">
-    <div class="logo"><img class="alaka-logo-img" src="../coral-logo.png" alt="Coral" width="182" height="34"> <span>/ SHOONYA ORIGINS</span></div>
-    <div class="page-nav">
-      <a href="#" class="active">01 — SAFETY</a>
-      <a href="https://shoonyaorigins.com/ventures/coral/environment_tools/">02 — ENVIRONMENT</a>
-      <a href="https://shoonyaorigins.com/ventures/coral/civic_tools/">03 — CIVIC</a>
-    </div>
-    <div class="page-tag">PAGE 1 / 3</div>
-  </div>
+<header class="c-bar">
+  <a href="/ventures/coral/" class="c-logo" aria-label="Coral home"><img class="alaka-logo-img" src="/ventures/coral/coral-logo.png" alt="Coral" width="182" height="34"></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="/ventures/coral/features/">Features</a>
+    <div class="c-more"><button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Free tools</button><div class="c-drop" id="toolsMenu" hidden><a href="/ventures/coral/safety_tools/" aria-current="page">Safety and structure</a><a href="/ventures/coral/environment_tools/">Environment and resources</a><a href="/ventures/coral/civic_tools/">Civic questions</a></div></div>
+    <a href="/ventures/coral/why-basis.html">Why Coral</a>
+    <a href="/ventures/coral/?auth=login" id="navSignIn">Sign in</a>
+  </nav>
+  <a class="c-btn" href="/ventures/coral/#report" aria-label="Report an issue">Report<span>&nbsp;an issue</span></a>
+  <button class="c-round" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+  <button class="c-round" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </header>
 
-<main>
+<main id="main">
+<header class="p-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/coral/stills/broken-tall.webp"><img src="/ventures/coral/stills/broken.webp" alt="" width="1613" height="1008" fetchpriority="high"></picture><div class="p-say"><h1>Safety &<br>Structure</h1><p class="lede">Physics-based tools for structural safety, seismic risk, and urban hazard assessment. No sign-up. No servers. All calculations happen on your device.</p><nav class="c-set" aria-label="Sets of free tools"><a href="/ventures/coral/safety_tools/" aria-current=page>Safety</a><a href="/ventures/coral/environment_tools/">Environment</a><a href="/ventures/coral/civic_tools/">Civic</a></nav></div></header>
   <div class="container">
-    <div class="hero">
-      <div class="hero-label">Urban Intelligence Toolset · Free · Browser-Native</div>
-      <h1>Safety &<br>Structure</h1>
-      <p class="hero-sub">Physics-based tools for structural safety, seismic risk, and urban hazard assessment. No sign-up. No servers. All calculations happen on your device.</p>
-      <div class="tool-count"><strong>10 Tools</strong> · Page 1 of 3 · 30 Total</div>
-    </div>
+    
 
     <div class="tools-grid">
 
@@ -407,7 +409,7 @@ footer {
               <option value="edu">Educational</option>
             </select>
           </div>
-          <button class="btn btn-danger" onclick="calcFire()">CALCULATE →</button>
+          <button class="btn btn-danger" onclick="calcFire()">Calculate</button>
         </div>
         <div class="result" id="fire-result">
           <div class="result-label">EVACUATION FLOW RATE</div>
@@ -448,7 +450,7 @@ footer {
               <option value="4">Zone IV (High — Koyna region)</option>
             </select>
           </div>
-          <button class="btn btn-warning" onclick="calcSeismic()">CALCULATE →</button>
+          <button class="btn btn-warning" onclick="calcSeismic()">Calculate</button>
         </div>
         <div class="result" id="seis-result">
           <div class="result-label">VULNERABILITY SCORE (0–100)</div>
@@ -481,7 +483,7 @@ footer {
             <div class="field-label">Item Weight to Place (kg)</div>
             <input type="number" id="load-weight" placeholder="e.g. 200" min="1" max="5000">
           </div>
-          <button class="btn" onclick="calcLoad()">CALCULATE →</button>
+          <button class="btn" onclick="calcLoad()">Calculate</button>
         </div>
         <div class="result" id="load-result">
           <div class="result-label">SAFE LOAD CAPACITY</div>
@@ -514,7 +516,7 @@ footer {
             <div class="field-label">Pothole Depth (cm)</div>
             <input type="number" id="pot-depth" placeholder="e.g. 8" min="1" max="40">
           </div>
-          <button class="btn btn-warning" onclick="calcPothole()">CALCULATE →</button>
+          <button class="btn btn-warning" onclick="calcPothole()">Calculate</button>
         </div>
         <div class="result" id="pot-result">
           <div class="result-label">IMPACT FORCE</div>
@@ -541,7 +543,7 @@ footer {
             <div class="field-label">Number of Exit Paths</div>
             <input type="number" id="crowd-exits" placeholder="e.g. 2" min="1" max="20">
           </div>
-          <button class="btn btn-danger" onclick="calcCrowd()">CALCULATE →</button>
+          <button class="btn btn-danger" onclick="calcCrowd()">Calculate</button>
         </div>
         <div class="result" id="crowd-result">
           <div class="result-label">CROWD DENSITY & RISK LEVEL</div>
@@ -574,7 +576,7 @@ footer {
             <div class="field-label">Distance: Back Room from Road (m)</div>
             <input type="number" id="ac-back" placeholder="e.g. 18" min="1" max="200">
           </div>
-          <button class="btn" onclick="calcAcoustic()">CALCULATE →</button>
+          <button class="btn" onclick="calcAcoustic()">Calculate</button>
         </div>
         <div class="result" id="ac-result">
           <div class="result-label">ROOM NOISE LEVELS</div>
@@ -606,7 +608,7 @@ footer {
               <option value="6">Strong Wind</option>
             </select>
           </div>
-          <button class="btn" onclick="calcAir()">CALCULATE →</button>
+          <button class="btn" onclick="calcAir()">Calculate</button>
         </div>
         <div class="result" id="air-result">
           <div class="result-label">TIME TO FULLY REFRESH AIR</div>
@@ -652,7 +654,7 @@ footer {
               <option value="none">Non-existent / Blocked</option>
             </select>
           </div>
-          <button class="btn" onclick="calcFlood()">CALCULATE →</button>
+          <button class="btn" onclick="calcFlood()">Calculate</button>
         </div>
         <div class="result" id="flood-result">
           <div class="result-label">FLOOD RISK SCORE</div>
@@ -693,7 +695,7 @@ footer {
               <option value="double">Double Glazed</option>
             </select>
           </div>
-          <button class="btn btn-warning" onclick="calcSolar()">CALCULATE →</button>
+          <button class="btn btn-warning" onclick="calcSolar()">Calculate</button>
         </div>
         <div class="result" id="sol-result">
           <div class="result-label">PEAK HEAT GAIN</div>
@@ -726,7 +728,7 @@ footer {
               <option value="10">Major (6+ months, tender)</option>
             </select>
           </div>
-          <button class="btn" onclick="calcInfra()">CALCULATE →</button>
+          <button class="btn" onclick="calcInfra()">Calculate</button>
         </div>
         <div class="result" id="infra-result">
           <div class="result-label">PRIORITY INDEX</div>
@@ -1082,5 +1084,6 @@ function setBar(id, pct, color) {
   bar.style.background = color;
 }
 </script>
+<script src="/ventures/coral/coral-pages.js?v=1"></script>
 </body>
 </html>

@@ -24,42 +24,34 @@
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/raptor/logo.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/x-icon" href="/ventures/raptor/icon.ico">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shoonyaorigins.com/ventures/raptor/"}, {"@type": "ListItem", "position": 2, "name": "Pricing"}]}</script>
+<link rel="stylesheet" href="/ventures/raptor/download.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/fonts/jost.css">
-<link rel="stylesheet" href="/ventures/raptor/styles.css">
-<link rel="stylesheet" href="/ventures/raptor/rx-footer.css">
-<link rel="stylesheet" href="/ventures/raptor/pricing/pricing.css?v=13">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shoonyaorigins.com/ventures/raptor/"}, {"@type": "ListItem", "position": 2, "name": "Pricing"}]}</script>
-<link rel="stylesheet" href="/ventures/raptor/buttons.css?v=2">
-<link rel="stylesheet" href="/ventures/raptor/download.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/raptor/pages.css?v=1">
 <script src="/ventures/raptor/download.js?v=5" defer></script>
 </head>
 <body>
 <script>try{if(localStorage.getItem('raptor-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="lamp-container" id="lightSwitch" title="Toggle theme">
-  <div class="lamp-wire"></div>
-  <div class="lamp-socket"></div>
-  <div class="lamp-bulb"></div>
-  <div class="lamp-string">
-    <div class="lamp-knob"></div>
-  </div>
-</div>
-<nav aria-label="Main">
-  <a class="nav-logo" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="44" height="44"><span class="nav-logo-text">Raptor</span><span class="nav-logo-ai">AI</span></a>
-  <ul class="nav-links">
+<nav class="rx-nav" aria-label="Main">
+  <a class="rx-logo" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="42" height="42"><span class="rx-wordmark">Raptor</span></a>
+  <ul class="rx-links" id="rxLinks">
     <li><a href="/ventures/raptor/features/">Features</a></li>
+    <li class="rx-mobile-only"><a href="/ventures/raptor/why-raptor.html">Why Raptor</a></li>
     <li><a href="/ventures/raptor/pricing/" aria-current="page">Pricing</a></li>
+    <li class="rx-mobile-only"><a href="/ventures/raptor/tools/">Tools</a></li>
+    <li class="rx-mobile-only"><a href="/about/blogs/">Blog</a></li>
+    <li class="rx-mobile-only"><a href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a></li>
+    <li class="rx-mobile-only"><a href="/ventures/raptor/?auth=login">Log in</a></li>
   </ul>
-  <div class="nav-auth">
-    <a class="nav-demo" href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a>
-    <a class="nav-login-btn" href="/ventures/raptor/?auth=login">Log in<span class="nl-more"> / Sign up</span></a>
-    <button type="button" class="nav-download" id="navDownload" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
-      Download
-    </button>
+  <div class="rx-actions">
+    <a class="rx-demo" href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a>
+    <a class="rx-login" href="/ventures/raptor/?auth=login">Log in / Sign up</a>
+    <a class="btn-main" href="https://raptor-download.yogeshjathalkar.workers.dev/windows">Download</a>
+    <button class="rx-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="rxLinks">Menu</button>
+    <button class="lamp" id="themeToggle" type="button" title="Light or dark" aria-label="Dark theme" aria-pressed="false"><i class="lamp-bulb"></i><i class="lamp-pull"></i></button>
   </div>
 </nav>
 <main id="main">
@@ -254,9 +246,7 @@
   </div>
 </div></section>
 
-<section class="cta-section">
-  <a class="btn-main" href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book a Demo</a>
-</section>
+<section class="sec"><div class="wrap"><a class="btn-main" style="min-height:54px;padding:0 28px" href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book a Demo</a></div></section>
 </main>
 <footer class="rx-footer">
   <div class="rx-footer-grid">
@@ -319,23 +309,6 @@
   </div>
 </footer>
 <script src="/ventures/raptor/pricing/currency.js?v=1" defer></script>
-<script src="/ventures/raptor/site.js"></script>
-<script>
-(function () {
-  var lamp = document.getElementById('lightSwitch'), busy = false;
-  if (!lamp) return;
-  lamp.addEventListener('click', function () {
-    if (busy) return;
-    busy = true;
-    lamp.classList.add('pulled');
-    setTimeout(function () {
-      document.body.classList.toggle('dark-mode');
-      try { localStorage.setItem('raptor-theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light'); } catch (e) {}
-      lamp.classList.remove('pulled');
-      busy = false;
-    }, 250);
-  });
-})();
-</script>
+<script src="/ventures/raptor/pages.js?v=1"></script>
 </body>
 </html>

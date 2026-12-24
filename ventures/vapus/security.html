@@ -11,40 +11,36 @@
 <meta property="og:title" content="Security &amp; Data Protection | Vapus">
 <meta property="og:description" content="How Vapus protects your health data, what it does not do, and where your data is stored.">
 <meta property="og:url" content="https://shoonyaorigins.com/ventures/vapus/security.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-site.css">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-footer.css">
 <script src="/ventures/vapus/assets/aura-site.js"></script>
 
 <!-- VAPUS-BRAND:START -->
 <link rel="icon" href="/ventures/vapus/assets/vapus-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/ventures/vapus/assets/vapus-favicon-32.png">
 <link rel="apple-touch-icon" href="/ventures/vapus/assets/vapus-apple-touch-icon.png">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-brand.css">
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/vapus/assets/vapus-share.png">
 <!-- VAPUS-BRAND:END -->
+<link rel="preload" href="/ventures/vapus/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ventures/vapus/assets/vapus-pages.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ambient" aria-hidden="true"></div>
-<header class="site-nav">
-  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img class="vapus-logo" src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
-  <nav class="nav-links" aria-label="Main"><a href="/ventures/vapus/features/">Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html">Security</a><a href="/ventures/vapus/contact.html">Contact</a></nav>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
+  <div class="links"><a href="/ventures/vapus/features/">Features</a><a href="/ventures/vapus/how-it-works.html">How it works</a><a href="/ventures/vapus/body/">3D body</a><a href="/ventures/vapus/pricing.html">Pricing</a><a href="/ventures/vapus/security.html" aria-current=page>Security</a><a href="/ventures/vapus/tools/">Free tools</a></div>
   <div class="nav-right">
-    <a class="btn-link" href="/ventures/vapus/?auth=login">Log in</a>
-    <a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a>
-    <button class="theme-toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">☾</button>
+    <a class="plain" href="/ventures/vapus/?auth=login">Log in</a>
+    <a class="btn" href="/ventures/vapus/?auth=signup">Create your vault</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark"></button>
   </div>
-</header>
+</nav>
 <main id="main">
-  <section class="hero">
+  <section class="hero"><div class="hero-in"><div class="words">
     <div class="crumbs"><a href="/ventures/vapus/">Vapus</a> / Security</div>
-    <div class="eyebrow">Trust, by design</div>
     <h1>Nothing leaves the vault <em>without you</em></h1>
     <p class="lead">Health information is among the most sensitive data there is. Here is exactly how Vapus protects it, and, just as important, what it does not do.</p>
     <div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/legal/privacy.html">Privacy Policy</a><a class="btn btn-ghost" href="/ventures/vapus/contact.html">Contact us</a></div>
-  </section>
+  </div><div class="view"><img src="/ventures/vapus/assets/views/bones.webp" alt="" width="1000" height="1000"></div></div><p class="model-credit">Educational 3D model. <a href="/ventures/vapus/body/#credits">Credits and licence</a></p></section>
+  <div class="sheet">
   <div class="container narrow">
 <h2>What we do</h2>
 <ul class="checklist"><li><strong>Encrypted in transit.</strong> Everything between your browser and Vapus uses HTTPS.</li><li><strong>Encrypted at rest.</strong> Records and files are encrypted on disk by our infrastructure provider.</li><li><strong>Access checked on every request.</strong> The server confirms who you are, and whether you may see that vault, each time.</li><li><strong>Private file storage.</strong> Documents are not public. Opening one uses a link that expires after 60 seconds.</li><li><strong>Granular delegate access.</strong> Log only, log and view, or full access, revocable at any time. Invites work once, for one email address.</li><li><strong>Expiring share links.</strong> Long random links with a hard expiry, read-only, and revocable. They show only what you selected, and never your file storage addresses.</li><li><strong>Its own infrastructure.</strong> Vapus runs in its own database project, separate from other Shoonya Origins ventures.</li></ul>
@@ -59,6 +55,7 @@
 <p>Please email <a href="mailto:contact@shoonyaorigins.com?subject=Vapus%20security%20report">contact@shoonyaorigins.com</a> with the subject "Vapus security report". Describe what you found and how to reproduce it. Please do not access other people's data, and give us reasonable time to fix the issue before sharing it publicly.</p>
 <div class="cta-band"><h2>Start your vault today</h2><p>Two minutes to create. A lifetime to fill.</p><div class="hero-ctas"><a class="btn btn-primary" href="/ventures/vapus/?auth=signup">Create your vault</a><a class="btn btn-ghost" href="/ventures/vapus/features/">See all features</a></div></div>
   </div>
+</div>
 </main>
 <!-- AURA-FOOTER:START -->
 <footer class="aura-footer" role="contentinfo">

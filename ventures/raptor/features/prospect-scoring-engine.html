@@ -15,52 +15,44 @@
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/raptor/logo.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/x-icon" href="/ventures/raptor/icon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/fonts/jost.css">
-<link rel="stylesheet" href="/ventures/raptor/site.css?v=20261220">
-<link rel="stylesheet" href="/ventures/raptor/rx-footer.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shoonyaorigins.com/ventures/raptor/"}, {"@type": "ListItem", "position": 2, "name": "Features", "item": "https://shoonyaorigins.com/ventures/raptor/features/"}, {"@type": "ListItem", "position": 3, "name": "Prospect Scoring Engine"}]}</script>
 <!-- SIGNAL-BRAIN-HEAD:START -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="/ventures/raptor/assets/signal-brain.css?v=11">
 <!-- SIGNAL-BRAIN-HEAD:END -->
-<!-- SB-BG-HEAD:START -->
-<link rel="stylesheet" href="/ventures/raptor/assets/signal-bg.css?v=2">
-<!-- SB-BG-HEAD:END -->
-<link rel="stylesheet" href="/ventures/raptor/buttons.css?v=2">
 <link rel="stylesheet" href="/ventures/raptor/download.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/raptor/pages.css?v=1">
 <script src="/ventures/raptor/download.js?v=5" defer></script>
 </head>
 <body>
 <script>try{if(localStorage.getItem('raptor-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
-<!-- SB-BG:START -->
-<canvas class="sb-bg" id="sb-bg-canvas" aria-hidden="true"></canvas>
-<button type="button" class="sb-bg-toggle" id="sb-bg-toggle" aria-pressed="true" title="Show or hide the slowly turning 3D backdrop"><i></i><span>3D backdrop: on</span></button>
-<!-- SB-BG:END -->
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="rx-nav" aria-label="Main">
-  <a class="rx-logo" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="36" height="36"><span class="rx-wordmark">Raptor</span></a>
+  <a class="rx-logo" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="42" height="42"><span class="rx-wordmark">Raptor</span></a>
   <ul class="rx-links" id="rxLinks">
     <li><a href="/ventures/raptor/features/" aria-current="page">Features</a></li>
     <li class="rx-mobile-only"><a href="/ventures/raptor/why-raptor.html">Why Raptor</a></li>
     <li><a href="/ventures/raptor/pricing/">Pricing</a></li>
     <li class="rx-mobile-only"><a href="/ventures/raptor/tools/">Tools</a></li>
     <li class="rx-mobile-only"><a href="/about/blogs/">Blog</a></li>
+    <li class="rx-mobile-only"><a href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a></li>
     <li class="rx-mobile-only"><a href="/ventures/raptor/?auth=login">Log in</a></li>
   </ul>
   <div class="rx-actions">
-    <button class="rx-toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
     <a class="rx-demo" href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a>
     <a class="rx-login" href="/ventures/raptor/?auth=login">Log in / Sign up</a>
     <a class="btn-main" href="https://raptor-download.yogeshjathalkar.workers.dev/windows">Download</a>
     <button class="rx-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="rxLinks">Menu</button>
+    <button class="lamp" id="themeToggle" type="button" title="Light or dark" aria-label="Dark theme" aria-pressed="false"><i class="lamp-bulb"></i><i class="lamp-pull"></i></button>
   </div>
 </nav>
 <main id="main">
+<div class="page-top">
 <div class="wrap"><div class="breadcrumb"><a href="/ventures/raptor/">Home</a> / <a href="/ventures/raptor/features/">Features</a> / Prospect Scoring Engine</div></div>
-<header class="wrap hero-x">
+<header class="wrap hero-x with-peek">
   <div class="label">Feature 13 &middot; Scoring</div>
   <h1 class="big-title">Prospect Scoring Engine</h1>
   <p class="lede">Raptor reads more than 160 signals about every prospect and learns, from your own results, which ones matter. A small recurrent neural network follows each prospect's history of touches and estimates the chance of a positive reply, a meeting or a win.</p>
@@ -69,7 +61,9 @@
     <a class="btn-ghost" href="/ventures/raptor/pricing/">View pricing</a>
   </div>
   <p class="hero-note">Also on Mac (Apple Silicon, beta): <a href="https://raptor-download.yogeshjathalkar.workers.dev/mac">Download</a> &middot; <a href="/ventures/raptor/install-mac.html">Install guide</a></p>
-</header><section class="sec"><div class="wrap">
+<div class="peek" role="group" aria-label="Example: the signals that moved one estimate"><div class="pk-bar"><img src="/ventures/raptor/logo.png" alt=""><b>Why this estimate</b><small>Example data</small></div><div class="pk"><div class="pk-row live"><b>Northfield Logistics</b><small>Chance of a reply, a meeting or a win</small><em>64%</em></div><div class="pk-row "><b>Opened a second warehouse</b><small>Buying trigger</small><em class="w">Up</em><i class="bar " style="--w:80%"></i></div><div class="pk-row "><b>Answered a follow-up in May</b><small>History</small><em class="w">Up</em><i class="bar " style="--w:46%"></i></div><div class="pk-row "><b>No named buyer yet</b><small>Reach</small><em class="w">Down</em><i class="bar dn" style="--w:30%"></i></div></div></div>
+</header>
+</div><section class="sec"><div class="wrap">
   <div class="label">The problem</div>
   <p class="problem reveal">A score nobody can explain is just a number.<small>Raptor shows what moved each estimate, and says plainly whether it is using starting weights or has learned from your results.</small></p>
 </div></section><section class="sec"><div class="wrap">
@@ -200,9 +194,6 @@ if (el) {
     <p>This venture is incubated under Shoonya Origins.</p>
   </div>
 </footer>
-<script src="/ventures/raptor/site.js"></script>
-<!-- SB-BG-SCRIPT:START -->
-<script type="module" src="/ventures/raptor/assets/signal-bg.js?v=8"></script>
-<!-- SB-BG-SCRIPT:END -->
+<script src="/ventures/raptor/pages.js?v=1"></script>
 </body>
 </html>

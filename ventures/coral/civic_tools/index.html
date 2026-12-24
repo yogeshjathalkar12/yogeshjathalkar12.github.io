@@ -5,10 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coral — Civic Intelligence Tools</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/coral/basis-site.css">
+<script>try{if(localStorage.getItem('basis-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Space+Mono&display=swap');
+700&family=Plus+Jakarta+Sans:wght@300;400;500;600;800&family=Space+Mono&display=swap');
 
-:root {
+.old-root {
     /* --- SHARED OCEANIC PRODUCT PALETTE --- */
     --bg: #F0F7F9;             /* Soft Arctic Mist */
     --surface: rgba(224, 242, 254, 0.3); /* Translucent Sea Foam */
@@ -66,7 +69,7 @@ body::after {
 .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
 /* HEADER */
-header {
+.old-header {
     border-bottom: 1px solid var(--border);
     padding: 24px 0;
     position: sticky;
@@ -79,7 +82,7 @@ header {
 
 .header-inner { display: flex; align-items: center; justify-content: space-between; }
 
-.logo {
+.old-logo {
     font-family: 'Space Mono', monospace;
     font-size: 14px;
     color: var(--accent2);
@@ -87,7 +90,7 @@ header {
     letter-spacing: 4px;
     text-transform: uppercase;
 }
-.logo span { color: var(--accent); }
+.old-logo span { color: var(--accent); }
 
 .page-tag {
     font-family: 'Space Mono', monospace;
@@ -293,7 +296,7 @@ input[type="range"] { accent-color: var(--accent); height: 4px; background: rgba
 .copy-btn:hover { background: var(--accent); color: #fff; }
 
 /* FOOTER */
-footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: center; background: rgba(255, 255, 255, 0.3); }
+.old-footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: center; background: rgba(255, 255, 255, 0.3); }
 .footer-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted); font-weight: 500; }
 .footer-text a { color: var(--accent); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--accent); }
 
@@ -304,33 +307,32 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
 }
 
 </style>
+<link rel="stylesheet" href="/ventures/coral/coral-pages.css?v=1">
 <link rel="stylesheet" href="../basis-footer.css" />
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 </head>
-<body>
+<body class="bx c-tools">
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="container header-inner">
-    <div class="logo"><img class="alaka-logo-img" src="../coral-logo.png" alt="Coral" width="182" height="34"> <span>/ SHOONYA ORIGINS</span></div>
-    <div class="page-nav">
-      <a href="https://shoonyaorigins.com/ventures/coral/safety_tools/">01 — SAFETY</a>
-      <a href="https://shoonyaorigins.com/ventures/coral/environment_tools/">02 — ENVIRONMENT</a>
-      <a href="#" class="active">03 — CIVIC</a>
-    </div>
-    <div class="page-tag">PAGE 3 / 3</div>
-  </div>
+<header class="c-bar">
+  <a href="/ventures/coral/" class="c-logo" aria-label="Coral home"><img class="alaka-logo-img" src="/ventures/coral/coral-logo.png" alt="Coral" width="182" height="34"></a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="/ventures/coral/features/">Features</a>
+    <div class="c-more"><button type="button" id="toolsBtn" aria-expanded="false" aria-controls="toolsMenu">Free tools</button><div class="c-drop" id="toolsMenu" hidden><a href="/ventures/coral/safety_tools/">Safety and structure</a><a href="/ventures/coral/environment_tools/">Environment and resources</a><a href="/ventures/coral/civic_tools/" aria-current="page">Civic questions</a></div></div>
+    <a href="/ventures/coral/why-basis.html">Why Coral</a>
+    <a href="/ventures/coral/?auth=login" id="navSignIn">Sign in</a>
+  </nav>
+  <a class="c-btn" href="/ventures/coral/#report" aria-label="Report an issue">Report<span>&nbsp;an issue</span></a>
+  <button class="c-round" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+  <button class="c-round" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </header>
 
-<main>
+<main id="main">
+<header class="p-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/coral/stills/jam-tall.webp"><img src="/ventures/coral/stills/jam.webp" alt="" width="1613" height="1008" fetchpriority="high"></picture><div class="p-say"><h1>Civic<br>Intelligence</h1><p class="lede">Tools to audit your city, understand your rights, and generate data that holds systems accountable. Turn every citizen into an informed urban inspector.</p><nav class="c-set" aria-label="Sets of free tools"><a href="/ventures/coral/safety_tools/">Safety</a><a href="/ventures/coral/environment_tools/">Environment</a><a href="/ventures/coral/civic_tools/" aria-current=page>Civic</a></nav></div></header>
   <div class="container">
-    <div class="hero">
-      <div class="hero-label">Urban Intelligence Toolset · Free · Browser-Native</div>
-      <h1>Civic<br>Intelligence</h1>
-      <p class="hero-sub">Tools to audit your city, understand your rights, and generate data that holds systems accountable. Turn every citizen into an informed urban inspector.</p>
-      <div class="tool-count"><strong>10 Tools</strong> · Page 3 of 3 · 30 Total</div>
-    </div>
+    
 
     <div class="tools-grid">
 
@@ -355,7 +357,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
             <label class="check-item"><input type="checkbox" value="10"> Safe road-crossing point within 200m</label>
             <label class="check-item"><input type="checkbox" value="10"> No damaged / uneven surface sections</label>
           </div>
-          <button class="btn" onclick="calcWalk()">CALCULATE →</button>
+          <button class="btn" onclick="calcWalk()">Calculate</button>
         </div>
         <div class="result" id="walk-result">
           <div class="result-label">WALKABILITY GRADE</div>
@@ -387,7 +389,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
               <option value="10000">10000 L (large)</option>
             </select>
           </div>
-          <button class="btn btn-cyan" onclick="calcTanker()">CALCULATE →</button>
+          <button class="btn btn-cyan" onclick="calcTanker()">Calculate</button>
         </div>
         <div class="result" id="tank-result">
           <div class="result-label">MONTHLY OVERPAYMENT</div>
@@ -418,7 +420,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
             <div class="field-label">Hours Left On During Day</div>
             <input type="number" id="sl-hours" placeholder="e.g. 10" min="1" max="24">
           </div>
-          <button class="btn btn-orange" onclick="calcStreetlight()">CALCULATE →</button>
+          <button class="btn btn-orange" onclick="calcStreetlight()">Calculate</button>
         </div>
         <div class="result" id="sl-result">
           <div class="result-label">TAXPAYER MONEY WASTED</div>
@@ -448,7 +450,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
             <div class="field-label">Current Petrol Price (₹/liter)</div>
             <input type="number" id="tco-petrol" placeholder="e.g. 104" min="70" max="200">
           </div>
-          <button class="btn" onclick="calcTCO()">CALCULATE →</button>
+          <button class="btn" onclick="calcTCO()">Calculate</button>
         </div>
         <div class="result" id="tco-result">
           <div class="result-label">5-YEAR TOTAL COST DIFFERENCE</div>
@@ -479,7 +481,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
             <div class="field-label">Society Average Flat Size (sq. ft)</div>
             <input type="number" id="soc-avg" placeholder="e.g. 950" min="100" max="10000">
           </div>
-          <button class="btn" onclick="calcSociety()">CALCULATE →</button>
+          <button class="btn" onclick="calcSociety()">Calculate</button>
         </div>
         <div class="result" id="soc-result">
           <div class="result-label">YOUR FAIR SHARE</div>
@@ -505,7 +507,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
               <option value="com">Commercial (LT-2)</option>
             </select>
           </div>
-          <button class="btn btn-orange" onclick="calcMSEDCL()">CALCULATE →</button>
+          <button class="btn btn-orange" onclick="calcMSEDCL()">Calculate</button>
         </div>
         <div class="result" id="msedcl-result">
           <div class="result-label">BILL BREAKDOWN</div>
@@ -549,7 +551,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
               <option value="0.6">40+ years (40% discount)</option>
             </select>
           </div>
-          <button class="btn" onclick="calcPropertyTax()">CALCULATE →</button>
+          <button class="btn" onclick="calcPropertyTax()">Calculate</button>
         </div>
         <div class="result" id="pt-result">
           <div class="result-label">ESTIMATED ANNUAL TAX</div>
@@ -576,7 +578,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
             <div class="field-label">Refundable Deposit (₹)</div>
             <input type="number" id="sd-deposit" placeholder="e.g. 60000" min="0" max="10000000">
           </div>
-          <button class="btn btn-cyan" onclick="calcStampDuty()">CALCULATE →</button>
+          <button class="btn btn-cyan" onclick="calcStampDuty()">Calculate</button>
         </div>
         <div class="result" id="sd-result">
           <div class="result-label">STAMP DUTY DUE</div>
@@ -602,7 +604,7 @@ footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: cente
             <div class="field-row"><div class="field-label">Dining Tables</div><input type="number" id="mv-dtable" value="0" min="0" max="10"></div>
             <div class="field-row"><div class="field-label">Boxes / Cartons</div><input type="number" id="mv-boxes" value="0" min="0" max="200"></div>
           </div>
-          <button class="btn btn-orange" onclick="calcMovers()">CALCULATE →</button>
+          <button class="btn btn-orange" onclick="calcMovers()">Calculate</button>
         </div>
         <div class="result" id="mv-result">
           <div class="result-label">TOTAL VOLUME ESTIMATE</div>
@@ -1030,5 +1032,6 @@ function setBar(id, pct, color) {
   bar.style.background = color;
 }
 </script>
+<script src="/ventures/coral/coral-pages.js?v=1"></script>
 </body>
 </html>

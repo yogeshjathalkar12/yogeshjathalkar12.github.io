@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Project Charaka — A Legacy of 2500 Years | Vapus | ShoonyaOrigins</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --gold: #C9A84C;
@@ -661,13 +661,13 @@
   }
 
   /* ── FOOTER ── */
-  footer {
+  .old-footer {
     border-top: 1px solid rgba(201,168,76,0.15);
     padding: 3rem 2rem;
     text-align: center;
   }
 
-  .footer-logo {
+  .old-footer-logo {
     font-family: 'Cinzel', serif;
     font-size: 1rem;
     letter-spacing: 0.2em;
@@ -707,7 +707,7 @@
   }
 
   /* ── NAV ── */
-  nav {
+  .old-nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -730,13 +730,13 @@
     text-transform: uppercase;
   }
 
-  .nav-links {
+  .old-nav-links {
     display: flex;
     gap: 2.5rem;
     list-style: none;
   }
 
-  .nav-links a {
+  .old-nav-links a {
     font-size: 0.7rem;
     letter-spacing: 0.15em;
     color: var(--muted);
@@ -745,34 +745,34 @@
     transition: color 0.3s ease;
   }
 
-  .nav-links a:hover { color: var(--gold); }
+  .old-nav-links a:hover { color: var(--gold); }
 
   @media (max-width: 600px) {
-    .nav-links { display: none; }
-    nav { padding: 1.2rem 1.5rem; }
+    .old-nav-links { display: none; }
+    .old-nav { padding: 1.2rem 1.5rem; }
   }
 </style>
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-footer.css">
 <!-- VAPUS-BRAND:START -->
 <link rel="icon" href="/ventures/vapus/assets/vapus-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/ventures/vapus/assets/vapus-favicon-32.png">
 <link rel="apple-touch-icon" href="/ventures/vapus/assets/vapus-apple-touch-icon.png">
-<link rel="stylesheet" href="/ventures/vapus/assets/aura-brand.css">
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/vapus/assets/vapus-share.png">
 <!-- VAPUS-BRAND:END -->
+<link rel="preload" href="/ventures/vapus/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ventures/vapus/assets/vapus-pages.css?v=1">
+<script src="/ventures/vapus/assets/aura-site.js"></script>
 </head>
-<body>
+<body class="charaka-page">
 
 <!-- NAV -->
-<nav>
-  <a href="https://shoonyaorigins.com" class="nav-logo">ShoonyaOrigins</a>
-  <ul class="nav-links">
-    <li><a href="#charaka">Charaka</a></li>
-    <li><a href="#problem">The Problem</a></li>
-    <li><a href="#solution">Vapus</a></li>
-    <li><a href="#vision">Vision</a></li>
-    <li><a href="#partner">Partner</a></li>
-  </ul>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/vapus/" aria-label="Vapus home"><img src="/ventures/vapus/assets/vapus-logo.png" alt="Vapus" width="131" height="50"></a>
+  <div class="links"><a href="#charaka">Charaka</a><a href="#problem">The problem</a><a href="#solution">What we build</a><a href="#vision">Vision</a><a href="#partner">Partner</a></div>
+  <div class="nav-right">
+    <a class="plain" href="/ventures/vapus/?auth=login">Log in</a>
+    <a class="btn" href="/ventures/vapus/?auth=signup">Create your vault</a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch between light and dark"></button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -797,24 +797,17 @@
     <polygon points="200,320 90,155 310,155" fill="none" stroke="#C9A84C" stroke-width="0.2"/>
   </svg>
 
-  <p class="hero-eyebrow">Vapus · ShoonyaOrigins · Project</p>
-
-  <h1 class="hero-title">
+  <div class="hero-in"><div class="words"><h1 class="hero-title">
     Charaka
     <span>A Legacy of 2500 Years</span>
   </h1>
 
-  <div class="hero-rule"></div>
+  
 
   <blockquote class="hero-quote">
     "The physician who explores the body with the lamp of knowledge and fails not to observe — that alone is the true healer."
     <cite>— Charaka Samhita</cite>
-  </blockquote>
-
-  <div class="scroll-indicator">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
+  </blockquote></div><div class="view"><img src="/ventures/vapus/assets/views/muscle.webp" alt="" width="1000" height="1000"></div></div><p class="model-credit">Educational 3D model. <a href="/ventures/vapus/body/#credits">Credits and licence</a></p>
 </div>
 
 <!-- CHARAKA SECTION -->

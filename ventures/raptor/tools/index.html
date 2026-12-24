@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Raptor — Free Sales Arsenal</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>:root {
     --bg: #0a0a0a;
     --bg2: #141414; /* Slightly lighter for elevated elements */
@@ -969,20 +968,35 @@
   .tool-block { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/fonts/jost.css">
-<link rel="stylesheet" href="/ventures/raptor/rx-footer.css">
-<link rel="stylesheet" href="/ventures/raptor/buttons.css?v=2">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/raptor/pages.css?v=1">
+<link rel="stylesheet" href="/ventures/raptor/tools/arsenal.css?v=1">
 <link rel="stylesheet" href="/ventures/raptor/download.css?v=2">
 <script src="/ventures/raptor/download.js?v=5" defer></script>
 </head>
 <body>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-brand"><span>RAPTOR</span> · FREE ARSENAL</div>
-  <div class="nav-status">SYSTEM ACTIVE // 9 TOOLS LOADED</div>
-  <a href="https://shoonyaorigins.com/ventures/raptor/" class="nav-back">← BACK TO RAPTOR</a>
+<script>try{if(localStorage.getItem('raptor-theme')==='dark')document.body.classList.add('dark-mode')}catch(e){}</script>
+<nav class="rx-nav" aria-label="Main">
+  <a class="rx-logo" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="42" height="42"><span class="rx-wordmark">Raptor</span></a>
+  <ul class="rx-links" id="rxLinks">
+    <li><a href="/ventures/raptor/features/">Features</a></li>
+    <li class="rx-mobile-only"><a href="/ventures/raptor/why-raptor.html">Why Raptor</a></li>
+    <li><a href="/ventures/raptor/pricing/">Pricing</a></li>
+    <li class="rx-mobile-only"><a href="/ventures/raptor/tools/" aria-current="page">Tools</a></li>
+    <li class="rx-mobile-only"><a href="/about/blogs/">Blog</a></li>
+    <li class="rx-mobile-only"><a href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a></li>
+    <li class="rx-mobile-only"><a href="/ventures/raptor/?auth=login">Log in</a></li>
+  </ul>
+  <div class="rx-actions">
+    <a class="rx-demo" href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a>
+    <a class="rx-login" href="/ventures/raptor/?auth=login">Log in / Sign up</a>
+    <a class="btn-main" href="https://raptor-download.yogeshjathalkar.workers.dev/windows">Download</a>
+    <button class="rx-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="rxLinks">Menu</button>
+    <button class="lamp" id="themeToggle" type="button" title="Light or dark" aria-label="Dark theme" aria-pressed="false"><i class="lamp-bulb"></i><i class="lamp-pull"></i></button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -1004,55 +1018,55 @@
   <div class="tool-grid">
     <a href="#tool-01" class="tool-card live">
       <div class="tool-card-num">01 ///</div>
-      <div class="tool-card-title">TAM/SAM/SOM<br>CALCULATOR</div>
+      <div class="tool-card-title">TAM/SAM/SOM Calculator</div>
       <div class="tool-card-desc">Size your market. Know your real opportunity.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-02" class="tool-card live">
       <div class="tool-card-num">02 ///</div>
-      <div class="tool-card-title">SALES VELOCITY<br>CALCULATOR</div>
+      <div class="tool-card-title">Sales Velocity Calculator</div>
       <div class="tool-card-desc">Find your biggest revenue lever in 60 seconds.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-03" class="tool-card live">
       <div class="tool-card-num">03 ///</div>
-      <div class="tool-card-title">ICP PROFILE<br>BUILDER</div>
+      <div class="tool-card-title">ICP Profile Builder</div>
       <div class="tool-card-desc">Generate your ideal client profile document.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-04" class="tool-card live">
       <div class="tool-card-num">04 ///</div>
-      <div class="tool-card-title">PIPELINE HEALTH<br>SCORE</div>
+      <div class="tool-card-title">Pipeline Health Score</div>
       <div class="tool-card-desc">Diagnose your pipeline before it breaks.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-05" class="tool-card live">
       <div class="tool-card-num">05 ///</div>
-      <div class="tool-card-title">COMMISSION<br>BUILDER</div>
+      <div class="tool-card-title">Commission Builder</div>
       <div class="tool-card-desc">Design your sales comp plan with projections.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-06" class="tool-card live">
       <div class="tool-card-num">06 ///</div>
-      <div class="tool-card-title">OUTREACH TIMING<br>OPTIMIZER</div>
+      <div class="tool-card-title">Outreach Timing Optimizer</div>
       <div class="tool-card-desc">Know exactly when and how to reach your prospect.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-07" class="tool-card live">
       <div class="tool-card-num">07 ///</div>
-      <div class="tool-card-title">CHURN RISK<br>DIAGNOSTIC</div>
+      <div class="tool-card-title">Churn Risk Diagnostic</div>
       <div class="tool-card-desc">Score your accounts before they walk out.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-08" class="tool-card live">
       <div class="tool-card-num">08 ///</div>
-      <div class="tool-card-title">SALES HIRING<br>ROI CALCULATOR</div>
+      <div class="tool-card-title">Sales Hiring ROI Calculator</div>
       <div class="tool-card-desc">SDR or AE? Know the numbers before you decide.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
     <a href="#tool-09" class="tool-card live">
       <div class="tool-card-num">09 ///</div>
-      <div class="tool-card-title">SEQUENCE<br>PLANNER</div>
+      <div class="tool-card-title">Sequence Planner</div>
       <div class="tool-card-desc">Build your outreach sequence, not just the email.</div>
       <div class="tool-card-status">● LIVE</div>
     </a>
@@ -1762,7 +1776,7 @@ function calcVelocity() {
 
   setOutput('sv-output', `
     ${panel('MONTHLY REVENUE VELOCITY', fmt(velocity), `${fmt(annual)} annualised`, 'green')}
-    <div class="output-label" style="margin:16px 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--text-dim);">IMPACT OF 10% IMPROVEMENT PER LEVER</div>
+    <div class="output-label" style="margin:16px 0 8px;font-family:var(--mono);font-size:14px;color:var(--text-dim);">IMPACT OF 10% IMPROVEMENT PER LEVER</div>
     ${levers.map((l,i) => scoreBar(
       `${i===0?'★ ':''}${l.name} (+${fmt(l.impact)}/mo)`,
       (l.impact / maxImpact) * 100
@@ -1862,15 +1876,15 @@ function icpBack() {
 function icpGenerateOutput() {
   const a = icpAnswers;
   document.getElementById('icp-steps').innerHTML = `
-    <div style="font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.1em;margin-bottom:8px;">✓ ICP GENERATED</div>
-    <div style="font-family:var(--mono);font-size:10px;color:var(--text-dim);">Your ICP document is ready on the right panel.</div>
+    <div style="font-family:var(--mono);font-size:14px;color:var(--green);margin-bottom:8px;">✓ ICP GENERATED</div>
+    <div style="font-family:var(--mono);font-size:14px;color:var(--text-dim);">Your ICP document is ready on the right panel.</div>
     <button class="calc-btn secondary" style="margin-top:16px;" onclick="icpStep=0;icpAnswers={};icpRender();setOutput('icp-output','<div class=output-placeholder>Complete the questionnaire to generate your ICP</div>')">↺ START OVER</button>
   `;
   document.getElementById('icp-back-btn').style.display = 'none';
   document.getElementById('icp-next-btn').style.display = 'none';
 
   setOutput('icp-output', `
-    <div class="output-label" style="font-family:var(--mono);font-size:9px;color:var(--purple);letter-spacing:.2em;margin-bottom:16px;">// IDEAL CLIENT PROFILE · GENERATED</div>
+    <div class="output-label" style="font-family:var(--mono);font-size:14px;color:var(--purple);margin-bottom:16px;">// IDEAL CLIENT PROFILE · GENERATED</div>
 
     ${diagnosis('FIRMOGRAPHIC PROFILE', `
       <strong>Company Size:</strong> ${a.size}<br>
@@ -1896,7 +1910,7 @@ function icpGenerateOutput() {
       Do not waste cycles on prospects that don't match all three firmographic criteria.
     `, 'warn')}
 
-    <div style="margin-top:12px;font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:.1em;">GENERATED BY RAPTOR · SHOONYAORIGINS · ${new Date().toLocaleDateString('en-IN')}</div>
+    <div style="margin-top:12px;font-family:var(--mono);font-size:14px;color:var(--text-dim);">GENERATED BY RAPTOR · SHOONYAORIGINS · ${new Date().toLocaleDateString('en-IN')}</div>
   `);
 }
 
@@ -1979,14 +1993,14 @@ function calcCommission() {
       ${panel('OTE AT 100%', fmt(ote), `Base + Commission`, 'green')}
       ${panel('TARGET COMMISSION', fmt(targetComm), `${(pct*100).toFixed(0)}% of quota`, 'purple')}
     </div>
-    <div class="output-label" style="font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--text-dim);margin:4px 0 12px;">EARNINGS AT DIFFERENT ATTAINMENT LEVELS</div>
+    <div class="output-label" style="font-family:var(--mono);font-size:14px;color:var(--text-dim);margin:4px 0 12px;">EARNINGS AT DIFFERENT ATTAINMENT LEVELS</div>
     ${levels.map(att => {
       const comm = commAtAttainment(att);
       const total = base + comm;
       const isTarget = att === 1.0;
-      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:4px;background:${isTarget?'rgba(108,59,255,0.1)':'var(--bg)'};border:1px solid ${isTarget?'var(--purple)':'var(--border)'}">
-        <span style="font-family:var(--mono);font-size:10px;color:${isTarget?'var(--purple)':'var(--text-dim)'}">${(att*100).toFixed(0)}% QUOTA ${isTarget?'· TARGET':''}</span>
-        <span style="font-family:var(--mono);font-size:12px;color:var(--text)">${fmt(total)}/yr &nbsp;<span style="color:var(--text-dim);font-size:10px">(${fmt(comm)} comm)</span></span>
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;margin-bottom:4px;background:${isTarget?'var(--tint)':'var(--bg)'};border:1px solid ${isTarget?'var(--purple)':'var(--border)'}">
+        <span style="font-family:var(--mono);font-size:14px;color:${isTarget?'var(--purple)':'var(--text-dim)'}">${(att*100).toFixed(0)}% QUOTA ${isTarget?'· TARGET':''}</span>
+        <span style="font-family:var(--mono);font-size:15px;color:var(--text)">${fmt(total)}/yr &nbsp;<span style="color:var(--text-dim);font-size:14px">(${fmt(comm)} comm)</span></span>
       </div>`;
     }).join('')}
     ${draw > 0 ? diagnosis('DRAW PERIOD', `${draw}-month draw guarantees ${fmt(monthlyBase * 0.5)}/month minimum commission during ramp. Total draw liability: ${fmt(monthlyBase * 0.5 * draw)}.`) : ''}
@@ -2240,7 +2254,7 @@ function calcSequence() {
   const steps = (sequences[complexity] && sequences[complexity][seqKey]) || sequences['medium']['cold'];
 
   setOutput('sq-output', `
-    <div class="output-label" style="font-family:var(--mono);font-size:9px;color:var(--purple);letter-spacing:.2em;margin-bottom:16px;">${complexity.toUpperCase()} · ${warmth.toUpperCase()} · ${product.toUpperCase()}</div>
+    <div class="output-label" style="font-family:var(--mono);font-size:14px;color:var(--purple);margin-bottom:16px;">${complexity.toUpperCase()} · ${warmth.toUpperCase()} · ${product.toUpperCase()}</div>
     <div class="seq-timeline">
       ${steps.map(s => `
         <div class="seq-step">
@@ -2255,5 +2269,6 @@ function calcSequence() {
   `);
 }
 </script>
+<script src="/ventures/raptor/pages.js?v=1"></script>
 </body>
 </html>

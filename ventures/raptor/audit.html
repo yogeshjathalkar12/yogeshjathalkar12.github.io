@@ -15,14 +15,11 @@
 <meta property="og:image" content="https://shoonyaorigins.com/ventures/raptor/logo.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/x-icon" href="/ventures/raptor/icon.ico">
+<link rel="stylesheet" href="/ventures/raptor/download.css?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/fonts/jost.css">
-<link rel="stylesheet" href="/ventures/raptor/site.css?v=20261220">
-<link rel="stylesheet" href="/ventures/raptor/rx-footer.css">
-<link rel="stylesheet" href="/ventures/raptor/buttons.css?v=2">
-<link rel="stylesheet" href="/ventures/raptor/download.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/raptor/pages.css?v=1">
 <script src="/ventures/raptor/release.js?v=1"></script>
 <script src="/ventures/raptor/download.js?v=5" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -133,28 +130,44 @@
     .au-sec, .au-fixes li, .au-top > div { break-inside: avoid; }
     .au-check.unknown { opacity: 1; }
   }
+
+  /* the new look */
+  .au-wrap { max-width: 1040px; }
+  .au-eyebrow { font-size: 1.05rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
+  .au-hero h1, .au-card h2, .au-sec > h3, .au-ring b { font-family: var(--dis); font-weight: 800; letter-spacing: -.04em; }
+  .au-hero h1 { font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1; } .au-hero h1 span { background: none; -webkit-text-fill-color: currentColor; color: var(--link); }
+  .au-hero p, .au-told, .au-cta p { font-family: var(--dis); font-size: 1.18rem; }
+  .au-card { background: var(--soft); padding: clamp(20px, 3vw, 36px); } .au-card h2 { line-height: 1.1; margin-bottom: 8px; }
+  .au-card .au-sub, .au-note, .au-hint, .au-meta, .au-legend, .au-tools, .au-check details { font-size: .98rem; }
+  .au-field label { font-size: 1rem; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--fg); }
+  .au-field input, .au-field select, .au-field textarea { min-height: 48px; font-size: 1rem; background: var(--paper); border-color: color-mix(in srgb, var(--fg) 45%, transparent); border-radius: 10px; }
+  .au-btn { font: 600 1.05rem/1.15 var(--dis); letter-spacing: 0; text-transform: none; border-radius: 10px; padding: 15px 24px; }
+  .au-steps li, .au-top p, .au-top .v, .au-val, .au-check p, .au-fixes p, .au-table { font-size: 1rem; } .au-row strong, .au-top h4 { font-size: 1.12rem; font-weight: 700; }
+  .au-chip, .au-ring small, .au-table th { font-size: .88rem; letter-spacing: 0; text-transform: none; font-weight: 600; } .au-rownote { font-size: .9rem; }
+  .au-told { border-left: 0; border-radius: 12px; background: var(--soft); } .au-fixes li::before { font-family: var(--dis); font-weight: 800; background: none; -webkit-text-fill-color: currentColor; color: var(--link); }
+  .au-cta a { font: 600 1rem var(--dis); letter-spacing: 0; text-transform: none; border-radius: 10px; }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="rx-nav" aria-label="Main">
-  <a class="rx-logo" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="36" height="36"><span class="rx-wordmark">Raptor</span></a>
+  <a class="rx-logo" href="/ventures/raptor/"><img src="/ventures/raptor/logo.png" alt="" width="42" height="42"><span class="rx-wordmark">Raptor</span></a>
   <ul class="rx-links" id="rxLinks">
     <li><a href="/ventures/raptor/features/">Features</a></li>
     <li class="rx-mobile-only"><a href="/ventures/raptor/why-raptor.html">Why Raptor</a></li>
     <li><a href="/ventures/raptor/pricing/">Pricing</a></li>
     <li class="rx-mobile-only"><a href="/ventures/raptor/tools/">Tools</a></li>
-    <li class="rx-mobile-only"><a href="/ventures/raptor/audit.html" aria-current="page">Audit</a></li>
     <li class="rx-mobile-only"><a href="/about/blogs/">Blog</a></li>
+    <li class="rx-mobile-only"><a href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a></li>
     <li class="rx-mobile-only"><a href="/ventures/raptor/?auth=login">Log in</a></li>
   </ul>
   <div class="rx-actions">
-    <button class="rx-toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
     <a class="rx-demo" href="mailto:contact@shoonyaorigins.com?subject=Raptor Demo">Book demo</a>
     <a class="rx-login" href="/ventures/raptor/?auth=login">Log in / Sign up</a>
-    <button type="button" class="btn-main" data-download>Download</button>
+    <a class="btn-main" href="https://raptor-download.yogeshjathalkar.workers.dev/windows">Download</a>
     <button class="rx-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="rxLinks">Menu</button>
+    <button class="lamp" id="themeToggle" type="button" title="Light or dark" aria-label="Dark theme" aria-pressed="false"><i class="lamp-bulb"></i><i class="lamp-pull"></i></button>
   </div>
 </nav>
 
@@ -275,7 +288,7 @@
   </div>
 </footer>
 
-<script src="/ventures/raptor/site.js"></script>
+<script src="/ventures/raptor/pages.js?v=1"></script>
 <script>
 (function () {
   'use strict';

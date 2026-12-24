@@ -2,82 +2,38 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>RTA | Vortex Engine</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg: #f3f4f6; --accent: #fbbf24; --dark: #374151; }
-        body { background: var(--bg); color: var(--dark); font-family: 'Plus Jakarta Sans', sans-serif; }
-        
-        nav { padding: 1.5rem 5%; display: flex; justify-content: space-between; background: white; border-bottom: 2px solid #e5e7eb; }
-        .back-link { text-decoration: none; color: #6b7280; font-weight: 600; }
-
-        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 5%; }
-        
-        /* CENTER PIECE */
-        .hub-section { 
-            text-align: center; margin-bottom: 4rem; 
-            background: white; padding: 4rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.05);
-            border: 1px solid #e5e7eb;
-        }
-        .hub-title { font-size: 3rem; font-weight: 800; margin-bottom: 1rem; }
-        .hub-desc { font-size: 1.2rem; color: #6b7280; max-width: 600px; margin: 0 auto 2rem; }
-        .pulse-circle {
-            width: 80px; height: 80px; background: var(--accent); border-radius: 50%; margin: 0 auto;
-            box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7);
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(251, 191, 36, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
-        }
-
-        /* GRID CONNECTIONS */
-        .network-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-        
-        .node-card { background: white; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #e5e7eb; transition: 0.3s; }
-        .node-card:hover { border-left-color: var(--accent); transform: translateY(-5px); }
-        .node-title { font-weight: 700; margin-bottom: 0.5rem; display: block; }
-        .node-text { font-size: 0.9rem; color: #6b7280; }
-
-    </style>
+    <title>Vortex Neural Engine | RTA</title>
     <link rel="stylesheet" href="../rta-footer.css">
 <link rel="stylesheet" href="/fonts/jost.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/rta/rta-inner.css?v=1">
 </head>
 <body>
-
-    <nav>
-        <div style="font-weight:800;">RTA / M-09</div>
-        <a href="../index.html" class="back-link">← CLOSE</a>
+<header class="r-bar">
+    <a class="r-name" href="/ventures/rta/">RTA <span lang="sa">(ऋत)</span> <small>Physical AI</small></a>
+    <nav class="r-links" id="rLinks" aria-label="Main">
+        <a href="/ventures/rta/#lifecycle-section" aria-current="true">Ten modules</a>
+        <a href="/ventures/rta/#downloads">Free apps</a>
+        <a href="/ventures/rta/tools/">Free tools</a>
+        <a href="/ventures/rta/#login">Log in</a>
+        <a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a>
     </nav>
-
-    <div class="container">
+    <button class="r-btn line" type="button" id="rMenu" aria-expanded="false" aria-controls="rLinks">Menu</button>
+</header>
+<button class="r-lamp" type="button" id="rLamp" aria-pressed="false" aria-label="Light or dark" title="Pull for light or dark"><i></i></button>
+<main>
+<section class="m-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/rta/stills/vortex-tall.webp"><img src="/ventures/rta/stills/vortex.webp" alt="" width="1440" height="900" fetchpriority="high"></picture>
+    <div class="m-say">
+        <p class="m-crumb"><a href="/ventures/rta/">RTA</a> / <a href="/ventures/rta/#lifecycle-section">Ten modules</a></p>
+        <h1>Vortex Neural Engine</h1>
+        <p>The One Brain. It doesn't just store data; it correlates it. Vortex connects every sensor, camera, and rover into a single intelligence.</p>
         
-        <div class="hub-section">
-            <div class="pulse-circle"></div>
-            <h1 class="hub-title" style="margin-top:2rem;">Vortex Neural Engine</h1>
-            <p class="hub-desc">The One Brain. It doesn't just store data; it correlates it. Vortex connects every sensor, camera, and rover into a single intelligence.</p>
-        </div>
-
-        <h3 style="text-align:center; margin-bottom:2rem; color:#9ca3af; letter-spacing:2px; text-transform:uppercase;">Active Neural Logics</h3>
-        
-        <div class="network-grid">
-            <div class="node-card">
-                <span class="node-title">Safety + Finance</span>
-                <p class="node-text">"If a safety violation occurs (Module 1), auto-calculate the potential insurance liability cost (Module 3)."</p>
-            </div>
-            <div class="node-card">
-                <span class="node-title">Logistics + Quality</span>
-                <p class="node-text">"If cement inventory is low (Module 2), prevent asphalt layering work (Module 4) to avoid cold joints."</p>
-            </div>
-            <div class="node-card">
-                <span class="node-title">Bio + Rover</span>
-                <p class="node-text">"If heat index is critical (Module 6), auto-deploy the Rover (Module 10) to transport heavy loads instead of humans."</p>
-            </div>
-        </div>
-
+        <div class="m-acts"><a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a><a class="r-btn line" href="/ventures/rta/#lifecycle-section">All ten modules</a></div>
     </div>
-
+</section>
+<section class="m-wrap"><h2>Active Neural Logics</h2><div class="m-row"><div><h3>Safety + Finance</h3><p>If a safety violation occurs (Module 1), auto-calculate the potential insurance liability cost (Module 3).</p></div><div><h3>Logistics + Quality</h3><p>If cement inventory is low (Module 2), prevent asphalt layering work (Module 4) to avoid cold joints.</p></div><div><h3>Bio + Rover</h3><p>If heat index is critical (Module 6), auto-deploy the Rover (Module 10) to transport heavy loads instead of humans.</p></div></div></section>
+<section class="m-wrap"><h2>The other nine</h2><div class="m-more"><a href="rover.html"><img src="/ventures/rta/images/rover.webp" alt="" loading="lazy"><b>RTA Rover</b></a><a href="spectra.html"><img src="/ventures/rta/images/spectra-quality.webp" alt="" loading="lazy"><b>Spectra Quality</b></a><a href="eco.html"><img src="/ventures/rta/images/eco-recovery.webp" alt="" loading="lazy"><b>Eco Recovery</b></a><a href="digital-twin.html"><img src="/ventures/rta/images/digital-twin.webp" alt="" loading="lazy"><b>Digital Twin</b></a><a href="oracle.html"><img src="/ventures/rta/images/predictive-oracle.webp" alt="" loading="lazy"><b>Predictive Oracle</b></a><a href="quantum.html"><img src="/ventures/rta/images/quantum-logistics.webp" alt="" loading="lazy"><b>Quantum Logistics</b></a><a href="safety.html"><img src="/ventures/rta/images/sentinel-safety.webp" alt="" loading="lazy"><b>Sentinel Safety</b></a><a href="bio.html"><img src="/ventures/rta/images/bio-ergonomics.webp" alt="" loading="lazy"><b>Bio-Ergonomics</b></a><a href="reality.html"><img src="/ventures/rta/images/reality-capture.webp" alt="" loading="lazy"><b>Reality Capture</b></a></div></section>
+</main>
 <footer class="rta-footer">
         <div class="rta-footer-grid">
             <div class="rta-col rta-brand">
@@ -132,5 +88,6 @@
         </div>
     </footer>
 
+<script src="/ventures/rta/rta-inner.js?v=1"></script>
 </body>
 </html>

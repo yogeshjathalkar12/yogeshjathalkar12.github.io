@@ -39,7 +39,7 @@ function fail(msg) { loadingEl.hidden = true; failEl.classList.add('show'); fail
 // ── renderer / scene / camera ───────────────────────────────────────────────────────────────────────
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: true });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', logarithmicDepthBuffer: true });
 } catch (e) { fail('Your browser could not start 3D graphics (WebGL). Try a recent Chrome, Edge, Firefox or Safari.'); throw e; }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;

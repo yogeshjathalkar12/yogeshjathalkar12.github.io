@@ -3,120 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RTA | Quantum Logistics</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* THEME: Industrial Light + White Glass */
-        :root {
-            --bg-color: #f3f4f6;
-            --safety-yellow: #fbbf24;
-            --concrete-grey: #374151;
-            --text-dark: #111827;
-            --text-light: #6b7280;
-            --glass-bg: rgba(255, 255, 255, 0.75);
-            --glass-border: rgba(255, 255, 255, 0.9);
-            --glass-blur: 16px;
-            --shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
-        
-        body { 
-            background-color: var(--bg-color); 
-            background-image: radial-gradient(at 50% 0%, rgba(251, 191, 36, 0.15) 0px, transparent 60%);
-            color: var(--text-dark); 
-            min-height: 100vh;
-        }
-
-        /* NAV */
-        nav {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 1.5rem 5%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(var(--glass-blur));
-            border-bottom: 2px solid #e5e7eb;
-            position: sticky; top: 0; z-index: 100;
-        }
-        .brand { font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--concrete-grey); }
-        .back-link { text-decoration: none; color: var(--text-light); font-weight: 600; font-size: 0.9rem; }
-        .back-link:hover { color: var(--concrete-grey); }
-
-        /* HERO */
-        .hero { padding: 8rem 5% 4rem; text-align: center; max-width: 900px; margin: 0 auto; }
-        .status-badge { 
-            display: inline-block; padding: 0.5rem 1rem; background: var(--safety-yellow); color: var(--concrete-grey);
-            font-size: 0.75rem; font-weight: 800; letter-spacing: 2px; border-radius: 4px; margin-bottom: 1.5rem;
-        }
-        h1 { font-size: 4rem; margin-bottom: 1.5rem; line-height: 1.1; color: var(--concrete-grey); text-transform: uppercase; }
-        .hero p { font-size: 1.3rem; color: var(--text-light); font-weight: 300; line-height: 1.6; }
-
-        /* CONTENT GRID */
-        .value-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem; padding: 2rem 5% 8rem; max-width: 1400px; margin: 0 auto;
-        }
-
-        .card {
-            background: var(--glass-bg);
-            border: 1px solid #fff;
-            padding: 3rem 2.5rem; border-radius: 12px;
-            backdrop-filter: blur(var(--glass-blur));
-            box-shadow: var(--shadow);
-            transition: transform 0.3s;
-        }
-        .card:hover { transform: translateY(-5px); background: #fff; }
-
-        .card-icon { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; margin-bottom: 1.5rem; display: block; }
-        
-        /* Accents */
-        .c-problem .card-icon { color: #ef4444; } /* Red */
-        .c-solution .card-icon { color: var(--safety-yellow); } /* Yellow */
-        .c-edge .card-icon { color: #10b981; } /* Green */
-
-        .card h3 { font-size: 1.6rem; margin-bottom: 1rem; color: var(--concrete-grey); }
-        .card p { color: var(--text-light); line-height: 1.7; font-size: 1rem; }
-
-        footer { text-align: center; padding: 2rem; color: var(--text-light); font-size: 0.8rem; }
-    </style>
+    <title>Quantum Logistics | RTA</title>
     <link rel="stylesheet" href="../rta-footer.css">
 <link rel="stylesheet" href="/fonts/jost.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/rta/rta-inner.css?v=1">
 </head>
 <body>
-
-    <nav>
-        <div class="brand">RTA / M-02</div>
-        <a href="../index.html" class="back-link">← CLOSE MODULE</a>
+<header class="r-bar">
+    <a class="r-name" href="/ventures/rta/">RTA <span lang="sa">(ऋत)</span> <small>Physical AI</small></a>
+    <nav class="r-links" id="rLinks" aria-label="Main">
+        <a href="/ventures/rta/#lifecycle-section" aria-current="true">Ten modules</a>
+        <a href="/ventures/rta/#downloads">Free apps</a>
+        <a href="/ventures/rta/tools/">Free tools</a>
+        <a href="/ventures/rta/#login">Log in</a>
+        <a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a>
     </nav>
-
-    <section class="hero">
-        <span class="status-badge">DEPLOYMENT READY</span>
+    <button class="r-btn line" type="button" id="rMenu" aria-expanded="false" aria-controls="rLinks">Menu</button>
+</header>
+<button class="r-lamp" type="button" id="rLamp" aria-pressed="false" aria-label="Light or dark" title="Pull for light or dark"><i></i></button>
+<main>
+<section class="m-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/rta/stills/quantum-tall.webp"><img src="/ventures/rta/stills/quantum.webp" alt="" width="1440" height="900" fetchpriority="high"></picture>
+    <div class="m-say">
+        <p class="m-crumb"><a href="/ventures/rta/">RTA</a> / <a href="/ventures/rta/#lifecycle-section">Ten modules</a></p>
         <h1>Quantum Logistics</h1>
         <p>The end of material shrinkage. We turn your physical inventory into a live digital stream, ensuring what you buy is exactly what you use.</p>
-    </section>
-
-    <section class="value-grid">
         
-        <div class="card c-problem">
-            <span class="card-icon">The Friction</span>
-            <h3>The Invisible Leak</h3>
-            <p>Materials like steel and cement have a habit of disappearing. Manual counting is slow, inaccurate, and prone to "shrinkage" that eats margins.</p>
-        </div>
-
-        <div class="card c-solution">
-            <span class="card-icon">The Fix</span>
-            <h3>Digital Tagging</h3>
-            <p>We attach IoT sensors to high-value assets. The system automatically tracks every bag of cement and steel bar that enters or leaves the gate.</p>
-        </div>
-
-        <div class="card c-edge">
-            <span class="card-icon">The Advantage</span>
-            <h3>Every Load Counted</h3>
-            <p>Stop paying for materials you didn't use. Get real-time alerts on theft attempts and automate your re-ordering.</p>
-        </div>
-
-    </section>
-
-    <footer class="rta-footer">
+        <div class="m-acts"><a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a><a class="r-btn line" href="/ventures/rta/#lifecycle-section">All ten modules</a></div>
+    </div>
+</section>
+<section class="m-wrap m-pain"><p class="m-label m-red">The Friction</p><h2>The Invisible Leak</h2><p>Materials like steel and cement have a habit of disappearing. Manual counting is slow, inaccurate, and prone to "shrinkage" that eats margins.</p></section>
+<section class="m-wrap m-fix"><figure><img src="/ventures/rta/images/quantum-logistics.webp" alt="Quantum Logistics" loading="lazy"></figure><div><div><p class="m-label">The Fix</p><h3>Digital Tagging</h3><p>We attach IoT sensors to high-value assets. The system automatically tracks every bag of cement and steel bar that enters or leaves the gate.</p></div><div><p class="m-label">The Advantage</p><h3>Every Load Counted</h3><p>Stop paying for materials you didn't use. Get real-time alerts on theft attempts and automate your re-ordering.</p></div></div></section>
+<section class="m-wrap"><h2>The other nine</h2><div class="m-more"><a href="safety.html"><img src="/ventures/rta/images/sentinel-safety.webp" alt="" loading="lazy"><b>Sentinel Safety</b></a><a href="bio.html"><img src="/ventures/rta/images/bio-ergonomics.webp" alt="" loading="lazy"><b>Bio-Ergonomics</b></a><a href="reality.html"><img src="/ventures/rta/images/reality-capture.webp" alt="" loading="lazy"><b>Reality Capture</b></a><a href="vortex.html"><img src="/ventures/rta/images/vortex-neural-engine.webp" alt="" loading="lazy"><b>Vortex Neural Engine</b></a><a href="rover.html"><img src="/ventures/rta/images/rover.webp" alt="" loading="lazy"><b>RTA Rover</b></a><a href="spectra.html"><img src="/ventures/rta/images/spectra-quality.webp" alt="" loading="lazy"><b>Spectra Quality</b></a><a href="eco.html"><img src="/ventures/rta/images/eco-recovery.webp" alt="" loading="lazy"><b>Eco Recovery</b></a><a href="digital-twin.html"><img src="/ventures/rta/images/digital-twin.webp" alt="" loading="lazy"><b>Digital Twin</b></a><a href="oracle.html"><img src="/ventures/rta/images/predictive-oracle.webp" alt="" loading="lazy"><b>Predictive Oracle</b></a></div></section>
+</main>
+<footer class="rta-footer">
         <div class="rta-footer-grid">
             <div class="rta-col rta-brand">
                 <a class="rta-brand-link" href="../index.html"><img src="../rta-logo.png" alt="RTA logo"><span class="rta-wordmark">RTA</span></a>
@@ -170,5 +90,6 @@
         </div>
     </footer>
 
+<script src="/ventures/rta/rta-inner.js?v=1"></script>
 </body>
 </html>

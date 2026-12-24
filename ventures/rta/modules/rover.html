@@ -3,148 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RTA | Hardware Division</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* THEME: Hardware Dark Mode */
-        :root { 
-            --bg: #111827; 
-            --card-bg: #1f2937;
-            --accent: #fbbf24; 
-            --text: #f9fafb; 
-            --grey: #9ca3af; 
-            --danger: #ef4444;
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
-        
-        nav { 
-            padding: 1.5rem 5%; display: flex; justify-content: space-between; 
-            border-bottom: 4px solid var(--accent); background: rgba(0,0,0,0.4);
-            position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);
-        }
-        .back-link { color: var(--grey); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
-        .back-link:hover { color: var(--accent); }
-
-        /* PHASE 2 OVERLAY HEADER */
-        .phase-banner {
-            background: var(--danger);
-            color: white;
-            text-align: center;
-            padding: 1rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-size: 1.5rem;
-            border-bottom: 2px solid #000;
-        }
-
-        /* HEADER */
-        .machine-header { padding: 6rem 5% 4rem; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #374151; }
-        .title-block h1 { font-size: 5.5rem; line-height: 0.9; margin-bottom: 1rem; text-transform: uppercase; font-weight: 800; }
-        .title-block .tagline { font-size: 1.5rem; color: var(--accent); font-weight: 300; letter-spacing: 1px; }
-        .status-badge { background: var(--accent); color: black; padding: 0.75rem 1.5rem; font-weight: 900; letter-spacing: 1px; }
-
-        /* WORK IN PROGRESS SECTION */
-        .wip-alert {
-            margin: 4rem 5% 0;
-            padding: 3rem;
-            border: 4px dashed var(--accent);
-            text-align: center;
-            background: rgba(251, 191, 36, 0.05);
-        }
-        .wip-alert h2 { font-size: 4rem; font-weight: 900; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; }
-        .wip-alert p { font-size: 1.5rem; font-weight: 700; color: #fff; }
-
-        /* SPECS GRID */
-        .specs-container { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; padding: 4rem 5%; }
-        
-        .feature-list h3 { font-size: 2rem; margin-bottom: 1.5rem; border-left: 6px solid var(--accent); padding-left: 1.5rem; text-transform: uppercase; font-weight: 800; }
-        .feature-p { font-size: 1.15rem; line-height: 1.8; color: var(--grey); margin-bottom: 2.5rem; }
-        
-        .spec-table { width: 100%; border-collapse: collapse; background: var(--card-bg); padding: 2rem; border-radius: 8px; }
-        .spec-table td { padding: 1.5rem; border-bottom: 1px solid #374151; }
-        .spec-key { color: var(--grey); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
-        .spec-val { text-align: right; font-weight: 800; font-size: 1.2rem; color: var(--accent); }
-
-        footer { padding: 4rem; text-align: center; border-top: 1px solid #374151; color: var(--grey); font-size: 0.8rem; letter-spacing: 2px; }
-
-        @media(max-width: 768px) { 
-            .machine-header { flex-direction: column; align-items: flex-start; gap: 2rem; } 
-            .title-block h1 { font-size: 3.5rem; }
-            .specs-container { grid-template-columns: 1fr; } 
-            .wip-alert h2 { font-size: 2.5rem; }
-        }
-    </style>
+    <title>RTA Rover | RTA</title>
     <link rel="stylesheet" href="../rta-footer.css">
 <link rel="stylesheet" href="/fonts/jost.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/rta/rta-inner.css?v=1">
 </head>
 <body>
-
-    <div class="phase-banner">RTA Phase 02 // Strategic Deployment</div>
-
-    <nav>
-        <div style="font-weight:900; letter-spacing:2px; color: var(--accent);">RTA HARDWARE</div>
-        <a href="../index.html" class="back-link">← BACK TO SYSTEM</a>
+<header class="r-bar">
+    <a class="r-name" href="/ventures/rta/">RTA <span lang="sa">(ऋत)</span> <small>Physical AI</small></a>
+    <nav class="r-links" id="rLinks" aria-label="Main">
+        <a href="/ventures/rta/#lifecycle-section" aria-current="true">Ten modules</a>
+        <a href="/ventures/rta/#downloads">Free apps</a>
+        <a href="/ventures/rta/tools/">Free tools</a>
+        <a href="/ventures/rta/#login">Log in</a>
+        <a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a>
     </nav>
-
-    <header class="machine-header">
-        <div class="title-block">
-            <h1>The Rover</h1>
-            <p class="tagline">Bogie-6 Autonomous Logistics Platform</p>
-        </div>
-        <div class="status-badge">IN DEVELOPMENT</div>
-    </header>
-
-    <div class="wip-alert">
-        <h2>WORK IN PROGRESS</h2>
-        <p>Currently in R&amp;D</p>
+    <button class="r-btn line" type="button" id="rMenu" aria-expanded="false" aria-controls="rLinks">Menu</button>
+</header>
+<button class="r-lamp" type="button" id="rLamp" aria-pressed="false" aria-label="Light or dark" title="Pull for light or dark"><i></i></button>
+<main>
+<section class="m-hero"><picture><source media="(max-width: 640px)" srcset="/ventures/rta/stills/rover-tall.webp"><img src="/ventures/rta/stills/rover.webp" alt="" width="1440" height="900" fetchpriority="high"></picture>
+    <div class="m-say">
+        <p class="m-crumb"><a href="/ventures/rta/">RTA</a> / <a href="/ventures/rta/#lifecycle-section">Ten modules</a></p>
+        <h1>The Rover</h1>
+        <p>Bogie-6 Autonomous Logistics Platform</p>
+        <p class="m-state">In development</p>
+        <div class="m-acts"><a class="r-btn" href="/ventures/rta/#cta-section">Book a demo</a><a class="r-btn line" href="/ventures/rta/#lifecycle-section">All ten modules</a></div>
     </div>
-
-    <div class="specs-container">
-        
-        <div>
-            <h3>Proprietary Locomotion</h3>
-            <p class="feature-p">
-                The Rover utilizes a high-torque 6-Wheel Bogie Suspension system, enabling it to navigate high-impedance construction environments including loose rubble, rebar mesh, and steep inclines.
-            </p>
-            
-            <h3>Autonomous Logic Cluster</h3>
-            <p class="feature-p">
-                Driven by an NVIDIA Jetson Nano parallel-processing unit. The system runs real-time SLAM (Simultaneous Localization and Mapping) to operate in GPS-denied environments like underground parking structures or internal shafts.
-            </p>
-
-            <h3>Modular Toolhead</h3>
-            <p class="feature-p">
-                The Vortex-1 Asphalt Manipulator is planned for automated layering on urban road projects.
-            </p>
-        </div>
-
-        <div>
-            <table class="spec-table">
-                <tr>
-                    <td class="spec-key">Release Phase</td>
-                    <td class="spec-val">Phase 02</td>
-                </tr>
-                <tr>
-                    <td class="spec-key">Compute Architecture</td>
-                    <td class="spec-val">Jetson Cluster</td>
-                </tr>
-                <tr>
-                    <td class="spec-key">Navigation</td>
-                    <td class="spec-val">LIDAR / SLAM</td>
-                </tr>
-                <tr>
-                    <td class="spec-key">Development Status</td>
-                    <td class="spec-val" style="color:var(--danger)">ACTIVE R&D</td>
-                </tr>
-            </table>
-        </div>
-
-    </div>
-
-    <footer class="rta-footer rta-dark">
+</section>
+<section class="m-wrap"><div class="m-row"><div><h3>Proprietary Locomotion</h3><p>The Rover utilizes a high-torque 6-Wheel Bogie Suspension system, enabling it to navigate high-impedance construction environments including loose rubble, rebar mesh, and steep inclines.</p></div><div><h3>Autonomous Logic Cluster</h3><p>Driven by an NVIDIA Jetson Nano parallel-processing unit. The system runs real-time SLAM (Simultaneous Localization and Mapping) to operate in GPS-denied environments like underground parking structures or internal shafts.</p></div><div><h3>Modular Toolhead</h3><p>The Vortex-1 Asphalt Manipulator is planned for automated layering on urban road projects.</p></div></div><table class="m-spec"><tr><td>Release Phase</td><td>Phase 02</td></tr><tr><td>Compute Architecture</td><td>Jetson Cluster</td></tr><tr><td>Navigation</td><td>LIDAR / SLAM</td></tr><tr><td>Development Status</td><td>Active R&amp;D</td></tr></table></section>
+<section class="m-wrap"><h2>The other nine</h2><div class="m-more"><a href="spectra.html"><img src="/ventures/rta/images/spectra-quality.webp" alt="" loading="lazy"><b>Spectra Quality</b></a><a href="eco.html"><img src="/ventures/rta/images/eco-recovery.webp" alt="" loading="lazy"><b>Eco Recovery</b></a><a href="digital-twin.html"><img src="/ventures/rta/images/digital-twin.webp" alt="" loading="lazy"><b>Digital Twin</b></a><a href="oracle.html"><img src="/ventures/rta/images/predictive-oracle.webp" alt="" loading="lazy"><b>Predictive Oracle</b></a><a href="quantum.html"><img src="/ventures/rta/images/quantum-logistics.webp" alt="" loading="lazy"><b>Quantum Logistics</b></a><a href="safety.html"><img src="/ventures/rta/images/sentinel-safety.webp" alt="" loading="lazy"><b>Sentinel Safety</b></a><a href="bio.html"><img src="/ventures/rta/images/bio-ergonomics.webp" alt="" loading="lazy"><b>Bio-Ergonomics</b></a><a href="reality.html"><img src="/ventures/rta/images/reality-capture.webp" alt="" loading="lazy"><b>Reality Capture</b></a><a href="vortex.html"><img src="/ventures/rta/images/vortex-neural-engine.webp" alt="" loading="lazy"><b>Vortex Neural Engine</b></a></div></section>
+</main>
+<footer class="rta-footer">
         <div class="rta-footer-grid">
             <div class="rta-col rta-brand">
                 <a class="rta-brand-link" href="../index.html"><img src="../rta-logo.png" alt="RTA logo"><span class="rta-wordmark">RTA</span></a>
@@ -198,5 +89,6 @@
         </div>
     </footer>
 
+<script src="/ventures/rta/rta-inner.js?v=1"></script>
 </body>
 </html>
