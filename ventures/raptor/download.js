@@ -16,7 +16,7 @@
     windows: 'https://raptor-download.yogeshjathalkar.workers.dev/windows',
     mac: 'https://raptor-download.yogeshjathalkar.workers.dev/mac',
     // The phone app (Android). A fixed file in its own GitHub release, so it never changes with a desktop release.
-    android: 'https://github.com/yogeshjathalkar12/raptor-dist/releases/download/mobile-v0.2.0/Raptor-0.2.0-android.apk'
+    android: 'https://github.com/yogeshjathalkar12/raptor-dist/releases/download/mobile-v0.3.0/Raptor-0.3.0-android.apk'
   };
 
   // The newest versions, read from the download server (its /version page) so the window never shows an old number. release.js (loaded just before this file) already
@@ -72,13 +72,13 @@
       '<b>Mac</b><small>Apple Silicon &middot; v' + ver('mac') + '</small></button>' +
       '<button type="button" class="dl-option" data-os="android">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>' +
-      '<b>Android</b><small>Phone app &middot; v0.2.0</small></button>' +
+      '<b>Android</b><small>Phone app &middot; v0.3.0</small></button>' +
       '</div></div>' +
       '<div class="dl-step" id="dlStep2" hidden>' +
       '<div class="dl-ok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
       '<h3>Download started</h3>' +
       '<p id="dlMsg">Your download should begin in a moment. If nothing happens, <button type="button" class="dl-retry" id="dlRetry">try again</button>.</p>' +
-      '<div id="dlAndroidNote" hidden><p>Nothing downloading? <a href="' + LINKS.android + '" rel="noopener" data-dl-start>Tap here to download the app</a> (86 MB).</p>' +
+      '<div id="dlAndroidNote" hidden><p>Nothing downloading? <a href="' + LINKS.android + '" rel="noopener" data-dl-start>Tap here to download the app</a> (101 MB).</p>' +
       '<p>Then open the downloaded file on your phone. If Android asks, allow your browser to install apps, then tap Install. Sign in with your Raptor account.</p></div>' +
       '<div id="dlMacNote" hidden>' +
       '<p>New to Mac installs? Read the <a href="/ventures/raptor/install-mac.html">install guide</a>.</p>' +
