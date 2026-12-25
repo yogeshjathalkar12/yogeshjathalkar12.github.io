@@ -1,762 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eklavya - Career Guidance Platform | Shoonya Origins</title>
-    <meta name="description" content="Eklavya is a career guidance platform that helps students discover scholarships, colleges, internships, and career opportunities aligned with their interests and potential, from age 12 through professional life.">
-
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #d2062e;
-            --primary-light: #ff3d5c;
-            --primary-dark: #8b0620;
-            --accent: #f97316;
-            --bg-main: #fef8f9;
-            --bg-secondary: #f5f0f2;
-            --glass-bg: rgba(255, 255, 255, 0.65);
-            --glass-border: rgba(210, 6, 46, 0.2);
-            --glass-hover: rgba(255, 255, 255, 0.85);
-            --text-main: #2c0715;
-            --text-muted: #5a5a5a;
-            --text-light: #999999;
-            --divider: rgba(210, 6, 46, 0.1);
-        }
-
-        [data-theme="dark"] {
-            --bg-main: #0a0209;
-            --bg-secondary: #1a0e12;
-            --glass-bg: rgba(15, 23, 42, 0.6);
-            --glass-border: rgba(255, 61, 92, 0.15);
-            --glass-hover: rgba(30, 41, 59, 0.8);
-            --text-main: #fef8f9;
-            --text-muted: #c0c0c0;
-            --text-light: #888888;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            overflow-x: hidden;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* --- NAVIGATION --- */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 6%;
-            background: var(--glass-bg);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--glass-border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: var(--text-main); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; }
-        .logo-mark { height: 30px; width: auto; display: block; }
-
-        .logo span {
-            color: var(--primary);
-        }
-
-        .nav-center {
-            display: flex;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .nav-link {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .nav-link:hover {
-            color: var(--primary);
-        }
-
-        .nav-right {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .theme-toggle {
-            cursor: pointer;
-            background: transparent;
-            border: 1px solid var(--glass-border);
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            transition: all 0.3s;
-        }
-
-        .theme-toggle:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-            background: var(--glass-hover);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: white;
-            border: none;
-            padding: 11px 22px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 8px 20px rgba(210, 6, 46, 0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 26px rgba(210, 6, 46, 0.3);
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            padding: 100px 6% 60px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .hero-tag {
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: 56px;
-            font-weight: 800;
-            line-height: 1.2;
-            color: var(--text-main);
-            margin-bottom: 20px;
-            letter-spacing: -1.2px;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--text-muted);
-            line-height: 1.65;
-            margin-bottom: 30px;
-            max-width: 700px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 80px;
-        }
-
-        .btn-ghost {
-            background: transparent;
-            border: 1px solid var(--glass-border);
-            color: var(--text-main);
-            padding: 11px 22px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-
-        .btn-ghost:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: var(--glass-hover);
-        }
-
-        /* --- GENERAL SECTION --- */
-        .section {
-            padding: 80px 6%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-tag {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-
-        .section-title {
-            font-size: 42px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 40px;
-            line-height: 1.3;
-            max-width: 800px;
-        }
-
-        .section-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .content-block {
-            font-size: 16px;
-            line-height: 1.75;
-            color: var(--text-muted);
-        }
-
-        .content-block p {
-            margin-bottom: 20px;
-        }
-
-        .problem-stat {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 20px;
-        }
-
-        .stat-number {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* --- SOLUTION SECTION --- */
-        .solution-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-top: 40px;
-        }
-
-        .solution-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 20px;
-            padding: 32px;
-            transition: all 0.3s;
-        }
-
-        .solution-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 15px 40px rgba(210, 6, 46, 0.1);
-            transform: translateY(-4px);
-        }
-
-        .card-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 12px;
-        }
-
-        .card-desc {
-            font-size: 15px;
-            color: var(--text-muted);
-            line-height: 1.65;
-        }
-
-        /* --- FEATURE GRID --- */
-        .features-section {
-            background: var(--bg-secondary);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .feature-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 28px;
-        }
-
-        .feature-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 12px;
-        }
-
-        .feature-desc {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.65;
-        }
-
-        /* --- WHO IT'S FOR SECTION --- */
-        .stages-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-            margin-top: 40px;
-        }
-
-        .stage-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
-        }
-
-        .stage-age {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .stage-desc {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* --- ABOUT SECTION --- */
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-text p {
-            font-size: 16px;
-            color: var(--text-muted);
-            line-height: 1.75;
-            margin-bottom: 16px;
-        }
-
-        .team-info {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 28px;
-            margin-top: 30px;
-        }
-
-        .team-item {
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-
-        .team-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .team-label {
-            color: var(--primary);
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-        }
-
-        .team-value {
-            color: var(--text-muted);
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            padding: 50px 6%;
-            border-top: 1px solid var(--glass-border);
-            text-align: center;
-            color: var(--text-light);
-            font-size: 13px;
-        }
-
-        /* --- RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .section-content,
-            .solution-grid,
-            .stages-grid,
-            .features-grid,
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-center {
-                display: none;
-            }
-
-            .section-title {
-                font-size: 32px;
-            }
-        }
-
-        .divider-line {
-            height: 1px;
-            background: var(--divider);
-            margin: 80px 0;
-        }
-
-        .hidden { display: none; }
-
-        /* --- FEATURE CARDS AS LINKS --- */
-        a.feature-card {
-            text-decoration: none;
-            color: inherit;
-            display: block;
-            transition: all 0.3s;
-        }
-        a.feature-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 15px 40px rgba(210, 6, 46, 0.1);
-            transform: translateY(-4px);
-        }
-        .feature-arrow {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-top: 12px;
-        }
-
-        /* --- SITE FOOTER --- */
-        footer.site-footer {
-            border-top: 1px solid var(--glass-border);
-            padding: 60px 6% 30px;
-            text-align: left;
-        }
-        .footer-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
-            gap: 32px;
-        }
-        .footer-col h4 {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--text-main);
-            margin-bottom: 16px;
-        }
-        .footer-col a {
-            display: block;
-            font-size: 14px;
-            color: var(--text-muted);
-            text-decoration: none;
-            margin-bottom: 10px;
-            transition: color 0.2s;
-            cursor: pointer;
-        }
-        .footer-col a:hover { color: var(--primary); }
-        .footer-brand .footer-tagline {
-            font-size: 13px;
-            color: var(--text-light);
-            margin-top: 10px;
-            line-height: 1.5;
-        }
-        .footer-bottom {
-            max-width: 1200px;
-            margin: 40px auto 0;
-            padding-top: 24px;
-            border-top: 1px solid var(--divider);
-            text-align: center;
-            color: var(--text-light);
-            font-size: 13px;
-        }
-        .footer-bottom p { margin-bottom: 6px; }
-
-        @media (max-width: 900px) {
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 768px) {
-            .footer-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-    <link rel="icon" type="image/x-icon" href="/ventures/eklavya/favicon.ico">
-    <link rel="icon" type="image/png" sizes="256x256" href="/ventures/eklavya/favicon.png">
-    <link rel="apple-touch-icon" href="/ventures/eklavya/apple-touch-icon.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eklavya - Career Guidance Platform | Shoonya Origins</title>
+<meta name="description" content="Eklavya is a career guidance platform that helps students discover scholarships, colleges, internships, and career opportunities aligned with their interests and potential, from age 12 through professional life.">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="icon" type="image/x-icon" href="/ventures/eklavya/favicon.ico">
+<link rel="icon" type="image/png" sizes="256x256" href="/ventures/eklavya/favicon.png">
+<link rel="apple-touch-icon" href="/ventures/eklavya/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/book-demo.css?v=1">
+<link rel="stylesheet" href="/ventures/eklavya/assets/eklavya.css?v=1">
 </head>
-
 <body>
-    <nav>
-        <a class="logo" href="#"><img class="logo-mark" src="/ventures/eklavya/assets/logo.png" alt="" /><span>Eklavya</span></a>
-        <div class="nav-center">
-            <a class="nav-link" href="#problem">The Problem</a>
-            <a class="nav-link" href="#solution">The Solution</a>
-            <a class="nav-link" href="#features">Features</a>
-            <a class="nav-link" href="#about">About</a>
-        </div>
-        <div class="nav-right">
-            <button class="theme-toggle" id="themeToggle">Dark Mode</button>
-            <a class="btn-primary" href="app/" style="text-decoration:none; display:inline-block;">Get Started</a>
-        </div>
-    </nav>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/eklavya/"><img src="/ventures/eklavya/assets/logo.png" alt="" width="46" height="46"><span>Eklavya</span></a>
+  <div class="links"><a href="#solution">How it works</a><a href="#who-its-for">Who it's for</a><a href="#features">Features</a><a href="#about">About</a></div>
+  <div class="nav-right"><a class="btn-primary" href="/ventures/eklavya/app/">Get Started</a><button class="theme" id="themeToggle" aria-label="Switch between light and dark"></button></div>
+</nav>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div><h1>Continuous career guidance for India's youth</h1>
+    <p class="lede">Eklavya gets to know a student from age 12 and finds the scholarships, colleges, internships and jobs that fit.</p>
+    <div class="acts"><a class="btn-primary" href="/ventures/eklavya/app/">Create Account</a><a class="btn-ghost" href="/ventures/eklavya/app/">Log In</a></div></div>
+  <figure><div class="screen"><picture><source media="(max-width:760px)" srcset="/ventures/eklavya/assets/screens/matches-phone.webp" width="780" height="1000"><img src="/ventures/eklavya/assets/screens/matches.webp" width="1400" height="900" alt="Eklavya showing a student four recommended opportunities, each with a match score"></picture></div><figcaption class="note">The Eklavya app, shown with sample data.</figcaption></figure>
+</div></section>
 
-    <div class="hero" id="get-started">
-        <div class="hero-tag">Career Guidance Platform</div>
-        <h1>Continuous Career Guidance for India's Youth</h1>
-        <p>Eklavya helps students build an evolving profile of their interests, skills, and achievements from age 12 through professional life, and uses that to surface scholarships, colleges, internships, and career opportunities that actually fit them. Built directly into a real learning platform, so course activity, quiz performance, and practice sessions strengthen your profile automatically — not just what you type into a form.</p>
-        <div class="hero-buttons">
-            <a class="btn-primary" href="app/" style="text-decoration:none; display:inline-block;">Log In</a>
-            <a class="btn-ghost" href="app/">Create Account</a>
-        </div>
-    </div>
+<section class="tint" id="problem"><div class="wrap split">
+  <h2>Most students get career advice once.</h2>
+  <div><p class="lede">At class 10, or class 12, or college entry. Often from someone who met them that day.</p><p class="lede">So students pick the wrong stream, miss scholarships they could have won, and find out too late.</p></div>
+</div></section>
 
-    <!-- PROBLEM SECTION -->
-    <div class="section" id="problem">
-        <div class="section-tag">The Challenge</div>
-        <h2 class="section-title">India's Career Guidance Crisis</h2>
+<section id="solution"><div class="wrap">
+  <h2>Eklavya stays with them.</h2>
+  <div class="how"><div role="tablist" aria-label="How Eklavya works" aria-orientation="vertical"><button class="pick" role="tab" id="t-chat" aria-controls="shot" aria-selected="true" tabindex="0" data-shot="chat" data-alt="Eklavya's profile chat: a student writes that they are 17, in class 11, love biology and want to become a doctor"><h3>Tell it about yourself</h3><p>Chat, or fill in a form. It writes down your class, interests and goals.</p></button><button class="pick" role="tab" id="t-matches" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="matches" data-alt="Recommended opportunities with a match score for each"><h3>See what fits, and why</h3><p>Every match shows its score and what the score is made of.</p></button><button class="pick" role="tab" id="t-home" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="home" data-alt="The home screen with courses, progress and what is due"><h3>Learn, and your profile grows</h3><p>Finished courses and quiz results are added for you.</p></button><button class="pick" role="tab" id="t-practice" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="practice" data-alt="A practice interview for medical college"><h3>Practise the interview</h3><p>An AI interviewer asks, listens and helps you answer better.</p></button></div>
+    <div class="screen" role="tabpanel" id="shot" aria-labelledby="t-chat"><picture><source media="(max-width:760px)" srcset="/ventures/eklavya/assets/screens/chat-phone.webp" width="780" height="1000"><img src="/ventures/eklavya/assets/screens/chat.webp" width="1400" height="900" alt="Eklavya's profile chat: a student writes that they are 17, in class 11, love biology and want to become a doctor" loading=lazy></picture></div></div>
+</div></section>
 
-        <div class="section-content">
-            <div class="content-block">
-                <p>India's education system produces millions of skilled graduates annually, yet the majority make life-defining career decisions in information vacuums. Students lack continuous, personalized guidance to understand their own potential or discover opportunities that align with their unique strengths.</p>
-                <p>The current career counseling model is fundamentally broken. Students typically receive guidance only at critical junctures (class 10, 12, or university entry), often from counselors who lack deep knowledge of individual students' evolving capabilities, interests, and learning patterns.</p>
-                <p>This fragmented approach results in mismatches: students choosing wrong streams, missing relevant opportunities, and pursuing paths misaligned with their actual potential. The consequence is wasted talent, high stress, and suboptimal outcomes for both individuals and society.</p>
-            </div>
+<section class="tint" id="who-its-for"><div class="wrap">
+  <h2>Guidance at every stage</h2>
+  <ul class="ages"><li><b>12 to 15</b><h3>Find what you enjoy</h3><p>First interests and skills, with competitions and scholarships for your age.</p></li><li><b>16 to 18</b><h3>Choose a stream and a college</h3><p>Matched to your marks and to what you care about.</p></li><li><b>19 to 22</b><h3>Get your first chance</h3><p>Internships and placements that build on what you have done.</p></li><li><b>23 onwards</b><h3>Take the next step</h3><p>New roles, and the skills they ask for.</p></li></ul>
+</div></section>
 
-            <div>
-                <div class="problem-stat">
-                    <div class="stat-number">42%</div>
-                    <div class="stat-label">of Indian students feel their stream choice was wrong after one year</div>
-                </div>
-                <div class="problem-stat">
-                    <div class="stat-number">7/10</div>
-                    <div class="stat-label">students miss relevant scholarships due to lack of awareness</div>
-                </div>
-                <div class="problem-stat">
-                    <div class="stat-number">15M+</div>
-                    <div class="stat-label">eligible students unaware of available opportunities</div>
-                </div>
-                <div class="problem-stat">
-                    <div class="stat-number">Zero</div>
-                    <div class="stat-label">continuous, personalized guidance platforms available at scale</div>
-                </div>
-            </div>
-        </div>
-    </div>
+<section id="features"><div class="wrap">
+  <h2>What Eklavya delivers</h2>
+  <ul class="list"><li><a href="/ventures/eklavya/features/conversational-onboarding.html"><h3>Conversational Onboarding</h3><p>Talk, or fill in a form. Both build the same profile</p></a></li><li><a href="/ventures/eklavya/features/longitudinal-profiling.html"><h3>Longitudinal Profiling</h3><p>One profile from age 12 into working life</p></a></li><li><a href="/ventures/eklavya/features/personalized-matching.html"><h3>Personalized Matching</h3><p>See your score, and what it is made of</p></a></li><li><a href="/ventures/eklavya/features/curated-opportunity-database.html"><h3>Curated Opportunity Database</h3><p>Scholarships, colleges, internships, jobs, certificates, competitions</p></a></li><li><a href="/ventures/eklavya/features/social-learning-communities.html"><h3>Social Learning Communities</h3><p>Groups of students on the same path</p></a></li><li><a href="/ventures/eklavya/features/cross-platform-access.html"><h3>Cross-Platform Access</h3><p>On the web today. Mobile and offline desktop are planned</p></a></li></ul>
+</div></section>
 
-    <div class="divider-line"></div>
+<section class="tint"><div class="wrap split">
+  <div><h2>The student stays in control</h2></div>
+  <ul class="plain">
+    <li><h3>The journal is private</h3><p>Nobody else can read it. Not the school, not us.</p></li>
+    <li><h3>Every fact shows where it came from</h3><p>The student, a chat, or a course. What they wrote is never overwritten.</p></li>
+    <li><h3>Under 18 needs a parent's consent</h3><p>The profile is not built until it is given.</p></li>
+  </ul>
+</div></section>
 
-    <!-- SOLUTION SECTION -->
-    <div class="section" id="solution">
-        <div class="section-tag">Our Answer</div>
-        <h2 class="section-title">A Longitudinal Approach to Career Guidance</h2>
-
-        <p style="font-size: 16px; color: var(--text-muted); line-height: 1.75; margin-bottom: 40px; max-width: 800px;">Rather than one-time assessments, Eklavya builds a continuous, evolving profile of each student from age 12 through professional life — capturing academic records, skills, interests, and achievements — and uses it to surface opportunities uniquely suited to each individual.</p>
-
-        <div class="solution-grid">
-            <div class="solution-card">
-                <div class="card-title">Continuous Profile Evolution</div>
-                <div class="card-desc">Students log academic records, skills, interests, and achievements over time. Their profile grows with them instead of resetting at every milestone.</div>
-            </div>
-
-            <div class="solution-card">
-                <div class="card-title">Personalized Opportunity Matching</div>
-                <div class="card-desc">Every student's profile is matched against a growing database of scholarships, colleges, internships, and jobs to surface the opportunities most relevant to them.</div>
-            </div>
-
-            <div class="solution-card">
-                <div class="card-title">Learns From What You're Already Doing</div>
-                <div class="card-desc">Course completions, quiz scores, and mock-interview performance on the learning platform Eklavya is built on feed your profile automatically — every fact tagged with where it came from, so nothing you enter yourself is ever silently overwritten.</div>
-            </div>
-
-            <div class="solution-card">
-                <div class="card-title">Conversational Onboarding</div>
-                <div class="card-desc">A simple, conversational onboarding flow makes building a profile easy and low-friction, even for students who've never had access to career guidance before.</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="divider-line"></div>
-
-    <!-- WHO IT'S FOR SECTION -->
-    <div class="section features-section" id="who-its-for">
-        <div class="section-tag">Who It's For</div>
-        <h2 class="section-title">Guidance at Every Stage</h2>
-
-        <p style="font-size: 16px; color: var(--text-muted); margin-bottom: 20px; max-width: 800px;">Eklavya is built to stay with a student as their journey unfolds, not just at one decision point.</p>
-
-        <div class="stages-grid">
-            <div class="stage-card">
-                <div class="stage-age">Age 12–15</div>
-                <div class="stage-desc">Foundation building — discovering interests, early skills, and age-appropriate competitions and scholarships.</div>
-            </div>
-            <div class="stage-card">
-                <div class="stage-age">Age 16–18</div>
-                <div class="stage-desc">Stream and college selection — matched against academic strengths and emerging interests.</div>
-            </div>
-            <div class="stage-card">
-                <div class="stage-age">Age 19–22</div>
-                <div class="stage-desc">Opportunity acceleration — targeted internships and placements based on an established track record.</div>
-            </div>
-            <div class="stage-card">
-                <div class="stage-age">Age 23+</div>
-                <div class="stage-desc">Career resilience — identifying adjacent paths, upskilling programs, and roles that fit an evolving profile.</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="divider-line"></div>
-
-    <!-- FEATURES SECTION -->
-    <div class="section" id="features">
-        <div class="section-tag">Core Capabilities</div>
-        <h2 class="section-title">What Eklavya Delivers</h2>
-
-        <div class="features-grid">
-            <a class="feature-card" href="features/longitudinal-profiling.html">
-                <div class="feature-name">Longitudinal Profiling</div>
-                <div class="feature-desc">Continuous data collection from age 12 onwards. Academic records, skills, interests, and achievements shape a profile that grows more accurate over time.</div>
-                <div class="feature-arrow">Learn more →</div>
-            </a>
-
-            <a class="feature-card" href="features/personalized-matching.html">
-                <div class="feature-name">Personalized Matching</div>
-                <div class="feature-desc">Students are matched to opportunities based on their own profile, not generic filters — surfacing scholarships, colleges, internships, and jobs relevant to them specifically.</div>
-                <div class="feature-arrow">Learn more →</div>
-            </a>
-
-            <a class="feature-card" href="features/conversational-onboarding.html">
-                <div class="feature-name">Conversational Onboarding</div>
-                <div class="feature-desc">A guided, conversational intake process makes profile building simple and approachable from day one.</div>
-                <div class="feature-arrow">Learn more →</div>
-            </a>
-
-            <a class="feature-card" href="features/cross-platform-access.html">
-                <div class="feature-name">Cross-Platform Access</div>
-                <div class="feature-desc">A full-featured web platform today, built on a shared backend so a mobile app for daily logging and an offline-capable desktop client can plug into the same profile as they're built out.</div>
-                <div class="feature-arrow">Learn more →</div>
-            </a>
-
-            <a class="feature-card" href="features/social-learning-communities.html">
-                <div class="feature-name">Social Learning Communities</div>
-                <div class="feature-desc">Interest-based groups let students connect with peers on similar paths, share resources, and stay motivated together.</div>
-                <div class="feature-arrow">Learn more →</div>
-            </a>
-
-            <a class="feature-card" href="features/curated-opportunity-database.html">
-                <div class="feature-name">Curated Opportunity Database</div>
-                <div class="feature-desc">A continuously updated database of scholarships, colleges, internships, jobs, and certifications, tagged and organized for easy discovery.</div>
-                <div class="feature-arrow">Learn more →</div>
-            </a>
-        </div>
-    </div>
-
-    <div class="divider-line"></div>
-
-    <!-- ABOUT SECTION -->
-    <div class="section" id="about">
-        <div class="section-tag">About Eklavya</div>
-        <h2 class="section-title">Venture Overview</h2>
-
-        <div class="about-content">
-            <div class="about-text">
-                <p>Eklavya is incubated under Shoonya Origins, a venture studio building solutions for India's most pressing challenges. Named after the legendary student who achieved mastery through dedication and self-guidance, Eklavya represents that same principle: personalized, continuous, intelligent career guidance.</p>
-
-                <p>The platform is designed for India's reality. Most students don't have access to high-quality career counseling, and those who do receive it only at critical junctures. Eklavya changes that by being continuously available, deeply personalized, and grounded in actual student data rather than assumptions.</p>
-
-                <p>The approach is pragmatic: start with longitudinal data from age 12, build a clearer picture over the years, and compound better decision-making at each life stage — leading to more efficient talent discovery across India's economy.</p>
-            </div>
-        </div>
-    </div>
-
-    <footer class="site-footer">
-        <div class="footer-grid">
-            <div class="footer-col footer-brand">
-                <a class="logo" href="index.html"><img class="logo-mark" src="/ventures/eklavya/assets/logo.png" alt="" /><span>Eklavya</span></a>
-                <p class="footer-tagline">Continuous career guidance for India's youth.</p>
-            </div>
-            <div class="footer-col">
-                <h4>About Eklavya</h4>
-                <a href="#problem">The Problem</a>
-                <a href="#solution">The Solution</a>
-                <a href="#who-its-for">Who It's For</a>
-                <a href="#about">About the Venture</a>
-            </div>
-            <div class="footer-col">
-                <h4>Features</h4>
-                <a href="features/longitudinal-profiling.html">Longitudinal Profiling</a>
-                <a href="features/personalized-matching.html">Personalized Matching</a>
-                <a href="features/conversational-onboarding.html">Conversational Onboarding</a>
-                <a href="features/cross-platform-access.html">Cross-Platform Access</a>
-                <a href="features/social-learning-communities.html">Social Learning Communities</a>
-                <a href="features/curated-opportunity-database.html">Curated Opportunity Database</a>
-            </div>
-            <div class="footer-col">
-                <h4>Legal</h4>
-                <a href="terms.html">Terms &amp; Conditions</a>
-                <a href="privacy.html">Privacy Policy</a>
-            </div>
-            <div class="footer-col">
-                <h4>My Account</h4>
-                <a href="app/">Log In</a>
-                <a href="app/">Create Account</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>Copyright 2026 Eklavya Venture. Built by Shoonya Origins for India's Career Guidance.</p>
-            <p>This venture is incubated under Shoonya Origins.</p>
-        </div>
-    </footer>
-
-    <script>
-        // Theme toggle
-        document.getElementById('themeToggle').addEventListener('click', function() {
-            const html = document.documentElement;
-            const isDark = html.getAttribute('data-theme') === 'dark';
-            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            localStorage.setItem('theme', isDark ? 'light' : 'dark');
-            this.textContent = isDark ? 'Dark Mode' : 'Light Mode';
-        });
-
-        // Load saved theme
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        document.getElementById('themeToggle').textContent = savedTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
-    </script>
+<section class="end" id="about"><div class="wrap">
+  <h2>Named after the student who taught himself</h2>
+  <p class="lede">Eklavya mastered archery through dedication, without a teacher. Today's students should not have to do it alone.</p>
+  <div class="acts"><a class="btn-primary" href="/ventures/eklavya/app/">Create Account</a></div>
+</div></section>
+</main>
+<footer class="foot"><div>
+  <div class="fg">
+    <div><a class="logo" href="/ventures/eklavya/"><img src="/ventures/eklavya/assets/logo.png" alt="" width="46" height="46"><span>Eklavya</span></a><p>Continuous career guidance for India's youth.</p></div>
+    <div><h4>About Eklavya</h4><a href="/ventures/eklavya/#problem">The Problem</a><a href="/ventures/eklavya/#solution">The Solution</a><a href="/ventures/eklavya/#who-its-for">Who It's For</a><a href="/ventures/eklavya/#about">About the Venture</a><a href="/">Shoonya Origins</a></div>
+    <div><h4>Features</h4><a href="/ventures/eklavya/features/conversational-onboarding.html">Conversational Onboarding</a><a href="/ventures/eklavya/features/longitudinal-profiling.html">Longitudinal Profiling</a><a href="/ventures/eklavya/features/personalized-matching.html">Personalized Matching</a><a href="/ventures/eklavya/features/curated-opportunity-database.html">Curated Opportunity Database</a><a href="/ventures/eklavya/features/social-learning-communities.html">Social Learning Communities</a><a href="/ventures/eklavya/features/cross-platform-access.html">Cross-Platform Access</a></div>
+    <div><h4>Legal</h4><a href="/ventures/eklavya/terms.html">Terms &amp; Conditions</a><a href="/ventures/eklavya/privacy.html">Privacy Policy</a></div>
+    <div><h4>My Account</h4><a href="/ventures/eklavya/app/">Log In</a><a href="/ventures/eklavya/app/">Create Account</a></div>
+  </div>
+  <p class="fb">Copyright 2026 Eklavya Venture. Built by Shoonya Origins for India's Career Guidance.</p>
+</div></footer>
 <script src="/book-demo.js?v=2"></script>
-<script>ShoonyaBookDemo.init({ venture: 'Eklavya', accent: 'var(--primary)', accentText: '#fff', mount: '.nav-right', before: '.btn-primary' });</script>
+<script>window.ShoonyaBookDemo&&ShoonyaBookDemo.init({ venture: 'Eklavya', accent: 'var(--primary)', accentText: 'var(--on)', mount: '.nav-right', before: '.btn-primary' });</script>
+<script>document.getElementById('themeToggle').onclick=function(){var r=document.documentElement,d=r.getAttribute('data-theme')!=='dark';r.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}}</script>
+<script>
+(function(){var tabs=[].slice.call(document.querySelectorAll('.pick')),box=document.getElementById('shot'),img=box.querySelector('img'),small=box.querySelector('source'),S='/ventures/eklavya/assets/screens/';
+function show(t,f){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});small.srcset=S+t.dataset.shot+'-phone.webp';img.src=S+t.dataset.shot+'.webp';img.alt=t.dataset.alt;box.setAttribute('aria-labelledby',t.id);if(f)t.focus()}
+tabs.forEach(function(t,i){t.onclick=function(){show(t)};t.onkeydown=function(e){var d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length],1)}}});
+addEventListener('load',function(){tabs.forEach(function(t){new Image().src=S+t.dataset.shot+(innerWidth>760?'':'-phone')+'.webp'})})})();
+</script>
 </body>
 </html>
