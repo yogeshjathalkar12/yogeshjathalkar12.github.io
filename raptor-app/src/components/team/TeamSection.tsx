@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { type OrgMember, PERMISSIONS, loadMembers, logAudit, reinstateMember, resendInvite, resetMemberMfa, setMemberAdmin, setMemberManager } from '../../lib/team';
+import { type OrgMember, PERMISSIONS, loadMembers, logAudit, reinstateMember, resendInvite, resetMemberMfa, setMemberAdmin, setMemberManager, type SentInvite, sentInvites, withdrawInvite } from '../../lib/team';
 import { useOrg } from '../../hooks/OrgContext';
 import TransferOwnershipModal from './TransferOwnershipModal';
 import InviteMemberModal from './InviteMemberModal';
@@ -31,11 +31,13 @@ export default function TeamSection() {
   const [editing, setEditing] = useState<OrgMember | null>(null);
   const [removing, setRemoving] = useState<OrgMember | null>(null);
   const [showAudit, setShowAudit] = useState(false);
+  const [invites, setInvites] = useState<SentInvite[]>([]);
 
   const load = useCallback(async () => {
     try {
       setMembers(await loadMembers());
       setError(null);
+      setInvites(await sentInvites().catch(() => []));
     } catch (e: any) {
       setError(e.message || 'Could not load your team.');
     } finally {
@@ -100,6 +102,17 @@ export default function TeamSection() {
       setError(null);
     } catch (e: any) {
       setError(e.message || 'Could not change who they report to.');
+    }
+    load();
+  }
+
+  async function handleWithdraw(i: SentInvite) {
+    setNotice(null);
+    try {
+      await withdrawInvite(i.id);
+      setNotice(`The invitation to ${i.email} was withdrawn.`);
+    } catch (e: any) {
+      setError(e.message || 'Could not withdraw it.');
     }
     load();
   }
@@ -176,6 +189,16 @@ export default function TeamSection() {
               )}
             </div>
           )}
+        </div>
+      ))}
+
+      {invites.map((i) => (
+        <div key={i.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 0', borderTop: '1px solid var(--border)' }}>
+          <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+            <div style={{ fontSize: '0.82rem', color: 'var(--white)' }}>{i.email}</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 2 }}>Has not answered yet. Ends {new Date(i.expires_at).toLocaleDateString()}.</div>
+          </div>
+          <button type="button" style={{ ...ghostBtnStyle, flex: 'none', padding: '0.35rem 0.7rem', fontSize: '0.76rem' }} onClick={() => handleWithdraw(i)}>Withdraw</button>
         </div>
       ))}
 

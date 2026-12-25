@@ -67,6 +67,24 @@ async function teamFetch<T = any>(path: string, body: unknown): Promise<T> {
   return json as T;
 }
 
+async function teamGet<T>(path: string): Promise<T> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new Error('Not signed in.');
+  const resp = await fetch(`${toolApiBase('team')}${path}`, { headers: { Authorization: `Bearer ${session.access_token}` } });
+  if (!resp.ok) throw new Error('Could not load.');
+  return resp.json() as Promise<T>;
+}
+
+// An invitation to somebody who already has an account is only a record until they accept it.
+export interface SentInvite { id: string; email: string; expires_at: string }
+export interface MyInvite { id: string; from: string | null; expires_at: string }
+export const sentInvites = () => teamGet<SentInvite[]>('/invites');
+export const myInvites = () => teamGet<MyInvite[]>('/invites/mine');
+export const withdrawInvite = (id: string) => teamFetch('/invites/withdraw', { id });
+export const acceptTeamInvite = (id: string) => teamFetch('/invites/accept', { id });
+export const declineTeamInvite = (id: string) => teamFetch('/invites/decline', { id });
+export const declineMembership = () => teamFetch('/decline-membership', {});
+
 export const inviteMember = (email: string, permissions: Partial<Record<Permission, boolean>>, preset: string | null) =>
   teamFetch('/invite', { email, permissions, preset });
 

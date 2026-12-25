@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { useOrg } from '../hooks/OrgContext';
-import { primaryBtnStyle } from './crm/Modal';
+import { declineMembership } from '../lib/team';
+import { ghostBtnStyle, primaryBtnStyle } from './crm/Modal';
 
-// Shown to an invited member who signed in some way OTHER than the invitation
-// email link (arriving from that link accepts automatically - see OrgGate).
-// One button, no password: joining is just a confirmation, so nobody is
-// silently added to a team they never saw an invitation to.
+// Shown to somebody who has been invited and has not answered. Joining is always their own choice: nothing about an
+// account changes because another person typed its email address.
 export default function AcceptInvite() {
   const { refresh } = useOrg();
   const [saving, setSaving] = useState(false);
@@ -26,6 +25,18 @@ export default function AcceptInvite() {
     }
   }
 
+  async function handleDecline() {
+    setSaving(true);
+    setError(null);
+    try {
+      await declineMembership();
+      window.location.reload();
+    } catch (err: any) {
+      setError(err.message || 'Could not decline.');
+      setSaving(false);
+    }
+  }
+
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', padding: '1.5rem' }}>
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6, padding: '2rem', maxWidth: 400, width: '100%' }}>
@@ -35,7 +46,10 @@ export default function AcceptInvite() {
         </div>
         {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}
         <button type="button" style={{ ...primaryBtnStyle, width: '100%' }} onClick={handleJoin} disabled={saving}>
-          {saving ? 'Joining…' : 'Join the team'}
+          {saving ? 'Please wait…' : 'Join the team'}
+        </button>
+        <button type="button" style={{ ...ghostBtnStyle, width: '100%', marginTop: '0.6rem' }} onClick={handleDecline} disabled={saving}>
+          No, don&rsquo;t join
         </button>
       </div>
     </div>
