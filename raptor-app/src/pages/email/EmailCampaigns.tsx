@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
+import AddCrmContacts from '../../components/AddCrmContacts';
 import EmailBodyEditor from '../../components/email/EmailBodyEditor';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
@@ -14,6 +15,19 @@ import { findPlaceholders, type EmailTemplate, type TemplateBlock } from '../../
 import { MAX_FILES, removeRelayFiles, sizeText, uploadRelayFile, type RelayFile } from '../../lib/relayAttachments';
 
 const EMAIL_API = `${toolApiBase('email')}`; // now the same backend as every other tool — see lib/config.ts
+
+// Why "Send" sent nothing just now, in plain words.
+function sendHeld(out: any): string {
+  const why: Record<string, string> = {
+    outside_business_hours: 'Nothing sent yet: it is outside this mailbox’s sending hours.',
+    daily_cap_reached: 'Nothing more sent: today’s sending limit for this mailbox is reached.',
+    mailbox_needs_approval: 'Nothing sent: this mailbox is waiting for approval.',
+    provider_rate_limited: 'Nothing sent: the mail service asked us to wait. It will be tried again.',
+    missing_unsubscribe_placeholder: 'Nothing sent: the email needs {{unsubscribe_url}}.',
+    locked_by_another_run: 'This campaign is being sent right now.',
+  };
+  return why[out.skipped] || '';
+}
 
 export default function EmailCampaigns() {
   const [accounts, setAccounts] = useState<any[]>([]);
@@ -259,11 +273,14 @@ export default function EmailCampaigns() {
       });
       if (!resp.ok) {
         const body = await resp.json().catch(() => ({}));
-        console.error('Failed to trigger campaign send:', body.detail || resp.status);
+        setError(body.detail || `The campaign could not be sent (${resp.status}).`);
+      } else {
+        const out = await resp.json().catch(() => ({}));
+        setError(out.skipped ? sendHeld(out) : null);
       }
       fetchCampaigns();
     } catch (err) {
-      console.error('Failed to trigger campaign send:', err);
+      setError('Could not reach the server. Try again in a minute.');
     }
   }
 
@@ -324,6 +341,7 @@ export default function EmailCampaigns() {
           ))}
         </select>
       </div>
+      <AddCrmContacts channel="email" apiBase={EMAIL_API} accountId={accountId} />
 
       <div style={{ maxWidth: '100%' }}>
         <EmailTemplatePicker singles onUseSingle={applyTemplate} mine={{ singles: mineEmails, sequences: [] }} onDeleteMine={can('delete') ? savedEmails.remove : undefined}
@@ -446,6 +464,7 @@ export default function EmailCampaigns() {
         </form>
       </div>
 
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.78rem', marginBottom: '0.8rem' }}>{error}</div>}
       <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Campaigns</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {campaigns.length === 0 ? (

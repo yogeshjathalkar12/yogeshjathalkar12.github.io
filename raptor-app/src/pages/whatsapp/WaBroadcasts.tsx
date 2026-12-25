@@ -1,3 +1,4 @@
+import AddCrmContacts from '../../components/AddCrmContacts';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
@@ -105,11 +106,16 @@ export default function WaBroadcasts() {
       });
       if (!resp.ok) {
         const body = await resp.json().catch(() => ({}));
-        console.error('Failed to trigger broadcast:', body.detail || resp.status);
+        setError(body.detail || `The broadcast could not be sent (${resp.status}).`);
+      } else {
+        const out = await resp.json().catch(() => ({}));
+        setError(out.skipped === 'outside_business_hours' ? 'Nothing sent yet: it is outside this number’s sending hours.'
+          : out.skipped === 'daily_cap_reached' ? 'Nothing more sent: today’s limit for this number is reached.'
+          : out.failed ? `${out.failed} message${out.failed === 1 ? '' : 's'} failed. Check the template name and language in WhatsApp Manager.` : null);
       }
       fetchBroadcasts();
     } catch (err) {
-      console.error('Failed to trigger broadcast:', err);
+      setError('Could not reach the server. Try again in a minute.');
     }
   }
 
@@ -132,6 +138,8 @@ export default function WaBroadcasts() {
           {accounts.map((a) => (<option key={a.id} value={a.id}>{a.label}</option>))}
         </select>
       </div>
+
+      <AddCrmContacts channel="whatsapp" apiBase={WHATSAPP_API} accountId={accountId} />
 
       <WaTemplatePicker
         intro="Ready-made messages for offers, launches, invitations, follow-ups and reminders. Meta must approve a message before you can broadcast it: copy the text, submit it, then come back."
@@ -168,6 +176,7 @@ export default function WaBroadcasts() {
         </form>
       </div>
 
+      {error && <div style={{ color: 'var(--red)', fontSize: '0.78rem', marginBottom: '0.8rem' }}>{error}</div>}
       <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Broadcasts</div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {broadcasts.length === 0 ? (

@@ -18,12 +18,26 @@ export default function WaConnectionSetup() {
   const [catalogId, setCatalogId] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [appSecret, setAppSecret] = useState('');
+  const [secrets, setSecrets] = useState<Record<string, string>>({});
+  const [secretNote, setSecretNote] = useState<string | null>(null);
+  const [verifyToken, setVerifyToken] = useState('');
 
   const [editingCatalogId, setEditingCatalogId] = useState<Record<string, string>>({});
 
   useEffect(() => {
     fetchAccounts();
+    fetchVerifyToken();
   }, []);
+
+  async function fetchVerifyToken() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+    try {
+      const resp = await fetch(`${WHATSAPP_API}/webhook-info`, { headers: { Authorization: `Bearer ${session.access_token}` } });
+      if (resp.ok) setVerifyToken((await resp.json()).verify_token || '');
+    } catch { /* the address above is still shown */ }
+  }
 
   async function fetchAccounts() {
     try {
@@ -57,6 +71,7 @@ export default function WaConnectionSetup() {
           phone_number_id: phoneNumberId.trim(),
           waba_id: wabaId.trim(),
           access_token: accessToken.trim(),
+          app_secret: appSecret.trim() || null,
           catalog_id: catalogId.trim() || null,
         }),
       });
@@ -69,6 +84,7 @@ export default function WaConnectionSetup() {
       setPhoneNumberId('');
       setWabaId('');
       setAccessToken('');
+      setAppSecret('');
       setCatalogId('');
       setShowForm(false);
       fetchAccounts();
@@ -77,6 +93,20 @@ export default function WaConnectionSetup() {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handleSaveSecret(accountId: string) {
+    setSecretNote(null);
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) return;
+    const resp = await fetch(`${WHATSAPP_API}/accounts/${accountId}/app-secret`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify({ app_secret: (secrets[accountId] || '').trim() }),
+    });
+    const body = await resp.json().catch(() => ({}));
+    setSecretNote(resp.ok ? 'Saved. Replies and STOP messages from this number can now be received.' : body.detail || 'Could not save it.');
+    if (resp.ok) setSecrets((prev) => ({ ...prev, [accountId]: '' }));
   }
 
   async function handleSaveCatalogId(accountId: string) {
@@ -102,6 +132,7 @@ export default function WaConnectionSetup() {
           <input style={fieldInputStyle} placeholder="Phone Number ID" value={phoneNumberId} onChange={(e) => setPhoneNumberId(e.target.value)} />
           <input style={fieldInputStyle} placeholder="WhatsApp Business Account ID" value={wabaId} onChange={(e) => setWabaId(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Access Token" type="password" value={accessToken} onChange={(e) => setAccessToken(e.target.value)} />
+          <input style={fieldInputStyle} placeholder="App Secret of your Meta app (needed for replies and STOP)" type="password" autoComplete="new-password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} />
           <input style={fieldInputStyle} placeholder="Commerce Catalog ID (optional — enables product messages)" value={catalogId} onChange={(e) => setCatalogId(e.target.value)} />
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={saving}>
@@ -118,6 +149,14 @@ export default function WaConnectionSetup() {
 
   const accountList = (
     <>
+      {accounts.length > 0 && (
+        <div style={{ fontSize: '0.78rem', color: 'var(--dim)', marginBottom: '1rem' }}>
+          To receive replies and STOP, set this in your Meta app under WhatsApp, Configuration, Webhook, and subscribe to “messages”.
+          <div>Callback URL: <code style={{ userSelect: 'all' }}>{WHATSAPP_API}/webhook</code></div>
+          <div>Verify token: <code style={{ userSelect: 'all' }}>{verifyToken || 'not set on the server'}</code></div>
+          {secretNote && <div style={{ marginTop: '0.4rem' }}>{secretNote}</div>}
+        </div>
+      )}
       <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>
         {accounts.length > 0 ? 'Your connected numbers' : 'Connected Numbers'}
       </div>
@@ -140,6 +179,11 @@ export default function WaConnectionSetup() {
                 >
                   Remove
                 </button>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
+                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" placeholder="Meta App Secret (for replies and STOP)"
+                  value={secrets[a.id] || ''} onChange={(e) => setSecrets((prev) => ({ ...prev, [a.id]: e.target.value }))} />
+                <button type="button" className="cx-btn small" onClick={() => handleSaveSecret(a.id)} disabled={!(secrets[a.id] || '').trim()}>Save secret</button>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                 <input

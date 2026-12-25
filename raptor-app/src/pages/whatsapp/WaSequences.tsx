@@ -1,3 +1,4 @@
+import AddCrmContacts from '../../components/AddCrmContacts';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
@@ -102,15 +103,18 @@ export default function WaSequences() {
       if (tag) query = query.contains('tags', [tag]);
       const { data: contacts } = await query;
       const contactIds = (contacts || []).map((c) => c.id);
-      if (contactIds.length === 0) { alert('No matching contacts found.'); return; }
+      if (contactIds.length === 0) { alert('Nobody is in this number’s list yet. Use “Add my CRM contacts” above, or check the tag.'); return; }
 
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('Not signed in.');
-      await fetch(`${WHATSAPP_API}/sequences/${sequenceId}/enroll`, {
+      const resp = await fetch(`${WHATSAPP_API}/sequences/${sequenceId}/enroll`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
         body: JSON.stringify({ contact_ids: contactIds }),
       });
+      const out = await resp.json().catch(() => ({}));
+      if (!resp.ok) { alert(out.detail || 'Could not add them to the sequence.'); return; }
+      alert(`Added ${out.enrolled || 0} to the sequence.${out.already_enrolled ? ` ${out.already_enrolled} were already in it.` : ''}`);
       fetchSequences();
     } catch (err) {
       console.error('Failed to enroll contacts:', err);
@@ -131,6 +135,8 @@ export default function WaSequences() {
           {accounts.map((a) => (<option key={a.id} value={a.id}>{a.label}</option>))}
         </select>
       </div>
+
+      <AddCrmContacts channel="whatsapp" apiBase={WHATSAPP_API} accountId={accountId} />
 
       <WaTemplatePicker
         intro="Ready-made drip sequences for follow-ups, onboarding and win-backs. Each message must be approved by Meta first: copy the texts, submit them, then use the sequence."

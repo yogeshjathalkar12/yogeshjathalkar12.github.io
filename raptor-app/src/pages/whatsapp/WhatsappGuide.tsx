@@ -45,8 +45,9 @@ const SECTIONS: GuideSection[] = [
     intro: 'Without this step, you can send broadcasts, but you will never see a reply, and triggers and flows will never fire.',
     steps: [
       { title: 'In your Meta app', body: 'Go to WhatsApp → Configuration → Webhook.' },
-      { title: 'Callback URL', body: 'The backend\'s WhatsApp webhook endpoint (ask whoever runs the server for the exact URL — it is account-specific).' },
-      { title: 'Verify token', body: 'Must match the value the server has configured for webhook verification.' },
+      { title: 'Callback URL', body: 'Copy it from the Connection tab: it is shown above your connected numbers.' },
+      { title: 'Verify token', body: 'Copy it from the same place.' },
+      { title: 'App Secret', body: 'In your Meta app open App settings, then Basic, copy the App Secret and save it on the Connection tab. Without it, replies and STOP messages are refused.' },
       { title: 'Subscribe to messages', body: 'Subscribe the webhook to the "messages" field so inbound texts, button taps and delivery statuses all arrive.' },
     ],
   },
