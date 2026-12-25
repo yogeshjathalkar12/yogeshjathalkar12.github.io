@@ -34,7 +34,7 @@ export default function AddCrmContacts({ channel, apiBase, accountId, onAdded }:
       });
       if (people.length === 0) throw new Error(`No CRM contact${tag.trim() ? ' with that tag' : ''} has ${whatsapp ? 'a phone number' : 'an email address'}.`);
 
-      let added = 0, already = 0, unusable = 0;
+      let added = 0, confirmed = 0, already = 0, unusable = 0;
       for (let i = 0; i < people.length; i += BATCH) {
         const resp = await fetch(`${apiBase}/accounts/${accountId}/contacts`, {
           method: 'POST',
@@ -44,10 +44,11 @@ export default function AddCrmContacts({ channel, apiBase, accountId, onAdded }:
         const body = await resp.json().catch(() => ({}));
         if (!resp.ok) throw new Error(body.detail || `Could not add the contacts (${resp.status}).`);
         added += body.added || 0;
+        confirmed += body.confirmed || 0;
         already += body.already_there || 0;
         unusable += (body.without_usable_email || 0) + (body.without_usable_phone || 0);
       }
-      setMessage({ good: true, text: `Added ${added}. ${already} were already in the list.${unusable ? ` ${unusable} had no usable ${whatsapp ? 'phone number' : 'email address'}.` : ''}` });
+      setMessage({ good: true, text: `Added ${added}.${confirmed ? ` Marked ${confirmed} already listed as agreed.` : ''} ${already} needed no change.${unusable ? ` ${unusable} had no usable ${whatsapp ? 'phone number' : 'email address'}.` : ''}` });
       onAdded?.();
     } catch (err: any) {
       setMessage({ good: false, text: err.message || 'Could not add the contacts.' });

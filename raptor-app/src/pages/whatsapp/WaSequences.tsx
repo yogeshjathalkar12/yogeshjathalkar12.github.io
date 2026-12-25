@@ -114,7 +114,7 @@ export default function WaSequences() {
       });
       const out = await resp.json().catch(() => ({}));
       if (!resp.ok) { alert(out.detail || 'Could not add them to the sequence.'); return; }
-      alert(`Added ${out.enrolled || 0} to the sequence.${out.already_enrolled ? ` ${out.already_enrolled} were already in it.` : ''}`);
+      alert(`Added ${out.enrolled || 0} to the sequence.${out.already_enrolled ? ` ${out.already_enrolled} were already in it.` : ''}${out.not_confirmed ? ` ${out.not_confirmed} were left out because nobody confirmed they agreed: use “Add my CRM contacts” first.` : ''}`);
       fetchSequences();
     } catch (err) {
       console.error('Failed to enroll contacts:', err);
