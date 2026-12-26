@@ -15,7 +15,7 @@ const BOOK_PY = 'C:/Users/Asus/Desktop/shoonya origins tech/Raptor B2B/raptor/pr
 
 const URLS = ['https://www.shop.acme.co.in/about', 'acme.com', 'ACME.COM/Contact?x=1', 'http://acme.co.uk', 'https://sub.domain.example.org/a/b', 'localhost', '10.0.0.1', 'http://[::1]:8080/x',
   '', '   ', 'not a url', 'www.linkedin.com/company/acme', 'https://indiamart.com/acme', 'acme.com.au', 'x.co.th', 'https://acme.in:8443/p', 'foo..bar.com', '.acme.com.', 'acme', 'https://www2.acme.com'];
-const NAMES = ['Acme Pvt. Ltd.', 'ACME', 'The Acme Company', 'Müller GmbH', 'Ltd', '', 'Tata & Sons Ltd', 'KION India Private Limited', 'sumax enterprises', '  Xpressbee  Tech Hub ', 'A.B.C. Inc', 'Acme-Corp (Pune)', '123 Co', 'Ünïcode Name'];
+const NAMES = ['Acme Pvt. Ltd.', 'ACME', 'The Acme Company', 'Müller GmbH', 'Ltd', '', 'Tata & Sons Ltd', 'KION India Private Limited', 'sumax enterprises', '  Xpressbee  Tech Hub ', 'A.B.C. Inc', 'Acme-Corp (Pune)', '123 Co', 'Ünïcode Name', 'शून्य ओरिजिन्स प्रा. लि.', 'C&A', 'C-A', 'Smith & Co', 'A+ Tutors', '東京 株式会社', 'Cafe\u0301 Noir', '&'];
 const IDENTITIES = [
   { url: 'https://www.acme.in', company_name: 'Acme' }, { company_name: 'Acme Pvt Ltd' }, { url: 'https://linkedin.com/company/acme', company_name: 'Acme' },
   { url: 'https://acme.com', company_name: 'Acme', target_type: 'person' }, { display_name: 'Display Co', company_name: 'Other' }, { website: 'x.co.in', company_name: '' }, {}, { url: '', company_name: 'Ltd' },

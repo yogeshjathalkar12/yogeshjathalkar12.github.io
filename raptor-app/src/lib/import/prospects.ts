@@ -34,8 +34,11 @@ export function bookDomain(urlOrHost: string): string {
 }
 
 export function bookNormalizeName(name: string): string {
-  const words = (name || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  // letters of every script count (a name in Hindi used to become nothing at all), and "C&A" is not "C-A"
+  const text = (name || '').normalize('NFC').toLowerCase().replace(/&/g, ' and ').replace(/\+/g, ' plus ');
+  const words = text.split(/[^\p{L}\p{N}\p{M}]+/u).filter(Boolean);
   const kept = words.filter((w) => !SUFFIXES.has(w));
+  while (kept.length > 1 && (kept[kept.length - 1] === 'and' || kept[kept.length - 1] === 'plus')) kept.pop();
   return (kept.length ? kept : words).join(' ');
 }
 
