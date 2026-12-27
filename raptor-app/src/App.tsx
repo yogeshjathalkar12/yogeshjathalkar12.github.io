@@ -1,5 +1,5 @@
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { AuthProvider } from './hooks/AuthContext';
 import { ToastProvider } from './hooks/ToastContext';
 import { CreditsProvider } from './hooks/CreditsContext';
@@ -72,6 +72,9 @@ import Connections from './pages/connections/Connections';
 /* playground */
 import Playground from './pages/playground/Playground';
 
+// Shoonya's own page (its people only, checked in the database): loaded only when somebody opens it
+const UsageDashboard = lazy(() => import('./pages/shoonya/UsageDashboard'));
+
 function ToolFallback() {
   return (
     <div style={{ padding: '3rem', textAlign: 'center' }}>
@@ -96,6 +99,7 @@ export default function App() {
                     <Route path="/dashboard" element={<DashboardHome />} />
 
                     <Route path="/settings" element={<Settings />} />
+                    <Route path="/shoonya" element={<Suspense fallback={<ToolFallback />}><UsageDashboard /></Suspense>} />
 
                     <Route path="/crm" element={<CrmLayout />}>
                       <Route index element={<Navigate to="dashboard" replace />} />
