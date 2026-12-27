@@ -91,8 +91,8 @@ main .r-fine { font-size: 1rem; }
 /* ── the three programs ── */
 .r-get { position: relative; padding: calc(var(--bar) + 7vh) var(--edge) 12vh; text-align: center; }
 .r-get h2 { margin: 0 auto; max-width: 14em; }
-.r-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 4rem); max-width: 1500px; margin: 2vh auto 0; }
-.r-mini { display: block; width: 100%; aspect-ratio: 4 / 2.9; margin-bottom: 1.2rem; }
+.r-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.4vw, 3rem); max-width: 1500px; margin: 2vh auto 0; }
+.r-mini, .r-phone { display: block; width: 100%; aspect-ratio: 4 / 2.9; margin-bottom: 1.2rem; }
 .r-apps p { margin: 0.2rem 0 1.2rem; } .r-apps small { display: block; margin-top: 0.7rem; font-size: 0.95rem; color: var(--soft); }
 .r-get .r-fine { max-width: 46em; margin: 3.4rem auto 0; } .r-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 2.2rem; margin-top: 1rem; } .r-more a { padding: 0.6rem 0; }
 
@@ -128,7 +128,7 @@ main .r-fine { font-size: 1rem; }
   .r-mod img { aspect-ratio: 16 / 9; border-radius: 13px; box-shadow: none; } .r-mod h3 { margin: 0.9rem 0.4rem 0; font-size: 1.5rem; } .r-mod p { margin: 0.1rem 0.4rem 0; }
   .r-rail { padding: 12px 0.8rem 0; } .r-rail li { font-size: 0.8rem; padding-top: 10px; }
   .r-title { padding-top: calc(var(--bar) + 4svh); } .r-title h2 { position: relative; } .r-title h2::before { content: ''; position: absolute; z-index: -1; inset: -4rem calc(var(--edge) * -1); background: linear-gradient(rgba(var(--veil), 0), rgba(var(--veil), 0.92) 4rem, rgba(var(--veil), 0.92) calc(100% - 4rem), rgba(var(--veil), 0)); }
-  .r-apps { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; } .r-mini { max-width: 420px; margin: 0 auto; } .r-apps .r-btn { min-width: 70%; }
+  .r-apps { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; } .r-mini, .r-phone { max-width: 420px; margin: 0 auto; } .r-apps .r-btn { min-width: 70%; }
   #est { max-width: none; margin-top: 0.9rem; } main .r-fine { font-size: 0.92rem; line-height: 1.45; } .r-cost h2 { font-size: 1.9rem; } .r-cost > p { font-size: 1rem; }
   .r-tag { font-size: 0.88rem; padding: 0.35rem 0.6rem; }
 }
