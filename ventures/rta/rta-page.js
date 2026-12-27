@@ -363,3 +363,13 @@ window.addEventListener('keydown', e => {
         location.reload();
     }
 });
+
+// Downloads: through our own address, which does not run out on a slow line. If it does not answer, the GitHub links stay.
+fetch('https://rta-download.yogeshjathalkar.workers.dev/version').then((r) => (r.ok ? r.json() : {})).then((apps) => {
+  document.querySelectorAll('[data-app]').forEach((a) => {
+    const now = apps[a.dataset.app]; if (!now) return;
+    a.href = `https://rta-download.yogeshjathalkar.workers.dev/${a.dataset.app}`;
+    const size = a.querySelector('small') || a.parentElement.querySelector('small');
+    if (now.size) size.textContent = size.textContent.replace(/\d+ MB/, `${Math.round(now.size / 1e6)} MB`);
+  });
+}).catch(() => {});
