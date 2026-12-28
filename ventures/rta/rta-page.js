@@ -44,12 +44,13 @@ $('lightSwitch').addEventListener('click', () => {
 // ── every "book a demo" button opens the same form as the one in the header ──
 document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('click', () => document.querySelector('.bd-btn').click()));
 
-// ── demo film ──
-const film = document.querySelector('.r-film video'), box = $('filmBox');
-new IntersectionObserver(([e]) => { if (e.isIntersecting && !still && !box.open) film.play().catch(() => {}); else film.pause(); }, { threshold: 0.2 }).observe(film);
-document.querySelector('.r-film').addEventListener('click', () => { box.showModal(); film.pause(); const v = box.querySelector('video'); v.src = film.currentSrc || film.src; v.play().catch(() => {}); });
+// ── demo films: each plays silently while it is on screen; a click plays it from the start in a large window, with sound ──
+const films = [...document.querySelectorAll('.r-film video')], box = $('filmBox'), big = box.querySelector('video'), seen = new Set();
+const roll = () => films.forEach((v) => { if (seen.has(v) && !still && !box.open) v.play().catch(() => {}); else v.pause(); });
+const eye = new IntersectionObserver((all) => { all.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); roll(); }, { threshold: 0.2 });
+films.forEach((v) => { eye.observe(v); v.closest('.r-film').addEventListener('click', () => { box.showModal(); roll(); big.poster = v.poster; big.src = v.currentSrc || v.src; big.muted = false; big.play().catch(() => {}); }); });
 box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('button')) box.close(); });
-box.addEventListener('close', () => { box.querySelector('video').pause(); if (!still) film.play().catch(() => {}); });
+box.addEventListener('close', () => { big.pause(); roll(); });
 
 // ── one scroll through one building site ──
 // Every [data-shots] chapter holds its shots while its words stay; every [data-shot] block is in shot when it is in the middle.
@@ -124,7 +125,7 @@ function wake() { if (!raf) raf = requestAnimationFrame(tick); }
 function lampLit() { wake(); if (still) setTimeout(wake, 60); }
 function noModel() {                                                        // no 3D on this computer: pictures of the same shots
   root.classList.remove('has3d'); const d = document.createElement('div'); d.id = 'stills'; d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = [...new Set(order)].filter((n) => n !== 'apps' && n !== 'film').map((n) => `<img alt="" data-at="${n}" data-src="stills/${n}${upright.matches ? '-tall' : ''}.webp">`).join(''); body.prepend(d); scene.remove(); now = ''; root.classList.add('has3d'); words(goal().near);
+  d.innerHTML = [...new Set(order)].filter((n) => n !== 'apps' && !n.startsWith('film')).map((n) => `<img alt="" data-at="${n}" data-src="stills/${n}${upright.matches ? '-tall' : ''}.webp">`).join(''); body.prepend(d); scene.remove(); now = ''; root.classList.add('has3d'); words(goal().near);
   minis.forEach((c) => { const im = new Image(); im.src = `stills/app-${c.dataset.mini}.webp`; im.alt = ''; im.className = 'r-mini'; im.style.objectFit = 'contain'; c.replaceWith(im); });
 }
 let queued = false;
@@ -135,7 +136,7 @@ let wide = innerWidth, high = innerHeight;
 addEventListener('resize', () => { if (innerWidth === wide && Math.abs(innerHeight - high) < 130) return; wide = innerWidth; high = innerHeight; if (site) site.size(); measure(); now = ''; wake(); });
 new ResizeObserver(() => { measure(); wake(); }).observe(document.querySelector('main'));
 root.classList.add('has3d'); measure(); words(goal().near); where();
-import('./site.js?v=4').then((m) => { SHOTS = m.SHOTS; site = m.startSite(scene, { still, dark: () => body.classList.contains('dark-mode') }); window.rtaSite = site; wake(); }).catch((e) => { console.warn('3D not available:', e.message); noModel(); });
+import('./site.js?v=5').then((m) => { SHOTS = m.SHOTS; site = m.startSite(scene, { still, dark: () => body.classList.contains('dark-mode') }); window.rtaSite = site; wake(); }).catch((e) => { console.warn('3D not available:', e.message); noModel(); });
 scene.addEventListener('webglcontextlost', (e) => { e.preventDefault(); site = null; noModel(); });
 
 // a link to one part of the page: land again once the letters have loaded, because they change the height above it

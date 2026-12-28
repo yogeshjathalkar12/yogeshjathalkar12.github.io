@@ -21,8 +21,8 @@
     <link rel="stylesheet" href="rta-footer.css">
     <link rel="stylesheet" href="/book-demo.css?v=1">
     <link rel="stylesheet" href="/fonts/jost.css">
-    <link rel="stylesheet" href="rta-page.css?v=7">
-    <link rel="modulepreload" href="site.js?v=4"><link rel="modulepreload" href="three/three.module.min.js"><link rel="modulepreload" href="three/three.core.min.js">
+    <link rel="stylesheet" href="rta-page.css?v=8">
+    <link rel="modulepreload" href="site.js?v=5"><link rel="modulepreload" href="three/three.module.min.js"><link rel="modulepreload" href="three/three.core.min.js">
 </head>
 <body>
     <header class="site-header"></header>
@@ -104,6 +104,10 @@
         </div>
       </div></section>
 
+      <section class="r-reel" id="film-gate">
+        <button class="r-film" data-shot="filmGate" type="button" aria-label="Watch the RTA Logistics demo in a large window, with sound"><video muted loop playsinline preload="none" width="1920" height="1080" poster="/images/poster-rta-logistics-demo-2026-12.webp" src="/images/rta-logistics-demo-2026-12.webm" tabindex="-1"></video><span>Watch the demo</span></button>
+      </section>
+
       <section class="r-ch right" id="cameras" data-shots="watch gone" style="--n:1.7"><div class="r-pin">
         <div class="r-say r-beat" data-at="watch">
           <h2>Your cameras learn what belongs here.</h2>
@@ -131,7 +135,8 @@
       </div></section>
 
       <section class="r-reel" id="film">
-        <button class="r-film" data-shot="film" type="button" aria-label="Watch the rta camera demo in a large window"><video muted loop playsinline preload="metadata" width="1920" height="1024" poster="/images/poster-rta.webp" src="/images/construct-demo.webm" tabindex="-1"></video><span>Watch the demo</span></button>
+        <button class="r-film" data-shot="film" type="button" aria-label="Watch the RTA Security Module demo in a large window, with sound"><video muted loop playsinline preload="none" width="1920" height="1080" poster="/images/poster-rta-vision-demo-2026-12.webp" src="/images/rta-vision-demo-2026-12.webm" tabindex="-1"></video><span>Watch the demo</span></button>
+        <p class="r-credit"><a href="https://mixkit.co/free-stock-video/construction/" target="_blank" rel="noopener">Site footage: Mixkit</a></p>
       </section>
 
       <section class="r-ch" id="plan" data-shots="plan" style="--n:0.9"><div class="r-pin">
@@ -140,6 +145,10 @@
           <p>RTA SitePlanner draws your site to scale, with deliveries and alerts where they happened.</p>
         </div>
       </div></section>
+
+      <section class="r-reel" id="film-plan">
+        <button class="r-film" data-shot="filmPlan" type="button" aria-label="Watch the RTA SitePlanner demo in a large window, with sound"><video muted loop playsinline preload="none" width="1920" height="1080" poster="/images/poster-rta-siteplanner-demo-2026-12.webp" src="/images/rta-siteplanner-demo-2026-12.webm" tabindex="-1"></video><span>Watch the demo</span></button>
+      </section>
 
       <section class="r-life" id="lifecycle-section">
         <ol class="r-rail" id="rail" aria-hidden="true"><li>Plan</li><li>Mobilise</li><li>Build</li><li>Complete</li><li>Operate</li></ol>
@@ -705,6 +714,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <script src="/book-demo.js?v=2"></script>
 <script>ShoonyaBookDemo.init({ venture: 'rta', accent: 'var(--safety-yellow)', accentText: '#000', fixed: { top: '2.2rem', right: '290px' } });</script>
-<script src="rta-page.js?v=7"></script>
+<script src="rta-page.js?v=8"></script>
 </body>
 </html>

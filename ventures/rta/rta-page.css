@@ -52,7 +52,8 @@ main p a, .r-more a { color: var(--text-dark); font-weight: 600; text-decoration
 /* ── the film ── */
 .r-reel { padding: 18vh var(--edge) 30vh; display: grid; justify-items: center; }
 .r-film { position: relative; display: block; width: min(100%, 1240px, 126vh); padding: 0; border: 0; border-top: 5px solid var(--safety-yellow); border-radius: 6px 6px 16px 16px; overflow: hidden; background: #0b0b0b; cursor: pointer; box-shadow: 0 50px 90px -40px rgba(15, 23, 42, 0.65); }
-.r-film video { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1024; object-fit: cover; }
+.r-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.r-credit { margin: 0.7rem 0 0; font-size: 0.8rem; } .r-credit a { color: inherit; opacity: 0.75; }
 .r-film span { position: absolute; left: 1.1rem; bottom: 1.1rem; padding: 0.7rem 1.1rem; border-radius: 8px; background: var(--safety-yellow); color: #0f172a; font: 700 1rem 'Plus Jakarta Sans', sans-serif; }
 #filmBox { margin: auto; padding: 0; border: 0; width: min(96vw, 1600px); max-width: none; background: #0b0b0b; border-radius: 12px; overflow: hidden; }
 #filmBox::backdrop { background: rgba(8, 12, 22, 0.85); }
