@@ -30,8 +30,8 @@ function show(n) {
   at_ = n; cols[c].insertBefore(deal, cols[c].children[1]);
   board.scrollLeft = Math.max(0, cols[c].offsetLeft - (board.clientWidth - cols[c].offsetWidth) / 2);
   if (!calm && deal.animate) {
-    const to = deal.getBoundingClientRect();
-    if (from && n) deal.animate([{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px)` }, { transform: 'none' }], { duration: from.left === to.left && left0 === board.scrollLeft ? 0 : 650, easing: 'cubic-bezier(.3,1.2,.4,1)' });
+    const to = deal.getBoundingClientRect(), z = app.currentCSSZoom || 1; // the window is drawn a little smaller on computers
+    if (from && n) deal.animate([{ transform: `translate(${(from.left - to.left) / z}px,${(from.top - to.top) / z}px)` }, { transform: 'none' }], { duration: from.left === to.left && left0 === board.scrollLeft ? 0 : 650, easing: 'cubic-bezier(.3,1.2,.4,1)' });
     else deal.animate([{ transform: 'translateY(-26px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'ease-out' });
   }
   $('agentDid').textContent = did; $('agentText').textContent = text; go.textContent = label; agent.classList.toggle('ask', label === 'Approve');
