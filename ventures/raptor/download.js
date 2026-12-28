@@ -70,6 +70,7 @@
       '<button type="button" class="dl-option" data-os="mac">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>' +
       '<b>Mac</b><small>Apple Silicon &middot; v' + ver('mac') + '</small></button>' +
+      '<a class="dl-guide" href="/ventures/raptor/install-mac.html">Mac (Apple Silicon) beta install guide</a>' +
       '<button type="button" class="dl-option" data-os="android">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>' +
       '<b>Android</b><small>Phone app &middot; v0.4.0</small></button>' +
