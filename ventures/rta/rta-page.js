@@ -48,7 +48,7 @@ document.querySelectorAll('[data-demo]').forEach((b) => b.addEventListener('clic
 const films = [...document.querySelectorAll('.r-film video')], box = $('filmBox'), big = box.querySelector('video'), seen = new Set();
 const roll = () => films.forEach((v) => { if (seen.has(v) && !still && !box.open) v.play().catch(() => {}); else v.pause(); });
 const eye = new IntersectionObserver((all) => { all.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); roll(); }, { threshold: 0.2 });
-films.forEach((v) => { eye.observe(v); v.closest('.r-film').addEventListener('click', () => { box.showModal(); roll(); big.poster = v.poster; big.src = v.currentSrc || v.src; big.muted = false; big.play().catch(() => {}); }); });
+films.forEach((v) => { eye.observe(v); v.closest('.r-film').addEventListener('click', () => { box.showModal(); roll(); big.poster = v.poster; big.src = v.closest('.r-film').dataset.film; big.muted = false; big.play().catch(() => {}); }); });
 box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('button')) box.close(); });
 box.addEventListener('close', () => { big.pause(); roll(); });
 
@@ -67,8 +67,8 @@ function measure() {
       const names = el.dataset.shots.split(' '), room = Math.max(0, b.height - vh), part = room / names.length;
       names.forEach((name, i) => stops.push({ name, a: top + part * (i + (i ? 0.3 : 0.06)), b: top + part * (i + (i < names.length - 1 ? 0.7 : 0.94)) }));
     } else {
-      const mid = top + b.height / 2 - vh * (upright.matches && el.classList.contains('r-mod') ? 0.36 : 0.5) - (el.matches('.r-film') ? 45 : 0);
-      const more = el.matches('.r-get') ? Math.max(0, b.height - vh * 0.8) / 2 : 0;   // a block taller than the screen keeps its shot to the end
+      const mid = top + b.height / 2 - vh * (upright.matches && el.classList.contains('r-mod') ? 0.36 : 0.5);
+      const more = el.matches('.r-get, .r-reel') ? Math.max(0, b.height - vh * 0.8) / 2 : 0;   // a block taller than the screen keeps its shot to the end
       stops.push({ name: el.dataset.shot, a: mid - more - vh * 0.13, b: mid + more + vh * 0.13 });
     }
   });
@@ -125,7 +125,7 @@ function wake() { if (!raf) raf = requestAnimationFrame(tick); }
 function lampLit() { wake(); if (still) setTimeout(wake, 60); }
 function noModel() {                                                        // no 3D on this computer: pictures of the same shots
   root.classList.remove('has3d'); const d = document.createElement('div'); d.id = 'stills'; d.setAttribute('aria-hidden', 'true');
-  d.innerHTML = [...new Set(order)].filter((n) => n !== 'apps' && !n.startsWith('film')).map((n) => `<img alt="" data-at="${n}" data-src="stills/${n}${upright.matches ? '-tall' : ''}.webp">`).join(''); body.prepend(d); scene.remove(); now = ''; root.classList.add('has3d'); words(goal().near);
+  d.innerHTML = [...new Set(order)].filter((n) => n !== 'apps' && n !== 'film').map((n) => `<img alt="" data-at="${n}" data-src="stills/${n}${upright.matches ? '-tall' : ''}.webp">`).join(''); body.prepend(d); scene.remove(); now = ''; root.classList.add('has3d'); words(goal().near);
   minis.forEach((c) => { const im = new Image(); im.src = `stills/app-${c.dataset.mini}.webp`; im.alt = ''; im.className = 'r-mini'; im.style.objectFit = 'contain'; c.replaceWith(im); });
 }
 let queued = false;
@@ -136,7 +136,7 @@ let wide = innerWidth, high = innerHeight;
 addEventListener('resize', () => { if (innerWidth === wide && Math.abs(innerHeight - high) < 130) return; wide = innerWidth; high = innerHeight; if (site) site.size(); measure(); now = ''; wake(); });
 new ResizeObserver(() => { measure(); wake(); }).observe(document.querySelector('main'));
 root.classList.add('has3d'); measure(); words(goal().near); where();
-import('./site.js?v=5').then((m) => { SHOTS = m.SHOTS; site = m.startSite(scene, { still, dark: () => body.classList.contains('dark-mode') }); window.rtaSite = site; wake(); }).catch((e) => { console.warn('3D not available:', e.message); noModel(); });
+import('./site.js?v=6').then((m) => { SHOTS = m.SHOTS; site = m.startSite(scene, { still, dark: () => body.classList.contains('dark-mode') }); window.rtaSite = site; wake(); }).catch((e) => { console.warn('3D not available:', e.message); noModel(); });
 scene.addEventListener('webglcontextlost', (e) => { e.preventDefault(); site = null; noModel(); });
 
 // a link to one part of the page: land again once the letters have loaded, because they change the height above it

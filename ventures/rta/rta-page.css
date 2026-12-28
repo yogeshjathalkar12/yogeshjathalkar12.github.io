@@ -50,11 +50,12 @@ main p a, .r-more a { color: var(--text-dark); font-weight: 600; text-decoration
 .r-open { align-self: start; margin-top: clamp(1.5rem, 9vh, 7rem); width: min(56vw, 1040px); }
 
 /* ── the film ── */
-.r-reel { padding: 18vh var(--edge) 30vh; display: grid; justify-items: center; }
-.r-film { position: relative; display: block; width: min(100%, 1240px, 126vh); padding: 0; border: 0; border-top: 5px solid var(--safety-yellow); border-radius: 6px 6px 16px 16px; overflow: hidden; background: #0b0b0b; cursor: pointer; box-shadow: 0 50px 90px -40px rgba(15, 23, 42, 0.65); }
+.r-reel { padding: 16vh var(--edge) 22vh; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 2.4rem); align-items: start; max-width: 1640px; margin: 0 auto; }
+.r-reel figure { margin: 0; } .r-reel h3 { margin: 1.1rem 0 0; font-size: 1.45rem; } .r-reel p { margin: 0.25rem 0 0; } .r-reel p, .r-credit { font-size: 1.05rem; }
+.r-film { position: relative; display: block; width: 100%; padding: 0; border: 0; border-top: 4px solid var(--safety-yellow); border-radius: 6px 6px 14px 14px; overflow: hidden; background: #0b0b0b; cursor: pointer; box-shadow: 0 34px 60px -30px rgba(15, 23, 42, 0.6); }
 .r-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.r-credit { margin: 0.7rem 0 0; font-size: 0.8rem; } .r-credit a { color: inherit; opacity: 0.75; }
-.r-film span { position: absolute; left: 1.1rem; bottom: 1.1rem; padding: 0.7rem 1.1rem; border-radius: 8px; background: var(--safety-yellow); color: #0f172a; font: 700 1rem 'Plus Jakarta Sans', sans-serif; }
+.r-film span { position: absolute; left: 0.7rem; bottom: 0.7rem; padding: 0.5rem 0.85rem; border-radius: 7px; background: var(--safety-yellow); color: #0f172a; font: 700 0.92rem 'Plus Jakarta Sans', sans-serif; }
+.r-reel .r-credit { display: inline-block; margin-top: 0.3rem; font-size: 0.8rem; color: inherit; opacity: 0.7; }
 #filmBox { margin: auto; padding: 0; border: 0; width: min(96vw, 1600px); max-width: none; background: #0b0b0b; border-radius: 12px; overflow: hidden; }
 #filmBox::backdrop { background: rgba(8, 12, 22, 0.85); }
 #filmBox video { display: block; width: 100%; max-height: 90vh; }
@@ -124,7 +125,7 @@ main .r-fine { font-size: 1rem; }
   .r-say > p { margin-top: 0.8rem; width: auto; } .r-acts { margin-top: 1.3rem; }
   .r-open { align-self: start; margin-top: 1.5rem; } .r-open::before { inset: -3rem calc(var(--edge) * -1) -5rem; background: linear-gradient(rgba(var(--veil), 0.95) 72%, rgba(var(--veil), 0)); }
   .r-end .r-pin { align-items: start; } .r-end .r-say { align-self: start; margin-top: 2.5rem; } .r-end .r-say::before { display: none; }
-  .r-reel { padding: 6svh 0.8rem 30svh; } .r-film { width: 100%; }
+  .r-reel { padding: 6svh 0.8rem 16svh; grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
   .r-mod { min-height: 118svh; align-items: flex-end; padding-bottom: 96px; } .r-mod a { width: 100%; max-width: 560px; margin: 0 auto; padding: 0.7rem 0.7rem 1rem; border-radius: 20px; background: var(--surface); box-shadow: 0 30px 60px -30px rgba(15, 23, 42, 0.5); }
   .r-mod img { aspect-ratio: 16 / 9; border-radius: 13px; box-shadow: none; } .r-mod h3 { margin: 0.9rem 0.4rem 0; font-size: 1.5rem; } .r-mod p { margin: 0.1rem 0.4rem 0; }
   .r-rail { padding: 12px 0.8rem 0; } .r-rail li { font-size: 0.8rem; padding-top: 10px; }
