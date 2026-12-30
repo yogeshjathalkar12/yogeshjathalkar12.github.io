@@ -1,350 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shakti | Defence | Shoonya Origins</title>
-    <meta name="description" content="Shakti is the defence venture of Shoonya Origins: automated technology for unmanned defence, wearable smart devices for combat environments, and the computing systems that connect them.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #000000;
-            --surface: #0a0a0a;
-            --surface-highlight: #111111;
-            --border: #222222;
-            --text-main: #e0e0e0;
-            --text-muted: #8a8a8a;
-            --accent: #ffffff;
-            --spacing: 2rem;
-            --ok: #ffffff;
-            --pending: #9a9a9a;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-
-        a { color: inherit; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--spacing); }
-
-        nav {
-            padding: 2rem 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 4rem;
-        }
-        .back-link { text-decoration: none; color: var(--text-muted); font-size: 0.8rem; font-family: 'Space Mono', monospace; letter-spacing: 1px; transition: color 0.3s; }
-        .back-link:hover, .back-link:focus-visible { color: var(--accent); }
-        .brand { font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; border: 1px solid var(--text-muted); padding: 0.5rem 1rem; }
-
-        .hero { padding: 6rem 0; border-bottom: 1px solid var(--border); }
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 7rem);
-            font-weight: 900;
-            line-height: 0.9;
-            margin-bottom: 2rem;
-            letter-spacing: -4px;
-            text-transform: uppercase;
-        }
-        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 760px; margin-bottom: 3rem; }
-        .hero-tags { display: flex; gap: 1rem; font-family: 'Space Mono', monospace; font-size: 0.75rem; text-transform: uppercase; flex-wrap: wrap; }
-        .hero-tag { border: 1px solid var(--border); padding: 0.5rem 1rem; background: var(--surface); }
-
-        .section { margin: 6rem 0; }
-        .section-header {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;
-        }
-        .section-title { font-family: 'Space Mono', monospace; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
-        .section-index { color: var(--text-muted); font-family: 'Space Mono', monospace; }
-        .lead { color: var(--text-muted); max-width: 760px; margin-bottom: 2.5rem; font-size: 1.05rem; }
-
-        /* what we do */
-        .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
-        .pillar { background: var(--bg); padding: 3rem 2.5rem; }
-        .pillar .n { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 1.5rem; letter-spacing: 1px; }
-        .pillar h3 { font-size: 1.35rem; margin-bottom: 1rem; color: var(--accent); letter-spacing: -0.5px; }
-        .pillar p { color: var(--text-muted); font-size: 0.97rem; }
-        .section-more { margin-top: 2rem; }
-
-        /* projects */
-        .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem; }
-        .project-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 2.5rem;
-            display: flex;
-            flex-direction: column;
-            transition: border-color 0.3s;
-        }
-        .project-card:hover { border-color: var(--text-muted); }
-        .project-meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; font-family: 'Space Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
-        .project-tag { color: var(--text-muted); }
-        .project-status { color: var(--pending); }
-        .project-card h3 { font-size: 1.9rem; font-weight: 900; letter-spacing: -1px; margin-bottom: 1rem; text-transform: uppercase; }
-        .project-card p { color: var(--text-muted); font-size: 0.97rem; margin-bottom: 1.25rem; }
-        .project-card .context { font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 1rem; margin-top: auto; margin-bottom: 1.5rem; }
-        .project-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-        .btn {
-            font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
-            text-decoration: none; color: var(--accent); border: 1px solid var(--text-muted); padding: 0.6rem 1.1rem;
-            transition: background 0.3s, color 0.3s;
-        }
-        .btn:hover, .btn:focus-visible { background: var(--accent); color: #000; }
-
-        .notice {
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--pending);
-            background: var(--surface);
-            padding: 1.25rem 1.5rem;
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-        .notice strong { color: var(--text-main); }
-
-        footer { padding: 4rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.8rem; }
-        .footer-logo { font-family: 'Space Mono', monospace; font-weight: 700; margin-bottom: 1rem; color: var(--accent); letter-spacing: 2px; }
-
-        @media (max-width: 768px) {
-            .hero { padding: 4rem 0; }
-            .hero h1 { letter-spacing: -2px; }
-            .pillar { padding: 2rem 1.5rem; }
-            .projects { grid-template-columns: 1fr; }
-            .project-card { padding: 2rem 1.5rem; }
-        }
-        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-    </style>
-    <link rel="stylesheet" href="shakti-theme.css?v=5">
-    <link rel="stylesheet" href="shakti-start.css?v=3">
-    <script src="shakti-theme.js?v=1"></script>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=1">
-    <link rel="shortcut icon" href="favicon.ico?v=1">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XV0W5ZV0RQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XV0W5ZV0RQ');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shakti | Defence | Shoonya Origins</title>
+<meta name="description" content="Shakti is the defence venture of Shoonya Origins: next-generation automated technology for unmanned defence, wearable smart devices for combat environments, and the computing systems that connect them.">
+<script>try{if(localStorage.getItem('shakti-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="/ventures/shakti/favicon.svg?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/ventures/shakti/favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="/ventures/shakti/favicon-192.png?v=1">
+<link rel="shortcut icon" href="/ventures/shakti/favicon.ico?v=1">
+<link rel="apple-touch-icon" href="/ventures/shakti/apple-touch-icon.png?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/shakti/page.css?v=1">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/shakti/"><img src="/ventures/shakti/shakti-logo.svg" alt="" width="36" height="36"><span>Shakti</span></a>
+  <div class="links"><a href="#what-we-do">What we do</a><a href="#projects">Projects</a><a href="/">Shoonya Origins</a></div>
+  <a class="btn" href="/#contact">Contact</a>
+  <button class="theme" id="themeToggle" type="button" aria-label="Switch between light and dark"></button>
+</nav>
+<main id="main">
+<section class="hero"><div class="wrap head">
+  <h1>Courage is human. <span>The risk shouldn’t have to be.</span></h1>
+  <p class="lede">We build next-generation automated technology for unmanned defence, wearable smart devices for combat environments, and the computing systems that connect them.</p>
+  <div class="acts"><a class="btn" href="#projects">See Our Work</a><a class="btn-ghost" href="/ventures/shakti/what-we-do.html">What We Do</a></div>
+</div><div class="stage lift" data-m="lift"><canvas role="img" aria-label="3D model of the SAMPATI balloon"></canvas></div></section>
 
-    <!-- top bar: name on the left, links in the middle, light/dark button on the right (added by shakti-theme.js) -->
-    <nav class="so-bar" aria-label="Shakti">
-        <a class="brand" href="index.html">SHAKTI</a>
-        <ul class="nav-links">
-            <li><a href="#what-we-do">What we do</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="../../index.html">Shoonya Origins</a></li>
-        </ul>
-    </nav>
+<section id="what-we-do"><div class="wrap">
+  <h2 class="big">Send machines into danger first. Give people the full picture before they follow.</h2>
+  <ul class="three"><li><h3>Unmanned &amp; automated systems</h3><p>Ground and aerial platforms, and persistent sensing systems, that take on dull, dirty and dangerous work so fewer people have to.</p></li><li><h3>Wearable smart devices</h3><p>Compact devices for people in the field, built for combat conditions, that improve awareness and communication when it matters most.</p></li><li><h3>Computing systems</h3><p>Software and computing that turn raw sensor data into clear, usable information where the work is actually happening.</p></li></ul>
+</div></section>
 
-    <div class="container">
-        <section class="hero so-hero">
-            <p class="so-intro">The defence venture of Shoonya Origins.</p>
-            <h1><span class="so-h1-a">Courage is human.</span> <span class="so-h1-b">The risk shouldn&rsquo;t have to be.</span></h1>
-            <p class="so-sub">We build next-generation automated technology for unmanned defence, wearable smart devices for combat environments, and the computing systems that connect them.</p>
-            <div class="so-trio">
-                <div>
-                    <h3>Unmanned &amp; automated systems</h3>
-                    <p>Ground and aerial platforms and persistent sensing that take on dull, dirty and dangerous work.</p>
-                </div>
-                <div>
-                    <h3>Wearable smart devices</h3>
-                    <p>Compact devices for people in the field, built for combat conditions.</p>
-                </div>
-                <div>
-                    <h3>Computing systems</h3>
-                    <p>Software that turns raw sensor data into clear, usable information.</p>
-                </div>
-            </div>
-        </section>
+<section class="tint" id="projects"><div class="wrap">
+  <h2>What we are building</h2>
+  <p class="lede">Some of our systems for land, sea, air and space. The models and videos show designs and simulations.</p>
+  <div class="projects"><article id="sampati"><div class="work"><div class="stage " data-m="sampati"><canvas role="img" aria-label="3D model of the SAMPATI balloon, with its payload and motors moving apart"></canvas></div><div class="about"><p class="tag"><b>SAMPATI</b> Surveillance · Electronic support</p><h3>Find hostile radars across mountain borders, without relying on satellites.</h3><p>A network of tethered, helium-assisted aerostats listens for radar along high-altitude borders. By comparing when each one hears the same signal, it works out where the radar is.</p><p>It can watch over mountain borders, coastlines and islands, and help protect air bases and forward posts.</p><p class="st"><a href="/ventures/shakti/sampati.html" aria-label="SAMPATI: Overview">Overview</a></p></div></div><div class="vids"><button type="button" class="vid" data-v="/ventures/shakti/videos/sampati-1.mp4" data-t="SAMPATI: The balloon and its vehicle" aria-label="Play video. SAMPATI: The balloon and its vehicle"><span class="shot"><img src="/ventures/shakti/videos/sampati-1.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The balloon and its vehicle</span></button><button type="button" class="vid" data-v="/ventures/shakti/videos/sampati-2.mp4" data-t="SAMPATI: Finding radars, in simulation" aria-label="Play video. SAMPATI: Finding radars, in simulation"><span class="shot"><img src="/ventures/shakti/videos/sampati-2.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">Finding radars, in simulation</span></button></div></article><article id="vahak-ai"><div class="work"><div class="stage " data-m="vahak"><canvas role="img" aria-label="3D model of the VAHAK-AI truck, showing the self-driving kit inside it"></canvas></div><div class="about"><p class="tag"><b>VAHAK-AI</b> Logistics · Autonomous trucks</p><h3>Turn the trucks the Army already owns into self-driving convoys.</h3><p>A retrofit kit and software that drives over rough terrain, keeps its position when satellite signals are jammed, and moves several trucks together as one convoy.</p><p>It is meant for Army supply runs through mountains, deserts and jungle. The same kit can also serve disaster relief and mining.</p><p class="st"><a href="/ventures/shakti/vahak-ai.html" aria-label="VAHAK-AI: Overview">Overview</a></p></div></div><div class="vids"><button type="button" class="vid" data-v="/ventures/shakti/videos/vahak-1.mp4" data-t="VAHAK-AI: The truck, its sensors and the convoy" aria-label="Play video. VAHAK-AI: The truck, its sensors and the convoy"><span class="shot"><img src="/ventures/shakti/videos/vahak-1.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The truck, its sensors and the convoy</span></button><button type="button" class="vid" data-v="/ventures/shakti/videos/vahak-2.mp4" data-t="VAHAK-AI: The kit and the command dashboard" aria-label="Play video. VAHAK-AI: The kit and the command dashboard"><span class="shot"><img src="/ventures/shakti/videos/vahak-2.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The kit and the command dashboard</span></button></div></article><article id="astrr-system"><div class="work"><div class="stage " data-m="astrr"><canvas role="img" aria-label="3D globe with satellites in orbit and a watch zone"></canvas></div><div class="about"><p class="tag"><b>ASTRR-SYSTEM</b> Space domain awareness · Air Force</p><h3>An independent view of what is in orbit, and what is coming down.</h3><p>It warns of collisions, hostile satellite moves, falling debris and missile launches, so that space awareness does not depend on foreign data.</p><p>It supports Air Force space operations, helps protect friendly satellites, and can be used to train operators.</p><p class="st"><a href="/ventures/shakti/astrr-system.html" aria-label="ASTRR-SYSTEM: Overview">Overview</a></p></div></div><div class="vids"><button type="button" class="vid" data-v="/ventures/shakti/videos/astrr-1.mp4" data-t="ASTRR-SYSTEM: Watching the sky above a region" aria-label="Play video. ASTRR-SYSTEM: Watching the sky above a region"><span class="shot"><img src="/ventures/shakti/videos/astrr-1.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">Watching the sky above a region</span></button><button type="button" class="vid" data-v="/ventures/shakti/videos/astrr-2.mp4" data-t="ASTRR-SYSTEM: Close approaches and unknown objects" aria-label="Play video. ASTRR-SYSTEM: Close approaches and unknown objects"><span class="shot"><img src="/ventures/shakti/videos/astrr-2.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">Close approaches and unknown objects</span></button></div></article><article id="ignis-cognitive"><div class="work"><div class="stage " data-m="ignis"><canvas role="img" aria-label="3D model of the IGNIS-COGNITIVE vehicle raising its mast"></canvas></div><div class="about"><p class="tag"><b>IGNIS-COGNITIVE</b> Electronic warfare · Cognitive systems</p><h3>Recognise an unfamiliar radar, and advise the operator in time to act.</h3><p>The software learns new radar emitters as it hears them, uses the terrain to understand what they are doing, and recommends a response. A human operator always makes the final decision.</p><p>It is made for electronic warfare and signals intelligence teams, and for watching borders and coasts.</p><p class="st"><a href="/ventures/shakti/ignis-cognitive.html" aria-label="IGNIS-COGNITIVE: Overview">Overview</a></p></div></div><div class="vids"><button type="button" class="vid" data-v="/ventures/shakti/videos/ignis-1.mp4" data-t="IGNIS-COGNITIVE: The vehicle and the command centre" aria-label="Play video. IGNIS-COGNITIVE: The vehicle and the command centre"><span class="shot"><img src="/ventures/shakti/videos/ignis-1.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The vehicle and the command centre</span></button><button type="button" class="vid" data-v="/ventures/shakti/videos/ignis-2.mp4" data-t="IGNIS-COGNITIVE: The direction-finding head" aria-label="Play video. IGNIS-COGNITIVE: The direction-finding head"><span class="shot"><img src="/ventures/shakti/videos/ignis-2.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The direction-finding head</span></button></div></article><article id="netra"><div class="work"><div class="stage " data-m="netra"><canvas role="img" aria-label="3D picture of many separate reports joining into one"></canvas></div><div class="about"><p class="tag"><b>NETRA</b> Open-source intelligence · Analysis</p><h3>Turn scattered public reports into one briefing, with every finding traced to its source.</h3><p>It gathers public news and social media, checks how far each source can be trusted, spots edited or fake images, and shows what is happening, where and when. Analysts make the final call, and everything runs on the user’s own computer.</p><p>Defence intelligence, disaster response, police and fact-checking teams can all work from the same picture.</p></div></div><div class="vids"><button type="button" class="vid" data-v="/ventures/shakti/videos/netra-1.mp4" data-t="NETRA: From many reports to one briefing" aria-label="Play video. NETRA: From many reports to one briefing"><span class="shot"><img src="/ventures/shakti/videos/netra-1.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">From many reports to one briefing</span></button><button type="button" class="vid" data-v="/ventures/shakti/videos/netra-2.mp4" data-t="NETRA: Tracing a rumour to its source" aria-label="Play video. NETRA: Tracing a rumour to its source"><span class="shot"><img src="/ventures/shakti/videos/netra-2.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">Tracing a rumour to its source</span></button></div></article><article id="astra-q"><div class="work"><div class="stage " data-m="astraq"><canvas role="img" aria-label="3D model of the ASTRA-Q laboratory table with its light paths"></canvas></div><div class="about"><p class="tag"><b>ASTRA-Q</b> Quantum sensing · Navy radar</p><h3>Pick out faint targets through noise and jamming, using linked photons.</h3><p>Our quantum radar sends out one half of a pair of entangled photons and keeps the other half at home. Matching the two reveals targets that heavy background noise and barrage jamming would hide. The photon source runs at room temperature.</p><p>It is aimed at naval surveillance, and the same photon source can support secure communication and research in quantum imaging.</p></div></div><div class="vids"><button type="button" class="vid" data-v="/ventures/shakti/videos/astraq-1.mp4" data-t="ASTRA-Q: The laboratory set-up" aria-label="Play video. ASTRA-Q: The laboratory set-up"><span class="shot"><img src="/ventures/shakti/videos/astraq-1.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The laboratory set-up</span></button><button type="button" class="vid" data-v="/ventures/shakti/videos/astraq-2.mp4" data-t="ASTRA-Q: Making it fit on a ship" aria-label="Play video. ASTRA-Q: Making it fit on a ship"><span class="shot"><img src="/ventures/shakti/videos/astraq-2.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">Making it fit on a ship</span></button></div></article></div>
+</div></section>
 
-        <section class="section" id="what-we-do">
-            <div class="section-header">
-                <span class="section-title">What we do</span>
-                <span class="section-index">01</span>
-            </div>
-            <p class="lead">Shakti works on technology that keeps people out of harm&rsquo;s way and gives those who must be there a clearer picture of what is around them.</p>
-            <div class="pillars">
-                <div class="pillar">
-                    <span class="n">01</span>
-                    <h3>Unmanned &amp; automated systems</h3>
-                    <p>Ground and aerial platforms, and persistent sensing systems, that take on dull, dirty and dangerous work so fewer people have to.</p>
-                </div>
-                <div class="pillar">
-                    <span class="n">02</span>
-                    <h3>Wearable smart devices</h3>
-                    <p>Compact devices for people in the field, built for combat conditions, that improve awareness and communication when it matters most.</p>
-                </div>
-                <div class="pillar">
-                    <span class="n">03</span>
-                    <h3>Computing systems</h3>
-                    <p>Software and computing that turn raw sensor data into clear, usable information where the work is actually happening.</p>
-                </div>
-            </div>
-            <div class="section-more">
-                <a class="btn" href="what-we-do.html">What we do, in more detail</a>
-            </div>
-        </section>
+<section class="band"><div class="wrap split">
+  <h2>Built for defence forces, and the programmes that equip them.</h2>
+  <div><p class="lede">Where we can, we build so that a capability does not depend on systems controlled by anyone else.</p>
+  <div class="acts"><a class="btn" href="/#contact">Contact Us</a></div></div>
+</div></section>
 
-        <section class="section" id="projects">
-            <div class="section-header">
-                <span class="section-title">Projects</span>
-                <span class="section-index">02</span>
-            </div>
-
-            <div class="projects">
-
-                <!-- ===== PROJECT CARDS START: add new projects below, one <article> per project ===== -->
-
-                <article class="project-card" id="sampati">
-                    <div class="project-meta">
-                        <span class="project-tag">Surveillance &middot; Electronic support</span>
-                        <span class="project-status">Design &amp; software stage</span>
-                    </div>
-                    <h3>SAMPATI</h3>
-                    <p>A network of tethered, helium-assisted aerostats that listens for radar emissions along high-altitude borders. By comparing when each node hears the same signal, it works out where the emitter is, without relying on satellites.</p>
-                    <p class="context">Developed against the iDEX Prime challenge on UAS-based electronic support for hilly and high-altitude terrain. The processing and control software is built and verified in simulation; field hardware is the next stage.</p>
-                    <div class="project-links">
-                        <a class="btn" href="sampati.html">Overview</a>
-                        <a class="btn" href="sampati-software.html">Software status</a>
-                    </div>
-                </article>
-
-                <article class="project-card" id="vahak-ai">
-                    <div class="project-meta">
-                        <span class="project-tag">Logistics &middot; Autonomous trucks</span>
-                        <span class="project-status">Software stage</span>
-                    </div>
-                    <h3>VAHAK-AI</h3>
-                    <p>A retrofit kit and software stack that lets existing Army heavy trucks drive themselves over rough terrain, keep navigating when satellite signals are jammed, and move as a coordinated convoy.</p>
-                    <p class="context">Proposed against the iDEX ADITI 4.0 challenge on autonomous load carrier trucks. The vehicle software and command dashboard are built; it has not yet been run on a vehicle.</p>
-                    <div class="project-links">
-                        <a class="btn" href="vahak-ai.html">Overview</a>
-                    </div>
-                </article>
-
-                <article class="project-card" id="astrr-system">
-                    <div class="project-meta">
-                        <span class="project-tag">Space domain awareness &middot; Air Force</span>
-                        <span class="project-status">Software stage</span>
-                    </div>
-                    <h3>ASTRR-SYSTEM</h3>
-                    <p>A system that gives the Indian Air Force its own picture of what is in orbit and what is coming down, so space awareness does not depend on foreign data. It warns of collisions, hostile satellite moves, falling debris and missile launches.</p>
-                    <p class="context">Proposed against the iDEX ADITI 4.0 challenge on space domain training, surveillance and operations.</p>
-                    <div class="project-links">
-                        <a class="btn" href="astrr-system.html">Overview</a>
-                    </div>
-                </article>
-
-                <article class="project-card" id="ignis-cognitive">
-                    <div class="project-meta">
-                        <span class="project-tag">Electronic warfare &middot; Cognitive systems</span>
-                        <span class="project-status">Software stage</span>
-                    </div>
-                    <h3>IGNIS-COGNITIVE</h3>
-                    <p>A software system that learns to recognise unfamiliar radar emitters, uses terrain to understand what they are doing, and recommends a response to a human operator, who always makes the final decision.</p>
-                    <p class="context">Proposed against the iDEX ADITI 4.0 challenge on cognitive electronic warfare. The software is built and tested on simulated data only; testing on real recordings and field hardware are the next stages.</p>
-                    <div class="project-links">
-                        <a class="btn" href="ignis-cognitive.html">Overview</a>
-                    </div>
-                </article>
-
-                <article class="project-card" id="netra">
-                    <div class="project-meta">
-                        <span class="project-tag">Open-source intelligence &middot; Analysis</span>
-                        <span class="project-status">Prototype stage</span>
-                    </div>
-                    <h3>NETRA</h3>
-                    <p>A desktop system that gathers public news and social media, checks how far each source can be trusted, spots edited or fake images, and shows what is happening, where and when. Every finding points back to the report behind it, and analysts make the final call. It runs entirely on the user&rsquo;s own computer.</p>
-                    <p class="context">Prepared against the Indian Air Force problem statement on AI-based open-source intelligence analysis and monitoring. Built and tested on simulated data only; trials on live collected material are the next stage.</p>
-                </article>
-
-                <article class="project-card" id="astra-q">
-                    <div class="project-meta">
-                        <span class="project-tag">Quantum sensing &middot; Navy radar</span>
-                        <span class="project-status">Simulation stage</span>
-                    </div>
-                    <h3>ASTRA-Q</h3>
-                    <p>A quantum radar demonstrator that sends out one half of a pair of linked (entangled) photons and keeps the other half at home. Matching the two lets it pick out faint, hard-to-see targets in heavy background noise and barrage jamming. The photon source runs at room temperature.</p>
-                    <p class="context">Proposed against the iDEX ADITI 4.0 challenge on a sovereign quantum radar for the Indian Navy. Every module has been modelled and checked in a physics simulation; the laboratory hardware is the next stage.</p>
-                </article>
-
-                <!--
-                TEMPLATE for the next project (copy, fill in, paste above the PROJECT CARDS END marker):
-
-                <article class="project-card" id="project-id">
-                    <div class="project-meta">
-                        <span class="project-tag">Domain &middot; Type</span>
-                        <span class="project-status">Stage, stated honestly (e.g. Concept / Prototype / Field trials)</span>
-                    </div>
-                    <h3>PROJECT NAME</h3>
-                    <p>One or two sentences on WHAT it is and WHAT it is for. No design internals.</p>
-                    <p class="context">Optional: one line of context (programme, partner, current status).</p>
-                    <div class="project-links">
-                        <a class="btn" href="project-page.html">Overview</a>
-                    </div>
-                </article>
-                -->
-
-                <!-- ===== PROJECT CARDS END ===== -->
-
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="notice">
-                <strong>Informational only.</strong> Shakti pages describe research and development. We do not host tactical software on this site, and Shakti models are theoretical and not certified for live defence use. See the <a href="../../about/disclaimer.html">disclaimer</a>.
-            </div>
-        </section>
-
-        <footer class="so-sfooter">
-            <div class="so-sfooter-grid">
-                <div class="so-sf-brand">
-                    <a class="so-sf-name" href="index.html">SHAKTI</a>
-                    <p class="so-sf-line">Courage is human. The risk shouldn&rsquo;t have to be.</p>
-                    <p class="so-sf-by">A Shoonya Origins venture &middot; Pune, India</p>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Projects</h4>
-                    <a href="sampati.html">SAMPATI</a>
-                    <a href="sampati-software.html">SAMPATI software</a>
-                    <a href="vahak-ai.html">VAHAK-AI</a>
-                    <a href="astrr-system.html">ASTRR-SYSTEM</a>
-                    <a href="index.html#projects">All projects</a>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Shakti</h4>
-                    <a href="index.html">Overview</a>
-                    <a href="what-we-do.html">What we do</a>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Shoonya Origins</h4>
-                    <a href="../../index.html">Home</a>
-                    <a href="../../about/">About</a>
-                    <a href="../../index.html#contact">Contact</a>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Legal</h4>
-                    <a href="../../about/privacy.html">Privacy Policy</a>
-                    <a href="../../about/terms.html">Terms of Service</a>
-                    <a href="../../about/disclaimer.html">Legal Disclaimer</a>
-                </div>
-            </div>
-            <div class="so-sf-bottom">
-                <p>&copy; 2026 Shoonya Origins. All Rights Reserved.</p>
-                <p>Informational only. Shakti pages describe research and development; the models are theoretical and not certified for live defence use.</p>
-            </div>
-        </footer>
-    </div>
-
+<section class="notice"><div class="wrap"><p><b>Informational only.</b> Shakti pages describe research and development. We do not host tactical software on this site, and Shakti models are theoretical and not certified for live defence use. See the <a href="/about/disclaimer.html">disclaimer</a>.</p></div></section>
+<dialog class="player" id="player" aria-labelledby="playerT"><div class="ph"><p id="playerT"></p><button type="button" id="playerX">Close</button></div><video controls playsinline preload="none"></video></dialog>
+<script type="module" src="/ventures/shakti/models.js?v=9"></script>
+<script>(function(){var d=document.getElementById('player'),v=d.querySelector('video'),t=document.getElementById('playerT');document.querySelectorAll('.vid').forEach(function(b){b.onclick=function(){t.textContent=b.dataset.t;v.poster=b.querySelector('img').src;v.src=b.dataset.v;d.showModal();var p=v.play();if(p)p.catch(function(){})}});document.getElementById('playerX').onclick=function(){d.close()};d.onclick=function(e){if(e.target===d)d.close()};d.onclose=function(){if(d.open)return;v.pause();v.removeAttribute('src');v.load()}})()</script>
+</main>
+<footer class="foot"><div class="fg"><div><a class="logo" href="/ventures/shakti/"><img src="/ventures/shakti/shakti-logo.svg" alt="" width="36" height="36"><span>Shakti</span></a><p>Courage is human. The risk shouldn’t have to be.</p><p>A Shoonya Origins venture · Pune</p></div>
+<div><h4>Projects</h4><a href="/ventures/shakti/sampati.html">SAMPATI</a><a href="/ventures/shakti/vahak-ai.html">VAHAK-AI</a><a href="/ventures/shakti/astrr-system.html">ASTRR-SYSTEM</a><a href="/ventures/shakti/ignis-cognitive.html">IGNIS-COGNITIVE</a><a href="#projects">All projects</a></div>
+<div><h4>Shakti</h4><a href="/ventures/shakti/">Overview</a><a href="/ventures/shakti/what-we-do.html">What we do</a></div>
+<div><h4>Shoonya Origins</h4><a href="/">Home</a><a href="/about/">About</a><a href="/#contact">Contact</a></div>
+<div><h4>Legal</h4><a href="/about/privacy.html">Privacy Policy</a><a href="/about/terms.html">Terms of Service</a><a href="/about/disclaimer.html">Legal Disclaimer</a></div></div>
+<p class="fb">© 2026 Shoonya Origins. All Rights Reserved.<br>Informational only. Shakti pages describe research and development; the models are theoretical and not certified for live defence use.</p></footer>
+<script>document.getElementById('themeToggle').onclick=function(){var r=document.documentElement,d=r.getAttribute('data-theme')!=='dark';r.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem('shakti-theme',d?'dark':'light')}catch(e){}}</script>
 </body>
 </html>

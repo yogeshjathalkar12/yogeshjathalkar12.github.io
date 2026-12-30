@@ -53,7 +53,7 @@ html[data-theme="light"] .timeline-container::before { background: rgba(0, 0, 0,
 html:not(.so-alt) .hero h1 {
   font-family: 'Bebas Neue', 'Inter', sans-serif;
   font-weight: 400;
-  font-size: clamp(6rem, 19vw, 15rem);
+  font-size: clamp(2.4rem, 9.5vw, 8.5rem);
   line-height: 0.82;
   letter-spacing: 0.02em;
   text-transform: none;

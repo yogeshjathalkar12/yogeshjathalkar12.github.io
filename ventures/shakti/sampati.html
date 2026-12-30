@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SAMPATI | Aerostatic ESM Network</title>
+    <title>SAMPATI | Shakti | Shoonya Origins</title>
+    <meta name="description" content="SAMPATI is a network of tethered, helium-assisted aerostats that listens for radar emissions along high-altitude borders.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -12,10 +13,11 @@
             --surface-highlight: #111111;
             --border: #222222;
             --text-main: #e0e0e0;
-            --text-muted: #666666;
+            --text-muted: #8a8a8a;
             --accent: #ffffff;
             --spacing: 2rem;
-            --alert: #ffffff;
+            --ok: #ffffff;
+            --pending: #9a9a9a;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,310 +31,192 @@
             overflow-x: hidden;
         }
 
+        a { color: inherit; }
         .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--spacing); }
 
-        /* --- Navigation --- */
         nav {
             padding: 2rem 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
             border-bottom: 1px solid var(--border);
             margin-bottom: 4rem;
         }
-        .back-link { text-decoration: none; color: var(--text-muted); font-size: 0.8rem; font-family: 'Space Mono'; letter-spacing: 1px; transition: color 0.3s; }
-        .back-link:hover { color: var(--accent); }
+        .back-link { text-decoration: none; color: var(--text-muted); font-size: 0.8rem; font-family: 'Space Mono', monospace; letter-spacing: 1px; transition: color 0.3s; }
+        .back-link:hover, .back-link:focus-visible { color: var(--accent); }
         .brand { font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; border: 1px solid var(--text-muted); padding: 0.5rem 1rem; }
 
-        /* --- Hero Section --- */
         .hero { padding: 6rem 0; border-bottom: 1px solid var(--border); }
         .hero h1 {
-            font-size: clamp(3rem, 6vw, 6rem);
+            font-size: clamp(3rem, 8vw, 7rem);
             font-weight: 900;
             line-height: 0.9;
             margin-bottom: 2rem;
-            letter-spacing: -3px;
-            color: var(--text-main);
+            letter-spacing: -4px;
             text-transform: uppercase;
         }
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 700px;
-            margin-bottom: 3rem;
-        }
-        .hero-tags { display: flex; gap: 1rem; font-family: 'Space Mono'; font-size: 0.75rem; color: var(--accent); text-transform: uppercase; flex-wrap: wrap; }
+        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 760px; margin-bottom: 3rem; }
+        .hero-tags { display: flex; gap: 1rem; font-family: 'Space Mono', monospace; font-size: 0.75rem; text-transform: uppercase; flex-wrap: wrap; }
         .hero-tag { border: 1px solid var(--border); padding: 0.5rem 1rem; background: var(--surface); }
 
-        /* --- High-Level Stats --- */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            border-left: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-            margin-bottom: 8rem;
-        }
-        .stat-item {
-            padding: 3rem 2rem;
-            border-bottom: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-        }
-        .stat-label { font-family: 'Space Mono'; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem; display: block; letter-spacing: 1px; }
-        .stat-value { font-size: 2.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; color: var(--accent); }
-        .stat-sub { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
-
-        /* --- Section Headers --- */
+        .section { margin: 6rem 0; }
         .section-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 4rem;
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;
+        }
+        .section-title { font-family: 'Space Mono', monospace; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
+        .section-index { color: var(--text-muted); font-family: 'Space Mono', monospace; }
+        .lead { color: var(--text-muted); max-width: 760px; margin-bottom: 2.5rem; font-size: 1.05rem; }
+        .lead + .lead { margin-top: -1rem; }
+
+        .quote {
+            border-left: 3px solid var(--text-muted);
+            padding: 0.25rem 0 0.25rem 1.5rem;
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--accent);
+            max-width: 760px;
+            margin-top: 2.5rem;
+        }
+
+        .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+        .pillar { background: var(--bg); padding: 3rem 2.5rem; }
+        .pillar .n { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 1.5rem; letter-spacing: 1px; }
+        .pillar h3 { font-size: 1.35rem; margin-bottom: 1rem; color: var(--accent); letter-spacing: -0.5px; }
+        .pillar p { color: var(--text-muted); font-size: 0.97rem; }
+
+        .status-list { border: 1px solid var(--border); background: var(--surface); }
+        .status-row {
+            display: grid;
+            grid-template-columns: 180px 1fr 130px;
+            gap: 1.5rem;
+            align-items: start;
+            padding: 1.5rem 2rem;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 1rem;
         }
-        .section-title { font-family: 'Space Mono'; font-size: 1rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
-        .section-index { color: var(--text-muted); font-family: 'Space Mono'; }
+        .status-row:last-child { border-bottom: 0; }
+        .status-name { font-family: 'Space Mono', monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+        .status-text { color: var(--text-muted); font-size: 0.95rem; }
+        .chip { justify-self: end; text-align: center; font-family: 'Space Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--border); padding: 0.25rem 0.75rem; white-space: nowrap; }
+        .chip.ok { color: var(--ok); border-color: var(--ok); }
+        .chip.pending { color: var(--pending); border-color: var(--pending); }
 
-        /* --- Technical Cards --- */
-        .tech-card {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 4rem;
+        .notice {
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--pending);
             background: var(--surface);
-            border: 1px solid var(--border);
-            margin-bottom: 2rem;
-            transition: border-color 0.3s;
+            padding: 1.25rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
         }
-        .tech-card:hover { border-color: var(--text-muted); }
-        
-        .tech-content { padding: 3rem; }
-        .tech-visual { 
-            background: var(--surface-highlight); 
-            border-left: 1px solid var(--border); 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            font-size: 5rem;
-            filter: grayscale(1) opacity(0.5);
+        .notice strong { color: var(--text-main); }
+
+        .btn {
+            font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
+            text-decoration: none; color: var(--accent); border: 1px solid var(--text-muted); padding: 0.6rem 1.1rem;
+            transition: background 0.3s, color 0.3s; display: inline-block;
         }
+        .btn:hover, .btn:focus-visible { background: var(--accent); color: #000; }
 
-        .tech-title { font-size: 2rem; margin-bottom: 1rem; font-weight: 700; letter-spacing: -1px; }
-        .tech-desc { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.05rem; max-width: 600px; }
-
-        .specs-table { width: 100%; border-collapse: collapse; font-family: 'Space Mono'; font-size: 0.85rem; }
-        .specs-table td { padding: 1rem 0; border-bottom: 1px solid var(--border); }
-        .specs-table td:first-child { color: var(--text-muted); width: 45%; }
-        .specs-table td:last-child { color: var(--accent); text-align: right; }
-        .specs-table tr:last-child td { border-bottom: none; }
-
-        /* --- Capabilities Grid --- */
-        .capabilities-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border: 1px solid var(--border);
-            margin-bottom: 8rem;
-        }
-        .capability-item { background: var(--bg); padding: 3rem; }
-        .cap-icon { font-size: 2rem; margin-bottom: 1.5rem; display: block; filter: grayscale(1); }
-        .cap-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--accent); }
-        .cap-text { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-        .cap-metric { font-family: 'Space Mono'; font-size: 0.8rem; color: var(--accent); border: 1px solid var(--border); padding: 0.5rem; display: inline-block; }
-
-        /* --- Strategic Block --- */
-        .strategic-block {
-            background: var(--surface);
-            padding: 4rem;
-            border: 1px solid var(--border);
-            margin-top: 4rem;
-        }
-        .strategic-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-        .impact-number { font-size: 3rem; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; letter-spacing: -2px; }
-        .impact-label { font-family: 'Space Mono'; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem; }
-
-        /* --- Footer --- */
         footer { padding: 4rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.8rem; }
-        .footer-logo { font-family: 'Space Mono'; font-weight: 700; margin-bottom: 1rem; color: var(--accent); letter-spacing: 2px; }
+        .footer-logo { font-family: 'Space Mono', monospace; font-weight: 700; margin-bottom: 1rem; color: var(--accent); letter-spacing: 2px; }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 3rem; }
-            .tech-card { grid-template-columns: 1fr; }
-            .tech-visual { height: 200px; border-left: none; border-bottom: 1px solid var(--border); order: -1; }
-            .capabilities-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: 1fr; border-right: none; }
-            .stat-item { border-right: none; }
+            .hero { padding: 4rem 0; }
+            .hero h1 { letter-spacing: -2px; }
+            .pillar { padding: 2rem 1.5rem; }
+            .status-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.25rem 1.5rem; }
+            .chip { justify-self: start; }
         }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
-    <link rel="stylesheet" href="shakti-theme.css?v=5">
+    <link rel="stylesheet" href="shakti-theme.css?v=7">
+    <link rel="stylesheet" href="shakti-start.css?v=4">
     <script src="shakti-theme.js?v=1"></script>
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=1">
     <link rel="shortcut icon" href="favicon.ico?v=1">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+    <link rel="canonical" href="https://shoonyaorigins.com/ventures/shakti/sampati.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SAMPATI | Shakti | Shoonya Origins">
+    <meta property="og:description" content="SAMPATI is a network of tethered, helium-assisted aerostats that listens for radar emissions along high-altitude borders.">
+    <meta property="og:url" content="https://shoonyaorigins.com/ventures/shakti/sampati.html">
+    <meta property="og:image" content="https://shoonyaorigins.com/ventures/shakti/favicon-512.png">
 </head>
 <body>
 
-    <div class="container">
-        <nav>
-            <a href="../../index.html" class="back-link">← // SHOONYA ORIGINS</a>
-            <div class="brand">SAMPATI SYSTEMS</div>
-        </nav>
+    <nav class="so-bar" aria-label="Shakti">
+        <a class="brand" href="index.html">SHAKTI</a>
+        <ul class="nav-links">
+            <li><a href="what-we-do.html">What we do</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="../../index.html">Shoonya Origins</a></li>
+        </ul>
+    </nav>
 
+    <div class="container">
         <section class="hero">
             <h1>SAMPATI</h1>
-            <p>India's first 100% indigenous Aerostatic-Hybrid ESM Network. Engineered for persistent border surveillance, sub-100m localization, and total SAR denial in contested high-altitude environments.</p>
+            <p>A network of tethered, helium-assisted aerostats that listens for radar emissions along high-altitude borders, and works out where the emitter is without relying on satellites.</p>
             <div class="hero-tags">
-                [cite_start]<span class="hero-tag">TRL-7 Ready [cite: 540]</span>
-                [cite_start]<span class="hero-tag">Indigenous Design [cite: 63]</span>
-                [cite_start]<span class="hero-tag">Restricted Export [cite: 152]</span>
+                <span class="hero-tag">Surveillance</span>
+                <span class="hero-tag">Electronic support</span>
+                <span class="hero-tag">High-altitude terrain</span>
             </div>
         </section>
 
-        <section class="stats-grid">
-            <div class="stat-item">
-                <span class="stat-label">Coverage Depth</span>
-                <div class="stat-value">40-70 KM</div>
-                [cite_start]<div class="stat-sub">Into hostile territory at 300m altitude radio horizon[cite: 160].</div>
+        <section class="section" id="problem">
+            <div class="section-header">
+                <span class="section-title">The problem</span>
+                <span class="section-index">01</span>
             </div>
-            <div class="stat-item">
-                <span class="stat-label">Localization</span>
-                <div class="stat-value">< 100 M</div>
-                [cite_start]<div class="stat-sub">High-precision TDOA triangulation with < 10ns sync[cite: 51, 400].</div>
+            <p class="lead">In the mountains, ridges block the line of sight, so a receiver on the ground can miss a radar in the next valley.</p>
+            <p class="lead">Getting a sensor higher helps, but it has to stay there, and thin air makes that hard for small aircraft.</p>
+            <p class="quote">Mountains hide radar. Height reveals it.</p>
+        </section>
+
+        <section class="section" id="what-it-is">
+            <div class="section-header">
+                <span class="section-title">What SAMPATI is</span>
+                <span class="section-index">02</span>
             </div>
-            <div class="stat-item">
-                <span class="stat-label">Persistence</span>
-                <div class="stat-value">72+ HRS</div>
-                [cite_start]<div class="stat-sub">Continuous tethered operation via HVAC transmission[cite: 31, 146].</div>
-            </div>
-            <div class="stat-item">
-                <span class="stat-label">RCS Signature</span>
-                <div class="stat-value">< 0.1 M²</div>
-                [cite_start]<div class="stat-sub">FSS Stealth Skin denies enemy SAR satellite tracking[cite: 33, 480].</div>
+            <p class="lead">SAMPATI lifts receivers on tethers and lets them work as one network. It listens; it does not transmit a radar signal of its own.</p>
+            <div class="pillars">
+                <div class="pillar">
+                    <span class="n">01</span>
+                    <h3>Listens from height</h3>
+                    <p>Each node is a helium-assisted aerostat on a tether, carrying a receiver above the terrain around it.</p>
+                </div>
+                <div class="pillar">
+                    <span class="n">02</span>
+                    <h3>Locates by timing</h3>
+                    <p>Comparing when each node hears the same signal shows where it came from.</p>
+                </div>
+                <div class="pillar">
+                    <span class="n">03</span>
+                    <h3>Shows one picture</h3>
+                    <p>An operator console brings the emitters and the state of every node onto one live map.</p>
+                </div>
+                <div class="pillar">
+                    <span class="n">04</span>
+                    <h3>Watches the platform</h3>
+                    <p>Safety logic monitors wind, tether, helium and nearby threats. It starts in dry-run and commands nothing until enabled.</p>
+                </div>
             </div>
         </section>
 
-        <div class="section-header">
-            [cite_start]<span class="section-title">System Architecture [cite: 287]</span>
-            <span class="section-index">01</span>
-        </div>
-
-        <article class="tech-card">
-            <div class="tech-content">
-                <div class="stat-label">Ground Segment</div>
-                <h2 class="tech-title">SAMPATI Mobile Control Station</h2>
-                <p class="tech-desc">Built on the military-grade Toyota Hilux 4x4 platform. [cite_start]Features an automated "Scout-and-Scoot" deployment system capable of field activation in under 2 minutes[cite: 29, 300].</p>
-                <table class="specs-table">
-                    [cite_start]<tr><td>Compute Core</td><td>NVIDIA Jetson Orin AGX [cite: 309]</td></tr>
-                    [cite_start]<tr><td>Deployment Mechanism</td><td>Automated Scissor Lift [cite: 299]</td></tr>
-                    [cite_start]<tr><td>Network Sync</td><td>GPSDO < 10ns Accuracy [cite: 310]</td></tr>
-                    [cite_start]<tr><td>Data Uplink</td><td>Encrypted SATCOM (AFNET) [cite: 314]</td></tr>
-                    [cite_start]<tr><td>Power Storage</td><td>10kWh LiFePO4 Bank [cite: 305]</td></tr>
-                </table>
-            </div>
-            <div class="tech-visual">🚙</div>
-        </article>
-
-        <article class="tech-card">
-            <div class="tech-content">
-                <div class="stat-label">Aerial Segment</div>
-                <h2 class="tech-title">SAMPATI Aerostat UAS</h2>
-                <p class="tech-desc">A blended-wing lenticular platform leveraging helium buoyancy to offset 70% of payload weight. [cite_start]Designed for stability in thin Himalayan air up to 5km altitude[cite: 41, 316, 328].</p>
-                <table class="specs-table">
-                    [cite_start]<tr><td>Envelope Material</td><td>Teflon-Coated Aramid [cite: 330]</td></tr>
-                    [cite_start]<tr><td>Buoyancy Vol</td><td>13m³ Helium [cite: 326]</td></tr>
-                    [cite_start]<tr><td>Stealth Tech</td><td>Frequency Selective Surface (FSS) [cite: 333]</td></tr>
-                    [cite_start]<tr><td>Wind Stability</td><td>40 Knots (Active Fins) [cite: 513]</td></tr>
-                    [cite_start]<tr><td>Thermal Sig</td><td>< 50W (vs 2000W Standard) [cite: 23]</td></tr>
-                </table>
-            </div>
-            <div class="tech-visual">🎈</div>
-        </article>
-
-        <div class="section-header" style="margin-top: 8rem;">
-            [cite_start]<span class="section-title">Operational Advantage [cite: 44]</span>
-            <span class="section-index">02</span>
-        </div>
-
-        <section class="capabilities-grid">
-            <div class="capability-item">
-                <span class="cap-icon">📡</span>
-                <h3 class="cap-title">Distributed Aperture Synthesis</h3>
-                <p class="cap-text">
-                    [cite_start]By treating 5 separate nodes as a single virtual antenna with a 200km baseline, the network achieves a 10-15 dB sensitivity gain over single-node systems[cite: 45, 47].
-                </p>
-                [cite_start]<span class="cap-metric">DETECTS LPI RADARS [cite: 48]</span>
-            </div>
-
-            <div class="capability-item">
-                <span class="cap-icon">🛡️</span>
-                <h3 class="cap-title">Multi-Spectral Stealth</h3>
-                <p class="cap-text">
-                    Engineered for survival. FSS skin reflects X-band/Ku-band SAR frequencies. [cite_start]Acoustic signature is < 40 dB, quieter than human conversation[cite: 22, 24].
-                </p>
-                [cite_start]<span class="cap-metric">INVISIBLE TO SATELLITES [cite: 22]</span>
-            </div>
-
-            <div class="capability-item">
-                <span class="cap-icon">📶</span>
-                <h3 class="cap-title">Wideband Spectrum Dominance</h3>
-                <p class="cap-text">
-                    [cite_start]Continuous monitoring of 0.5-18 GHz frequencies, covering 95% of military radar bands including Early Warning, Fire Control, and Missile Guidance[cite: 56, 505].
-                </p>
-                [cite_start]<span class="cap-metric">50+ CONCURRENT TARGETS [cite: 18]</span>
-            </div>
-
-            <div class="capability-item">
-                <span class="cap-icon">🏔️</span>
-                <h3 class="cap-title">Himalayan Reliability</h3>
-                <p class="cap-text">
-                    [cite_start]While conventional drones lose 40% lift at 4km AMSL, Sampati's buoyancy compensation maintains full payload capability in thin air[cite: 37, 38].
-                </p>
-                [cite_start]<span class="cap-metric">OPS CEILING: 5000M [cite: 41]</span>
+        <section class="section">
+            <div class="notice">
+                <strong>Informational only.</strong> This page describes research and development. We do not host tactical software on this site, and SAMPATI is not certified for live defence use. See the <a href="../../about/disclaimer.html">disclaimer</a>.
             </div>
         </section>
 
-        <section class="strategic-block">
-            <div class="stat-label">Strategic Value</div>
-            [cite_start]<h2 class="tech-title">Atmanirbhar Bharat & Force Multiplication [cite: 62]</h2>
-            <p class="tech-desc">Delivering sovereign defense capabilities while reducing dependency on foreign OEMs.</p>
-            
-            <div class="strategic-grid">
-                <div>
-                    <div class="impact-number">10:1</div>
-                    <div class="impact-label">Force Ratio</div>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        A single 5-node system replaces 50+ manual surveillance personnel, automating threat detection[cite: 15, 16].
-                    </p>
-                </div>
-                <div>
-                    <div class="impact-number">100%</div>
-                    <div class="impact-label">Indigenous Tech</div>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        Zero foreign dependencies. All core algorithms and stealth materials developed in-house[cite: 63, 64].
-                    </p>
-                </div>
-                <div>
-                    <div class="impact-number">60s</div>
-                    <div class="impact-label">Decision Loop</div>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        Less than 60 seconds from signal interception to classified transmission on AFNET[cite: 11].
-                    </p>
-                </div>
-                <div>
-                    <div class="impact-number">90%</div>
-                    <div class="impact-label">Cost Efficiency</div>
-                    <p style="font-size: 0.9rem; color: var(--text-muted);">
-                        Significant lifecycle savings compared to imported UAVs or satellite assets[cite: 81].
-                    </p>
-                </div>
-            </div>
+        <section class="section">
+            <a class="btn" href="index.html#projects">&larr; All projects</a>
         </section>
 
         <footer class="so-sfooter">
@@ -340,14 +224,14 @@
                 <div class="so-sf-brand">
                     <a class="so-sf-name" href="index.html">SHAKTI</a>
                     <p class="so-sf-line">Courage is human. The risk shouldn&rsquo;t have to be.</p>
-                    <p class="so-sf-by">A Shoonya Origins venture &middot; Pune, India</p>
+                    <p class="so-sf-by">A Shoonya Origins venture &middot; Pune</p>
                 </div>
                 <div class="so-sf-col">
                     <h4>Projects</h4>
                     <a href="sampati.html">SAMPATI</a>
-                    <a href="sampati-software.html">SAMPATI software</a>
                     <a href="vahak-ai.html">VAHAK-AI</a>
                     <a href="astrr-system.html">ASTRR-SYSTEM</a>
+                    <a href="ignis-cognitive.html">IGNIS-COGNITIVE</a>
                     <a href="index.html#projects">All projects</a>
                 </div>
                 <div class="so-sf-col">
