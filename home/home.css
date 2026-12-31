@@ -388,3 +388,12 @@ dialog form > div { margin-bottom: 16px; }
 }
 .foot .credit { margin: 14px 0 0; font-size: 12px; opacity: .65; }
 .foot .credit a { display: inline; color: inherit; font-size: inherit; padding: 0; text-decoration: underline; }
+/* the ventures' own logos beside their names, all on the same rounded badge */
+.badge { display: block; flex: none; object-fit: cover; border-radius: 22%; box-shadow: 0 0 0 1px var(--line), 0 10px 24px -14px rgba(16, 32, 70, .6); }
+.venture h3 { display: flex; align-items: center; gap: .17em; }
+.venture h3 .badge { width: .74em; height: .74em; margin-top: -.04em; }
+.tile .badge { position: absolute; top: 20px; left: 30px; width: 52px; height: 52px; }
+.t-eklavya .tile-bg { display: none; }
+.tile { padding-top: 88px; }
+.t-raptor .badge { width: 76px; height: 76px; }
+@media (max-width: 860px) { .tile { padding: 78px 22px 22px; } .tile .badge { top: 16px; left: 22px; width: 46px; height: 46px; } #aether h3 { font-size: min(16.4vw, 5rem); } }
