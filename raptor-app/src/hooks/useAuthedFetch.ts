@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { supabase } from '../lib/supabaseClient';
+import { SignInProblem, requireSession } from '../lib/session';
 import { useAuth } from './AuthContext';
 import { useCredits } from './CreditsContext';
 import { useToast } from './ToastContext';
@@ -35,11 +35,15 @@ export function useAuthedFetch() {
 
   const authedFetch = useCallback(
     async <T = unknown>(url: string, options: AuthedFetchOptions = {}, _retried = false): Promise<T> => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        showToast('Session expired — please log in again', 'error');
-        setTimeout(() => { window.location.href = 'https://shoonyaorigins.com/ventures/raptor/?auth=login'; }, 1200);
-        throw new UnauthorizedError();
+      let session;
+      try {
+        session = await requireSession();
+      } catch (err) {
+        if (err instanceof SignInProblem && !err.ended) {            // no internet just now: the sign-in itself may be fine
+          showToast(err.message, 'error');
+          throw new ApiError(err.message, 0);
+        }
+        throw new UnauthorizedError();                               // the "sign in again" screen is already up
       }
 
       let res: Response;

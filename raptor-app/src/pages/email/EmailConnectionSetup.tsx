@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
 import DesktopRelayStatus from './DesktopRelayStatus';
@@ -73,8 +74,7 @@ export default function EmailConnectionSetup() {
   }
 
   async function authHeader() {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (!session) throw new Error('Not signed in.');
+    const session = await requireSession();
     return { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` };
   }
 

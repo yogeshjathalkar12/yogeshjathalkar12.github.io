@@ -1,6 +1,8 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabaseClient';
+import { ENDED_EVENT, whatChanged } from '../lib/session';
+import SignInEnded from '../components/SignInEnded';
 
 interface AuthContextValue {
   session: Session | null;
@@ -14,6 +16,8 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [ended, setEnded] = useState(false);          // the page is open but the sign-in is over
+  const leaving = useRef(false);                      // the person pressed Sign out here: the page goes to the login by itself
 
   useEffect(() => {
     // Same reasoning as the old dashboard.html: a user arriving via
@@ -34,35 +38,53 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // keeps waiting (up to 3s) for a real event, with one direct
     // getSession() call as a last-resort fallback.
     let settled = false;
+    let known: string | null = null;                 // whose page this is
     const timer = setTimeout(async () => {
       if (settled) return;
       const { data: { session: current } } = await supabase.auth.getSession();
       settled = true;
+      known = current?.user.id ?? null;
       setSession(current);
       setLoading(false);
     }, 3000);
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, newSession) => {
-      if (settled) return;
+      if (settled) {
+        // The page used to stop listening here, so it stayed up looking signed in after the sign-in was over and its buttons just failed.
+        const change = whatChanged(event, known, newSession?.user.id ?? null, leaving.current);
+        if (change === 'ended') setEnded(true);
+        else if (change === 'other') window.location.reload();       // another account signed in in another tab: never mix two accounts in one page
+        else if (change === 'same') { setSession(newSession); setEnded(false); }
+        return;
+      }
       if (newSession || event === 'SIGNED_OUT') {
         settled = true;
+        known = newSession?.user.id ?? null;
         clearTimeout(timer);
         setSession(newSession);
         setLoading(false);
       }
     });
 
-    return () => { clearTimeout(timer); subscription.unsubscribe(); };
+    const onEnded = () => { if (known && !leaving.current) setEnded(true); };
+    window.addEventListener(ENDED_EVENT, onEnded);
+    return () => { clearTimeout(timer); subscription.unsubscribe(); window.removeEventListener(ENDED_EVENT, onEnded); };
   }, []);
 
+  // The sign-in is renewed every hour and announced on every return to the tab: the same person stays the same object, so no screen loads again for it.
+  const userNow = session?.user ?? null;
+  const user = useMemo(() => userNow, [userNow?.id, userNow?.updated_at, userNow?.email]);   // eslint-disable-line react-hooks/exhaustive-deps
+
   const signOut = async () => {
+    leaving.current = true;
     await supabase.auth.signOut();
     window.location.href = 'https://shoonyaorigins.com/ventures/raptor/';
   };
 
   return (
-    <AuthContext.Provider value={{ session, user: session?.user ?? null, loading, signOut }}>
+    <AuthContext.Provider value={{ session, user, loading, signOut }}>
       {children}
+      {ended && <SignInEnded />}
     </AuthContext.Provider>
   );
 }

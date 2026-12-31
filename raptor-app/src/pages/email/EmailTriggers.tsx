@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import AttachFiles from '../../components/email/AttachFiles';
 import type { RelayFile } from '../../lib/relayAttachments';
@@ -205,8 +206,7 @@ export default function EmailTriggers() {
     if (revealedSecret && !confirm('This invalidates the current secret immediately — any webhook already configured with it will stop working until you update it there too. Continue?')) return;
     setRegenerating(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${EMAIL_API}/accounts/${accountId}/webhook-secret/regenerate`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${session.access_token}` },
@@ -226,8 +226,7 @@ export default function EmailTriggers() {
     setSavingShopifySecret(true);
     setError(null);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${EMAIL_API}/accounts/${accountId}/shopify-secret`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },

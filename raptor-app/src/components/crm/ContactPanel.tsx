@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import Modal, { fieldLabelStyle, fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from '../../components/crm/Modal';
 import { relativeTime } from '../../lib/crmHelpers';
 import Icon, { kindIcon, kindName } from './Icon';
@@ -229,10 +230,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
     setWaSending(true);
     setWaError(null);
     try {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${WHATSAPP_API}/reply`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },

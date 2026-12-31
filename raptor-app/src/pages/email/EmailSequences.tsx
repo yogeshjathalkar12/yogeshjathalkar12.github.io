@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import AttachFiles from '../../components/email/AttachFiles';
 import type { RelayFile } from '../../lib/relayAttachments';
@@ -384,8 +385,7 @@ export default function EmailSequences() {
     setError(null);
     setEnrollResult(null);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${EMAIL_API}/sequences/${sequenceId}/enroll`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },

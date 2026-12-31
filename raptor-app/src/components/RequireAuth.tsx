@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useEffect } from 'react';
 import { useAuth } from '../hooks/AuthContext';
+import { LOGIN_URL } from '../lib/session';
 
 // The app has no login screen of its own — signing in happens once, on the
 // landing page (ventures/raptor/index.html, via script.js's auth modal),
@@ -9,7 +10,6 @@ import { useAuth } from '../hooks/AuthContext';
 // visit with no session bounces OUT to that real login, instead of to a
 // second, bolted-on login page inside this app — that second page used to
 // exist and is what caused the "logs in twice" loop.
-const LOGIN_URL = 'https://shoonyaorigins.com/ventures/raptor/?auth=login';
 
 function Spinner() {
   return (

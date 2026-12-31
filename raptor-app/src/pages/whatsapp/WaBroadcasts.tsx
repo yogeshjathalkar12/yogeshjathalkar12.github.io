@@ -1,6 +1,7 @@
 import AddCrmContacts from '../../components/AddCrmContacts';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import WaTemplatePicker, { type PickerItem } from '../../components/whatsapp/WaTemplatePicker';
 import { META_APPROVAL_STEPS, META_GROUPS, META_TEMPLATES, metaDetail, metaCopies } from '../../lib/waTemplates';
@@ -98,8 +99,7 @@ export default function WaBroadcasts() {
 
   async function handleSend(broadcastId: string) {
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${WHATSAPP_API}/broadcasts/${broadcastId}/send`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${session.access_token}` },
