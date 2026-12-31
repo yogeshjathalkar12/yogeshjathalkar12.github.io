@@ -46,7 +46,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/fonts/jost.css">
     <link rel="preload" as="image" href="home/body-out.webp" fetchpriority="high">
-    <link rel="stylesheet" href="home/home.css?v=1">
+    <link rel="stylesheet" href="home/home.css?v=3">
     <script>if (matchMedia('(prefers-reduced-motion: reduce), (max-height: 500px)').matches) document.documentElement.classList.add('flat');</script>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"}}</script>
 </head>
@@ -130,7 +130,7 @@
         <article class="venture" id="shakti" style="--day:#6b5a24;--night:#dccfa6">
           <h3>Shakti</h3>
           <p class="tagline">Defence Technology That Protects People</p>
-          <div class="media pic-shakti"><img src="images/sentinel-bw.webp" alt="Unmanned aircraft and a robotic ground vehicle with soldiers, in black and white" width="1024" height="1024" loading="lazy"></div>
+          <button type="button" class="media" data-film="ventures/shakti/videos/ignis-2.mp4" data-title="IGNIS-COGNITIVE video" aria-label="Open the IGNIS-COGNITIVE video"><video muted loop playsinline preload="none" width="960" height="516" poster="images/poster-ignis.webp" data-src="images/ignis-demo.mp4" tabindex="-1" aria-hidden="true"></video><span>Watch the demo</span></button>
           <p class="lead">Shakti is the defence venture of Shoonya Origins. We build next-generation automated technology for unmanned defence, wearable smart devices for combat environments, and the computing systems that connect them.</p>
           <div class="go"><a class="btn" href="ventures/shakti/">Explore Shakti</a></div>
           <details><summary>What it does</summary><div class="more"><p>Courage is human. The risk shouldn&rsquo;t have to be. Shakti works on technology that keeps people out of harm&rsquo;s way and gives those who must be there a clearer picture of what is around them, with a human operator making the final decision.</p><ul><li>SAMPATI: tethered aerostats that locate radar emitters without relying on satellites</li><li>VAHAK-AI: a retrofit kit that lets Army heavy trucks drive themselves and keep navigating when satellite signals are jammed</li><li>ASTRR-SYSTEM: a picture of what is in orbit that does not depend on foreign data</li><li>NETRA: open-source intelligence analysis that runs on the user&rsquo;s own computer</li></ul><p><strong>Please note:</strong> Shakti pages are informational. They describe research and development, and the models are theoretical and not certified for live defence use.</p></div></details>
@@ -224,6 +224,7 @@
       </div>
       <a class="mark" href="#top" aria-label="Shoonya Origins, back to the top">Shoonya<span>Origins</span></a>
       <div class="base"><p>Copyright 2026 Shoonya Origins. All rights reserved.</p><p>Pune, India</p></div>
+      <p class="credit">3D body: <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener noreferrer">BodyParts3D</a> (DBCLS, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener noreferrer">CC BY-SA 2.1 Japan</a>) and <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener noreferrer">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), modified.</p>
     </div>
   </footer>
 
@@ -252,7 +253,7 @@
   <div id="gameOverlay"><h2>SYSTEM OVERRIDE DETECTED</h2><p>ENTERING THE VOID...</p><p>Click to Start</p></div>
   <div id="warningScreen"><h2>⚠ CRITICAL MASS STABILITY LOSS ⚠</h2><p>SINGULARITY IMMINENT...</p></div>
   <script src="home/game.js" defer></script>
-  <script type="module" src="home/home.js?v=1"></script>
+  <script type="module" src="home/home.js?v=8"></script>
   <!-- pointing at a Raptor link gets that page ready, so it opens at once (browsers without this ignore it) -->
   <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/ventures/raptor/"},"eagerness":"moderate"}]}</script>
 </body>

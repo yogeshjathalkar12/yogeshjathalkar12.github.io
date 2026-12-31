@@ -161,7 +161,6 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 400; line-height: .92; lette
 .media video, .media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--out); }
 button.media:hover video { transform: scale(1.025); }
 .media span { position: absolute; left: 12px; bottom: 12px; padding: 7px 15px; border-radius: 999px; background: rgba(11, 15, 18, .86); color: #fff; font-weight: 600; font-size: .92rem; line-height: 1.4; }
-.pic-shakti img { object-position: 50% 62%; }
 .pic-aether img { object-position: 50% 52%; }
 .pic-eklavya { background: #fff; } .pic-eklavya img { object-fit: contain; padding: 4%; }
 .venture .lead { margin-top: clamp(12px, 2vh, 20px); max-width: 38em; font-size: 1rem; line-height: 1.6; color: var(--soft); }
@@ -387,3 +386,5 @@ dialog form > div { margin-bottom: 16px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+.foot .credit { margin: 14px 0 0; font-size: 12px; opacity: .65; }
+.foot .credit a { display: inline; color: inherit; font-size: inherit; padding: 0; text-decoration: underline; }

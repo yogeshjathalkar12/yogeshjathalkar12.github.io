@@ -1,263 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IGNIS-COGNITIVE | Shakti | Shoonya Origins</title>
-    <meta name="description" content="IGNIS-COGNITIVE is software that learns to recognise unfamiliar radar emitters and recommends a response to a human operator. Built and tested on simulated data only.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #000000;
-            --surface: #0a0a0a;
-            --surface-highlight: #111111;
-            --border: #222222;
-            --text-main: #e0e0e0;
-            --text-muted: #8a8a8a;
-            --accent: #ffffff;
-            --spacing: 2rem;
-            --ok: #ffffff;
-            --pending: #9a9a9a;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-
-        a { color: inherit; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 var(--spacing); }
-
-        nav {
-            padding: 2rem 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 4rem;
-        }
-        .back-link { text-decoration: none; color: var(--text-muted); font-size: 0.8rem; font-family: 'Space Mono', monospace; letter-spacing: 1px; transition: color 0.3s; }
-        .back-link:hover, .back-link:focus-visible { color: var(--accent); }
-        .brand { font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; border: 1px solid var(--text-muted); padding: 0.5rem 1rem; }
-
-        .hero { padding: 6rem 0; border-bottom: 1px solid var(--border); }
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 7rem);
-            font-weight: 900;
-            line-height: 0.9;
-            margin-bottom: 2rem;
-            letter-spacing: -4px;
-            text-transform: uppercase;
-        }
-        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 760px; margin-bottom: 3rem; }
-        .hero-tags { display: flex; gap: 1rem; font-family: 'Space Mono', monospace; font-size: 0.75rem; text-transform: uppercase; flex-wrap: wrap; }
-        .hero-tag { border: 1px solid var(--border); padding: 0.5rem 1rem; background: var(--surface); }
-
-        .section { margin: 6rem 0; }
-        .section-header {
-            display: flex; align-items: center; justify-content: space-between;
-            margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;
-        }
-        .section-title { font-family: 'Space Mono', monospace; font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; }
-        .section-index { color: var(--text-muted); font-family: 'Space Mono', monospace; }
-        .lead { color: var(--text-muted); max-width: 760px; margin-bottom: 2.5rem; font-size: 1.05rem; }
-        .lead + .lead { margin-top: -1rem; }
-
-        .quote {
-            border-left: 3px solid var(--text-muted);
-            padding: 0.25rem 0 0.25rem 1.5rem;
-            font-size: 1.25rem;
-            line-height: 1.5;
-            color: var(--accent);
-            max-width: 760px;
-            margin-top: 2.5rem;
-        }
-
-        .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
-        .pillar { background: var(--bg); padding: 3rem 2.5rem; }
-        .pillar .n { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 1.5rem; letter-spacing: 1px; }
-        .pillar h3 { font-size: 1.35rem; margin-bottom: 1rem; color: var(--accent); letter-spacing: -0.5px; }
-        .pillar p { color: var(--text-muted); font-size: 0.97rem; }
-
-        .status-list { border: 1px solid var(--border); background: var(--surface); }
-        .status-row {
-            display: grid;
-            grid-template-columns: 180px 1fr 130px;
-            gap: 1.5rem;
-            align-items: start;
-            padding: 1.5rem 2rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .status-row:last-child { border-bottom: 0; }
-        .status-name { font-family: 'Space Mono', monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
-        .status-text { color: var(--text-muted); font-size: 0.95rem; }
-        .chip { justify-self: end; text-align: center; font-family: 'Space Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--border); padding: 0.25rem 0.75rem; white-space: nowrap; }
-        .chip.ok { color: var(--ok); border-color: var(--ok); }
-        .chip.pending { color: var(--pending); border-color: var(--pending); }
-
-        .notice {
-            border: 1px solid var(--border);
-            border-left: 3px solid var(--pending);
-            background: var(--surface);
-            padding: 1.25rem 1.5rem;
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-        .notice strong { color: var(--text-main); }
-
-        .btn {
-            font-family: 'Space Mono', monospace; font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase;
-            text-decoration: none; color: var(--accent); border: 1px solid var(--text-muted); padding: 0.6rem 1.1rem;
-            transition: background 0.3s, color 0.3s; display: inline-block;
-        }
-        .btn:hover, .btn:focus-visible { background: var(--accent); color: #000; }
-
-        footer { padding: 4rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.8rem; }
-        .footer-logo { font-family: 'Space Mono', monospace; font-weight: 700; margin-bottom: 1rem; color: var(--accent); letter-spacing: 2px; }
-
-        @media (max-width: 768px) {
-            .hero { padding: 4rem 0; }
-            .hero h1 { letter-spacing: -2px; }
-            .pillar { padding: 2rem 1.5rem; }
-            .status-row { grid-template-columns: 1fr; gap: 0.5rem; padding: 1.25rem 1.5rem; }
-            .chip { justify-self: start; }
-        }
-        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-    </style>
-    <link rel="stylesheet" href="shakti-theme.css?v=7">
-    <link rel="stylesheet" href="shakti-start.css?v=4">
-    <script src="shakti-theme.js?v=1"></script>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=1">
-    <link rel="shortcut icon" href="favicon.ico?v=1">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
-    <link rel="canonical" href="https://shoonyaorigins.com/ventures/shakti/ignis-cognitive.html">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="IGNIS-COGNITIVE | Shakti | Shoonya Origins">
-    <meta property="og:description" content="IGNIS-COGNITIVE is software that learns to recognise unfamiliar radar emitters and recommends a response to a human operator. Built and tested on simulated data only.">
-    <meta property="og:url" content="https://shoonyaorigins.com/ventures/shakti/ignis-cognitive.html">
-    <meta property="og:image" content="https://shoonyaorigins.com/ventures/shakti/favicon-512.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XV0W5ZV0RQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XV0W5ZV0RQ');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGNIS-COGNITIVE | Shakti | Shoonya Origins</title>
+<meta name="description" content="IGNIS-COGNITIVE is a software system that learns to recognise unfamiliar radar emitters and recommends a response to a human operator, who makes the final decision.">
+<script>try{if(localStorage.getItem('shakti-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="/ventures/shakti/favicon.svg?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/ventures/shakti/favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="/ventures/shakti/favicon-192.png?v=1">
+<link rel="shortcut icon" href="/ventures/shakti/favicon.ico?v=1">
+<link rel="apple-touch-icon" href="/ventures/shakti/apple-touch-icon.png?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ventures/shakti/page.css?v=2">
 </head>
-<body>
-
-    <nav class="so-bar" aria-label="Shakti">
-        <a class="brand" href="index.html">SHAKTI</a>
-        <ul class="nav-links">
-            <li><a href="what-we-do.html">What we do</a></li>
-            <li><a href="index.html#projects">Projects</a></li>
-            <li><a href="../../index.html">Shoonya Origins</a></li>
-        </ul>
-    </nav>
-
-    <div class="container">
-        <section class="hero">
-            <h1>IGNIS-COGNITIVE</h1>
-            <p>A software system that learns to recognise unfamiliar radar emitters, uses terrain to understand what they are doing, and recommends a response to a human operator.</p>
-            <div class="hero-tags">
-                <span class="hero-tag">Electronic warfare</span>
-                <span class="hero-tag">Cognitive systems</span>
-                <span class="hero-tag">Human decides</span>
-            </div>
-        </section>
-
-        <section class="section" id="problem">
-            <div class="section-header">
-                <span class="section-title">The problem</span>
-                <span class="section-index">01</span>
-            </div>
-            <p class="lead">A system that only matches signals against a stored library struggles when an emitter is new or has changed how it behaves.</p>
-            <p class="lead">Even a correct label is not enough. The operator needs to know where the emitter is, what it appears to be doing and what can be done about it.</p>
-            <p class="quote">First it listens. Then it helps decide. The person makes the call.</p>
-        </section>
-
-        <section class="section" id="what-it-is">
-            <div class="section-header">
-                <span class="section-title">What IGNIS-COGNITIVE is</span>
-                <span class="section-index">02</span>
-            </div>
-            <p class="lead">IGNIS-COGNITIVE takes a signal from detection to a recommended course of action, and leaves the decision with a person.</p>
-            <div class="pillars">
-                <div class="pillar">
-                    <span class="n">01</span>
-                    <h3>Recognises the unfamiliar</h3>
-                    <p>Learns to tell apart emitters it has not been given in advance, instead of relying only on a fixed list.</p>
-                </div>
-                <div class="pillar">
-                    <span class="n">02</span>
-                    <h3>Reads the terrain</h3>
-                    <p>Uses the shape of the ground to help judge where an emitter is and what it is doing.</p>
-                </div>
-                <div class="pillar">
-                    <span class="n">03</span>
-                    <h3>Recommends a response</h3>
-                    <p>Weighs the options and presents a recommendation to the operator.</p>
-                </div>
-                <div class="pillar">
-                    <span class="n">04</span>
-                    <h3>Keeps a human in charge</h3>
-                    <p>The system advises. The operator always makes the final decision.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="notice">
-                <strong>Informational only.</strong> This page describes research and development. We do not host tactical software on this site, and IGNIS-COGNITIVE is not certified for live defence use. See the <a href="../../about/disclaimer.html">disclaimer</a>.
-            </div>
-        </section>
-
-        <section class="section">
-            <a class="btn" href="index.html#projects">&larr; All projects</a>
-        </section>
-
-        <footer class="so-sfooter">
-            <div class="so-sfooter-grid">
-                <div class="so-sf-brand">
-                    <a class="so-sf-name" href="index.html">SHAKTI</a>
-                    <p class="so-sf-line">Courage is human. The risk shouldn&rsquo;t have to be.</p>
-                    <p class="so-sf-by">A Shoonya Origins venture &middot; Pune</p>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Projects</h4>
-                    <a href="sampati.html">SAMPATI</a>
-                    <a href="vahak-ai.html">VAHAK-AI</a>
-                    <a href="astrr-system.html">ASTRR-SYSTEM</a>
-                    <a href="ignis-cognitive.html">IGNIS-COGNITIVE</a>
-                    <a href="index.html#projects">All projects</a>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Shakti</h4>
-                    <a href="index.html">Overview</a>
-                    <a href="what-we-do.html">What we do</a>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Shoonya Origins</h4>
-                    <a href="../../index.html">Home</a>
-                    <a href="../../about/">About</a>
-                    <a href="../../index.html#contact">Contact</a>
-                </div>
-                <div class="so-sf-col">
-                    <h4>Legal</h4>
-                    <a href="../../about/privacy.html">Privacy Policy</a>
-                    <a href="../../about/terms.html">Terms of Service</a>
-                    <a href="../../about/disclaimer.html">Legal Disclaimer</a>
-                </div>
-            </div>
-            <div class="so-sf-bottom">
-                <p>&copy; 2026 Shoonya Origins. All Rights Reserved.</p>
-                <p>Informational only. Shakti pages describe research and development; the models are theoretical and not certified for live defence use.</p>
-            </div>
-        </footer>
-    </div>
-
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <a class="logo" href="/ventures/shakti/"><img src="/ventures/shakti/shakti-logo.svg" alt="" width="36" height="36"><span>Shakti</span></a>
+  <div class="links"><a href="/ventures/shakti/what-we-do.html">What we do</a><a href="/ventures/shakti/#projects">Projects</a><a href="/">Shoonya Origins</a></div>
+  <a class="btn" href="/#contact">Contact</a>
+  <button class="theme" id="themeToggle" type="button" aria-label="Switch between light and dark"></button>
+</nav>
+<main id="main">
+<section class="hero"><div class="wrap head"><a class="back" href="/ventures/shakti/#projects">All projects</a><h1>IGNIS-COGNITIVE</h1><p class="lede">A software system that learns to recognise unfamiliar radar emitters, uses terrain to understand what they are doing, and recommends a response to a human operator.</p></div><div class="stage solo" data-m="ignis"><canvas role="img" aria-label="3D model of the IGNIS-COGNITIVE vehicle raising its mast"></canvas></div></section>
+<section id="problem"><div class="wrap say"><h2 class="big">First it listens. Then it helps decide. The person makes the call.</h2><div><p>A system that only matches signals against a stored library struggles when an emitter is new or has changed how it behaves.</p><p>Even a correct label is not enough. The operator needs to know where the emitter is, what it appears to be doing and what can be done about it.</p></div></div></section>
+<section class="tint" id="what-it-is"><div class="wrap"><h2 class="big">IGNIS-COGNITIVE takes a signal from detection to a recommended course of action, and leaves the decision with a person.</h2><div class="vids"><button type="button" class="vid" data-v="/ventures/shakti/videos/ignis-1.mp4" data-t="IGNIS-COGNITIVE: The vehicle and the command centre" aria-label="Play video. IGNIS-COGNITIVE: The vehicle and the command centre"><span class="shot"><img src="/ventures/shakti/videos/ignis-1.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The vehicle and the command centre</span></button><button type="button" class="vid" data-v="/ventures/shakti/videos/ignis-2.mp4" data-t="IGNIS-COGNITIVE: The direction-finding head" aria-label="Play video. IGNIS-COGNITIVE: The direction-finding head"><span class="shot"><img src="/ventures/shakti/videos/ignis-2.webp" width="1200" height="675" alt="" loading="lazy"></span><span class="cap">The direction-finding head</span></button></div><ul class="does four"><li><h3>Recognises the unfamiliar</h3><p>Learns to tell apart emitters it has not been given in advance, instead of relying only on a fixed list.</p></li><li><h3>Reads the terrain</h3><p>Uses the shape of the ground to help judge where an emitter is and what it is doing.</p></li><li><h3>Recommends a response</h3><p>Weighs the options and presents a recommendation to the operator.</p></li><li><h3>Keeps a human in charge</h3><p>The system advises. The operator always makes the final decision.</p></li></ul></div></section>
+<section class="notice"><div class="wrap"><p><b>Informational only.</b> This page describes research and development. We do not host tactical software on this site, and IGNIS-COGNITIVE is not certified for live defence use. See the <a href="/about/disclaimer.html">disclaimer</a>.</p></div></section>
+<section class="tint nextup"><div class="wrap"><a class="next" href="/ventures/shakti/sampati.html"><div><span>Next project</span><b>SAMPATI</b><span>Finds where a radar is, from its own signal.</span><br><i>See SAMPATI</i></div><div class="stage " data-whole data-m="sampati"><canvas role="img" aria-label="3D model of the SAMPATI balloon"></canvas></div></a></div></section>
+<dialog class="player" id="player" aria-labelledby="playerT"><div class="ph"><p id="playerT"></p><button type="button" id="playerX">Close</button></div><video controls playsinline preload="none"></video></dialog>
+<script type="module" src="/ventures/shakti/models.js?v=10"></script>
+<script>(function(){var d=document.getElementById('player'),v=d.querySelector('video'),t=document.getElementById('playerT');document.querySelectorAll('.vid').forEach(function(b){b.onclick=function(){t.textContent=b.dataset.t;v.poster=b.querySelector('img').src;v.src=b.dataset.v;d.showModal();var p=v.play();if(p)p.catch(function(){})}});document.getElementById('playerX').onclick=function(){d.close()};d.onclick=function(e){if(e.target===d)d.close()};d.onclose=function(){if(d.open)return;v.pause();v.removeAttribute('src');v.load()}})()</script>
+</main>
+<footer class="foot"><div class="fg"><div><a class="logo" href="/ventures/shakti/"><img src="/ventures/shakti/shakti-logo.svg" alt="" width="36" height="36"><span>Shakti</span></a><p>Courage is human. The risk shouldn’t have to be.</p><p>A Shoonya Origins venture · Pune</p></div>
+<div><h4>Projects</h4><a href="/ventures/shakti/sampati.html">SAMPATI</a><a href="/ventures/shakti/vahak-ai.html">VAHAK-AI</a><a href="/ventures/shakti/astrr-system.html">ASTRR-SYSTEM</a><a href="/ventures/shakti/ignis-cognitive.html">IGNIS-COGNITIVE</a><a href="/ventures/shakti/#projects">All projects</a></div>
+<div><h4>Shakti</h4><a href="/ventures/shakti/">Overview</a><a href="/ventures/shakti/what-we-do.html">What we do</a></div>
+<div><h4>Shoonya Origins</h4><a href="/">Home</a><a href="/about/">About</a><a href="/#contact">Contact</a></div>
+<div><h4>Legal</h4><a href="/about/privacy.html">Privacy Policy</a><a href="/about/terms.html">Terms of Service</a><a href="/about/disclaimer.html">Legal Disclaimer</a></div></div>
+<p class="fb">© 2026 Shoonya Origins. All Rights Reserved.<br>Informational only. Shakti pages describe research and development; the models are theoretical and not certified for live defence use.</p></footer>
+<script>document.getElementById('themeToggle').onclick=function(){var r=document.documentElement,d=r.getAttribute('data-theme')!=='dark';r.setAttribute('data-theme',d?'dark':'light');try{localStorage.setItem('shakti-theme',d?'dark':'light')}catch(e){}}</script>
 </body>
 </html>

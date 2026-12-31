@@ -1,4 +1,4 @@
-import { VENTURES, startModels } from './models.js';
+import { VENTURES, startModels } from './models.js?v=8';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const LIVE = /(^|\.)shoonyaorigins\.com$/.test(location.hostname);          // demo requests and analytics only on the real site

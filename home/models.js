@@ -171,14 +171,16 @@ const MODELS = {
 // movement of the finished model: writes into p = [x, y, z, brightness]
 const MOVE = {
   raptor(p, tag, t) { const w = Math.sin(p[2] * 5 - t * 2.2 + p[1] * 3); p[3] *= 0.8 + 1.1 * Math.max(0, w) ** 6 + (tag > 0.985 ? 1.4 * Math.max(0, Math.sin(t * 3 + tag * 900)) : 0); },
-  rta(p, tag, t) { if (tag) { const d = 0.1 * Math.sin(t * 0.7); if (p[1] < 0.5) p[1] += d; } },
-  coral(p, tag, t) { if (tag) { const w = Math.max(0, Math.sin(t * 1.8 - tag * 1.25)); p[1] += 0.05 * w; p[3] *= 0.55 + 0.7 * w; } },
+  rta(p, tag, t) { if (tag === 3) return; if (tag) { const d = 0.1 * Math.sin(t * 0.7); if (p[1] < 0.5) p[1] += d; } },
+  coral(p, tag, t) { if (tag === 3) return; if (tag) { const w = Math.max(0, Math.sin(t * 1.8 - tag * 1.25)); p[1] += 0.05 * w; p[3] *= 0.55 + 0.7 * w; } },
   vapus(p, tag, t) {
+    if (tag === 3) return;
     if (tag) { const head = ((t * 0.42) % 1) * 1.96 - 0.98; let d = head - p[0]; if (d < 0) d += 1.96; p[3] = 0.1 + 1.5 * Math.exp(-d * 2.6); return; }
     const b = (t * 1.1) % 1, k = 1 + 0.055 * Math.exp(-((b - 0.12) ** 2) / 0.003) + 0.035 * Math.exp(-((b - 0.34) ** 2) / 0.005);
     p[0] *= k; p[1] *= k; p[2] *= k; p[3] *= 1 + (k - 1) * 8;
   },
   shakti(p, tag, t) {
+    if (tag === 3) { p[1] += 0.018 * Math.sin(t * 0.9); return; }                               // the real aircraft (see loadCraft)
     if (tag === 1) { p[1] += 0.018 * Math.sin(t * 0.9); p[2] += 0.02 * Math.sin(t * 0.6); }
     else if (tag === 2) { let d = (t * 0.9 - Math.atan2(p[2], p[0])) % TAU; if (d < 0) d += TAU; p[3] *= 0.6 + 2 * Math.exp(-d * 1.5); }
   },
@@ -191,12 +193,50 @@ const MOVE = {
   systems(p, tag, t) { if (tag) { p[1] = ((p[1] + 0.6 + t * 0.16 * tag) % 1.2) - 0.6; p[3] = 0.95; } },
 };
 // how each model is best seen: [turn, tilt, sway, back-side brightness]
-const VIEW = { raptor: [1.0, 0.2, 0.7, 0.16], rta: [0.55, 0.24, 0.35, 0.5], coral: [0.7, 0.55, 0.5, 0.4], vapus: [0.1, 0.08, 0.42, 0.2], shakti: [0.35, 0.2, 0.35, 0.45], eklavya: [0, 0.05, 0.45, 0.8], aether: [0.5, 0.62, 0.3, 0.5], systems: [0.7, 0.42, 0.45, 0.35] };
+const VIEW = { raptor: [1.0, 0.2, 0.7, 0.16], rta: [-0.7, 0.36, 0.3, 0.5], coral: [0.22, 0.2, 0.25, 0.4], vapus: [0.12, 0.05, 0.42, 0.2], shakti: [-0.2, 0.14, 0.4, 0.45], eklavya: [0, 0.05, 0.45, 0.8], aether: [0.5, 0.62, 0.3, 0.5], systems: [0.7, 0.42, 0.45, 0.35] };
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
+// Four ventures show a real solid model: rta its building site and factory, Coral its city, Vapus its 3D body (all from build_home_models.py),
+// Shakti the SAMPATI aerial node (same file as the Shakti page).
+// The dots gather into its shape, then the solid model appears over them; if a file cannot be loaded, the dotted shape stays.
+// Body: BodyParts3D (DBCLS, CC BY-SA 2.1 Japan) and Z-Anatomy (CC BY-SA 4.0), modified; credited on the 3D Body Explorer page.
+const SOLIDS = {
+  rta: { url: 'home/rta-site', soft: 1, scale: 0.0141, y: 0, fade: 0, bob: 0 },
+  coral: { url: 'home/coral-city', soft: 1, scale: 0.0162, y: 0, fade: 0, bob: 0 },
+  vapus: { url: 'home/body-bust', scale: 1.95, y: 0.08, fade: 1, bob: 0, layers: 5, gz: 1 },
+  shakti: { url: 'ventures/shakti/models/sampati', scale: 0.4, y: 0.03, fade: 0, bob: 0.018, skip: ['payload'], paint: { skin: '#e4e7ea', pod: '#59616b', motor: '#59616b', props: '#8a929b' } },
+};
+// The Vapus body goes deeper as time passes: muscles leave, then the skeleton, then the organs; the vessels stay, and the view goes into the brain.
+// Seconds: when layer 1, 2, 3 starts to leave (from the head down), when the view goes in, when it comes out and everything returns.
+const PEEL = { off: [3.6, 8.2, 12.6], wipe: 1.9, into: 17, move: 3, out: 26, all: 29, brain: [0, 0.55, 0], zoom: 3.6 };
+const soft01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+function peel(sec, still) {
+  if (still) return { cut: [-2, -2, 2, 2, 2], zoom: 1 };                                      // no movement wanted: organs, vessels and brain, standing still
+  const s = sec % PEEL.all, back = soft01((s - PEEL.out - 0.6) / 2.2);
+  return { cut: [0, 1, 2, 3, 4].map((g) => (g > 2 || s < PEEL.off[g] ? 2 : back > 0 ? -1.1 + 2 * back : 0.9 - 2 * soft01((s - PEEL.off[g]) / PEEL.wipe))), zoom: 1 + (PEEL.zoom - 1) * (soft01((s - PEEL.into) / PEEL.move) - soft01((s - PEEL.out) / 2)) };
+}
+async function loadCraft(CRAFT) {
+  const [h, buf] = await Promise.all([fetch(CRAFT.url + '.json').then((r) => r.json()), fetch(CRAFT.url + '.bin').then((r) => (CRAFT.gz ? new Response(r.body.pipeThrough(new DecompressionStream('gzip'))) : r).arrayBuffer())]);
+  const parts = h.parts.filter((q) => !(CRAFT.skip || []).includes(q.g)), nv = parts.reduce((a, q) => a + q.v, 0), ni = parts.reduce((a, q) => a + q.i, 0);
+  const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3), idx = new Uint16Array(ni);
+  let v0 = 0, i0 = 0; const runs = [];                                                        // one run per layer, each with its own corners (16-bit numbers)
+  for (const q of parts) {
+    const P = new Uint16Array(buf, q.o, q.v * 4), M = new Int8Array(buf, q.o + q.v * 8, q.v * 4), I = new Uint16Array(buf, q.o + q.v * 12, q.i), c = hex((CRAFT.paint || {})[q.g] || q.c);
+    for (let i = 0; i < q.v; i++) {                                                          // the CAD file has z up; here y is up
+      const x = h.lo[0] + P[i * 4] / 65535 * h.s, y = h.lo[1] + P[i * 4 + 1] / 65535 * h.s, z = h.lo[2] + P[i * 4 + 2] / 65535 * h.s, k = CRAFT.scale, o = (v0 + i) * 3;
+      pos.set([x * k, (z - CRAFT.y) * k, -y * k], o); nor.set([M[i * 4] / 127, M[i * 4 + 2] / 127, -M[i * 4 + 1] / 127], o); col.set(c, o);
+    }
+    if (!runs.length || (CRAFT.layers && runs[runs.length - 1].g !== q.g) || v0 + q.v - runs[runs.length - 1].v0 > 65536) runs.push({ g: q.g, v0, i0, n: 0 });
+    const run = runs[runs.length - 1]; run.n += q.i;
+    for (let i = 0; i < q.i; i++) idx[i0 + i] = I[i] + v0 - run.v0;
+    v0 += q.v; i0 += q.i;
+  }
+  return { pos, nor, col, idx, nv, runs };
+}
+
 export async function startModels(canvas, state) {
-  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: !!state.capture });
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: !!state.capture });
   if (!gl) return false;
   const raw = atob((await (await fetch('home/emblem.txt')).text()).trim()), emblem = Uint8Array.from(raw, (c) => c.charCodeAt(0));
   const N = matchMedia('(max-width: 860px)').matches ? 5200 : 9500;
@@ -220,21 +260,73 @@ export async function startModels(canvas, state) {
       gl_PointSize = size * k * (0.8 + 0.55 * min(p.w, 1.6));
       b = p.w * mix(back, 1.0, smoothstep(-0.55, 0.45, q.z));
     }`));
-  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform vec3 tint; varying float b;
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform vec3 tint; uniform float dim; varying float b;
     void main() {
       float d = length(gl_PointCoord - 0.5) * 2.0, a = smoothstep(1.0, 0.25, d) * min(b * 1.7 + 0.06 * step(0.02, b), 1.0);
       vec3 c = mix(tint * 0.8, mix(tint, vec3(1.0), 0.6), clamp(b * 0.9 - 0.25, 0.0, 1.0));
-      gl_FragColor = vec4(c * a, a);
+      a *= dim; gl_FragColor = vec4(c * a, a);
     }`));
   gl.linkProgram(prog); gl.useProgram(prog);
-  const u = (k) => gl.getUniformLocation(prog, k), loc = { rot: u('rot'), aspect: u('aspect'), size: u('size'), tint: u('tint'), back: u('back') };
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  const u = (k) => gl.getUniformLocation(prog, k), loc = { rot: u('rot'), aspect: u('aspect'), size: u('size'), tint: u('tint'), back: u('back'), dim: u('dim') };
+  const dots = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dots);
   const cur = new Float32Array(N * 4), ease = new Float32Array(N);
   for (let i = 0; i < N; i++) { const a = rnd() * TAU, r = 0.9 + rnd() * 0.4; cur.set([Math.cos(a) * r, Math.sin(a) * r, jit(0.3), 0], i * 4); ease[i] = 2.2 + rnd() * 4.5; }
   gl.bufferData(gl.ARRAY_BUFFER, cur, gl.DYNAMIC_DRAW);
   const at = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(at);
   gl.vertexAttribPointer(at, 4, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  // the solid models: a second small program, made once a file has arrived
+  const crafts = {}, asked = {};
+  let shown = null, solid = 0, since = 0;
+  async function getCraft(id, at0) {
+    asked[id] = true;
+    try {
+      const m = await loadCraft(SOLIDS[id]), a = targets[at0];
+      for (let i = 0; i < N; i++) { const o = Math.floor(rnd() * (m.runs[1] ? m.runs[1].v0 : m.nv)) * 3; a.set([m.pos[o], m.pos[o + 1], m.pos[o + 2], SOLIDS[id].fade && m.pos[o + 1] < -0.86 ? 0 : 0.62, 3], i * 5); }
+      const pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec3 v, n, c; uniform vec2 rot; uniform float aspect, lift, zoom; uniform vec3 focus; varying vec3 vn, vc; varying float h;
+        void main() {
+          float a = cos(rot.x), s = sin(rot.x), C = cos(rot.y), S = sin(rot.y);
+          vec3 p = (v + vec3(0.0, lift, 0.0) - focus) * zoom, q = vec3(p.x * a + p.z * s, p.y, -p.x * s + p.z * a), m = vec3(n.x * a + n.z * s, n.y, -n.x * s + n.z * a);
+          q = vec3(q.x, q.y * C - q.z * S, q.y * S + q.z * C); vn = vec3(m.x, m.y * C - m.z * S, m.y * S + m.z * C); vc = c; h = v.y;
+          float w = 3.4 - q.z, k = 3.4 / w;
+          gl_Position = vec4(q.x * k * 0.98 / aspect, q.y * k * 0.98, -q.z * 0.4, 1.0);
+        }`));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float; uniform float a, fade, soft, cut; uniform vec2 res; varying vec3 vn, vc; varying float h;
+        void main() {
+          if (h > cut) discard;
+          vec3 n = normalize(vn); if (!gl_FrontFacing) n = -n;
+          float key = max(dot(n, normalize(vec3(-0.4, 0.8, 0.5))), 0.0), fill = 0.5 + 0.5 * n.y, rim = pow(1.0 - abs(n.z), 3.0);
+          vec3 c = vc * mix(0.24 + 0.3 * fill + 0.56 * key, 0.5 + 0.2 * fill + 0.4 * key, soft) + vec3(0.32, 0.4, 0.58) * rim * 0.4 * (1.0 - soft);
+          c += vec3(0.1, 0.75, 0.5) * smoothstep(0.022, 0.0, cut - h);                             // a thin light where a layer is leaving
+          float o = a * (1.0 - fade * smoothstep(0.84, 1.0, length(gl_FragCoord.xy / res * 2.0 - 1.0)));   // the body melts into the edge of the circle
+          gl_FragColor = vec4(c * o, o);
+        }`));
+      gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+      const buf = (kind, data) => { const g = gl.createBuffer(); gl.bindBuffer(kind, g); gl.bufferData(kind, data, gl.STATIC_DRAW); return g; };
+      const U = (k) => gl.getUniformLocation(pr, k);
+      crafts[id] = { ...SOLIDS[id], pr, runs: m.runs, zoomAt: U('zoom'), focus: U('focus'), cut: U('cut'), v: buf(gl.ARRAY_BUFFER, m.pos), no: buf(gl.ARRAY_BUFFER, m.nor), c: buf(gl.ARRAY_BUFFER, m.col), i: buf(gl.ELEMENT_ARRAY_BUFFER, m.idx), rot: U('rot'), aspect: U('aspect'), lift: U('lift'), a: U('a'), fadeAt: U('fade'), res: U('res'), softAt: U('soft'), at: ['v', 'n', 'c'].map((k) => gl.getAttribLocation(pr, k)) };
+      gl.bindBuffer(gl.ARRAY_BUFFER, dots);                                                  // back to the dots, or the next frame writes them into the aircraft
+      if (visible) run();
+    } catch { /* the dotted balloon stays */ }
+  }
+  function drawCraft(craft, turn, tilt, lift) {
+    const P = craft.layers ? peel(since, state.still) : null, f = P ? Math.min(1, (P.zoom - 1) / (PEEL.zoom - 1) * 1.35) : 0;
+    gl.useProgram(craft.pr); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, craft.i); craft.at.forEach((k) => gl.enableVertexAttribArray(k));
+    gl.uniform2f(craft.rot, turn, tilt); gl.uniform1f(craft.aspect, canvas.width / canvas.height); gl.uniform1f(craft.lift, lift); gl.uniform1f(craft.a, solid); gl.uniform1f(craft.fadeAt, craft.fade); gl.uniform1f(craft.softAt, craft.soft || 0); gl.uniform2f(craft.res, canvas.width, canvas.height);
+    gl.uniform1f(craft.zoomAt, P ? P.zoom : 1); gl.uniform3f(craft.focus, PEEL.brain[0] * f, PEEL.brain[1] * f, PEEL.brain[2] * f);
+    const draw = () => craft.runs.forEach((q) => {
+      const cut = P ? P.cut[q.g - 1] : 9; if (cut < -1) return;
+      gl.uniform1f(craft.cut, cut); [craft.v, craft.no, craft.c].forEach((g, i) => { gl.bindBuffer(gl.ARRAY_BUFFER, g); gl.vertexAttribPointer(craft.at[i], 3, gl.FLOAT, false, 0, q.v0 * 12); });
+      gl.drawElements(gl.TRIANGLES, q.n, gl.UNSIGNED_SHORT, q.i0 * 2);
+    });
+    if (solid < 1) { gl.colorMask(false, false, false, false); draw(); gl.colorMask(true, true, true, true); }   // so nothing shows through while it fades
+    draw();
+    craft.at.forEach((k) => gl.disableVertexAttribArray(k));
+    gl.disable(gl.DEPTH_TEST); gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, dots); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 4, gl.FLOAT, false, 0, 0);
+  }
 
   let raf = 0, visible = false, last = 0;
   const tint = hex(VENTURES[0].color), view = [...VIEW.raptor], p = [0, 0, 0, 0];
@@ -251,6 +343,11 @@ export async function startModels(canvas, state) {
     const dt = Math.min(0.05, (ms - last) / 1000 || 0.016); last = ms;
     const v = VENTURES[state.active] || VENTURES[0], tgt = targets[state.active] || targets[0], move = MOVE[v.id], t = state.still ? 1.35 : ms / 1000;
     const snap = state.still || state.capture;
+    VENTURES.forEach((q, i) => { if (SOLIDS[q.id] && !asked[q.id] && state.active >= i - 1) getCraft(q.id, i); });
+    if (shown !== v.id && (solid === 0 || snap)) { shown = v.id; since = 0; }                  // one solid model leaves before the next one comes
+    const craft = crafts[shown], here = shown === v.id && craft;
+    since = here ? since + dt : 0;
+    solid = snap ? +(since > 0) : Math.min(1, Math.max(0, solid + (since > 0.75 ? dt * 1.7 : -dt * 4)));
     for (let i = 0; i < N; i++) {
       const j = i * 5, o = i * 4;
       p[0] = tgt[j]; p[1] = tgt[j + 1]; p[2] = tgt[j + 2]; p[3] = tgt[j + 3];
@@ -263,14 +360,16 @@ export async function startModels(canvas, state) {
     const want = VIEW[v.id], hx = hex(v.color), g = snap ? 1 : 1 - Math.exp(-3 * dt);
     for (let c = 0; c < 4; c++) view[c] += (want[c] - view[c]) * g;
     for (let c = 0; c < 3; c++) tint[c] += (hx[c] - tint[c]) * g;
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(loc.rot, view[0] + (snap ? 0 : Math.sin(ms / 4200) * view[2]) + (state.px || 0) * 0.35, view[1] + (state.py || 0) * 0.2);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const turn = view[0] + (snap ? 0 : Math.sin(ms / 4200) * view[2]) + (state.px || 0) * 0.35, tilt = view[1] + (state.py || 0) * 0.2;
+    gl.uniform2f(loc.rot, turn, tilt); gl.uniform1f(loc.dim, 1 - solid);
     gl.uniform1f(loc.aspect, canvas.width / canvas.height);
     gl.uniform1f(loc.size, Math.max(1.6, canvas.height / 250));
     gl.uniform1f(loc.back, view[3]);
     gl.uniform3f(loc.tint, tint[0], tint[1], tint[2]);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, cur);
-    gl.drawArrays(gl.POINTS, 0, N);
+    if (solid < 1) gl.drawArrays(gl.POINTS, 0, N);
+    if (craft && solid > 0) drawCraft(craft, turn, tilt, craft.bob * Math.sin(t * 0.9));
     if (visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
