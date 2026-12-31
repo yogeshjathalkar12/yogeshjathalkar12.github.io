@@ -5,6 +5,8 @@ import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
 import AddCrmContacts from '../../components/AddCrmContacts';
 import EmailBodyEditor from '../../components/email/EmailBodyEditor';
+import { DaysSetting, NewDays } from '../../components/email/DaysBetween';
+import { cleanDays, daysColumn, daysReady, waitingCount } from '../../lib/daysBetween';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
 import { useSavedTemplates } from '../../hooks/useSavedTemplates';
@@ -24,6 +26,7 @@ function sendHeld(out: any): string {
     mailbox_needs_approval: 'Nothing sent: this mailbox is waiting for approval.',
     provider_rate_limited: 'Nothing sent: the mail service asked us to wait. It will be tried again.',
     missing_unsubscribe_placeholder: 'Nothing sent: the email needs {{unsubscribe_url}}.',
+    everyone_waiting: `Nobody was sent to now: ${out.waiting || 'some'} ${out.waiting === 1 ? 'person was' : 'people were'} emailed by you in the days you chose. They get this campaign once those days are over.`,
     locked_by_another_run: 'This campaign is being sent right now.',
   };
   return why[out.skipped] || '';
@@ -37,6 +40,7 @@ export default function EmailCampaigns() {
 
   const [name, setName] = useState('');
   const [subject, setSubject] = useState('');
+  const [days, setDays] = useState<string | null>(null);      // null = the mailbox's usual number
   const [bodyHtml, setBodyHtml] = useState('');
   const [audienceTag, setAudienceTag] = useState('');
   const [segments, setSegments] = useState<any[]>([]);
@@ -61,7 +65,8 @@ export default function EmailCampaigns() {
   const [files, setFiles] = useState<RelayFile[]>([]);
   const [fileNote, setFileNote] = useState('');
   const [uploading, setUploading] = useState(false);
-  const accountProvider = accounts.find((a) => a.id === accountId)?.provider;
+  const account = accounts.find((a) => a.id === accountId);
+  const accountProvider = account?.provider;
   const desktopAccount = accountProvider === 'desktop';
   const canAttach = desktopAccount || (RELEASED.serverFiles && accountProvider === 'smtp');
 
@@ -118,7 +123,7 @@ export default function EmailCampaigns() {
   async function fetchCampaigns() {
     const { data } = await supabase
       .from('email_campaigns')
-      .select('*, email_campaign_recipients(status, opened_at, clicked_at, variant_id), email_campaign_variants(*)')
+      .select(`*, email_campaign_recipients(status, opened_at, clicked_at, variant_id${daysReady(account) ? ', wait_until' : ''}), email_campaign_variants(*)`)
       .eq('account_id', accountId)
       .order('created_at', { ascending: false });
     setCampaigns(data || []);
@@ -176,6 +181,11 @@ export default function EmailCampaigns() {
       return;
     }
 
+    if (days !== null && cleanDays(days) === null) {
+      setError('Type a number of days to wait, or 0 for no wait.');
+      return;
+    }
+
     setCreating(true);
     setError(null);
     try {
@@ -195,6 +205,7 @@ export default function EmailCampaigns() {
         ab_winner_metric: abWinnerMetric,
         ab_test_duration_hours: abTestEnabled ? parseInt(abTestDurationHours, 10) : 4,
         attachments: files.length ? files : null,
+        ...daysColumn(account, days),
       }).select();
       if (insertErr) {
         await removeRelayFiles(files).catch(() => undefined);      // nothing will use them
@@ -220,6 +231,7 @@ export default function EmailCampaigns() {
       setFiles([]);
       setFileNote('');
       setAudienceTag('');
+      setDays(null);
       setAbTestEnabled(false);
       setVariants([
         { label: 'A', subject: '', body_html: '' },
@@ -457,6 +469,7 @@ export default function EmailCampaigns() {
             onChange={(e) => setAudienceTag(e.target.value)}
             disabled={!!segmentId}
           />
+          <NewDays account={account} kind="campaign" value={days} onChange={setDays} />
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Campaign'}
@@ -472,6 +485,7 @@ export default function EmailCampaigns() {
         ) : (
           campaigns.map((c) => {
             const { total, sent, failed, opened, clicked } = stats(c);
+            const waiting = waitingCount(c.email_campaign_recipients);
             const openRate = sent > 0 ? Math.round((opened / sent) * 100) : 0;
             const clickRate = sent > 0 ? Math.round((clicked / sent) * 100) : 0;
             const campaignVariants = c.email_campaign_variants || [];
@@ -487,6 +501,7 @@ export default function EmailCampaigns() {
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                       {c.status} {total > 0 && `· ${sent}/${total} sent${failed ? `, ${failed} failed` : ''}`}
+                      {waiting > 0 && ` · ${waiting} waiting, emailed recently`}
                       {sent > 0 && ` · ${openRate}% opened, ${clickRate}% clicked`}
                     </div>
                   </div>
@@ -499,6 +514,8 @@ export default function EmailCampaigns() {
                     </button>
                   )}
                 </div>
+
+                {c.status !== 'done' && <DaysSetting account={account} kind="campaign" row={c} onSaved={fetchCampaigns} />}
 
                 {isAbTest && (
                   <div style={{ marginTop: '0.8rem', paddingTop: '0.8rem', borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>

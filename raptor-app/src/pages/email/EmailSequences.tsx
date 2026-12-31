@@ -5,6 +5,8 @@ import AttachFiles from '../../components/email/AttachFiles';
 import type { RelayFile } from '../../lib/relayAttachments';
 import { toolApiBase } from '../../lib/config';
 import EmailBodyEditor, { blocksFromTemplate, blocksToHtml } from '../../components/email/EmailBodyEditor';
+import { DaysSetting, NewDays } from '../../components/email/DaysBetween';
+import { cleanDays, daysColumn } from '../../lib/daysBetween';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
 import { useSavedTemplates } from '../../hooks/useSavedTemplates';
@@ -32,6 +34,8 @@ export default function EmailSequences() {
   const [loading, setLoading] = useState(true);
 
   const [newSequenceName, setNewSequenceName] = useState('');
+  const [days, setDays] = useState<string | null>(null);      // null = the mailbox's usual number
+  const account = accounts.find((a) => a.id === accountId);
   const [creatingSequence, setCreatingSequence] = useState(false);
 
   const [stepSubject, setStepSubject] = useState('');
@@ -86,14 +90,14 @@ export default function EmailSequences() {
     setLoading(false);
   }
 
-  async function fetchSequences() {
+  async function fetchSequences(keepOpen = '') {
     const { data } = await supabase
       .from('email_sequences')
       .select('*, email_sequence_enrollments(status)')
       .eq('account_id', accountId)
       .order('created_at', { ascending: false });
     setSequences(data || []);
-    setSequenceId(data && data.length > 0 ? data[0].id : '');
+    setSequenceId(keepOpen || (data && data.length > 0 ? data[0].id : ''));
   }
 
   async function fetchSteps() {
@@ -130,15 +134,18 @@ export default function EmailSequences() {
   async function handleCreateSequence(e: React.FormEvent) {
     e.preventDefault();
     if (!newSequenceName.trim()) return;
+    if (days !== null && cleanDays(days) === null) { setError('Type a number of days to wait, or 0 for no wait.'); return; }
     setCreatingSequence(true);
     setError(null);
     try {
       const { error: insertErr } = await supabase.from('email_sequences').insert({
         account_id: accountId,
         name: newSequenceName.trim(),
+        ...daysColumn(account, days),
       });
       if (insertErr) throw insertErr;
       setNewSequenceName('');
+      setDays(null);
       fetchSequences();
     } catch (err: any) {
       setError(err.message || 'Could not create sequence.');
@@ -446,11 +453,14 @@ export default function EmailSequences() {
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
         <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Sequence</div>
-        <form onSubmit={handleCreateSequence} style={{ display: 'flex', gap: '0.8rem' }}>
+        <form onSubmit={handleCreateSequence} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+          <div style={{ display: 'flex', gap: '0.8rem' }}>
           <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Sequence name (e.g. New subscriber nurture)" value={newSequenceName} onChange={(e) => setNewSequenceName(e.target.value)} />
           <button type="submit" style={{ ...primaryBtnStyle, width: 'auto', padding: '0.6rem 1.2rem' }} disabled={creatingSequence}>
             {creatingSequence ? 'Creating…' : 'Create'}
           </button>
+          </div>
+          <NewDays account={account} kind="sequence" value={days} onChange={setDays} />
         </form>
       </div>
 
@@ -472,6 +482,7 @@ export default function EmailSequences() {
                     : '';
                 })()}
               </div>
+              <DaysSetting key={currentSequence.id} account={account} kind="sequence" row={currentSequence} onSaved={() => fetchSequences(currentSequence.id)} />
             </div>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <button

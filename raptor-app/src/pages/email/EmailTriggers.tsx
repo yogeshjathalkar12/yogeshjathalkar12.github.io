@@ -5,6 +5,8 @@ import AttachFiles from '../../components/email/AttachFiles';
 import type { RelayFile } from '../../lib/relayAttachments';
 import { toolApiBase } from '../../lib/config';
 import EmailBodyEditor from '../../components/email/EmailBodyEditor';
+import { DaysSetting, NewDays } from '../../components/email/DaysBetween';
+import { cleanDays, daysColumn } from '../../lib/daysBetween';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
 import { useSavedTemplates } from '../../hooks/useSavedTemplates';
@@ -29,6 +31,8 @@ export default function EmailTriggers() {
   const [targetSequenceId, setTargetSequenceId] = useState('');
   const [sequences, setSequences] = useState<any[]>([]);
   const [subject, setSubject] = useState('');
+  const [days, setDays] = useState<string | null>(null);      // null = the usual number
+  const account = accounts.find((a) => a.id === accountId);
   const [bodyHtml, setBodyHtml] = useState('');
   const [delayMinutes, setDelayMinutes] = useState('0');
   const [isTransactional, setIsTransactional] = useState(false);
@@ -98,7 +102,8 @@ export default function EmailTriggers() {
     const sent = events.filter((e: any) => e.status === 'sent').length;
     const pending = events.filter((e: any) => e.status === 'pending').length;
     const failed = events.filter((e: any) => e.status === 'failed').length;
-    return { total: events.length, sent, pending, failed };
+    const late = events.filter((e: any) => e.status === 'skipped_too_late').length;
+    return { total: events.length, sent, pending, failed, late };
   }
 
   const { can } = useOrg();
@@ -157,6 +162,10 @@ export default function EmailTriggers() {
       setError('Delay must be a number of minutes, 0 or more.');
       return;
     }
+    if (days !== null && cleanDays(days) === null) {
+      setError('Type a number of days to wait, or 0 for no wait.');
+      return;
+    }
     setCreating(true);
     setError(null);
     try {
@@ -170,6 +179,7 @@ export default function EmailTriggers() {
         body_html: actionType === 'send_email' ? bodyHtml : null,
         delay_minutes: delay,
         is_transactional: isTransactional,
+        ...(actionType === 'send_email' && !isTransactional ? daysColumn(account, days) : {}),
         ...(actionType === 'send_email' && files.length ? { attachments: files } : {}),
       });
       if (insertErr) throw insertErr;
@@ -180,6 +190,7 @@ export default function EmailTriggers() {
       setTargetSequenceId('');
       setDelayMinutes('0');
       setIsTransactional(false);
+      setDays(null);
       setFormResetKey((k) => k + 1);
       setTemplateBlocks(undefined);
       fetchTriggers();
@@ -417,6 +428,7 @@ export default function EmailTriggers() {
               </label>
             )}
           </div>
+          {actionType === 'send_email' && !isTransactional && <NewDays account={account} kind="trigger" eventKey={eventKey} value={days} onChange={setDays} />}
           {actionType === 'send_email' && <AttachFiles files={files} onChange={setFiles} accountProvider={accounts.find((a) => a.id === accountId)?.provider} />}
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
@@ -431,7 +443,7 @@ export default function EmailTriggers() {
           <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No triggers yet.</div>
         ) : (
           triggers.map((t) => {
-            const { total, sent, pending, failed } = triggerStats(t);
+            const { total, sent, pending, failed, late } = triggerStats(t);
             return (
               <div key={t.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
@@ -446,8 +458,9 @@ export default function EmailTriggers() {
                     {t.action_type === 'enroll_sequence'
                       ? ` · enrolls in "${sequences.find((s) => s.id === t.target_sequence_id)?.name || 'unknown sequence'}"`
                       : ''}
-                    {total > 0 && ` · ${sent} sent, ${pending} pending${failed ? `, ${failed} failed` : ''}`}
+                    {total > 0 && ` · ${sent} sent, ${pending} pending${failed ? `, ${failed} failed` : ''}${late ? `, ${late} dropped (emailed too recently)` : ''}`}
                   </div>
+                  {t.action_type !== 'enroll_sequence' && !t.is_transactional && <DaysSetting account={account} kind="trigger" row={t} onSaved={fetchTriggers} />}
                 </div>
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button
