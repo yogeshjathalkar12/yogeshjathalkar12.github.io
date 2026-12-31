@@ -5,7 +5,7 @@ import { primaryBtnStyle } from './crm/Modal';
 export default function SignInEnded() {
   return (
     <div role="alertdialog" aria-modal="true" aria-labelledby="sign-in-ended"
-      style={{ position: 'fixed', inset: 0, zIndex: 100000, background: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
+      style={{ position: 'fixed', inset: 0, zIndex: 100000, background: 'var(--black)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }}>
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 12, padding: '2rem', maxWidth: 420, width: '100%', textAlign: 'center' }}>
         <div id="sign-in-ended" style={{ fontWeight: 650, fontSize: '1.2rem', marginBottom: '0.6rem', color: 'var(--white)' }}>You are signed out</div>
         <div style={{ fontSize: '0.86rem', color: 'var(--dim)', marginBottom: '1.4rem', lineHeight: 1.6 }}>
