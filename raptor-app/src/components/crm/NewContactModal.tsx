@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useColumn } from '../../hooks/useColumn';
 import Modal, { fieldLabelStyle, fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from './Modal';
 import { supabase } from '../../lib/supabaseClient';
+import type { ContactCategory } from '../../lib/contactCategories';
 import { findOrCreateCompany, findOrCreateContact } from '../../lib/crmContacts';
 
 const STATUS_OPTIONS = ['cold', 'active', 'hot'];
@@ -10,22 +11,27 @@ interface NewContactModalProps {
   open: boolean;
   onClose: () => void;
   onCreated: () => void;
+  categories?: ContactCategory[];
+  /** the category being looked at: a new contact starts in it */
+  category?: string;
 }
 
-export default function NewContactModal({ open, onClose, onCreated }: NewContactModalProps) {
+export default function NewContactModal({ open, onClose, onCreated, categories = [], category }: NewContactModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [jobTitle, setJobTitle] = useState('');
   const hasJobTitle = useColumn('contacts', 'job_title');
+  const [picked, setPicked] = useState<string | null>(null);
+  const categoryId = picked ?? (categories.some((c) => c.id === category) ? category! : '');
   const [status, setStatus] = useState('cold');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [matchedExisting, setMatchedExisting] = useState<any | null>(null);
 
   function reset() {
-    setName(''); setEmail(''); setPhone(''); setCompanyName(''); setJobTitle(''); setStatus('cold');
+    setName(''); setEmail(''); setPhone(''); setCompanyName(''); setJobTitle(''); setStatus('cold'); setPicked(null);
     setError(null); setMatchedExisting(null);
   }
 
@@ -45,6 +51,11 @@ export default function NewContactModal({ open, onClose, onCreated }: NewContact
       if (hasJobTitle && jobTitle.trim() && (created || !contact.job_title)) {
         const { error: titleErr } = await supabase.from('contacts').update({ job_title: jobTitle.trim() }).eq('id', contact.id);
         if (titleErr) throw titleErr;
+      }
+
+      if (categoryId && (created || !contact.category_id)) {
+        const { error: categoryErr } = await supabase.from('contacts').update({ category_id: categoryId }).eq('id', contact.id);
+        if (categoryErr) throw categoryErr;
       }
 
       onCreated();
@@ -100,6 +111,16 @@ export default function NewContactModal({ open, onClose, onCreated }: NewContact
 
           <label style={fieldLabelStyle}>Company</label>
           <input style={fieldInputStyle} value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
+
+          {categories.length > 0 && (
+            <>
+              <label style={fieldLabelStyle}>Category</label>
+              <select style={fieldInputStyle} aria-label="Category" value={categoryId} onChange={(e) => setPicked(e.target.value)}>
+                <option value="">No category</option>
+                {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </>
+          )}
 
           <label style={fieldLabelStyle}>Status</label>
           <select style={fieldInputStyle} value={status} onChange={(e) => setStatus(e.target.value)}>

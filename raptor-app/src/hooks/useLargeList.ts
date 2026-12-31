@@ -3,7 +3,7 @@ import { supabase } from '../lib/supabaseClient';
 import { selectAll } from '../lib/selectAll';
 import { TABLE_PAGE } from '../lib/paging';
 import { EMPTY_CHOICE, type ViewPrefs } from '../lib/tableView';
-import { LARGE_LIST_FROM, MAX_LOOKUP, applyOps, planOps, type ServerField } from '../lib/largeList';
+import { LARGE_LIST_FROM, MAX_LOOKUP, applyOps, planOps, type Op, type ServerField } from '../lib/largeList';
 
 export type ListSize = 'counting' | 'small' | 'large';
 
@@ -31,6 +31,8 @@ export interface LargeListOptions {
   /** the search box also looks at the names of the companies linked to a record */
   searchCompanies?: boolean;
   assignee?: { filter: string; me: string | null };
+  /** always asked as well, whatever the person filters: the category being looked at */
+  narrow?: Op[];
   /** for a column shown as a name: the ids the typed text stands for */
   lookup?: (columnId: string, text: string) => Promise<string[]> | string[];
 }
@@ -59,7 +61,7 @@ export function useLargeList(options: LargeListOptions) {
   const [search, setSearch] = useState(options.search);
   useEffect(() => { const t = setTimeout(() => setSearch(options.search), 350); return () => clearTimeout(t); }, [options.search]);
 
-  const arrangement = JSON.stringify([search, options.assignee?.filter, prefs]);
+  const arrangement = JSON.stringify([search, options.assignee?.filter, prefs, options.narrow]);
   const [shownFor, setShownFor] = useState(arrangement);
   if (shownFor !== arrangement) { setShownFor(arrangement); setPage(0); }        // a new search or filter starts at the first page
 
@@ -75,7 +77,7 @@ export function useLargeList(options: LargeListOptions) {
     }
     const term = search.trim();
     const ids = term && o.searchCompanies ? { column: 'company_id', values: await companyIdsNamed(term) } : undefined;
-    return planOps({ fields: o.fields, prefs: chosen, lookups, search: { text: term, columns: o.searchColumns, ids }, assignee: o.assignee, defaultOrder: o.defaultOrder });
+    return [...(o.narrow || []), ...planOps({ fields: o.fields, prefs: chosen, lookups, search: { text: term, columns: o.searchColumns, ids }, assignee: o.assignee, defaultOrder: o.defaultOrder })];
   }, [prefs, search]);
 
   const fieldsKey = Object.keys(options.fields).join(',');
@@ -101,7 +103,7 @@ export function useLargeList(options: LargeListOptions) {
         if (mine === asked.current) setLoading(false);
       }
     })();
-  }, [options.enabled, prepare, page, tick, fieldsKey, options.assignee?.filter, options.assignee?.me]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [options.enabled, prepare, page, tick, fieldsKey, JSON.stringify(options.narrow), options.assignee?.filter, options.assignee?.me]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const everything = useCallback(async () => {
     const ops = await prepare();

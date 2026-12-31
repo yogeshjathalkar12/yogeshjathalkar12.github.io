@@ -17,6 +17,7 @@ import { selectAll } from '../../lib/selectAll';
 import { moveToBin } from '../../lib/bulk';
 import { useColumn } from '../../hooks/useColumn';
 import TagsEditor from './TagsEditor';
+import { CategorySelect } from './ContactCategories';
 import { DesktopRecordTools } from '../../lib/desktop';
 import PhoneCallButton from './PhoneCallButton';
 
@@ -342,6 +343,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
             </form>
           )}
           <div className="cx-sec"><AssigneeSelect table="contacts" recordId={contact.id} value={contact.assignee_id ?? null} onChanged={onChanged} /></div>
+          <CategorySelect contactId={contact.id} value={contact.category_id} onChanged={onChanged} />
           <TagsEditor table="contacts" recordId={contact.id} tags={contact.tags} onChanged={onChanged} />
           <CustomFieldsSection entityType="contact" entity={contact} onChanged={onChanged} />
           <PrivacySection contactId={contact.id} contactName={contact.name || ''} onErased={() => { onChanged(); onClose(); }} />

@@ -32,6 +32,9 @@ import { useDirectory } from '../../hooks/useDirectory';
 import { coalesce } from '../../lib/coalesce';
 import LoadingMore from '../../components/crm/LoadingMore';
 import { useOrg } from '../../hooks/OrgContext';
+import { CategoriesModal, CategoryName, CategoryTabs } from '../../components/crm/ContactCategories';
+import { useContactCategories } from '../../hooks/useContactCategories';
+import { categoryOps, countCategories, inCategory, validChoice } from '../../lib/contactCategories';
 import BulkBar from '../../components/crm/BulkBar';
 import { desktopColumns } from '../../lib/desktop';
 
@@ -49,6 +52,10 @@ export default function CrmContacts() {
   useEffect(() => { if (hasScoring) loadScoring(); }, [hasScoring, loadScoring]);
   const tagColumn = useColumn('contacts', 'tags');
   const hasJobTitle = useColumn('contacts', 'job_title');
+  const { installed: hasCategories, categories } = useContactCategories();
+  const [categoryChoice, setCategoryChoice] = useState('all');
+  const [showCategories, setShowCategories] = useState(false);
+  const category = validChoice(categoryChoice, categories);
   const [bulkNote, setBulkNote] = useState('');
   const { can, isOwner, isAdmin } = useOrg();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -189,6 +196,7 @@ export default function CrmContacts() {
     searchColumns: ['name', 'email', 'phone', ...(hasJobTitle ? ['job_title'] : [])],
     searchCompanies: true,
     assignee: { filter: assigneeFilter, me: user?.id || null },
+    narrow: categoryOps(category),
     lookup: (column, text) => {
       if (column === 'company') return companyIdsNamed(text);
       const wanted = text.toLowerCase();
@@ -221,7 +229,8 @@ export default function CrmContacts() {
   );
 
   const assigneeLabels = useMemberLabels(contacts.map((c) => c.assignee_id));
-  const rows = size === 'large' ? contacts : applyAssigneeFilter(filtered, assigneeFilter, user?.id);
+  const categoryCounts = useMemo(() => countCategories(contacts), [contacts]);
+  const rows = size === 'large' ? contacts : applyAssigneeFilter(inCategory(filtered, category), assigneeFilter, user?.id);
 
   // counted once for everyone: searching the deals again for each of thousands of contacts would stall the page
   const activeDeals = useMemo(() => {
@@ -244,6 +253,10 @@ export default function CrmContacts() {
       { id: 'assigned', label: 'Assigned to', kind: 'text', value: (c) => (c.assignee_id ? shortName(assigneeLabels[c.assignee_id]) : null), defaultVisible: true, dim: true },
       { id: 'active_deals', label: 'Open deals', kind: 'number', value: (c) => activeDealCount(c.id), defaultVisible: true },
       ...(hasJobTitle ? [{ id: 'job_title', label: 'Job title', kind: 'text' as const, value: (c: any) => c.job_title, dim: true }] : []),
+      ...(hasCategories && categories.length ? [{
+        id: 'category', label: 'Category', kind: 'select' as const, options: categories.map((c) => c.name), defaultVisible: true,
+        value: (c: any) => categories.find((k) => k.id === c.category_id)?.name || null, render: (c: any) => <CategoryName category={categories.find((k) => k.id === c.category_id)} />,
+      }] : []),
       ...(tagColumn ? [{ id: 'tags', label: 'Tags', kind: 'text' as const, value: (c: any) => (c.tags || []).join(', ') }] : []),
       { id: 'email', label: 'Email', kind: 'text', value: (c) => c.email, dim: true },
       { id: 'phone', label: 'Phone', kind: 'text', value: (c) => c.phone, dim: true },
@@ -256,7 +269,7 @@ export default function CrmContacts() {
     ];
     return [...built, ...customFieldColumns(defs, (c: any) => c.custom_fields, contacts), ...desktopColumns('contact')];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [defs, importLabels, contacts, deals, assigneeLabels, hasJobTitle, tagColumn, scoreRules]);
+  }, [defs, importLabels, contacts, deals, assigneeLabels, hasJobTitle, tagColumn, scoreRules, hasCategories, categories]);
 
   // the rows exactly as the person sees them (search, filters, sort) with every column, also the hidden ones and their own fields
   const exportFile = useMemo(() => exportRecords(viewed.rows, viewed.cols), [viewed]);
@@ -293,6 +306,8 @@ export default function CrmContacts() {
         </div>
       </div>
 
+      {hasCategories && <CategoryTabs categories={categories} value={category} counts={size === 'large' || partial ? undefined : categoryCounts} onChange={setCategoryChoice} onManage={can('create') ? () => setShowCategories(true) : undefined} />}
+
       {bulkNote && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--green)', marginBottom: 8 }}>{bulkNote}</div>}
       <LoadingMore count={partial} />
       {size === 'large' && <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: 6 }}>A very large list: it is shown a page at a time. The search box looks at names, emails, phones, job titles and company names.</div>}
@@ -303,19 +318,21 @@ export default function CrmContacts() {
         storageKey={`contacts:${user?.id || 'anon'}`}
         rowKey={(c) => c.id}
         onRowClick={(c) => setActiveContact(c)}
-        emptyText={contacts.length === 0 && !search.trim() && assigneeFilter === 'all' ? 'No contacts yet.' : 'No contacts match your search.'}
+        emptyText={contacts.length === 0 && !search.trim() && assigneeFilter === 'all' && category === 'all' ? 'No contacts yet.' : category !== 'all' && !search.trim() ? 'Nobody in this category yet. Tick contacts under All, then choose Move to category.' : 'No contacts match your search.'}
         onView={(shown, _visible, all) => setViewed({ rows: shown, cols: all })}
         server={size === 'large' ? { total: big.total, page: big.page, loading: big.loading, onPage: big.setPage, onPrefs: big.setPrefs, sortable: (id) => canSort(serverFields[id]), filterable: (id) => !!serverFields[id] } : undefined}
         bulk={can('edit') || can('delete') ? (picked, clear) => (
           <BulkBar table="contacts" ids={picked.map((c) => c.id)} assign byRules={!!hasAssignment && (isOwner || isAdmin)}
-            choices={[{ label: 'Set status', options: [['hot', 'Hot'], ['active', 'Active'], ['cold', 'Cold']], patch: (status) => ({ status }) }]}
+            choices={[{ label: 'Set status', options: [['hot', 'Hot'], ['active', 'Active'], ['cold', 'Cold']], patch: (status) => ({ status }) },
+              ...(categories.length ? [{ label: 'Move to category', options: [...categories.map((c): [string, string] => [c.id, c.name]), ['none', 'No category'] as [string, string]], patch: (id: string) => ({ category_id: id === 'none' ? null : id }) }] : [])]}
             onDone={(message) => { setBulkNote(message); clear(); fetchAll(); }} />
         ) : undefined}
       />
 
       <AssignmentRulesModal open={showAssignment} onClose={() => setShowAssignment(false)} />
       <ScoringRulesModal open={showScoring} rules={scoreRules} defs={defs} onClose={() => setShowScoring(false)} onChanged={loadScoring} />
-      <NewContactModal open={showNewContact} onClose={() => setShowNewContact(false)} onCreated={fetchAll} />
+      <NewContactModal open={showNewContact} onClose={() => setShowNewContact(false)} onCreated={fetchAll} categories={categories} category={category} />
+      <CategoriesModal open={showCategories} categories={categories} counts={size === 'large' || partial ? undefined : categoryCounts} onClose={() => setShowCategories(false)} onChanged={fetchAll} />
       <ImportWizardModal open={showImport} onClose={() => setShowImport(false)} onImported={fetchAll} />
       <ImportHistoryModal open={showImportHistory} onClose={() => setShowImportHistory(false)} onChanged={fetchAll} />
       <ContactPanel
