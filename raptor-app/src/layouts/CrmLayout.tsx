@@ -10,11 +10,11 @@ interface Section { name: string; screens: Screen[] }
 
 export const SECTIONS: Section[] = [
   { name: 'Dashboard', screens: [{ name: 'Dashboard', path: '/crm/dashboard' }] },
+  { name: 'Today', screens: [{ name: 'People to contact', path: '/crm/today' }, { name: 'Needs attention', path: '/crm/attention' }] },
   { name: 'Deals', screens: [{ name: 'Pipeline', path: '/crm/pipeline' }] },
   { name: 'Contacts', screens: [{ name: 'Contacts', path: '/crm/contacts' }] },
   { name: 'Companies', screens: [{ name: 'Companies', path: '/crm/companies' }] },
   { name: 'Tasks', screens: [{ name: 'Tasks', path: '/crm/tasks' }, { name: 'Activity', path: '/crm/activity' }] },
-  { name: 'Needs attention', screens: [{ name: 'Needs attention', path: '/crm/attention' }] },
   { name: 'Inbox', screens: [{ name: 'Team inbox', path: '/crm/inbox' }, ...(RELEASED.companyMail ? [{ name: 'Company mail', path: '/crm/mail' }] : []), { name: 'Tickets', path: '/crm/tickets' }] },
   { name: 'Marketing', screens: [{ name: 'Campaigns', path: '/crm/campaigns' }, { name: 'Web forms', path: '/crm/forms' }, { name: 'Booking', path: '/crm/booking' }, { name: 'Marketing', path: '/crm/marketing' }] },
   { name: 'Automation', screens: [{ name: 'Automations', path: '/crm/automations' }] },

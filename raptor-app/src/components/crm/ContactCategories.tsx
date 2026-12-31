@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { useOrg } from '../../hooks/OrgContext';
 import { categoriesChanged, useContactCategories } from '../../hooks/useContactCategories';
-import { type ContactCategory, TONES, categoryProblem, nextTone, toneColour } from '../../lib/contactCategories';
+import { type ContactCategory, TONES, categoryProblem, nextTone, rhythmChoices, toneColour } from '../../lib/contactCategories';
 import Icon from './Icon';
 import Modal, { fieldLabelStyle } from './Modal';
 
@@ -57,6 +57,37 @@ export function CategorySelect({ contactId, value, onChanged }: { contactId: str
   );
 }
 
+/** When to speak to this contact again: their own rhythm and one chosen day. Saved at once. */
+export function SpeakAgain({ contact, onChanged }: { contact: { id: string; category_id?: string | null; next_contact_on?: string | null; contact_every?: number | null }; onChanged: () => void }) {
+  const { rhythm, categories } = useContactCategories();
+  const { can } = useOrg();
+  const [error, setError] = useState('');
+  const id = useId();
+  if (!rhythm) return null;
+  const usual = categories.find((c) => c.id === contact.category_id);
+  async function save(change: { next_contact_on?: string | null; contact_every?: number | null }) {
+    setError('');
+    const { data, error: failed } = await supabase.from('contacts').update(change).eq('id', contact.id).select('id');
+    if (failed || !data?.length) setError(failed?.message || 'You cannot change this contact.');
+    else onChanged();
+  }
+  const own = contact.contact_every;
+  return (
+    <div className="cx-sec">
+      <label style={fieldLabelStyle} htmlFor={id}>How often to speak</label>
+      <select id={id} className="cx-input" style={{ width: '100%', marginBottom: 12 }} disabled={!can('edit')} value={own ?? ''} onChange={(e) => save({ contact_every: e.target.value === '' ? null : Number(e.target.value) })}>
+        <option value="">{usual?.every_days ? `Same as ${usual.name} (every ${usual.every_days} days)` : 'No reminders'}</option>
+        {usual?.every_days || own === 0 ? <option value={0}>Never remind me</option> : null}
+        {rhythmChoices(own).filter(([n]) => n).map(([n, l]) => <option key={l} value={n!}>{l}</option>)}
+      </select>
+      <label style={fieldLabelStyle} htmlFor={`${id}d`}>Speak again on</label>
+      <input id={`${id}d`} type="date" className="cx-input" style={{ width: '100%', marginBottom: 12 }} disabled={!can('edit')} key={contact.next_contact_on || ''} defaultValue={contact.next_contact_on || ''}
+        onBlur={(e) => { if (e.target.value !== (contact.next_contact_on || '')) save({ next_contact_on: e.target.value || null }); }} />
+      {error && <div className="cx-error">{error}</div>}
+    </div>
+  );
+}
+
 function Tones({ value, onPick, name }: { value: string; onPick: (tone: string) => void; name: string }) {
   return (
     <span role="group" aria-label={`Colour of ${name || 'the new category'}`} style={{ display: 'inline-flex', gap: 4 }}>
@@ -74,6 +105,7 @@ function Tones({ value, onPick, name }: { value: string; onPick: (tone: string) 
 export function CategoriesModal({ open, categories, counts, onClose, onChanged }: {
   open: boolean; categories: ContactCategory[]; counts?: Record<string, number>; onClose: () => void; onChanged: () => void;
 }) {
+  const { rhythm } = useContactCategories();
   const [name, setName] = useState('');
   const [tone, setTone] = useState('');
   const [names, setNames] = useState<Record<string, string>>({});      // what is being typed over an existing name
@@ -110,13 +142,18 @@ export function CategoriesModal({ open, categories, counts, onClose, onChanged }
     run(() => supabase.from('contact_categories').delete().eq('id', c.id).select('id'));
   }
   return (
-    <Modal open={open} onClose={() => { setError(''); setNames({}); onClose(); }} title="Contact categories" width={560}>
-      <p style={{ margin: '0 0 14px', color: 'var(--dim)', fontSize: '0.86rem' }}>Everyone in your company uses the same categories.</p>
+    <Modal open={open} onClose={() => { setError(''); setNames({}); onClose(); }} title="Contact categories" width={rhythm ? 680 : 560}>
+      <p style={{ margin: '0 0 14px', color: 'var(--dim)', fontSize: '0.86rem' }}>Everyone in your company uses the same categories.{rhythm && ' Choose how often to speak to each: people show up under Today when it is time.'}</p>
       {categories.map((c) => (
         <div key={c.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, padding: '7px 0', borderBottom: '1px solid var(--border)' }}>
           <input className="cx-input" aria-label={`Name of ${c.name}`} style={{ flex: '1 1 150px', minWidth: 0 }} maxLength={40} value={names[c.id] ?? c.name} onChange={(e) => setNames({ ...names, [c.id]: e.target.value })}
             onBlur={() => rename(c)} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
           <Tones name={c.name} value={c.tone} onPick={(t) => { if (t !== c.tone) run(() => supabase.from('contact_categories').update({ tone: t }).eq('id', c.id).select('id')); }} />
+          {rhythm && (
+            <select className="cx-input" aria-label={`How often to speak to ${c.name}`} disabled={busy} value={c.every_days || ''} onChange={(e) => run(() => supabase.from('contact_categories').update({ every_days: Number(e.target.value) || null }).eq('id', c.id).select('id'))}>
+              {rhythmChoices(c.every_days).map(([n, l]) => <option key={l} value={n || ''}>{l}</option>)}
+            </select>
+          )}
           <button type="button" className="cx-btn plain icon danger" disabled={busy} aria-label={`Delete ${c.name}`} title="Delete" onClick={() => remove(c)}><Icon name="trash" /></button>
         </div>
       ))}

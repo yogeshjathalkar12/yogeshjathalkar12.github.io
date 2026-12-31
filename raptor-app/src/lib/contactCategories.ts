@@ -3,7 +3,7 @@
 // One list of people, looked at one category at a time. The phone app uses the same table.
 import type { Op } from './largeList.ts';
 
-export interface ContactCategory { id: string; name: string; tone: string; sort_order: number; created_by?: string | null }
+export interface ContactCategory { id: string; name: string; tone: string; sort_order: number; created_by?: string | null; every_days?: number | null }
 
 export const TONES: [tone: string, label: string, colour: string][] = [
   ['accent', 'Purple', 'var(--purple)'], ['good', 'Green', 'var(--green)'], ['warn', 'Orange', 'var(--amber)'],
@@ -22,6 +22,10 @@ export function countCategories(rows: { category_id?: string | null }[]): Record
 }
 /** The same choice for a list so long that the database does the filtering. */
 export const categoryOps = (choice: string): Op[] => (choice === 'all' ? [] : [choice === 'none' ? ['is', 'category_id', null] : ['eq', 'category_id', choice]]);
+
+/** How often to speak to the people of a category, in days. null = no reminders. */
+export const RHYTHMS: [days: number | null, label: string][] = [[null, 'No reminders'], [7, 'Every week'], [14, 'Every 2 weeks'], [30, 'Every month'], [60, 'Every 2 months'], [90, 'Every 3 months'], [180, 'Every 6 months']];
+export const rhythmChoices = (now: number | null | undefined) => (!now || RHYTHMS.some(([n]) => n === now) ? RHYTHMS : [...RHYTHMS, [now, `Every ${now} days`] as [number, string]]);
 
 /** Why a name cannot be used, or ''. */
 export function categoryProblem(name: string, list: ContactCategory[], own?: string): string {

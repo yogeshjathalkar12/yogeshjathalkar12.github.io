@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
 import Modal, { fieldLabelStyle, fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from '../../components/crm/Modal';
 import { relativeTime } from '../../lib/crmHelpers';
@@ -17,7 +18,7 @@ import { selectAll } from '../../lib/selectAll';
 import { moveToBin } from '../../lib/bulk';
 import { useColumn } from '../../hooks/useColumn';
 import TagsEditor from './TagsEditor';
-import { CategorySelect } from './ContactCategories';
+import { CategorySelect, SpeakAgain } from './ContactCategories';
 import { DesktopRecordTools } from '../../lib/desktop';
 import PhoneCallButton from './PhoneCallButton';
 
@@ -311,6 +312,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
         <div className="acts">
           <Segmented label="Status" value={status} onChange={handleStatusChange} choices={[{ key: 'cold', label: 'Cold' }, { key: 'active', label: 'Active' }, { key: 'hot', label: 'Hot' }]} />
           <PhoneCallButton contactId={contact.id} hasPhone={!!contact.phone} style={{ fontSize: '0.82rem', padding: '0.42rem 0.8rem' }} />
+          {contact.phone && <Link className="cx-btn" style={{ textDecoration: 'none' }} to={`/whatsapp/inbox?contact=${contact.id}`}><Icon name="whatsapp" />WhatsApp chat</Link>}
           {!editing && <OwnerOnly permission="edit"><button type="button" className="cx-btn" onClick={startEditing}><Icon name="edit" />Edit</button></OwnerOnly>}
           <OwnerOnly permission="delete"><button type="button" className="cx-btn plain danger" onClick={handleDelete}><Icon name="trash" />Delete</button></OwnerOnly>
         </div>
@@ -344,6 +346,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
           )}
           <div className="cx-sec"><AssigneeSelect table="contacts" recordId={contact.id} value={contact.assignee_id ?? null} onChanged={onChanged} /></div>
           <CategorySelect contactId={contact.id} value={contact.category_id} onChanged={onChanged} />
+          <SpeakAgain contact={contact} onChanged={onChanged} />
           <TagsEditor table="contacts" recordId={contact.id} tags={contact.tags} onChanged={onChanged} />
           <CustomFieldsSection entityType="contact" entity={contact} onChanged={onChanged} />
           <PrivacySection contactId={contact.id} contactName={contact.name || ''} onErased={() => { onChanged(); onClose(); }} />
