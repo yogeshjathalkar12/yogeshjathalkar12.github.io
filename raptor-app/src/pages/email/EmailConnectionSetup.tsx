@@ -3,6 +3,7 @@ import { supabase } from '../../lib/supabaseClient';
 import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
+import { MailboxDays } from '../../components/email/DaysBetween';
 import DesktopRelayStatus from './DesktopRelayStatus';
 import MailboxApproval from '../../components/email/MailboxApproval';
 import { canAddMailbox, mailboxBlocked, type MailboxApproval as Approval, type MailboxRow } from '../../lib/mailboxGate';
@@ -36,6 +37,7 @@ function emptyForm() {
 
 export default function EmailConnectionSetup() {
   const [accounts, setAccounts] = useState<any[]>([]);
+  const [usualDays, setUsualDays] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   // With a mailbox already connected the form stays closed until "Add another mailbox" is pressed.
   const [showForm, setShowForm] = useState(false);
@@ -100,6 +102,9 @@ export default function EmailConnectionSetup() {
         .order('created_at', { ascending: false });
       if (error) throw error;
       setAccounts(data || []);
+      // asked separately: a database without this column still shows the mailboxes
+      const own = await supabase.from('email_accounts').select('id, days_between');
+      if (!own.error) setUsualDays(Object.fromEntries((own.data || []).map((r: any) => [r.id, r.days_between])));
     } catch (err) {
       console.error('Failed to load email accounts:', err);
     } finally {
@@ -309,6 +314,7 @@ export default function EmailConnectionSetup() {
                   {mailboxBlocked({ id: a.id, from_email: a.from_email, created_at: a.created_at, pool_exempt: exemptIds.has(a.id) }, rows, approval) && (
                     <div role="status" style={{ fontSize: '0.72rem', color: 'var(--red)', lineHeight: 1.6 }}>Not sending: this extra mailbox needs approval.</div>
                   )}
+                  <MailboxDays account={{ ...a, days_between: usualDays[a.id] }} onSaved={(d) => setUsualDays((all) => ({ ...all, [a.id]: d }))} />
                 </div>
                 <button
                   onClick={() => handleRemove(a.id)}

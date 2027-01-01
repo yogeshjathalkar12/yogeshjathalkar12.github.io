@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import ts from 'typescript';
 
 // session.ts talks to the real client by default; here it only ever gets a made-up one.
-const js = ts.transpileModule(fs.readFileSync(new URL('../src/lib/session.ts', import.meta.url), 'utf8').replace(/import \{ supabase \}.*\n/, 'const supabase = null;\n'),
+const js = ts.transpileModule(fs.readFileSync(new URL('../src/lib/session.ts', import.meta.url), 'utf8').replace(/import \{ supabase \}.*\r?\n/, 'const supabase = null;\n'),
   { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const { requireSession, whatChanged, ENDED_EVENT, ENDED_TEXT, OFFLINE_TEXT } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
 
