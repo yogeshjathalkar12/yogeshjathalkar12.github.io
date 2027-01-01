@@ -44,6 +44,7 @@ const SECTIONS: GuideSection[] = [
       { title: 'Go to the Connection tab', body: 'Open WhatsApp in the sidebar, then Connection.' },
       { title: 'Fill in the form', body: 'A name, the two IDs, the access token and the app secret. Under each box it says where to find the value.' },
       { title: 'Connect', body: 'Your token is encrypted before it is stored.' },
+      { title: 'If sending stops later', body: 'When Raptor says Meta no longer accepts the access token, make a new permanent token and paste it on the Connection tab, next to Save token. Your chats, broadcasts and sequences stay.' },
     ],
     note: <>Sending starts small and grows a little every day up to the limit shown on the number. Meta has its own limit too, which starts at about 250 new people in 24 hours and grows while people do not block or report you</>,
   },

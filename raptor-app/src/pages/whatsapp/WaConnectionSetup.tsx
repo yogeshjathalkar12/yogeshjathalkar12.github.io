@@ -29,6 +29,8 @@ export default function WaConnectionSetup() {
   const [phoneNumberId, setPhoneNumberId] = useState('');
   const [wabaId, setWabaId] = useState('');
   const [accessToken, setAccessToken] = useState('');
+  const [tokens, setTokens] = useState<Record<string, string>>({});
+  const [savingToken, setSavingToken] = useState('');
   const [catalogId, setCatalogId] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -129,6 +131,27 @@ export default function WaConnectionSetup() {
     const body = await resp.json().catch(() => ({}));
     setSecretNote(resp.ok ? 'Saved. Replies and STOP messages from this number can now be received.' : body.detail || 'Could not save it.');
     if (resp.ok) setSecrets((prev) => ({ ...prev, [accountId]: '' }));
+  }
+
+  /** A new token for a number whose old one stopped working. Meta checks it first; chats, broadcasts and sequences stay. */
+  async function handleSaveToken(accountId: string) {
+    setSavingToken(accountId);
+    setNote((n) => ({ ...n, [accountId]: '' }));
+    try {
+      const session = await requireSession();
+      const resp = await fetch(`${WHATSAPP_API}/accounts/${accountId}/access-token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+        body: JSON.stringify({ access_token: (tokens[accountId] || '').trim() }),
+      });
+      const body = await resp.json().catch(() => ({}));
+      setNote((n) => ({ ...n, [accountId]: resp.ok ? 'New token saved. Meta accepted it, so this number can send again.' : body.detail || 'Could not save it.' }));
+      if (resp.ok) setTokens((prev) => ({ ...prev, [accountId]: '' }));
+    } catch (err: any) {
+      setNote((n) => ({ ...n, [accountId]: err.message || 'Could not save it.' }));
+    } finally {
+      setSavingToken('');
+    }
   }
 
   async function handleSaveCatalogId(accountId: string) {
@@ -233,6 +256,11 @@ export default function WaConnectionSetup() {
               </div>
               {removing === a.id && <div style={{ marginBottom: '0.8rem' }}><Ask label="Remove this number?" yes="Remove" onYes={() => handleRemove(a.id)} onNo={() => setRemoving('')}>Remove “{a.label}” from Raptor? Nothing goes out from it or comes in any more, and its broadcasts, sequences, replies and chats in Raptor go with it. This cannot be undone.</Ask></div>}
               {note[a.id] && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>{note[a.id]}</div>}
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
+                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New access token" placeholder="New access token (if sending stopped)"
+                  value={tokens[a.id] || ''} onChange={(e) => setTokens((prev) => ({ ...prev, [a.id]: e.target.value }))} />
+                <button type="button" className="cx-btn small" onClick={() => handleSaveToken(a.id)} disabled={savingToken === a.id || !(tokens[a.id] || '').trim()}>{savingToken === a.id ? 'Checking…' : 'Save token'}</button>
+              </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
                 <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New app secret" placeholder="New app secret (only if it changed)"
                   value={secrets[a.id] || ''} onChange={(e) => setSecrets((prev) => ({ ...prev, [a.id]: e.target.value }))} />
