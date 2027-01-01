@@ -7,6 +7,7 @@ import type { Node, Edge, Connection, NodeChange, EdgeChange, NodeMouseHandler }
 import 'reactflow/dist/style.css';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
+import { definitionBlanks } from '../../lib/waTemplates';
 import FlowNode, { KIND_COLORS, KIND_LABELS } from '../../components/whatsapp/FlowNode';
 
 const NODE_TYPES = { flowNode: FlowNode };
@@ -40,6 +41,7 @@ export default function WaFlowBuilder() {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState<{ ok: boolean; text: string } | null>(null);
   // Full screen: the builder fills the whole window; Esc leaves it.
   const [fullscreen, setFullscreen] = useState(false);
   useEffect(() => {
@@ -98,14 +100,21 @@ export default function WaFlowBuilder() {
   const selectedNode = useMemo(() => nodes.find((n) => n.id === selectedNodeId) || null, [nodes, selectedNodeId]);
 
   async function handleSave() {
+    if (!meta.name.trim() || !meta.entry_keyword.trim()) { setSaved({ ok: false, text: 'Give the flow a name and a starting word.' }); return; }
     setSaving(true);
+    setSaved(null);
     try {
-      await supabase.from('whatsapp_flows').update({
+      const blanks = flow.is_active ? definitionBlanks({ nodes, edges } as any) : [];
+      if (blanks.length) { setSaved({ ok: false, text: `This flow is on, so fill in the parts in [square brackets] first: ${blanks.slice(0, 3).join(', ')}.` }); return; }
+      const { error } = await supabase.from('whatsapp_flows').update({
         name: meta.name.trim(),
         entry_keyword: meta.entry_keyword.trim(),
         match_type: meta.match_type,
         definition: { nodes, edges },
       }).eq('id', flowId);
+      setSaved(error ? { ok: false, text: 'Could not save. Nothing was changed. Try again.' } : { ok: true, text: flow.is_active ? 'Saved. It is on.' : 'Saved. It is off: switch it on in the list.' });
+    } catch {
+      setSaved({ ok: false, text: 'Could not reach the server. Nothing was saved. Try again.' });
     } finally {
       setSaving(false);
     }
@@ -123,7 +132,7 @@ export default function WaFlowBuilder() {
         <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flex: 1, minWidth: 0 }}>
           <button onClick={() => navigate('/whatsapp/flows')} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>← Back</button>
           <input style={{ ...fieldInputStyle, marginBottom: 0, width: 200 }} value={meta.name} onChange={(e) => setMeta((m) => ({ ...m, name: e.target.value }))} placeholder="Flow name" />
-          <input style={{ ...fieldInputStyle, marginBottom: 0, width: 160 }} value={meta.entry_keyword} onChange={(e) => setMeta((m) => ({ ...m, entry_keyword: e.target.value }))} placeholder="Entry keyword" />
+          <input style={{ ...fieldInputStyle, marginBottom: 0, width: 160 }} value={meta.entry_keyword} onChange={(e) => setMeta((m) => ({ ...m, entry_keyword: e.target.value }))} aria-label="Starting word" placeholder="Starting word" />
           <select style={{ ...fieldInputStyle, marginBottom: 0, width: 130 }} value={meta.match_type} onChange={(e) => setMeta((m) => ({ ...m, match_type: e.target.value as 'contains' | 'exact' }))}>
             <option value="contains">Contains</option>
             <option value="exact">Exact</option>
@@ -133,14 +142,15 @@ export default function WaFlowBuilder() {
           <button onClick={() => setFullscreen((f) => !f)} style={{ ...primaryBtnStyle, background: 'transparent', border: '1px solid var(--border)', color: 'var(--white)' }}>
             {fullscreen ? 'Exit full screen (Esc)' : 'Full screen'}
           </button>
-          <button onClick={handleSave} style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save Flow'}</button>
+          <button onClick={handleSave} style={primaryBtnStyle} disabled={saving}>{saving ? 'Saving…' : 'Save flow'}</button>
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: '1rem', flex: 1, minHeight: 0 }}>
+      {saved && <div role="status" style={{ marginBottom: '0.8rem', fontSize: '0.86rem', color: saved.ok ? 'var(--dim)' : 'var(--red)' }}>{saved.text}</div>}
+      <div className="wa-builder">
         {/* Palette */}
-        <div style={{ width: 130, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-          <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.2rem' }}>Add Node</div>
+        <div className="wa-builder-steps">
+          <div style={{ fontSize: '0.68rem', letterSpacing: 0, textTransform: 'none', color: 'var(--dim)', marginBottom: '0.2rem' }}>Add a step</div>
           {PALETTE.map((kind) => (
             <button
               key={kind}
@@ -157,7 +167,7 @@ export default function WaFlowBuilder() {
         </div>
 
         {/* Canvas */}
-        <div style={{ flex: 1, border: '1px solid var(--border)', borderRadius: '6px', overflow: 'hidden' }}>
+        <div className="wa-builder-canvas">
           <ReactFlowProvider key={fullscreen ? 'fullscreen' : 'normal'}>
             <ReactFlow
               nodes={nodes}
@@ -179,10 +189,10 @@ export default function WaFlowBuilder() {
         </div>
 
         {/* Properties panel */}
-        <div style={{ width: 280, flexShrink: 0, overflowY: 'auto' }}>
+        <div className="wa-builder-edit">
           {!selectedNode ? (
             <div style={{ color: 'var(--dim2)', fontSize: '0.76rem', padding: '1rem', border: '1px solid var(--border)', borderRadius: '6px', textAlign: 'center' }}>
-              Select a node to edit it, or add one from the palette.
+              Choose a step to change it, or add one.
             </div>
           ) : (
             <NodeEditor node={selectedNode} onChange={updateSelectedNodeData} onDelete={() => removeNode(selectedNode.id)} />
@@ -228,7 +238,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
         <Field label="Store reply as variable">
           <input style={fieldInputStyle} placeholder="e.g. customer_name" value={data.variable_name || ''} onChange={(e) => onChange({ variable_name: e.target.value })} />
         </Field>
-        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>The contact's free-text reply is saved here and can be used later by a Condition node.</div>
+        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>The contact's free-text reply is saved here and can be used later by a Condition step.</div>
       </Panel>
     );
   }
@@ -343,7 +353,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
     return (
       <Panel title="AI Reply" onDelete={onDelete}>
         <Field label="Extra instructions for this step (optional)">
-          <textarea style={{ ...fieldInputStyle, minHeight: 80 }} placeholder="Overrides the account-level system prompt just for this node, if set." value={data.system_prompt || ''} onChange={(e) => onChange({ system_prompt: e.target.value })} />
+          <textarea style={{ ...fieldInputStyle, minHeight: 80 }} placeholder="Used for this step instead of the general instructions." value={data.system_prompt || ''} onChange={(e) => onChange({ system_prompt: e.target.value })} />
         </Field>
         <Field label="Fallback text (if AI call fails)">
           <textarea style={{ ...fieldInputStyle, minHeight: 60 }} placeholder="Let me get someone to help you with that." value={data.fallback_text || ''} onChange={(e) => onChange({ fallback_text: e.target.value })} />
@@ -358,7 +368,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
         <Field label="Note shown to the agent (optional)">
           <textarea style={{ ...fieldInputStyle, minHeight: 70 }} value={data.note || ''} onChange={(e) => onChange({ note: e.target.value })} />
         </Field>
-        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>Marks this conversation "Waiting" in the shared Inbox and ends the flow. Terminal — no outgoing connection.</div>
+        <div style={{ fontSize: '0.68rem', color: 'var(--dim2)' }}>Marks the chat as waiting in the Inbox and ends the flow. Nothing can follow it.</div>
       </Panel>
     );
   }
@@ -366,7 +376,7 @@ function NodeEditor({ node, onChange, onDelete }: { node: Node; onChange: (patch
   if (kind === 'end') {
     return (
       <Panel title="End" onDelete={onDelete}>
-        <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Ends the flow cleanly. Terminal — no outgoing connection.</div>
+        <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Ends the flow. Nothing can follow it.</div>
       </Panel>
     );
   }
@@ -381,7 +391,7 @@ function Panel({ title, children, onDelete }: { title: string; children: React.R
         <div style={{ fontWeight: 650, fontSize: '1rem' }}>{title}</div>
         {onDelete && (
           <button onClick={onDelete} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.68rem', padding: '0.3rem 0.5rem', cursor: 'pointer' }}>
-            Delete node
+            Delete step
           </button>
         )}
       </div>

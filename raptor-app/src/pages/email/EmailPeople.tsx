@@ -17,7 +17,7 @@ export default function EmailPeople() {
     history: loadHistory,
     put: (tag, people) => putOnList(accountId, tag, people),
     openCampaign: (tag, name, count) => navigate(`/email/campaigns?${new URLSearchParams({ account: accountId, people: tag, name, count: String(count) })}`),
-    blocked: accountId ? '' : 'Connect a mailbox under Connection to add people or start a campaign.',
+    blocked: accountId ? '' : 'Connect one under Mailbox to add people or start a campaign.',
   }), [accountId, navigate]);
   if (!accounts) return null;
   return (

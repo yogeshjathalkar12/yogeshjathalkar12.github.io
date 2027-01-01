@@ -1,10 +1,23 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { requireSession } from '../../lib/session';
-import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
+import { fieldInputStyle, fieldLabelStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
+import { Link } from 'react-router-dom';
+import Ask from '../../components/Ask';
+import { relativeTime } from '../../lib/crmHelpers';
 
 const WHATSAPP_API = toolApiBase('whatsapp');
+
+// Where each value is found at Meta.
+const FIELDS = {
+  label: ['Name in Raptor', 'For you only, such as “Sales number”.'],
+  phone: ['Phone number ID', 'A long number, not the phone number itself. In your Meta app: WhatsApp, then API setup.'],
+  waba: ['WhatsApp Business account ID', 'On the same page, just below it.'],
+  token: ['Permanent access token', 'In Meta Business settings: Users, then System users, then Generate token. Tick whatsapp_business_messaging and whatsapp_business_management. The token on the API setup page stops working after a day.'],
+  secret: ['App secret', 'In your Meta app: App settings, then Basic. Without it Raptor cannot receive replies or the word STOP.'],
+  catalog: ['Product catalog ID (optional)', 'Only if you send products from a Meta catalog.'],
+} as const;
 
 export default function WaConnectionSetup() {
   const [accounts, setAccounts] = useState<any[]>([]);
@@ -24,6 +37,9 @@ export default function WaConnectionSetup() {
   const [secretNote, setSecretNote] = useState<string | null>(null);
   const [verifyToken, setVerifyToken] = useState('');
 
+  const [heard, setHeard] = useState<Record<string, string | null>>({});       // when a message last came in on each number
+  const [removing, setRemoving] = useState('');
+  const [note, setNote] = useState<Record<string, string>>({});
   const [editingCatalogId, setEditingCatalogId] = useState<Record<string, string>>({});
 
   useEffect(() => {
@@ -44,12 +60,18 @@ export default function WaConnectionSetup() {
     try {
       const { data, error } = await supabase
         .from('whatsapp_accounts')
-        .select('id, label, phone_number_id, daily_cap, warmup_target, catalog_id, created_at')
+        .select('id, label, phone_number_id, daily_cap, warmup_target, business_hours_start, business_hours_end, timezone, catalog_id, created_at')
         .order('created_at', { ascending: false });
       if (error) throw error;
       setAccounts(data || []);
+      const last = await Promise.all((data || []).map(async (a) => {
+        const { data: row, error: failed } = await supabase.from('whatsapp_events').select('created_at').eq('account_id', a.id).eq('direction', 'inbound').order('created_at', { ascending: false }).limit(1);
+        return [a.id, failed ? undefined : row?.[0]?.created_at || null] as const;
+      }));
+      setHeard(Object.fromEntries(last.filter(([, at]) => at !== undefined)) as Record<string, string | null>);
     } catch (err) {
       console.error('Failed to load WhatsApp accounts:', err);
+      setError('Your numbers could not be loaded. Try again in a minute.');
     } finally {
       setLoading(false);
     }
@@ -57,7 +79,7 @@ export default function WaConnectionSetup() {
 
   async function handleConnect(e: React.FormEvent) {
     e.preventDefault();
-    if (!label.trim() || !phoneNumberId.trim() || !wabaId.trim() || !accessToken.trim()) return;
+    if (!label.trim() || !phoneNumberId.trim() || !wabaId.trim() || !accessToken.trim()) { setError('Fill in the name, both IDs and the access token.'); return; }
     setSaving(true);
     setError(null);
     try {
@@ -114,13 +136,15 @@ export default function WaConnectionSetup() {
     // catalog_id isn't a secret (it's just a Meta Commerce Catalog reference,
     // not a credential), so this is a plain RLS-protected Supabase update —
     // no need to route it through the backend like the access_token is.
-    await supabase.from('whatsapp_accounts').update({ catalog_id: value || null }).eq('id', accountId);
+    const { error: failed } = await supabase.from('whatsapp_accounts').update({ catalog_id: value || null }).eq('id', accountId);
+    setNote((n) => ({ ...n, [accountId]: failed ? 'Could not save the catalog ID. Try again.' : 'Catalog ID saved.' }));
     fetchAccounts();
   }
 
   async function handleRemove(id: string) {
-    if (!confirm('Remove this WhatsApp account? Its broadcasts, sequences, and contacts stay but stop sending.')) return;
-    await supabase.from('whatsapp_accounts').delete().eq('id', id);
+    setRemoving('');
+    const { error: failed } = await supabase.from('whatsapp_accounts').delete().eq('id', id);
+    if (failed) setNote((n) => ({ ...n, [id]: 'It could not be removed, because broadcasts, sequences or chats still belong to it. Nothing was changed.' }));
     fetchAccounts();
   }
 
@@ -128,12 +152,36 @@ export default function WaConnectionSetup() {
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
         <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>{accounts.length > 0 ? 'Add another WhatsApp number' : 'Connect a WhatsApp number'}</div>
         <form onSubmit={handleConnect} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-          <input style={fieldInputStyle} placeholder="Label (e.g. Raptor outreach)" value={label} onChange={(e) => setLabel(e.target.value)} />
-          <input style={fieldInputStyle} placeholder="Phone Number ID" value={phoneNumberId} onChange={(e) => setPhoneNumberId(e.target.value)} />
-          <input style={fieldInputStyle} placeholder="WhatsApp Business Account ID" value={wabaId} onChange={(e) => setWabaId(e.target.value)} />
-          <input style={fieldInputStyle} placeholder="Access Token" type="password" value={accessToken} onChange={(e) => setAccessToken(e.target.value)} />
-          <input style={fieldInputStyle} placeholder="App Secret of your Meta app (needed for replies and STOP)" type="password" autoComplete="new-password" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} />
-          <input style={fieldInputStyle} placeholder="Commerce Catalog ID (optional — enables product messages)" value={catalogId} onChange={(e) => setCatalogId(e.target.value)} />
+          <div>
+            <label style={fieldLabelStyle} htmlFor="wa-label">{FIELDS.label[0]}</label>
+            <input id="wa-label" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-label-help" value={label} onChange={(e) => setLabel(e.target.value)} />
+            <div id="wa-label-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.label[1]}</div>
+          </div>
+          <div>
+            <label style={fieldLabelStyle} htmlFor="wa-phone">{FIELDS.phone[0]}</label>
+            <input id="wa-phone" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-phone-help" value={phoneNumberId} onChange={(e) => setPhoneNumberId(e.target.value)} />
+            <div id="wa-phone-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.phone[1]}</div>
+          </div>
+          <div>
+            <label style={fieldLabelStyle} htmlFor="wa-waba">{FIELDS.waba[0]}</label>
+            <input id="wa-waba" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-waba-help" value={wabaId} onChange={(e) => setWabaId(e.target.value)} />
+            <div id="wa-waba-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.waba[1]}</div>
+          </div>
+          <div>
+            <label style={fieldLabelStyle} htmlFor="wa-token">{FIELDS.token[0]}</label>
+            <input id="wa-token" type="password" autoComplete="new-password" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-token-help" value={accessToken} onChange={(e) => setAccessToken(e.target.value)} />
+            <div id="wa-token-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.token[1]}</div>
+          </div>
+          <div>
+            <label style={fieldLabelStyle} htmlFor="wa-secret">{FIELDS.secret[0]}</label>
+            <input id="wa-secret" type="password" autoComplete="new-password" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-secret-help" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} />
+            <div id="wa-secret-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.secret[1]}</div>
+          </div>
+          <div>
+            <label style={fieldLabelStyle} htmlFor="wa-catalog">{FIELDS.catalog[0]}</label>
+            <input id="wa-catalog" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-catalog-help" value={catalogId} onChange={(e) => setCatalogId(e.target.value)} />
+            <div id="wa-catalog-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.catalog[1]}</div>
+          </div>
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={saving}>
             {saving ? 'Connecting…' : 'Connect'}
@@ -149,16 +197,16 @@ export default function WaConnectionSetup() {
 
   const accountList = (
     <>
-      {accounts.length > 0 && (
-        <div style={{ fontSize: '0.78rem', color: 'var(--dim)', marginBottom: '1rem' }}>
-          To receive replies and STOP, set this in your Meta app under WhatsApp, Configuration, Webhook, and subscribe to “messages”.
+      {(
+        <div style={{ fontSize: '0.84rem', color: 'var(--dim)', lineHeight: 1.7, marginBottom: '1rem', overflowWrap: 'anywhere' }}>
+          <b style={{ color: 'var(--white)' }}>To receive replies and STOP</b>, paste these two into your Meta app under WhatsApp, Configuration, Webhook, and subscribe to “messages”.
           <div>Callback URL: <code style={{ userSelect: 'all' }}>{WHATSAPP_API}/webhook</code></div>
-          <div>Verify token: <code style={{ userSelect: 'all' }}>{verifyToken || 'not set on the server'}</code></div>
+          <div>Verify token: <code style={{ userSelect: 'all' }}>{verifyToken || 'could not be read, load this page again'}</code></div>
           {secretNote && <div style={{ marginTop: '0.4rem' }}>{secretNote}</div>}
         </div>
       )}
       <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>
-        {accounts.length > 0 ? 'Your connected numbers' : 'Connected Numbers'}
+        Your connected numbers
       </div>
       {loading ? (
         <div style={{ color: 'var(--dim)', fontSize: '0.8rem' }}>Loading…</div>
@@ -168,27 +216,32 @@ export default function WaConnectionSetup() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
           {accounts.map((a) => (
             <div key={a.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.7rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.8rem', marginBottom: '0.7rem' }}>
                 <div>
                   <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{a.label}</div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>cap {a.daily_cap}/day, ramping to {a.warmup_target}</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.6 }}>
+                    Up to {a.daily_cap} broadcast and sequence messages a day now{a.warmup_target > a.daily_cap ? `, growing to ${a.warmup_target}` : ''}. Sends between {a.business_hours_start}:00 and {a.business_hours_end}:00 ({a.timezone}).
+                    {a.id in heard && <div>{heard[a.id] ? `Last message received ${relativeTime(heard[a.id] as string)}.` : 'No message received yet. Write to this number from your own phone to check that replies arrive.'}</div>}
+                  </div>
                 </div>
                 <button
-                  onClick={() => handleRemove(a.id)}
+                  onClick={() => setRemoving(a.id)}
                   style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}
                 >
                   Remove
                 </button>
               </div>
+              {removing === a.id && <div style={{ marginBottom: '0.8rem' }}><Ask label="Remove this number?" yes="Remove" onYes={() => handleRemove(a.id)} onNo={() => setRemoving('')}>Remove “{a.label}” from Raptor? Nothing goes out from it or comes in any more, and its broadcasts, sequences, replies and chats in Raptor go with it. This cannot be undone.</Ask></div>}
+              {note[a.id] && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>{note[a.id]}</div>}
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" placeholder="Meta App Secret (for replies and STOP)"
+                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New app secret" placeholder="New app secret (only if it changed)"
                   value={secrets[a.id] || ''} onChange={(e) => setSecrets((prev) => ({ ...prev, [a.id]: e.target.value }))} />
                 <button type="button" className="cx-btn small" onClick={() => handleSaveSecret(a.id)} disabled={!(secrets[a.id] || '').trim()}>Save secret</button>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
                 <input
                   style={{ ...fieldInputStyle, marginBottom: 0, flex: 1, fontSize: '0.72rem' }}
-                  placeholder="Commerce Catalog ID (optional)"
+                  aria-label="Product catalog ID" placeholder="Product catalog ID (optional)"
                   value={editingCatalogId[a.id] ?? a.catalog_id ?? ''}
                   onChange={(e) => setEditingCatalogId((prev) => ({ ...prev, [a.id]: e.target.value }))}
                 />
@@ -209,7 +262,8 @@ export default function WaConnectionSetup() {
   return (
     <div>
       <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
-        Connect your own Meta WhatsApp Cloud API app — phone_number_id, WABA ID, and access token from your own Meta Business Manager. Your token is encrypted before it's stored. No shared number, no shared reputation.
+        Raptor sends from your own WhatsApp Business number, connected directly to Meta. You need a Meta app with WhatsApp added and a number that is not in use in the WhatsApp app on a phone.
+        The <Link className="cx-link" to="/whatsapp/guide">Guide</Link> shows each step. Your token is encrypted before it is stored.
       </div>
 
       {loading ? (

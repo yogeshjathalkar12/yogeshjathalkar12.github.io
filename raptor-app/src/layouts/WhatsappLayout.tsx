@@ -1,22 +1,17 @@
-import { Outlet } from 'react-router-dom';
-import SubNav from '../components/SubNav';
+import { Outlet, useLocation } from 'react-router-dom';
+import SectionNav from '../components/SectionNav';
+import { WHATSAPP_SECTION, pagesOf, whatsappHelp } from '../lib/sectionTabs';
 
-export const TABS = [
-  { path: '/whatsapp/setup', label: 'Connection' },
-  { path: '/whatsapp/inbox', label: 'Inbox' },
-  { path: '/whatsapp/flows', label: 'AI Flows' },
-  { path: '/whatsapp/broadcasts', label: 'Broadcasts' },
-  { path: '/whatsapp/sequences', label: 'Sequences' },
-  { path: '/whatsapp/triggers', label: 'Triggers' },
-  { path: '/whatsapp/guide', label: 'Guide' },
-];
+export const TABS = pagesOf(WHATSAPP_SECTION);
 
 export default function WhatsappLayout() {
+  const help = whatsappHelp(useLocation().pathname);
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <h1 className="ui-title">WhatsApp</h1>
-      <p className="ui-sub">Broadcasts, drip sequences and keyword replies on your own Meta WhatsApp Cloud API number: no reseller markup, no shared number.</p>
-      <SubNav label="WhatsApp sections" tabs={TABS.map((t) => ({ name: t.label, path: t.path }))} />
+      <p className="ui-sub">Chats, broadcasts and automatic replies on your own WhatsApp Business number, connected directly to Meta: no middleman, no shared number.</p>
+      <SectionNav section={WHATSAPP_SECTION} label="WhatsApp sections" />
+      {help && <p data-testid="tab-help" style={{ margin: '0 0 1.2rem', fontSize: '0.86rem', color: 'var(--dim)' }}>{help}</p>}
 
       <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
         <Outlet />

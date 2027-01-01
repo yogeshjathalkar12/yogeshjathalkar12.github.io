@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { EMAIL_TAB_HELP, everyoneText, goesToEveryone, tabHelp } from '../src/lib/emailTabs.ts';
 
 test('every Email tab has its own explanation', () => {
-  const layout = fs.readFileSync(new URL('../src/layouts/EmailLayout.tsx', import.meta.url), 'utf8');
+  const layout = fs.readFileSync(new URL('../src/lib/sectionTabs.ts', import.meta.url), 'utf8');
   const tabs = [...layout.matchAll(/path: '\/email\/(\w+)'/g)].map((m) => m[1]);
   assert.ok(tabs.length >= 9);
   assert.deepEqual(tabs.filter((t) => !tabHelp(`/email/${t}`)), []);

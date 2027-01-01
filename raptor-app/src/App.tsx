@@ -146,7 +146,7 @@ export default function App() {
                     </Route>
 
                     <Route path="/whatsapp" element={<ProGate {...PRO_COPY.whatsapp}><WhatsappLayout /></ProGate>}>
-                      <Route index element={<Navigate to="setup" replace />} />
+                      <Route index element={<Navigate to="inbox" replace />} />
                       <Route path="setup" element={<WaConnectionSetup />} />
                       <Route path="inbox" element={<WaInbox />} />
                       <Route path="flows" element={<WaFlows />} />

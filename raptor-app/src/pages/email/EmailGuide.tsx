@@ -29,7 +29,7 @@ const SECTIONS: GuideSection[] = [
       headers: ['Tab', 'What it is for'],
       rows: [
         ['People', EMAIL_TAB_HELP.people],
-        ['Connection', EMAIL_TAB_HELP.setup],
+        ['Mailbox', EMAIL_TAB_HELP.setup],
         ['Campaigns', EMAIL_TAB_HELP.campaigns],
         ['Segments', EMAIL_TAB_HELP.segments],
         ['Triggers', EMAIL_TAB_HELP.triggers],
@@ -68,12 +68,12 @@ const SECTIONS: GuideSection[] = [
     intro: (
       <>
         You connect <strong>one mailbox of your own</strong>. Every email goes out from it, never from a shared address, so your sending reputation stays yours.
-        The form is on <a href="https://shoonyaorigins.com/ventures/raptor/app/#/email/setup" style={{ color: 'var(--purple)' }}>Email → Connection</a>.
+        The form is on <a href="https://shoonyaorigins.com/ventures/raptor/app/#/email/setup" style={{ color: 'var(--purple)' }}>Email → Mailbox</a>.
         It takes about 5 minutes. A <strong>personal Gmail</strong> needs two extra steps first, described in 1a. An address on your <strong>own domain</strong> is described in 1b.
       </>
     ),
     steps: [
-      { title: 'Open Email → Connection', body: 'In the Raptor web app, open Email in the sidebar, then the Connection tab. If you already connected a mailbox, press "Add another mailbox" or "Change mailbox settings".' },
+      { title: 'Open Email → Mailbox', body: 'In the Raptor web app, open Email in the sidebar, then the Mailbox tab. If you already connected a mailbox, press "Add another mailbox" or "Change mailbox settings".' },
       { title: 'Choose your provider', body: <>The list has <strong>Gmail / Google Workspace</strong>, <strong>Outlook / Microsoft 365</strong>, <strong>Zoho Mail</strong>, <strong>Yahoo Mail</strong> and <strong>Another provider</strong>. The mail server, inbox server, port and connection type fill in for you, and you can still edit them. If your email is on your own domain, choose whoever hosts it (see 1b).</> },
       { title: 'Enter your address and the name people see', body: 'Your email address is the one that sends. "Name recipients see" is what appears as the sender, for example "Ravi from Acme".' },
       { title: 'Enter the app password', body: <>Gmail and Microsoft accounts need an <strong>app password</strong>, not your normal password (1a shows how for Gmail). Other mailboxes use their mailbox password. Leave <strong>Username</strong> empty unless your host says it is different from your address.</> },
@@ -104,7 +104,7 @@ const SECTIONS: GuideSection[] = [
       { title: 'Part B. Open the App passwords page', body: <><LinkButton href="https://myaccount.google.com/apppasswords">Open Google's App passwords page</LinkButton><br />Sign in again if Google asks. The address is myaccount.google.com/apppasswords. If the page says app passwords are not available, see the table below.</> },
       { title: 'Name it and press Create', body: 'In "App name" type Raptor and press Create.' },
       { title: 'Copy the 16-character code', body: <>Google shows the code in a box, in four groups of four letters. <strong>Copy it straight away: Google shows it only once.</strong> Then press Done. If you lose it, delete that app password and make a new one.</> },
-      { title: 'Paste it into Raptor', body: <><LinkButton href="https://shoonyaorigins.com/ventures/raptor/app/#/email/setup" external={false}>Open Email → Connection</LinkButton><br />Choose <strong>Gmail / Google Workspace</strong>, type your Gmail address, and paste the code into <strong>App password</strong>. Remove the spaces to be safe. Leave Username empty. The servers fill in by themselves: smtp.gmail.com, port 587, STARTTLS, and imap.gmail.com.</> },
+      { title: 'Paste it into Raptor', body: <><LinkButton href="https://shoonyaorigins.com/ventures/raptor/app/#/email/setup" external={false}>Open Email → Mailbox</LinkButton><br />Choose <strong>Gmail / Google Workspace</strong>, type your Gmail address, and paste the code into <strong>App password</strong>. Remove the spaces to be safe. Leave Username empty. The servers fill in by themselves: smtp.gmail.com, port 587, STARTTLS, and imap.gmail.com.</> },
       { title: 'Make sure IMAP is on', body: 'In Gmail, click the gear icon, choose See all settings, then the Forwarding and POP/IMAP tab. If you see "IMAP access", choose Enable IMAP and press Save changes. Raptor needs it to see replies and bounces.' },
     ],
     table: {
@@ -112,7 +112,7 @@ const SECTIONS: GuideSection[] = [
       rows: [
         ['The App passwords page says it is not available, or you cannot find it', '2-Step Verification is off, or the only second step is a security key, or the account is in Google\'s Advanced Protection Program.', 'Turn on 2-Step Verification with a phone number (Part A). For security-key-only or Advanced Protection accounts, connect a different mailbox to Raptor.'],
         ['It is a work or school account (Google Workspace)', 'Your administrator manages it. Since 1 May 2025 Google no longer supports signing in with only a username and password for these accounts, and the administrator decides whether app passwords are available.', <>Ask your administrator. Google's guide for administrators is <a href="https://knowledge.workspace.google.com/kb/how-to-create-app-passwords-000009237" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--purple)' }}>how to create app passwords</a>. If it is not allowed, connect a different mailbox to Raptor, such as a free Gmail address or an address with another provider.</>],
-        ['It worked, then stopped', 'Changing your Google password cancels every app password.', 'Make a new app password (Part B) and enter it again in Raptor (Email → Connection, same address).'],
+        ['It worked, then stopped', 'Changing your Google password cancels every app password.', 'Make a new app password (Part B) and enter it again in Raptor (Email → Mailbox, same address).'],
         ['You lost the code', 'Google shows an app password only once.', 'Delete it on the App passwords page and make a new one.'],
       ],
     },
@@ -132,7 +132,7 @@ const SECTIONS: GuideSection[] = [
       { title: 'Find the IMAP and SMTP settings', body: 'Sign in to the host\'s webmail or control panel and look for "IMAP and SMTP settings", "Email client setup" or "Configure mail app". The host lists the mail server (SMTP), the inbox server (IMAP), the port and the connection type.' },
       { title: 'Make sure IMAP access is on', body: 'Some hosts switch it off by default for each mailbox. Without it Raptor cannot see replies and bounces.' },
       { title: 'Create an app password if two-step login is on', body: 'If the mailbox uses two-step login, make an app-specific password in the account\'s security settings and use that in Raptor instead of the normal password.' },
-      { title: 'Fill in the form', body: 'Enter the values below in Email → Connection, tick the responsibilities box and save. Then open the desktop app and send a test email to your own address.' },
+      { title: 'Fill in the form', body: 'Enter the values below in Email → Mailbox, tick the responsibilities box and save. Then open the desktop app and send a test email to your own address.' },
     ],
     table: {
       headers: ['In the Raptor form', 'What to enter'],
@@ -205,7 +205,7 @@ const SECTIONS: GuideSection[] = [
     label: 'Limits to know',
     heading: 'Worth knowing before you rely on this',
     steps: [
-      { title: 'Sending hours and daily limit', body: 'You set both on the Connection tab. Nothing but receipts and similar service messages goes out outside them.' },
+      { title: 'Sending hours and daily limit', body: 'You set both on the Mailbox tab. Nothing but receipts and similar service messages goes out outside them.' },
       { title: 'Opens are an estimate', body: 'Some mail apps hide opens and some open every email by themselves. A reply is the surest sign.' },
       { title: 'Provider limits', body: 'If your mailbox says its own limit is reached, a campaign waits and tries again by itself.' },
       { title: 'The transactional tick box', body: 'Skips the daily limit, sending hours and the unsubscribe link. Use it only for real service messages such as a receipt, never for marketing.' },

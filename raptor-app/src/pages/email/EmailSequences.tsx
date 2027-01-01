@@ -8,6 +8,12 @@ import { toolApiBase } from '../../lib/config';
 import EmailBodyEditor, { blocksFromTemplate, blocksToHtml } from '../../components/email/EmailBodyEditor';
 import { DaysSetting, NewDays } from '../../components/email/DaysBetween';
 import { cleanDays, daysColumn } from '../../lib/daysBetween';
+import BestTime from '../../components/email/BestTime';
+import SendTest from '../../components/email/SendTest';
+import SequencePeople from '../../components/SequencePeople';
+import OtherStepFields, { EMPTY_STEP, otherStepProblem, otherStepRow, type OtherStep } from '../../components/email/OtherStep';
+import { KIND_WORDS } from '../../lib/waTemplateMedia';
+import { STEP_KINDS, kindOf, mixedReady, stepTitle, waitText, type StepKind } from '../../lib/mixedSequences';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
 import { useSavedTemplates } from '../../hooks/useSavedTemplates';
@@ -44,6 +50,11 @@ export default function EmailSequences() {
   const [stepDelayHours, setStepDelayHours] = useState('24');
   const [stepIsTransactional, setStepIsTransactional] = useState(false);
   const [addingStep, setAddingStep] = useState(false);
+  const [mixed, setMixed] = useState(false);                  // WhatsApp and call steps, stop when they answer, best time: after the database file
+  const [stepKind, setStepKind] = useState<StepKind>('email');
+  const [other, setOther] = useState<OtherStep>(EMPTY_STEP);
+  const [fileBusy, setFileBusy] = useState(false);
+  useEffect(() => { mixedReady().then(setMixed); }, []);
   const [stepFiles, setStepFiles] = useState<RelayFile[]>([]);
 
   // Branch editor — open for at most one step at a time
@@ -184,14 +195,23 @@ export default function EmailSequences() {
   async function saveSequenceAsTemplate(name: string, description: string) {
     if (steps.length === 0) throw new Error('Add at least one email to the sequence first.');
     let lossyAny = false;
-    const converted = [...steps].sort((a, b) => a.step_order - b.step_order).map((s) => {
+    const emails = steps.filter((s) => kindOf(s) === 'email');
+    if (emails.length === 0) throw new Error('A template keeps the emails of a sequence, and this one has none.');
+    const converted = [...emails].sort((a, b) => a.step_order - b.step_order).map((s) => {
       const { blocks, lossy } = htmlToBlocks(s.body_html || '');
       lossyAny = lossyAny || lossy;
       return { delay_hours: s.delay_hours, subject: s.subject, blocks };
     });
     await saveTemplate(savedSupabase, { kind: 'email_sequence', name, description, content: { steps: converted } });
     await savedSequences.reload();
-    return lossyAny ? 'Images and custom HTML are not kept in templates; the text and buttons are.' : undefined;
+    const left = steps.length - emails.length;
+    return [lossyAny ? 'Images and custom HTML are not kept in templates; the text and buttons are.' : '', left ? `${left} WhatsApp or call ${left === 1 ? 'step was' : 'steps were'} left out: a template keeps the emails.` : ''].filter(Boolean).join(' ') || undefined;
+  }
+
+  async function saveSwitch(patch: { stop_on_reply?: boolean; best_time?: boolean }) {
+    const { error: failed } = await supabase.from('email_sequences').update(patch).eq('id', sequenceId);
+    setError(failed ? 'Could not save that. Try again.' : null);
+    fetchSequences(sequenceId);
   }
 
   // A single ready-made email becomes the next step's content (needs a sequence to be open).
@@ -201,6 +221,7 @@ export default function EmailSequences() {
       return;
     }
     setError(null);
+    setStepKind('email');
     setStepSubject(t.subject);
     setStepIsTransactional(false);
     setTemplateBlocks(t.blocks);
@@ -239,15 +260,18 @@ export default function EmailSequences() {
 
   async function handleAddStep(e: React.FormEvent) {
     e.preventDefault();
-    if (!stepSubject.trim() || !stepBodyHtml.trim()) {
+    const isEmail = stepKind === 'email';
+    if (isEmail && (!stepSubject.trim() || !stepBodyHtml.trim())) {
       setError('Fill in the subject and body.');
       return;
     }
-    if (!stepIsTransactional && !stepBodyHtml.includes('{{unsubscribe_url}}')) {
-      setError('Non-transactional steps must include {{unsubscribe_url}}.');
+    if (isEmail && !stepIsTransactional && !stepBodyHtml.includes('{{unsubscribe_url}}')) {
+      setError('This email needs an unsubscribe link: {{unsubscribe_url}}. Only a receipt or a similar service message may go without one.');
       return;
     }
-    const blanks = findPlaceholders(`${stepSubject} ${stepBodyHtml}`);
+    const missing = otherStepProblem(stepKind, other);
+    if (missing) { setError(missing); return; }
+    const blanks = isEmail ? findPlaceholders(`${stepSubject} ${stepBodyHtml}`) : [];
     if (blanks.length > 0) {
       setError(`Fill in these parts before adding the step: ${blanks.slice(0, 5).join(', ')}.`);
       return;
@@ -265,12 +289,16 @@ export default function EmailSequences() {
         sequence_id: sequenceId,
         step_order: nextOrder,
         delay_hours: delay,
-        subject: stepSubject.trim(),
-        body_html: stepBodyHtml,
-        is_transactional: stepIsTransactional,
-        ...(stepFiles.length ? { attachments: stepFiles } : {}),
+        ...(isEmail ? {
+          subject: stepSubject.trim(),
+          body_html: stepBodyHtml,
+          is_transactional: stepIsTransactional,
+          ...(stepFiles.length ? { attachments: stepFiles } : {}),
+        } : otherStepRow(stepKind, other)),
       });
       if (insertErr) throw insertErr;
+      setOther({ ...EMPTY_STEP, wa_account_id: other.wa_account_id });
+      if (!isEmail) { setStepDelayHours('24'); setNotice(null); fetchSteps(); return; }        // a half-written email stays in the form
       setStepFiles([]);
       setStepSubject('');
       setStepDelayHours('24');
@@ -287,7 +315,7 @@ export default function EmailSequences() {
   }
 
   async function handleDeleteStep(id: string) {
-    if (!confirm("Delete this step? Anyone currently waiting on it will have their sequence end early instead of skipping ahead — pausing the sequence first is safer if it's actively enrolling people.")) return;
+    if (!confirm('Delete this step? People who have not had it yet go on with the steps after it. If people are in the sequence right now, pause it first.')) return;
     await supabase.from('email_sequence_steps').delete().eq('id', id);
     fetchSteps();
   }
@@ -383,9 +411,14 @@ export default function EmailSequences() {
       setError('Add at least one step before enrolling anyone.');
       return;
     }
+    const noNumber = steps.filter((s) => kindOf(s) === 'whatsapp' && !s.wa_account_id);
+    if (noNumber.length > 0) {
+      setError(`The WhatsApp number of step ${noNumber.map((s) => s.step_order).join(', ')} is no longer connected. Delete that step and add it again.`);
+      return;
+    }
     const unfinished = steps.filter((s) => findPlaceholders(`${s.subject || ''} ${s.body_html || ''}`).length > 0);
     if (unfinished.length > 0) {
-      setError(`Email ${unfinished.map((s) => s.step_order).join(', ')} still ${unfinished.length === 1 ? 'has' : 'have'} blanks in [square brackets]. Fill them in before enrolling anyone.`);
+      setError(`Step ${unfinished.map((s) => s.step_order).join(', ')} still ${unfinished.length === 1 ? 'has' : 'have'} blanks in [square brackets]. Fill them in before enrolling anyone.`);
       return;
     }
     setEnrolling(true);
@@ -399,13 +432,13 @@ export default function EmailSequences() {
         body: JSON.stringify({ contact_emails, audience_tag: audience_tag || undefined }),
       });
       const body = await resp.json();
-      if (!resp.ok) throw new Error(body.detail || `Could not enroll (${resp.status}).`);
-      setEnrollResult(`Enrolled ${body.enrolled}, skipped ${body.skipped} (already active or duplicate).`);
+      if (!resp.ok) throw new Error(body.detail || `Could not add them (${resp.status}).`);
+      setEnrollResult(`Added ${body.enrolled}.${body.skipped ? ` ${body.skipped} left out: already in it.` : ''}`);
       setEnrollEmails('');
       setEnrollTag('');
       fetchSequences();
     } catch (err: any) {
-      setError(err.message || 'Could not enroll contacts.');
+      setError(err.message || 'Could not add them.');
     } finally {
       setEnrolling(false);
     }
@@ -437,8 +470,8 @@ export default function EmailSequences() {
       </div>
 
       <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
-        Each email waits the number of hours you set after the one before it. Every email needs an unsubscribe link unless it is marked
-        transactional. An email can also branch: wait, then go to a different email, or end, depending on whether this one was opened or clicked.
+        {mixed ? 'Each step can be an email, a WhatsApp message or a call, and waits the time you set after the one before it. ' : 'Each email waits the number of hours you set after the one before it. '}
+        Every email needs an unsubscribe link unless it is a service message such as a receipt. An email can also branch: wait, then go to a different step, or end, depending on whether it was opened or clicked.
       </div>
 
       <div style={{ maxWidth: '100%' }}>
@@ -467,8 +500,8 @@ export default function EmailSequences() {
         <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No sequences yet — create one above.</div>
       ) : currentSequence ? (
         <>
-          <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', marginBottom: '1.6rem', maxWidth: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div>
+          <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', marginBottom: '1.6rem', maxWidth: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{currentSequence.name}</div>
               <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                 {currentSequence.status} · {steps.length} step{steps.length !== 1 ? 's' : ''}
@@ -480,6 +513,16 @@ export default function EmailSequences() {
                 })()}
               </div>
               <DaysSetting key={currentSequence.id} account={account} kind="sequence" row={currentSequence} onSaved={() => fetchSequences(currentSequence.id)} />
+              {mixed && (
+                <div style={{ marginTop: '0.8rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.86rem', cursor: 'pointer' }}>
+                    <input type="checkbox" checked={currentSequence.stop_on_reply !== false} onChange={(e) => saveSwitch({ stop_on_reply: e.target.checked })} />
+                    Stop for a person as soon as they answer, by email or WhatsApp
+                  </label>
+                  <BestTime checked={!!currentSequence.best_time} onChange={(on) => saveSwitch({ best_time: on })} />
+                  <SequencePeople key={currentSequence.id} channel="email" sequenceId={currentSequence.id} steps={steps.length} onChanged={() => fetchSequences(currentSequence.id)} />
+                </div>
+              )}
             </div>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <button
@@ -515,12 +558,15 @@ export default function EmailSequences() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
                         <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>
-                          Step {s.step_order}: {s.subject}
-                          {s.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>TRANSACTIONAL</span>}
+                          Step {s.step_order}: {stepTitle(s)}
+                          {s.is_transactional && <span style={{ color: 'var(--purple)', fontSize: '0.68rem', marginLeft: '0.5rem' }}>service message</span>}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
-                          {s.delay_hours}h after {s.step_order === 1 ? 'enrollment' : 'the previous step'}
+                          {s.step_order === steps[0].step_order ? (s.delay_hours ? `${waitText(s.delay_hours).replace('after ', '')} after they are added` : 'as soon as they are added') : s.delay_hours ? `${waitText(s.delay_hours).replace('after ', '')} after the step before` : 'right after the step before'}
                         </div>
+                        {s.call_note && <div style={{ fontSize: '0.78rem', color: 'var(--dim)', whiteSpace: 'pre-wrap' }}>{s.call_note}</div>}
+                        {s.wa_media && <div style={{ fontSize: '0.78rem', color: 'var(--dim)' }}>With a {KIND_WORDS[s.wa_media.kind as 'image'] || 'file'}: {s.wa_media.name}</div>}
+                        {kindOf(s) === 'whatsapp' && !s.wa_account_id && <div style={{ fontSize: '0.78rem', color: 'var(--red)' }}>Its WhatsApp number is no longer connected: nobody gets this message.</div>}
                         {s.attachments?.length ? <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>Files: {s.attachments.map((a: any) => a.name).join(', ')}</div> : null}
                         {hasBranch && (
                           <div style={{ fontSize: '0.72rem', color: 'var(--purple)', marginTop: '0.3rem' }}>
@@ -533,12 +579,12 @@ export default function EmailSequences() {
                         )}
                       </div>
                       <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                        <button
+                        {kindOf(s) === 'email' && <button
                           onClick={() => (branchEditorStepId === s.id ? closeBranchEditor() : openBranchEditor(s))}
                           style={{ background: 'transparent', border: '1px solid var(--border)', color: hasBranch ? 'var(--purple)' : 'var(--dim)', padding: '0.3rem 0.7rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.7rem' }}
                         >
                           {hasBranch ? 'Edit branch' : 'Branch'}
-                        </button>
+                        </button>}
                         {hasBranch && (
                           <button
                             onClick={() => handleRemoveBranch(s.id)}
@@ -589,7 +635,7 @@ export default function EmailSequences() {
                             >
                               <option value="">End sequence</option>
                               {steps.filter((st) => st.id !== s.id).map((st) => (
-                                <option key={st.id} value={st.id}>Step {st.step_order}: {st.subject}</option>
+                                <option key={st.id} value={st.id}>Step {st.step_order}: {stepTitle(st)}</option>
                               ))}
                             </select>
                             {branchRules.length > 1 && (
@@ -638,6 +684,13 @@ export default function EmailSequences() {
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
             <div style={{ fontWeight: 650, fontSize: '1.05rem', marginBottom: '1rem' }}>Add Step {steps.length + 1}</div>
             <form onSubmit={handleAddStep} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+              {mixed && (
+                <div role="radiogroup" aria-label="What this step is" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  {STEP_KINDS.map((k) => <button key={k.key} type="button" role="radio" aria-checked={stepKind === k.key} className={`cx-btn${stepKind === k.key ? ' primary' : ''}`} onClick={() => { setStepKind(k.key); setError(null); }}>{k.label}</button>)}
+                </div>
+              )}
+              {stepKind !== 'email' && <OtherStepFields key={stepKind} kind={stepKind} value={other} onChange={setOther} onBusy={setFileBusy} />}
+              <div style={{ display: stepKind === 'email' ? 'contents' : 'none' }}>
               <input style={fieldInputStyle} placeholder="Subject — supports {{first_name}} and {a|b} spintax" value={stepSubject} onChange={(e) => setStepSubject(e.target.value)} />
               <EmailBodyEditor
                 key={formResetKey}
@@ -652,9 +705,11 @@ export default function EmailSequences() {
                 </div>
               )}
               {can('create') && <SaveAsTemplate label="Save this email as team template" onSave={saveAsTemplate} defaultName={stepSubject} disabledReason={!stepSubject.trim() || !stepBodyHtml.trim() ? 'Write the subject and the email first.' : undefined} />}
+              <SendTest accountId={accountId} subject={stepSubject} body={stepBodyHtml} files={stepFiles} />
+              </div>
               <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                 <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  Delay
+                  Wait
                   <input
                     type="number"
                     min={0}
@@ -662,22 +717,23 @@ export default function EmailSequences() {
                     value={stepDelayHours}
                     onChange={(e) => setStepDelayHours(e.target.value)}
                   />
-                  hours after {steps.length === 0 ? 'enrollment' : 'the previous step'}
+                  hours after {steps.length === 0 ? 'they are added' : 'the step before'}
                 </label>
-                <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                {stepKind === 'email' && <label style={{ fontSize: '0.76rem', color: 'var(--dim)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <input type="checkbox" checked={stepIsTransactional} onChange={(e) => setStepIsTransactional(e.target.checked)} />
-                  Transactional
-                </label>
+                  Service message (a receipt, a booking): no unsubscribe link needed
+                </label>}
               </div>
-              <AttachFiles files={stepFiles} onChange={setStepFiles} accountProvider={accounts.find((a) => a.id === accountId)?.provider} />
-              <button type="submit" style={primaryBtnStyle} disabled={addingStep}>
-                {addingStep ? 'Adding…' : 'Add Step'}
+              {stepKind === 'email' && <AttachFiles files={stepFiles} onChange={setStepFiles} accountProvider={accounts.find((a) => a.id === accountId)?.provider} />}
+              {error && <div style={{ color: 'var(--red)', fontSize: '0.84rem' }}>{error}</div>}
+              <button type="submit" style={primaryBtnStyle} disabled={addingStep || fileBusy}>
+                {addingStep ? 'Adding…' : 'Add step'}
               </button>
             </form>
           </div>
 
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', maxWidth: '100%' }}>
-            <div style={{ fontWeight: 650, fontSize: '1.05rem', marginBottom: '1rem' }}>Enroll Contacts</div>
+            <div style={{ fontWeight: 650, fontSize: '1.05rem', marginBottom: '1rem' }}>Add people</div>
             <form onSubmit={handleEnroll} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
               <textarea
                 style={{ ...fieldInputStyle, minHeight: 80, fontFamily: 'inherit', fontSize: '0.76rem', resize: 'vertical' }}
@@ -685,10 +741,10 @@ export default function EmailSequences() {
                 value={enrollEmails}
                 onChange={(e) => setEnrollEmails(e.target.value)}
               />
-              <input style={fieldInputStyle} placeholder="Audience tag (optional — enrolls everyone with this tag)" value={enrollTag} onChange={(e) => setEnrollTag(e.target.value)} />
+              <input style={fieldInputStyle} placeholder="Or a tag (adds everyone with this tag)" value={enrollTag} onChange={(e) => setEnrollTag(e.target.value)} />
               {enrollResult && <div style={{ color: 'var(--dim)', fontSize: '0.76rem' }}>{enrollResult}</div>}
               <button type="submit" style={{ ...primaryBtnStyle, width: 'auto', padding: '0.6rem 1.2rem' }} disabled={enrolling}>
-                {enrolling ? 'Enrolling…' : 'Enroll'}
+                {enrolling ? 'Adding…' : 'Add to sequence'}
               </button>
             </form>
           </div>

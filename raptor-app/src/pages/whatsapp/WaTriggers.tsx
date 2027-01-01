@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import WaTemplatePicker, { type PickerItem } from '../../components/whatsapp/WaTemplatePicker';
+import Ask from '../../components/Ask';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
 import { useSavedTemplates } from '../../hooks/useSavedTemplates';
 import { useOrg } from '../../hooks/OrgContext';
@@ -45,7 +46,10 @@ export default function WaTriggers() {
 
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [listError, setListError] = useState<string | null>(null);      // about the list below, not about the form
   const [notice, setNotice] = useState<string | null>(null);
+  const [editing, setEditing] = useState<any | null>(null);        // the reply being changed; null = a new one
+  const [removing, setRemoving] = useState('');
   const currentAccount = accounts.find((a) => a.id === accountId);
   const catalogConnected = !!currentAccount?.catalog_id;
 
@@ -65,6 +69,7 @@ export default function WaTriggers() {
   }
 
   function resetForm() {
+    setEditing(null);
     setKeyword(''); setReplyText(''); setBodyText('');
     setButtons([{ id: '', title: '' }]);
     setListButtonLabel('View options');
@@ -72,6 +77,25 @@ export default function WaTriggers() {
     setThumbnailProductId('');
     setSingleProductId('');
     setProductSections([{ title: '', product_retailer_ids: '' }]);
+  }
+
+  // Puts a saved reply back into the form.
+  function startEdit(t: any) {
+    const p = t.reply_payload || {};
+    resetForm();
+    setEditing(t);
+    setError(null);
+    setNotice(null);
+    setKeyword(t.keyword); setMatchType(t.match_type === 'exact' ? 'exact' : 'contains'); setReplyKind((t.reply_kind || 'text') as ReplyKind);
+    setReplyText(t.reply_kind === 'text' || !t.reply_kind ? t.reply_text || '' : '');
+    setBodyText(p.body || '');
+    if (p.buttons?.length) setButtons(p.buttons.map((b: any) => ({ id: b.id || slugify(b.title || ''), title: b.title || '' })));
+    setListButtonLabel(p.button_label || 'View options');
+    if (p.rows?.length) setListRows(p.rows.map((r: any) => ({ id: r.id || slugify(r.title || ''), title: r.title || '', description: r.description || '' })));
+    setThumbnailProductId(p.thumbnail_product_retailer_id || '');
+    setSingleProductId(p.product_retailer_id || '');
+    if (p.sections?.length) setProductSections(p.sections.map((x: any) => ({ title: x.title || '', product_retailer_ids: (x.product_retailer_ids || []).join(', ') })));
+    document.getElementById('wa-reply-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function updateButton(idx: number, title: string) {
@@ -131,18 +155,18 @@ export default function WaTriggers() {
 
     const blanks = triggerBlanks(row);
     if (blanks.length > 0) {
-      setError(`Fill in these parts before creating: ${blanks.slice(0, 5).join(', ')}.`);
+      setError(`Fill in these parts first: ${blanks.slice(0, 5).join(', ')}.`);
       return;
     }
     setCreating(true);
     setError(null);
     try {
-      const { error: insertErr } = await supabase.from('whatsapp_triggers').insert(row);
+      const { error: insertErr } = editing ? await supabase.from('whatsapp_triggers').update(row).eq('id', editing.id) : await supabase.from('whatsapp_triggers').insert(row);
       if (insertErr) throw insertErr;
       resetForm();
       fetchTriggers();
     } catch (err: any) {
-      setError(err.message || 'Could not create trigger.');
+      setError(err.message || 'Could not save the reply. Try again.');
     } finally {
       setCreating(false);
     }
@@ -154,12 +178,13 @@ export default function WaTriggers() {
       const blanks = triggerBlanks(t);
       if (blanks.length > 0) {
         setNotice(null);
-        setError(`Fill in the parts in [square brackets] before switching this on: ${blanks.slice(0, 4).join(', ')}. Delete it and create it again from the template with them filled in.`);
+        setListError(`Fill in the parts in [square brackets] before switching this on: ${blanks.slice(0, 4).join(', ')}. Press Change to do that.`);
         return;
       }
     }
-    setError(null);
-    await supabase.from('whatsapp_triggers').update({ is_active: !t.is_active }).eq('id', t.id);
+    setListError(null);
+    const { error: failed } = await supabase.from('whatsapp_triggers').update({ is_active: !t.is_active }).eq('id', t.id);
+    if (failed) setListError('Could not save that. Try again.');
     fetchTriggers();
   }
 
@@ -182,12 +207,13 @@ export default function WaTriggers() {
     const r = [...mineReplies, ...WA_REPLIES].find((x) => x.id === id);
     if (!r) return;
     setError(null);
+    setEditing(null);
     setKeyword(r.keyword); setMatchType(r.match_type); setReplyKind(r.reply_kind);
     setReplyText(r.text || ''); setBodyText(r.body || '');
     setButtons((r.buttons || ['']).map((title) => ({ id: slugify(title), title })));
     setListButtonLabel(r.button_label || 'View options');
     setListRows((r.rows || [{ title: '' }]).map((x) => ({ id: slugify(x.title), title: x.title, description: x.description || '' })));
-    setNotice('Template loaded in "New Trigger" below. Fill in the parts in [square brackets], then create it.');
+    setNotice('Template loaded in “New reply” below. Fill in the parts in [square brackets], then create it.');
   }
 
   async function applyReplySet(id: string) {
@@ -196,7 +222,7 @@ export default function WaTriggers() {
     setError(null);
     const { error: insertErr } = await supabase.from('whatsapp_triggers').insert(set.replies.map((r) => ({ account_id: accountId, ...replyRow(r), is_active: false })));
     if (insertErr) { setNotice(null); setError(insertErr.message || 'Could not create the set.'); return; }
-    setNotice(`"${set.name}" was created and is paused. Fill in the parts in [square brackets] (delete and recreate any you want to change), then switch each one on.`);
+    setNotice(`"${set.name}" was created and is paused. Fill in the parts in [square brackets] with Change, then switch each one on.`);
     fetchTriggers();
   }
 
@@ -207,7 +233,10 @@ export default function WaTriggers() {
   ];
 
   async function handleRemove(id: string) {
-    await supabase.from('whatsapp_triggers').delete().eq('id', id);
+    setRemoving('');
+    const { error: failed } = await supabase.from('whatsapp_triggers').delete().eq('id', id);
+    if (failed) { setListError('Could not remove it. Try again.'); return; }
+    if (editing?.id === id) resetForm();
     fetchTriggers();
   }
 
@@ -247,7 +276,7 @@ export default function WaTriggers() {
       </div>
 
       <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '1.2rem', maxWidth: 900 }}>
-        Fires only on an inbound message — free-form replies, buttons, and lists are only allowed within Meta's 24-hour session window, which an inbound message always satisfies. "STOP"/"unsubscribe" are handled automatically as opt-outs. Tapping a button or list option counts as an inbound message too, so its id can match another trigger's keyword — useful for building simple multi-step flows.
+        Answers only when somebody writes to you, which is when Meta allows free text, buttons and lists. “STOP” and “unsubscribe” are always understood as a wish to stop, so they cannot be used as a word here.
       </div>
 
       <WaTemplatePicker
@@ -262,9 +291,9 @@ export default function WaTriggers() {
       {notice && <div style={{ color: 'var(--green, #3ecf8e)', fontSize: '0.78rem', marginBottom: '1rem', maxWidth: '100%' }}>{notice}</div>}
 
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
-        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Trigger</div>
-        <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-          <input style={fieldInputStyle} placeholder="Keyword (e.g. pricing, or a button id like opt_pricing)" value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>{editing ? `Change the reply to “${editing.keyword}”` : 'New reply'}</div>
+        <form id="wa-reply-form" onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+          <input style={fieldInputStyle} aria-label="Word in the message" placeholder="Word in the message, such as price" value={keyword} onChange={(e) => setKeyword(e.target.value)} />
           <select style={fieldInputStyle} value={matchType} onChange={(e) => setMatchType(e.target.value as 'contains' | 'exact')}>
             <option value="contains">Message contains this word</option>
             <option value="exact">Message is exactly this</option>
@@ -396,36 +425,32 @@ export default function WaTriggers() {
               disabledReason={!['text', 'buttons', 'list'].includes(replyKind) ? 'Catalog and product replies cannot be saved as templates yet.' : !keyword.trim() || !(replyText.trim() || bodyText.trim()) ? 'Fill in the keyword and the reply first.' : undefined}
             />
           )}
-          <button type="submit" style={primaryBtnStyle} disabled={creating}>{creating ? 'Creating…' : 'Create Trigger'}</button>
+          <button type="submit" style={primaryBtnStyle} disabled={creating}>{creating ? 'Saving…' : editing ? 'Save changes' : 'Create reply'}</button>
+          {editing && <button type="button" className="cx-btn" onClick={() => { resetForm(); setError(null); }}>Cancel</button>}
         </form>
       </div>
 
-      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Triggers</div>
+      <div style={{ fontSize: '0.7rem', letterSpacing: 0, color: 'var(--dim)', textTransform: 'none', marginBottom: '0.8rem' }}>Your replies</div>
+      {listError && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.84rem', marginBottom: '0.8rem' }}>{listError}</div>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 420px), 1fr))', gap: '0.7rem', alignItems: 'start' }}>
         {triggers.length === 0 ? (
-          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No triggers yet.</div>
+          <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>No replies yet.</div>
         ) : (
           triggers.map((t) => (
-            <div key={t.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1rem 1.2rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>
-                  "{t.keyword}" ({t.match_type})
-                  {t.reply_kind !== 'text' && (
-                    <span style={{ marginLeft: '0.5rem', fontSize: '0.68rem', color: 'var(--purple)', textTransform: 'none', letterSpacing: 0 }}>
-                      {t.reply_kind}
-                    </span>
-                  )}
+            <div key={t.id} data-testid="wa-reply" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '8px', padding: '1rem 1.2rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.8rem', flexWrap: 'wrap' }}>
+                <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--white)' }}>“{t.keyword}”</div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>{t.is_active ? 'On' : 'Off'}. {t.match_type === 'exact' ? 'The message is exactly this' : 'The message contains this'}</div>
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--dim)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{describeReply(t)}</div>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <button type="button" className="cx-btn" onClick={() => toggleActive(t)}>{t.is_active ? 'Switch off' : 'Switch on'}</button>
+                  <button type="button" className="cx-btn" onClick={() => startEdit(t)}>Change</button>
+                  <button type="button" className="cx-btn" onClick={() => setRemoving(t.id)}>Remove</button>
+                </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0 }}>
-                <button onClick={() => toggleActive(t)} style={{ background: 'transparent', border: '1px solid var(--border)', color: t.is_active ? 'var(--accent)' : 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
-                  {t.is_active ? 'Active' : 'Paused'}
-                </button>
-                <button onClick={() => handleRemove(t.id)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
-                  Remove
-                </button>
-              </div>
+              <div style={{ fontSize: '0.84rem', color: 'var(--dim)', marginTop: '0.5rem', overflowWrap: 'anywhere', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{describeReply(t)}</div>
+              {removing === t.id && <Ask label="Remove this reply?" yes="Remove" onYes={() => handleRemove(t.id)} onNo={() => setRemoving('')}>Remove the reply to “{t.keyword}”? People who write this word get no automatic answer any more.</Ask>}
             </div>
           ))
         )}

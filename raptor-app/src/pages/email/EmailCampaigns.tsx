@@ -10,6 +10,9 @@ import { isNotInstalled } from '../../lib/dbMissing';
 import EmailBodyEditor from '../../components/email/EmailBodyEditor';
 import { DaysSetting, NewDays } from '../../components/email/DaysBetween';
 import { cleanDays, daysColumn, daysReady, waitingCount } from '../../lib/daysBetween';
+import BestTime from '../../components/email/BestTime';
+import SendTest from '../../components/email/SendTest';
+import { mixedReady } from '../../lib/mixedSequences';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
 import { useSavedTemplates } from '../../hooks/useSavedTemplates';
@@ -30,7 +33,7 @@ function sendHeld(out: any): string {
     mailbox_needs_approval: 'Nothing sent: this mailbox is waiting for approval.',
     provider_rate_limited: 'Nothing sent: the mail service asked us to wait. It will be tried again.',
     missing_unsubscribe_placeholder: 'Nothing sent: the email needs {{unsubscribe_url}}.',
-    everyone_waiting: `Nobody was sent to now: ${out.waiting || 'some'} ${out.waiting === 1 ? 'person was' : 'people were'} emailed by you in the days you chose. They get this campaign once those days are over.`,
+    everyone_waiting: out.best_time ? `Nobody was sent to right now: ${out.waiting || 'some'} ${out.waiting === 1 ? 'person waits' : 'people wait'} for the time they usually read email${out.waiting === 1 ? '' : ', or for the days you chose'}. It goes out by itself.` : `Nobody was sent to now: ${out.waiting || 'some'} ${out.waiting === 1 ? 'person was' : 'people were'} emailed by you in the days you chose. They get this campaign once those days are over.`,
     locked_by_another_run: 'This campaign is being sent right now.',
   };
   return why[out.skipped] || '';
@@ -59,6 +62,9 @@ export default function EmailCampaigns() {
   const [listSize, setListSize] = useState<number | null>(null);      // how many people a campaign without a segment or tag reaches
   const [askEveryone, setAskEveryone] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
+  const [bestReady, setBestReady] = useState(false);
+  const [bestTime, setBestTime] = useState(false);
+  useEffect(() => { mixedReady().then(setBestReady); }, []);
   const [error, setError] = useState<string | null>(null);
 
   // A/B testing
@@ -228,6 +234,7 @@ export default function EmailCampaigns() {
         ab_test_duration_hours: abTestEnabled ? parseInt(abTestDurationHours, 10) : 4,
         attachments: files.length ? files : null,
         ...daysColumn(account, days),
+        ...(bestReady ? { best_time: bestTime } : {}),
       }).select();
       if (insertErr) {
         await removeRelayFiles(files).catch(() => undefined);      // nothing will use them
@@ -254,6 +261,7 @@ export default function EmailCampaigns() {
       setFileNote('');
       dropChosen();
       setDays(null);
+      setBestTime(false);
       setAbTestEnabled(false);
       setVariants([
         { label: 'A', subject: '', body_html: '' },
@@ -334,11 +342,11 @@ export default function EmailCampaigns() {
       });
       if (!resp.ok) {
         const body = await resp.json().catch(() => ({}));
-        console.error('Failed to declare winner:', body.detail || resp.status);
+        setError(body.detail || 'The winner could not be chosen. Try again.');
       }
       fetchCampaigns();
     } catch (err) {
-      console.error('Failed to declare winner:', err);
+      setError('Could not reach the server. Try again in a minute.');
     } finally {
       setDecidingWinner(null);
     }
@@ -433,6 +441,7 @@ export default function EmailCampaigns() {
                     initialHtml={v.body_html}
                     onChange={(html) => updateVariant(i, { body_html: html })}
                   />
+                  <SendTest small accountId={accountId} subject={v.subject} body={v.body_html} files={files} />
                 </div>
               ))}
               <button type="button" onClick={addVariant} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem', alignSelf: 'flex-start' }}>
@@ -511,6 +520,8 @@ export default function EmailCampaigns() {
             </div>
           )}</>}
           <NewDays account={account} kind="campaign" value={days} onChange={setDays} />
+          {bestReady && <BestTime checked={bestTime} onChange={setBestTime} />}
+          {!abTestEnabled && <SendTest accountId={accountId} subject={subject} body={bodyHtml} files={files} />}
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Campaign'}
@@ -542,7 +553,7 @@ export default function EmailCampaigns() {
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
                       {c.status} {total > 0 && `· ${sent}/${total} sent${failed ? `, ${failed} failed` : ''}`}
-                      {waiting > 0 && ` · ${waiting} waiting, emailed recently`}
+                      {waiting > 0 && (c.best_time ? ` · ${waiting} waiting for their time` : ` · ${waiting} waiting, emailed recently`)}
                       {sent > 0 && ` · ${openRate}% opened, ${clickRate}% clicked`}
                     </div>
                   </div>
@@ -565,6 +576,13 @@ export default function EmailCampaigns() {
                     </div>
                   </div>
                 )}
+
+                {c.status === 'draft' && (campaignVariants.length ? campaignVariants : [c]).map((v: any) => (
+                  <div key={v.id} style={{ marginTop: '0.7rem', display: 'flex', gap: '0.7rem', alignItems: 'center', flexWrap: 'wrap', fontSize: '0.8rem', color: 'var(--dim)' }}>
+                    {campaignVariants.length > 0 && <span>Variant {v.label}</span>}<SendTest small accountId={accountId} subject={v.subject} body={v.body_html} files={c.attachments} />
+                  </div>
+                ))}
+                {c.best_time && c.status !== 'done' && <div style={{ marginTop: '0.5rem', fontSize: '0.8rem', color: 'var(--dim)' }}>Each person gets it at the time they usually read email</div>}
 
                 {c.status !== 'done' && <DaysSetting account={account} kind="campaign" row={c} onSaved={fetchCampaigns} />}
 

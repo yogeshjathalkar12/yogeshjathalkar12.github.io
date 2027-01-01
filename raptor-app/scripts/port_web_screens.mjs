@@ -23,7 +23,7 @@ export const SCREENS = [
   ...['Overview', 'Dashboard', 'Today', 'Pipeline', 'Forecast', 'Inbox', 'Mail', 'Attention', 'Weekly', 'Quotes', 'Contacts', 'Companies', 'Tasks', 'Activity',
     'Automations', 'Forms', 'Booking', 'Campaigns', 'Tickets', 'Analytics', 'Reports', 'Marketing', 'Api', 'Trash', 'Guide'].map((n) => `pages/crm/Crm${n}.tsx`),
   'components/crm/WhatsAppDispatcher.tsx',                // sends the queued CRM WhatsApp messages while the app is open
-  'pages/whatsapp/WaInbox.tsx',                           // the company's WhatsApp chats (the other WhatsApp tabs are the PC app's own)
+  ...['WaInbox', 'WaBroadcasts', 'WaSequences', 'WaTriggers', 'WaFlows', 'WaFlowBuilder', 'WaConnectionSetup', 'WhatsappGuide'].map((n) => `pages/whatsapp/${n}.tsx`),
   'pages/calls/CallsAsk.tsx', 'pages/calls/CallDetail.tsx', 'pages/calls/CallsPhone.tsx',
   'components/email/PeopleBoard.tsx',                     // Email > People: the CRM and the email list as one
   'pages/team/Personas.tsx', 'components/team/SellerKeeper.tsx',     // sales personas and the recording notice
@@ -45,6 +45,7 @@ const PACKAGES = { recharts: 'webapp/shims/recharts.js' };
 const ELSEWHERE = [['lib/calls/', 'pages/calls/shared/'], ['lib/competitors/', 'pages/competitors/shared/'], ['lib/import/', 'pages/crm/import/']];
 // small differences of the desktop window
 const REPLACE = {
+  'pages/whatsapp/WaFlows.tsx': [['under <Link className="cx-link" to="/tools/content">AI Content Suite</Link>.', 'in the web app under AI Content Suite.'], ["import { Link, useNavigate } from", "import { useNavigate } from"]],
   'components/crm/CloudSync.tsx': [['window.location.assign(out.url);', 'openExternal(out.url);', "import { openExternal } from '../../../openExternal';\n"]],
 };
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import WaTemplatePicker, { type PickerItem } from '../../components/whatsapp/WaTemplatePicker';
@@ -21,6 +21,7 @@ export default function WaFlows() {
   const [matchType, setMatchType] = useState<'contains' | 'exact'>('contains');
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [listError, setListError] = useState<string | null>(null);      // about the list below, not about the form
 
   const [, setAiSettings] = useState<any | null>(null);
   const [aiPrompt, setAiPrompt] = useState('');
@@ -28,6 +29,7 @@ export default function WaFlows() {
   const [savingAi, setSavingAi] = useState(false);
   const [showAiSettings, setShowAiSettings] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
+  const [aiSaved, setAiSaved] = useState(false);
 
   useEffect(() => { fetchAccounts(); }, []);
   useEffect(() => {
@@ -64,11 +66,14 @@ export default function WaFlows() {
     }
     setAiError(null);
     setSavingAi(true);
+    setAiSaved(false);
     try {
-      await supabase.from('whatsapp_ai_settings').upsert(
+      const { error: failed } = await supabase.from('whatsapp_ai_settings').upsert(
         { account_id: accountId, system_prompt: aiPrompt.trim(), is_enabled: aiEnabled, updated_at: new Date().toISOString() },
         { onConflict: 'account_id' }
       );
+      if (failed) { setAiError('Could not save the settings. Try again.'); return; }
+      setAiSaved(true);
       fetchAiSettings();
     } finally {
       setSavingAi(false);
@@ -100,7 +105,7 @@ export default function WaFlows() {
     const saved = mineFlows.find((x) => x.id === id);
     const t = saved ? undefined : WA_FLOWS.find((x) => x.id === id);
     if (!saved && !t) return;
-    setError(null);
+    setListError(null);
     const { data, error: insertErr } = await supabase.from('whatsapp_flows').insert(saved ? {
       account_id: accountId, name: saved.name, entry_keyword: saved.entry_keyword, match_type: saved.match_type,
       definition: JSON.parse(JSON.stringify(saved.definition)), is_active: false,
@@ -108,7 +113,7 @@ export default function WaFlows() {
       account_id: accountId, name: t!.name, entry_keyword: t!.entry_keyword, match_type: t!.match_type,
       definition: buildFlowDefinition(t!), is_active: false,
     }).select().single();
-    if (insertErr) { setError(insertErr.message || 'Could not create the flow.'); return; }
+    if (insertErr) { setListError(insertErr.message || 'Could not create the flow.'); return; }
     navigate(`/whatsapp/flows/${data.id}`);
   }
 
@@ -136,6 +141,7 @@ export default function WaFlows() {
         name: name.trim(),
         entry_keyword: entryKeyword.trim(),
         match_type: matchType,
+        is_active: false,                       // it has no steps yet: switched on from the list or the builder
         definition: {
           nodes: [{ id: startNodeId, type: 'flowNode', position: { x: 250, y: 50 }, data: { kind: 'start', label: 'Start', branches: [] } }],
           edges: [],
@@ -155,18 +161,21 @@ export default function WaFlows() {
     if (!f.is_active) {
       const blanks = definitionBlanks(f.definition);
       if (blanks.length > 0) {
-        setError(`Open the flow and fill in the parts in [square brackets] before switching it on: ${blanks.slice(0, 4).join(', ')}.`);
+        setListError(`Open the flow and fill in the parts in [square brackets] before switching it on: ${blanks.slice(0, 4).join(', ')}.`);
         return;
       }
     }
-    setError(null);
-    await supabase.from('whatsapp_flows').update({ is_active: !f.is_active }).eq('id', f.id);
+    setListError(null);
+    if (!f.is_active && !(f.definition?.edges || []).length) { setListError('This flow has no steps yet. Open it and connect Start to a first step before you switch it on.'); return; }
+    const { error: failed } = await supabase.from('whatsapp_flows').update({ is_active: !f.is_active }).eq('id', f.id);
+    if (failed) setListError('Could not save that. Try again.');
     fetchFlows();
   }
 
   async function handleRemove(id: string) {
-    if (!confirm('Delete this flow? Contacts currently in it will fall back to plain keyword triggers.')) return;
-    await supabase.from('whatsapp_flows').delete().eq('id', id);
+    if (!confirm('Delete this flow? People who are in the middle of it get no more questions from it.')) return;
+    const { error: failed } = await supabase.from('whatsapp_flows').delete().eq('id', id);
+    if (failed) setListError('Could not delete the flow. Try again.');
     fetchFlows();
   }
 
@@ -184,7 +193,7 @@ export default function WaFlows() {
       </div>
 
       <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '1.2rem', maxWidth: 900 }}>
-        A flow starts when an inbound message matches its entry keyword and no other flow is already active for that contact. Flows are checked before plain keyword triggers — if a message matches both, the flow wins.
+        A flow starts when somebody writes its starting word and is not already in another flow. If a word starts a flow and also has a keyword reply, the flow goes first.
       </div>
 
       <WaTemplatePicker
@@ -196,23 +205,23 @@ export default function WaFlows() {
         actionLabel="Create this flow"
         onUse={applyFlow}
       />
-      {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem', maxWidth: '100%' }}>{error}</div>}
+      {listError && <div role="alert" style={{ color: 'var(--red)', fontSize: '0.84rem', marginBottom: '0.8rem' }}>{listError}</div>}
 
       <div style={{ marginBottom: '1.6rem', maxWidth: '100%' }}>
         <button
           onClick={() => setShowAiSettings((v) => !v)}
           style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.5rem 0.9rem', borderRadius: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: '0.72rem', textTransform: 'none', marginBottom: '0.8rem' }}
         >
-          {showAiSettings ? '▾' : '▸'} AI Reply Settings
+          {showAiSettings ? '▾' : '▸'} AI answers
         </button>
         {showAiSettings && (
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.2rem' }}>
             <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '0.8rem' }}>
-              Used by any "AI Reply" node in your flows. Needs an Anthropic key already saved under your AI Content Suite settings — this doesn't ask for a new one.
+              Used by every “AI reply” step in your flows. It runs on your own Anthropic account: save that key once under <Link className="cx-link" to="/tools/content">AI Content Suite</Link>.
             </div>
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.76rem', marginBottom: '0.8rem', cursor: 'pointer' }}>
               <input type="checkbox" checked={aiEnabled} onChange={(e) => setAiEnabled(e.target.checked)} />
-              Enable AI Reply nodes for this number
+              Let the AI answer in the flows of this number
             </label>
             <WaTemplatePicker
               title="AI instruction templates"
@@ -226,13 +235,14 @@ export default function WaFlows() {
             />
             <textarea
               style={{ ...fieldInputStyle, minHeight: 90, resize: 'vertical' }}
-              placeholder="System prompt"
+              aria-label="Instructions for the AI" placeholder="What the AI should know and how it should answer"
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
             />
             {aiError && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '0.6rem' }}>{aiError}</div>}
             {can('create') && <SaveAsTemplate label="Save these instructions as team template" onSave={saveAiAsTemplate} disabledReason={aiPrompt.trim().length < 20 ? 'Write the instructions first.' : undefined} />}
-            <button onClick={handleSaveAiSettings} style={primaryBtnStyle} disabled={savingAi}>{savingAi ? 'Saving…' : 'Save AI Settings'}</button>
+            <button onClick={handleSaveAiSettings} style={primaryBtnStyle} disabled={savingAi}>{savingAi ? 'Saving…' : 'Save'}</button>
+            {aiSaved && <span role="status" style={{ marginLeft: '0.8rem', fontSize: '0.84rem', color: 'var(--dim)' }}>Saved.</span>}
           </div>
         )}
       </div>
@@ -250,12 +260,12 @@ export default function WaFlows() {
               <div style={{ cursor: 'pointer', flex: 1 }} onClick={() => navigate(`/whatsapp/flows/${f.id}`)}>
                 <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{f.name}</div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
-                  entry: "{f.entry_keyword}" ({f.match_type}) · {(f.definition?.nodes || []).length} nodes
+                  Starts with “{f.entry_keyword}”. {Math.max(0, (f.definition?.nodes || []).length - 1)} steps. {f.is_active ? 'On' : 'Off'}
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <button onClick={() => toggleActive(f)} style={{ background: 'transparent', border: '1px solid var(--border)', color: f.is_active ? 'var(--accent)' : 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
-                  {f.is_active ? 'Active' : 'Paused'}
+                  {f.is_active ? 'Switch off' : 'Switch on'}
                 </button>
                 <button onClick={() => navigate(`/whatsapp/flows/${f.id}`)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', padding: '0.4rem 0.8rem', borderRadius: '4px', cursor: 'pointer', fontSize: '0.72rem' }}>
                   Edit
@@ -271,16 +281,16 @@ export default function WaFlows() {
         </div>
         <div>
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: 0 }}>
-        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Flow</div>
+        <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New flow</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Flow name (e.g. Lead Qualification)" value={name} onChange={(e) => setName(e.target.value)} />
-          <input style={fieldInputStyle} placeholder="Entry keyword (e.g. hi, hello, start)" value={entryKeyword} onChange={(e) => setEntryKeyword(e.target.value)} />
+          <input style={fieldInputStyle} aria-label="Starting word" placeholder="Starting word, such as hello" value={entryKeyword} onChange={(e) => setEntryKeyword(e.target.value)} />
           <select style={fieldInputStyle} value={matchType} onChange={(e) => setMatchType(e.target.value as 'contains' | 'exact')}>
             <option value="contains">Message contains this word</option>
             <option value="exact">Message is exactly this</option>
           </select>
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
-          <button type="submit" style={primaryBtnStyle} disabled={creating}>{creating ? 'Creating…' : 'Create & Open Builder'}</button>
+          <button type="submit" style={primaryBtnStyle} disabled={creating}>{creating ? 'Creating…' : 'Create and open'}</button>
         </form>
       </div>
       {can('create') && flows.length > 0 && (
