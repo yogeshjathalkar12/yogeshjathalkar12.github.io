@@ -16,6 +16,7 @@ import { useSavedTemplates } from '../../hooks/useSavedTemplates';
 import { useOrg } from '../../hooks/OrgContext';
 import { supabase as savedSupabase } from '../../lib/supabaseClient';
 import { emailFromRow, htmlToBlocks, saveTemplate } from '../../lib/savedTemplates';
+import { everyoneText, goesToEveryone } from '../../lib/emailTabs';
 import { findPlaceholders, type EmailTemplate, type TemplateBlock } from '../../lib/emailTemplates';
 import { MAX_FILES, removeRelayFiles, sizeText, uploadRelayFile, type RelayFile } from '../../lib/relayAttachments';
 
@@ -55,6 +56,8 @@ export default function EmailCampaigns() {
   const dropChosen = () => { setAudienceTag(''); setParams({}, { replace: true }); };
   const [segments, setSegments] = useState<any[]>([]);
   const [segmentId, setSegmentId] = useState('');
+  const [listSize, setListSize] = useState<number | null>(null);      // how many people a campaign without a segment or tag reaches
+  const [askEveryone, setAskEveryone] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -106,6 +109,7 @@ export default function EmailCampaigns() {
     if (accountId) {
       fetchCampaigns();
       fetchSegments();
+      countList();
       const channel = supabase
         .channel(`email-campaigns-${accountId}`)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'email_campaigns', filter: `account_id=eq.${accountId}` }, fetchCampaigns)
@@ -120,6 +124,12 @@ export default function EmailCampaigns() {
     const asked = params.get('account');
     if (data && data.length > 0) setAccountId(data.some((a) => a.id === asked) ? asked! : data[0].id);
     setLoading(false);
+  }
+
+  async function countList(): Promise<void> {
+    setListSize(null);
+    const { count, error: failed } = await supabase.from('email_contacts').select('id', { count: 'exact', head: true }).eq('account_id', accountId);
+    if (!failed) setListSize(count ?? null);
   }
 
   async function fetchSegments() {
@@ -279,8 +289,15 @@ export default function EmailCampaigns() {
     setError(null);
   }
 
-  async function handleSend(campaignId: string) {
+  async function handleSend(campaignId: string, sure = false) {
     const draft = campaigns.find((c) => c.id === campaignId);
+    // No segment and no tag: that is the whole list, which is easy to do by accident. Once the recipients are chosen it is no longer a question.
+    if (!sure && draft && goesToEveryone(draft) && !(draft.email_campaign_recipients || []).length) {
+      setAskEveryone(campaignId);
+      countList();
+      return;
+    }
+    setAskEveryone(null);
     const blanks = draft ? findPlaceholders(`${draft.subject || ''} ${draft.body_html || ''}`) : [];
     if (blanks.length > 0) {
       setError(`This email still has blanks to fill in: ${blanks.slice(0, 4).join(', ')}${blanks.length > 4 ? '…' : ''}. Delete this campaign and create it again with the blanks filled in.`);
@@ -476,18 +493,23 @@ export default function EmailCampaigns() {
             <div style={{ color: 'var(--text-dim)' }}>A file makes cold email more likely to be marked as spam. Attach only when it helps. Up to {MAX_FILES} files{desktopAccount ? ', 10 MB each' : ''}.</div>
           </div>
           {!chosen && <><select style={fieldInputStyle} value={segmentId} onChange={(e) => setSegmentId(e.target.value)}>
-            <option value="">No segment — use plain audience tag below</option>
+            <option value="">No segment</option>
             {segments.map((s) => (
               <option key={s.id} value={s.id}>{s.name}</option>
             ))}
           </select>
           <input
             style={{ ...fieldInputStyle, opacity: segmentId ? 0.5 : 1 }}
-            placeholder="Audience tag (optional — blank = everyone)"
+            placeholder="Or a tag (optional)"
             value={audienceTag}
             onChange={(e) => setAudienceTag(e.target.value)}
             disabled={!!segmentId}
-          /></>}
+          />
+          {goesToEveryone({ segment_id: segmentId, audience_tag: audienceTag }) && (
+            <div data-testid="everyone-note" style={{ fontSize: '0.84rem', border: '1px solid var(--amber, #b7791f)', borderRadius: 8, padding: '0.6rem 0.8rem' }}>
+              <b>No segment or tag chosen: this goes to {everyoneText(listSize)}.</b> Choose people, a segment or a tag to send to fewer.
+            </div>
+          )}</>}
           <NewDays account={account} kind="campaign" value={days} onChange={setDays} />
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
@@ -533,6 +555,16 @@ export default function EmailCampaigns() {
                     </button>
                   )}
                 </div>
+
+                {askEveryone === c.id && (
+                  <div role="alertdialog" aria-label="Send to everyone?" style={{ marginTop: '0.8rem', border: '1px solid var(--amber, #b7791f)', borderRadius: 8, padding: '0.8rem 1rem' }}>
+                    <div style={{ marginBottom: '0.6rem', fontSize: '0.86rem' }}><b>This goes to {everyoneText(listSize)}.</b> No segment or tag was chosen for it. An email cannot be taken back once it is sent.</div>
+                    <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                      <button type="button" className="cx-btn" autoFocus onClick={() => setAskEveryone(null)}>Do not send</button>
+                      <button type="button" className="cx-btn primary" onClick={() => handleSend(c.id, true)}>Send to everyone</button>
+                    </div>
+                  </div>
+                )}
 
                 {c.status !== 'done' && <DaysSetting account={account} kind="campaign" row={c} onSaved={fetchCampaigns} />}
 

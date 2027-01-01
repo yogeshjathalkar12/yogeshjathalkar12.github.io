@@ -1,18 +1,24 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import { isNotInstalled } from '../../lib/dbMissing';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 
-const CONDITION_TYPES = [
+interface Options { people: number; replied: number; not_replied: number; cities: { city: string; n: number }[] }
+
+const CONDITION_TYPES: { value: string; label: string; needsTag?: boolean; needsCampaign?: boolean; needsCity?: boolean; counted?: 'replied' | 'not_replied' }[] = [
   { value: 'tag', label: 'Has tag', needsTag: true },
   { value: 'not_tag', label: "Doesn't have tag", needsTag: true },
   { value: 'opened_campaign', label: 'Opened campaign', needsCampaign: true },
   { value: 'not_opened_campaign', label: "Didn't open campaign", needsCampaign: true },
   { value: 'clicked_campaign', label: 'Clicked a link in campaign', needsCampaign: true },
   { value: 'not_clicked_campaign', label: "Didn't click a link in campaign", needsCampaign: true },
+  { value: 'city', label: 'City is', needsCity: true },
+  { value: 'replied', label: 'Replied to an email', counted: 'replied' },
+  { value: 'not_replied', label: 'Was emailed, never replied', counted: 'not_replied' },
 ];
 
 function emptyCondition() {
-  return { type: 'tag', tag: '', campaign_id: '' };
+  return { type: 'tag', tag: '', campaign_id: '', city: '' };
 }
 
 export default function EmailSegments() {
@@ -21,6 +27,7 @@ export default function EmailSegments() {
   const [campaigns, setCampaigns] = useState<any[]>([]);
   const [segments, setSegments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [options, setOptions] = useState<Options | null>(null);      // null = the database file for city and replies has not been run yet
 
   const [name, setName] = useState('');
   const [match, setMatch] = useState<'all' | 'any'>('all');
@@ -36,6 +43,7 @@ export default function EmailSegments() {
     if (accountId) {
       fetchSegments();
       fetchCampaigns();
+      fetchOptions();
       const channel = supabase
         .channel(`email-segments-${accountId}`)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'email_segments', filter: `account_id=eq.${accountId}` }, fetchSegments)
@@ -59,6 +67,15 @@ export default function EmailSegments() {
       .order('created_at', { ascending: false });
     setCampaigns(data || []);
   }
+
+  async function fetchOptions() {
+    setOptions(null);
+    const { data, error: failed } = await supabase.rpc('email_segment_options', { p_account: accountId });
+    if (failed && !isNotInstalled(failed)) setError('The cities and replies could not be loaded. Reload the page to try again.');
+    if (!failed && data) setOptions(data as Options);
+  }
+
+  const types = CONDITION_TYPES.filter((t) => options || !(t.needsCity || t.counted));
 
   async function fetchSegments() {
     const { data } = await supabase
@@ -85,6 +102,7 @@ export default function EmailSegments() {
     const def = CONDITION_TYPES.find((t) => t.value === c.type);
     if (!def) return c.type;
     if (def.needsTag) return `${def.label}: ${c.tag}`;
+    if (def.needsCity) return `${def.label}: ${c.city}`;
     if (def.needsCampaign) {
       const camp = campaigns.find((camp) => camp.id === c.campaign_id);
       return `${def.label}: ${camp?.name || 'unknown campaign'}`;
@@ -101,6 +119,7 @@ export default function EmailSegments() {
     const cleanConditions = conditions.filter((c) => {
       const def = CONDITION_TYPES.find((t) => t.value === c.type);
       if (def?.needsTag) return !!c.tag.trim();
+      if (def?.needsCity) return !!c.city;
       if (def?.needsCampaign) return !!c.campaign_id;
       return true;
     });
@@ -116,6 +135,7 @@ export default function EmailSegments() {
         conditions: cleanConditions.map((c) => {
           const def = CONDITION_TYPES.find((t) => t.value === c.type);
           if (def?.needsTag) return { type: c.type, tag: c.tag.trim() };
+          if (def?.needsCity) return { type: c.type, city: c.city };
           if (def?.needsCampaign) return { type: c.type, campaign_id: c.campaign_id };
           return { type: c.type };
         }),
@@ -159,12 +179,6 @@ export default function EmailSegments() {
         </select>
       </div>
 
-      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
-        A segment combines tag and engagement conditions to target a campaign more precisely than a single tag —
-        e.g. "has tag 'customer' AND didn't open the last campaign." Pick a segment instead of a plain audience
-        tag when creating a campaign.
-      </div>
-
       <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '6px', padding: '1.4rem', marginBottom: '1.6rem', maxWidth: '100%' }}>
         <div style={{ fontWeight: 650, fontSize: '1.1rem', marginBottom: '1rem' }}>New Segment</div>
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
@@ -188,7 +202,7 @@ export default function EmailSegments() {
                     value={c.type}
                     onChange={(e) => updateCondition(i, { type: e.target.value })}
                   >
-                    {CONDITION_TYPES.map((t) => (
+                    {types.map((t) => (
                       <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
@@ -200,6 +214,13 @@ export default function EmailSegments() {
                       onChange={(e) => updateCondition(i, { tag: e.target.value })}
                     />
                   )}
+                  {def?.needsCity && (
+                    <select aria-label="City" style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} value={c.city} onChange={(e) => updateCondition(i, { city: e.target.value })}>
+                      <option value="">{options?.cities.length ? 'Select city…' : 'No cities known yet'}</option>
+                      {options?.cities.map((o) => <option key={o.city} value={o.city}>{o.city} ({o.n})</option>)}
+                    </select>
+                  )}
+                  {def?.counted && options && <span style={{ flex: 1, fontSize: '0.8rem', color: 'var(--dim)' }}>{options[def.counted]} of {options.people} people</span>}
                   {def?.needsCampaign && (
                     <select
                       style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }}
@@ -233,6 +254,9 @@ export default function EmailSegments() {
             </button>
           </div>
 
+          {options && conditions.some((c) => c.type === 'city') && (
+            <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>The city is the one saved on the person’s company in the CRM. People without one are left out.</div>
+          )}
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Segment'}

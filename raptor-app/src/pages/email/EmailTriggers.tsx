@@ -273,12 +273,6 @@ export default function EmailTriggers() {
         </select>
       </div>
 
-      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
-        A trigger sends automatically the moment (or a set delay after) an event happens for a contact —
-        from your own CRM in-process, or from an outside source below. This is separate from Campaigns,
-        which fan one message out to many recipients at once.
-      </div>
-
       <div style={{ maxWidth: '100%' }}>
         <EmailTemplatePicker singles firstCategory="Automatic emails" onUseSingle={applyTemplate} mine={{ singles: mineEmails, sequences: [] }} onDeleteMine={can('delete') ? savedEmails.remove : undefined}
           editor={{ canCreate: can('create'), canEdit: can('edit'), onSave: savedEmails.persist }} />

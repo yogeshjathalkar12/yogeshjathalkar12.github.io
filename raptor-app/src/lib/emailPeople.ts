@@ -3,7 +3,7 @@
 // The groups are the gaps ("never emailed", "no reply"...) a campaign can be started from. People may be in several groups.
 
 export interface History { sent?: string | null; replied?: string | null; blocked?: string | null }
-export interface EmailOnlyRow { email: string; first_name?: string | null; last_name?: string | null; company?: string | null; tags?: string[] | null }
+export interface EmailOnlyRow { email: string; first_name?: string | null; last_name?: string | null; company?: string | null; city?: string | null; tags?: string[] | null }
 export interface Person {
   key: string; email: string; name: string; first_name: string; last_name: string; company: string; city: string; tags: string[];
   inCrm: boolean; contactId: string | null; category_id: string | null; owner: string | null; stages: string[]; next: string | null;

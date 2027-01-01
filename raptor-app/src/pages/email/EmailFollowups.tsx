@@ -162,12 +162,6 @@ export default function EmailFollowups() {
         )}
       </div>
 
-      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
-        A follow-up checks each recipient of the selected campaign once, a set number of hours after
-        their original send, and sends different content depending on whether they opened or clicked —
-        exactly once per recipient, never repeated.
-      </div>
-
       {campaigns.length === 0 ? (
         <div style={{ color: 'var(--dim2)', fontSize: '0.76rem' }}>Create a campaign on this account first — follow-ups branch off an existing campaign's send.</div>
       ) : (

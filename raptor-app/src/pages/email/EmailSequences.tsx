@@ -437,11 +437,8 @@ export default function EmailSequences() {
       </div>
 
       <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.4rem', maxWidth: 900 }}>
-        A sequence walks each enrolled contact through an ordered list of emails automatically —
-        step 1 goes out after its own delay from enrollment, each step after that waits its own
-        delay from when the previous one sent. Unlike triggers and follow-ups, every step needs an
-        unsubscribe link unless marked transactional. Any step can also branch: wait, then route to
-        a different step (or end the sequence) based on whether it was opened or clicked.
+        Each email waits the number of hours you set after the one before it. Every email needs an unsubscribe link unless it is marked
+        transactional. An email can also branch: wait, then go to a different email, or end, depending on whether this one was opened or clicked.
       </div>
 
       <div style={{ maxWidth: '100%' }}>

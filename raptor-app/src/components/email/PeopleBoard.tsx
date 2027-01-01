@@ -83,7 +83,7 @@ export default function PeopleBoard({ source, extra }: { source: PeopleSource; e
     setBusy('campaign'); setError('');
     try {
       const tag = pickTag(current.label, new Date());
-      await source.put(tag, chosen.map((p) => ({ email: p.email, first_name: p.first_name, last_name: p.last_name, company: p.company })));
+      await source.put(tag, chosen.map((p) => ({ email: p.email, first_name: p.first_name, last_name: p.last_name, company: p.company, city: p.city })));
       source.openCampaign(tag, current.label, chosen.length);
     } catch (e: any) { setError(e.message || 'Could not choose these people.'); }
     setBusy('');

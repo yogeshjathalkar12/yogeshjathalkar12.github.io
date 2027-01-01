@@ -6,6 +6,7 @@ import {
   agoText, beforeOf, csv, goingQuiet, MIN_SENDS, newestFirst, nowOf, rateText, replyRate, SQL_FILE, sorted, STEPS, stuck, totals, trend,
   type Company, type Dashboard, type SortKey, type Trend,
 } from '../../lib/usage';
+import MailHealthSection from './MailHealth';
 import { planTitle } from '../../lib/plans';
 import { Page, Problem, small, table, td, th } from '../../components/calls/bits';
 import { Empty, Loading, Pill, SearchBox, Segmented } from '../../components/crm/ui';
@@ -139,6 +140,8 @@ export function Shown({ data, onDays }: { data: Dashboard; onDays: (d: number) =
         {figure('Deals won', n(sum.won), <Move t={trend(sum.won, sum.wonBefore)} />)}
         {figure('Calls', n(sum.now.calls), `${n(sum.now.coached)} coached live`)}
       </div>
+
+      <MailHealthSection />
 
       <div className="cx-panel">
         <h3>Emails sent per day, all companies</h3>
