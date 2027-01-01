@@ -1,9 +1,11 @@
 import { RELEASED } from '../../lib/released';
 import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
 import AddCrmContacts from '../../components/AddCrmContacts';
+import { isNotInstalled } from '../../lib/dbMissing';
 import EmailBodyEditor from '../../components/email/EmailBodyEditor';
 import EmailTemplatePicker from '../../components/email/EmailTemplatePicker';
 import SaveAsTemplate from '../../components/SaveAsTemplate';
@@ -39,6 +41,13 @@ export default function EmailCampaigns() {
   const [subject, setSubject] = useState('');
   const [bodyHtml, setBodyHtml] = useState('');
   const [audienceTag, setAudienceTag] = useState('');
+  // The people chosen in Email > People: a tag on the email list that only they carry.
+  const [params, setParams] = useSearchParams();
+  const chosen = params.get('people') ? { tag: params.get('people')!, count: Number(params.get('count')) || 0, name: params.get('name') || '' } : null;
+  const [peopleReady, setPeopleReady] = useState(true);
+  useEffect(() => { supabase.rpc('email_people_history', { p_emails: [] }).then(({ error }) => setPeopleReady(!isNotInstalled(error))); }, []);
+  useEffect(() => { if (chosen) { setAudienceTag(chosen.tag); setSegmentId(''); setName((n) => n || chosen.name); } }, [chosen?.tag]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const dropChosen = () => { setAudienceTag(''); setParams({}, { replace: true }); };
   const [segments, setSegments] = useState<any[]>([]);
   const [segmentId, setSegmentId] = useState('');
   const [creating, setCreating] = useState(false);
@@ -102,7 +111,8 @@ export default function EmailCampaigns() {
   async function fetchAccounts() {
     const { data } = await supabase.from('email_accounts').select('*');
     setAccounts(data || []);
-    if (data && data.length > 0) setAccountId(data[0].id);
+    const asked = params.get('account');
+    if (data && data.length > 0) setAccountId(data.some((a) => a.id === asked) ? asked! : data[0].id);
     setLoading(false);
   }
 
@@ -176,6 +186,7 @@ export default function EmailCampaigns() {
       return;
     }
 
+    if (chosen && accountId !== params.get('account')) { setError('These people were chosen for another mailbox. Choose them again in People for this one.'); return; }
     setCreating(true);
     setError(null);
     try {
@@ -219,7 +230,7 @@ export default function EmailCampaigns() {
       setSubject('');
       setFiles([]);
       setFileNote('');
-      setAudienceTag('');
+      dropChosen();
       setAbTestEnabled(false);
       setVariants([
         { label: 'A', subject: '', body_html: '' },
@@ -341,7 +352,16 @@ export default function EmailCampaigns() {
           ))}
         </select>
       </div>
-      <AddCrmContacts channel="email" apiBase={EMAIL_API} accountId={accountId} />
+      {!peopleReady ? <AddCrmContacts channel="email" apiBase={EMAIL_API} accountId={accountId} /> : (
+        <div style={{ background: 'var(--surface)', border: `1px solid var(${chosen ? '--accent' : '--border'})`, borderRadius: 10, padding: '1rem 1.2rem', marginBottom: '1.2rem', display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1rem', alignItems: 'center' }}>
+          <div style={{ flex: '1 1 280px' }}>
+            <div style={{ fontWeight: 650 }}>{chosen ? `This campaign goes to ${chosen.count} ${chosen.count === 1 ? 'person' : 'people'}: ${chosen.name}` : 'Who should get it?'}</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--dim)' }}>{chosen ? 'Write it below and create it. Nothing is sent until you press Send.' : 'Choose them in People: your CRM and your email-only list in one place, with who was never emailed.'}</div>
+          </div>
+          {chosen && <button type="button" className="cx-btn" onClick={dropChosen}>Not these people</button>}
+          <Link className={`cx-btn${chosen ? '' : ' primary'}`} to="/email/people">{chosen ? 'Choose others' : 'Choose people'}</Link>
+        </div>
+      )}
 
       <div style={{ maxWidth: '100%' }}>
         <EmailTemplatePicker singles onUseSingle={applyTemplate} mine={{ singles: mineEmails, sequences: [] }} onDeleteMine={can('delete') ? savedEmails.remove : undefined}
@@ -444,7 +464,7 @@ export default function EmailCampaigns() {
             {fileNote && <div style={{ color: '#f44336' }}>{fileNote}</div>}
             <div style={{ color: 'var(--text-dim)' }}>A file makes cold email more likely to be marked as spam. Attach only when it helps. Up to {MAX_FILES} files{desktopAccount ? ', 10 MB each' : ''}.</div>
           </div>
-          <select style={fieldInputStyle} value={segmentId} onChange={(e) => setSegmentId(e.target.value)}>
+          {!chosen && <><select style={fieldInputStyle} value={segmentId} onChange={(e) => setSegmentId(e.target.value)}>
             <option value="">No segment — use plain audience tag below</option>
             {segments.map((s) => (
               <option key={s.id} value={s.id}>{s.name}</option>
@@ -456,7 +476,7 @@ export default function EmailCampaigns() {
             value={audienceTag}
             onChange={(e) => setAudienceTag(e.target.value)}
             disabled={!!segmentId}
-          />
+          /></>}
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
           <button type="submit" style={primaryBtnStyle} disabled={creating}>
             {creating ? 'Creating…' : 'Create Campaign'}

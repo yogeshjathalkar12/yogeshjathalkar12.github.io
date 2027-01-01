@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import SubNav from '../components/SubNav';
 
 export const TABS = [
+  { path: '/email/people', label: 'People' },
   { path: '/email/setup', label: 'Connection' },
   { path: '/email/campaigns', label: 'Campaigns' },
   { path: '/email/segments', label: 'Segments' },

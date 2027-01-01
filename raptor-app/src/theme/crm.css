@@ -435,3 +435,15 @@ a.cx-row:hover .t { text-decoration: underline; }
   .wa-list { flex: 1; border-right: 0; } .wa-chat.none, .wa-box.one .wa-list { display: none; } .wa-back:not(#x) { display: inline-flex; } .wa-chat > header { flex-wrap: wrap; }
   .td-row .acts { flex-basis: 100%; padding-left: 51px; } .td-result { padding-left: 0; }
 }
+
+/* ---------- Email > People ---------- */
+.pp-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.pp-group:not(#x) { display: grid; gap: 2px; align-content: start; padding: 11px 12px; text-align: left; background: var(--surface); color: var(--white); border: 1px solid var(--border); border-radius: 10px; box-shadow: none; font: inherit; cursor: pointer; }
+.pp-group:not(#x):hover { background: var(--surface); border-color: var(--line2); box-shadow: none; }
+.pp-group[aria-pressed="true"]:not(#x) { border-color: var(--accent); background: var(--accent-soft); }
+.pp-group b { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.pp-group span { font-size: 0.86rem; font-weight: 500; } .pp-group small { color: var(--dim); font-size: 0.76rem; line-height: 1.35; }
+.pp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 10px; min-height: 36px; }
+.pp-head strong { font-weight: 600; margin-right: 10px; } .pp-head span { color: var(--dim); font-size: 0.86rem; }
+.pp-acts { display: flex; flex-wrap: wrap; gap: 8px; } .pp-days { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font-size: 0.84rem; }
+.people .vt a { color: var(--white); text-decoration: none; } .people .vt a:hover { text-decoration: underline; }

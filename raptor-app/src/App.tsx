@@ -48,6 +48,7 @@ import CrmTrash from './pages/crm/CrmTrash';
 import EmailLayout from './layouts/EmailLayout';
 import EmailConnectionSetup from './pages/email/EmailConnectionSetup';
 import EmailCampaigns from './pages/email/EmailCampaigns';
+import EmailPeople from './pages/email/EmailPeople';
 import EmailTriggers from './pages/email/EmailTriggers';
 import EmailFollowups from './pages/email/EmailFollowups';
 import EmailSequences from './pages/email/EmailSequences';
@@ -132,7 +133,8 @@ export default function App() {
                     </Route>
 
                     <Route path="/email" element={<ProGate {...PRO_COPY.email}><EmailLayout /></ProGate>}>
-                      <Route index element={<Navigate to="setup" replace />} />
+                      <Route index element={<Navigate to="people" replace />} />
+                      <Route path="people" element={<EmailPeople />} />
                       <Route path="setup" element={<EmailConnectionSetup />} />
                       <Route path="campaigns" element={<EmailCampaigns />} />
                       <Route path="triggers" element={<EmailTriggers />} />
