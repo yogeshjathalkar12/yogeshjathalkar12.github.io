@@ -10,7 +10,7 @@ interface Section { name: string; screens: Screen[] }
 
 export const SECTIONS: Section[] = [
   { name: 'Dashboard', screens: [{ name: 'Dashboard', path: '/crm/dashboard' }] },
-  { name: 'Today', screens: [{ name: 'People to contact', path: '/crm/today' }, { name: 'Needs attention', path: '/crm/attention' }] },
+  { name: 'Today', screens: [{ name: 'People to contact', path: '/crm/today' }, { name: 'Needs attention', path: '/crm/attention' }, { name: 'Good and bad news', path: '/crm/news' }] },
   { name: 'Deals', screens: [{ name: 'Pipeline', path: '/crm/pipeline' }] },
   { name: 'Contacts', screens: [{ name: 'Contacts', path: '/crm/contacts' }] },
   { name: 'Companies', screens: [{ name: 'Companies', path: '/crm/companies' }] },

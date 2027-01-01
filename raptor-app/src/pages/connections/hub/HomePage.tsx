@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { CHANNELS } from './channels';
 import type { Channel } from './channels';
 import {
-  activityFeed, analyticsInsights, change, fmtAgo, fmtMoney, fmtNum, fmtPct, latest, leadRows, named, overviewInsights, primaryCurrency, revenueWithin, reviewRows, tabForProvider, time,
-} from './insights';
+  activityFeed, analyticsInsights, change, fmtAgo, fmtMoney, fmtNum, fmtPct, latest, leadRows, named, overviewInsights, primaryCurrency, revenueWithin, reviewRows, tabForProvider, time, newsRows, offTopic } from './insights';
 import type { HubData } from './insights';
 import { grid } from './pagekit';
 import type { PageProps } from './pagekit';
@@ -32,7 +31,7 @@ export function headline(key: string, data: HubData, now = Date.now()): { value:
     return { value: fmtNum(n), sub: 'alerts, 7 days' };
   }
   if (key === 'sms') return { value: fmtNum(named(sigs, 'sms_sent').filter((s) => time(s) > now - 7 * DAY).length), sub: 'texts sent, 7 days' };
-  if (key === 'news') return { value: fmtNum(named(sigs, 'news').filter((s) => time(s) > now - 7 * DAY).length), sub: 'headlines, 7 days' };
+  if (key === 'news') return { value: fmtNum(newsRows(sigs).filter((r) => !offTopic(r) && new Date(r.at).getTime() > now - 7 * DAY).length), sub: 'headlines, 7 days' };
   return null;
 }
 

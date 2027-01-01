@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabaseClient';
 import { ENDED_EVENT, whatChanged } from '../lib/session';
+import { settleAccounts } from '../lib/savedAccounts';
 import SignInEnded from '../components/SignInEnded';
 
 interface AuthContextValue {
@@ -44,6 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { data: { session: current } } = await supabase.auth.getSession();
       settled = true;
       known = current?.user.id ?? null;
+      settleAccounts(known);
       setSession(current);
       setLoading(false);
     }, 3000);
@@ -60,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (newSession || event === 'SIGNED_OUT') {
         settled = true;
         known = newSession?.user.id ?? null;
+        settleAccounts(known);                         // an account added with Google comes back here: the one before it is kept to switch to
         clearTimeout(timer);
         setSession(newSession);
         setLoading(false);

@@ -32,6 +32,8 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
   const week = named(sigs, names.msg).filter((s) => time(s) > Date.now() - 7 * 86400000).length;
   const waiting = convs.filter((c) => !c.replied && c.windowOpen).length;
   const canReply = props.canManage;
+  // Only the account's name was given: there are public numbers, but no messages or comments to show until somebody signs in.
+  const signedIn = props.data.connections.some((c) => c.provider === (isFacebook ? 'meta_page' : 'meta_instagram'));
 
   async function send(work: () => Promise<unknown>, done: string) {
     setBusy(true);
@@ -55,8 +57,8 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
         {isFacebook
           ? <Tile label="Page likes" value={latest(sigs, 'page_likes') !== undefined ? fmtNum(latest(sigs, 'page_likes') as number) : '–'} />
           : <Tile label="Posts" value={latest(sigs, 'ig_posts') !== undefined ? fmtNum(latest(sigs, 'ig_posts') as number) : '–'} />}
-        <Tile label="Messages, last 7 days" value={fmtNum(week)} />
-        <Tile label="Waiting for a reply" value={fmtNum(waiting)} tone={waiting ? 'warn' : 'good'} sub={waiting ? 'Inside the 24-hour window' : 'All answered'} />
+        {signedIn ? <Tile label="Messages, last 7 days" value={fmtNum(week)} /> : null}
+        {signedIn ? <Tile label="Waiting for a reply" value={fmtNum(waiting)} tone={waiting ? 'warn' : 'good'} sub={waiting ? 'Inside the 24-hour window' : 'All answered'} /> : null}
       </TileRow>
 
       <div style={grid(360)}>
@@ -66,7 +68,7 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
 
       {msg ? <Notice tone={msg.tone}>{msg.text}</Notice> : null}
 
-      <div style={grid(420)}>
+      {!signedIn ? <Notice tone="info">Only public numbers are shown. Sign in above to also read and answer messages and comments from Raptor.</Notice> : <div style={grid(420)}>
         <Card title="Messages">
           {convs.length === 0 ? <Empty>No messages yet. When someone writes to your {isFacebook ? 'Page' : 'account'}, the conversation appears here the moment it arrives.</Empty> : convs.slice(0, 12).map((c) => (
             <div key={c.senderId} className="hb-item">
@@ -104,7 +106,7 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
             </div>
           ))}
         </Card>
-      </div>
+      </div>}
 
       <div style={grid(420)}>
         <Card title="Latest posts">
@@ -119,7 +121,7 @@ function SocialPage({ network, props }: { network: Network; props: PageProps }) 
             </div>
           ))}
         </Card>
-        <Card title="Messages per day, last 14 days"><Bars points={countSeries(sigs, names.msg, 14)} color="var(--green)" /></Card>
+        {signedIn ? <Card title="Messages per day, last 14 days"><Bars points={countSeries(sigs, names.msg, 14)} color="var(--green)" /></Card> : null}
       </div>
     </Shell>
   );

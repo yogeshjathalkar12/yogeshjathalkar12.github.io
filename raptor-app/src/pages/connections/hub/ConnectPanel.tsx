@@ -25,7 +25,7 @@ type Message = { tone: 'good' | 'warn' | 'info'; text: string } | null;
 export default function ConnectPanel({ channel, providers, connections, reload, canManage, intro }: Props) {
   const mine = connections.filter((c) => channel.providers.includes(c.provider));
   const options = providers.filter((p) => channel.providers.includes(p.provider));
-  const [adding, setAdding] = useState<string | null>(mine.length === 0 && options.length ? options[0].provider : null);
+  const [adding, setAdding] = useState<string | null>(mine.length === 0 && options.length ? (options.find((p) => p.available) || options[0]).provider : null);
   const [values, setValues] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<Message>(null);
@@ -57,7 +57,7 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
 
   async function submitAdd(p: ProviderInfo) {
     await run(`add-${p.provider}`, async () => {
-      const created = await api.connect(p.provider, values);
+      const created = await api.connect(p.provider, { ...initialValues(p.fields), ...values });
       setAdding(null);
       setValues({});
       if (created.status === 'error') throw new Error(created.last_error || 'The connection was saved but is not working yet.');
@@ -85,6 +85,10 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
   const open = needsYou || managing;
   const syncable = mine.filter((c) => { const p = info(c.provider); return p && p.syncable && c.status === 'connected'; });
 
+  // What this channel can still add stays in sight: YouTube's sign-in seemed gone once the public channel was connected.
+  const more = canManage ? options.filter((p) => !mine.some((c) => c.provider === p.provider)) : [];
+  const addOne = (provider: string | null) => { setManaging(true); if (provider && adding !== provider) choose(provider); };
+
   if (!open) {
     return (
       <div className="hb-conns">
@@ -96,6 +100,9 @@ export default function ConnectPanel({ channel, providers, connections, reload, 
           {mine.some((c) => c.last_sync_at) ? <span style={note}>last data {fmtAgo(mine.map((c) => c.last_sync_at).filter(Boolean).sort().reverse()[0] as string)}</span> : null}
           <span className="acts">
             {canManage && syncable.length > 0 ? <button type="button" className="cx-btn small" disabled={busy !== null} onClick={() => run('sync-all', async () => { for (const c of syncable) await api.refresh(c.id); return 'Refreshed.'; })}>{busy === 'sync-all' ? 'Refreshing…' : 'Refresh now'}</button> : null}
+            {more.length > 2
+              ? <button type="button" className="cx-btn small" onClick={() => addOne(null)}>Add another</button>
+              : more.map((p) => <button key={p.provider} type="button" className="cx-btn small" onClick={() => addOne(p.provider)}>Add {p.title}</button>)}
             {canManage ? <button type="button" className="cx-btn small" onClick={() => setManaging(true)}>Manage connection</button> : null}
           </span>
         </div>

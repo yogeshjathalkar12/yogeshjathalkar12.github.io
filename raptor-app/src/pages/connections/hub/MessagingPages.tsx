@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CHANNELS } from './channels';
 import type { Connection } from './core';
-import { openLink } from './env';
-import { EVENT_NAMES, alertInsights, countSeries, fmtAgo, fmtNum, named, newsInsights, newsRows, telegramInsights, time } from './insights';
+import { api, openLink } from './env';
+import { newsTopics } from './newsTopics';
+import type { Topic } from './newsTopics';
+import { EVENT_NAMES, alertInsights, countSeries, fmtAgo, fmtNum, named, newsInsights, newsRows, offTopic, telegramInsights, time } from './insights';
 import { Shell, connectionsOf, grid } from './pagekit';
+import type { NewsRow } from './insights';
 import type { PageProps } from './pagekit';
 import { Bars, Card, CopyBox, Empty, InsightList, Tile, TileRow, note } from './ui';
 
@@ -73,17 +76,55 @@ export function TelegramPage(props: PageProps) {
   );
 }
 
+/** What to follow, from the company profile: one press each. */
+function NewsIdeas({ props }: { props: PageProps }) {
+  const [profile, setProfile] = useState<any>(null);
+  const [busy, setBusy] = useState('');
+  const [problem, setProblem] = useState('');
+  useEffect(() => { let on = true; api.companyProfile().then((p: any) => { if (on) setProfile(p); }).catch(() => { /* no ideas, the form still works */ }); return () => { on = false; }; }, []);
+  const followed = connectionsOf(props.data, channelOf('news')).map((c) => c.label);
+  const ideas = newsTopics(profile, followed);
+  if (!props.canManage || !ideas.length) return null;
+  const follow = async (t: Topic) => {
+    setBusy(t.search); setProblem('');
+    try { await api.connect('news_feed', { kind: 'keyword', value: t.search }); await props.reload(); } catch (e: any) { setProblem(e.message || 'That did not work. Try again.'); }
+    setBusy('');
+  };
+  return (
+    <Card title="Worth following, from your company profile">
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {ideas.map((t) => <button key={t.search} type="button" className="cx-btn" disabled={!!busy} title={`Searches for: ${t.search}`} onClick={() => follow(t)}>{busy === t.search ? 'Adding…' : `Follow ${t.label}`}<span style={{ ...note, marginLeft: 6 }}>{t.why}</span></button>)}
+      </div>
+      {problem ? <div role="alert" style={{ color: 'var(--red)', fontSize: 13, marginTop: 8 }}>{problem}</div> : null}
+    </Card>
+  );
+}
+
+function Headline({ r }: { r: NewsRow }) {
+  return (
+    <div className="hb-item">
+      <a href={r.url || '#'} onClick={(e) => { e.preventDefault(); if (r.url) openLink(r.url); }} style={{ color: 'var(--white)', fontSize: 14, textDecoration: 'none' }}>{r.title}</a>
+      <div style={note}>{[r.source, r.feed && r.feed !== r.source ? r.feed : '', fmtAgo(r.at), !offTopic(r) && r.why].filter(Boolean).join(' · ')}</div>
+    </div>
+  );
+}
+
 export function NewsPage(props: PageProps) {
   const channel = channelOf('news');
   const sigs = props.data.signals.news || [];
-  const rows = newsRows(sigs);
+  const all = newsRows(sigs);
+  const rows = all.filter((r) => !offTopic(r));
   const now = Date.now();
   const week = rows.filter((r) => new Date(r.at).getTime() > now - 7 * 86400000).length;
   const today = rows.filter((r) => new Date(r.at).getTime() > now - 86400000).length;
   const [feed, setFeed] = useState('');
-  const feeds = Array.from(new Set(rows.map((r) => r.feed))).filter(Boolean);
+  const [showOther, setShowOther] = useState(false);
+  const feeds = Array.from(new Set(all.map((r) => r.feed))).filter(Boolean);
   const shown = rows.filter((r) => !feed || r.feed === feed).slice(0, 30);
+  const other = all.filter((r) => offTopic(r) && (!feed || r.feed === feed)).slice(0, 60);
+  const unread = rows.some((r) => r.fit === null);
   return (
+    <>
     <Shell channel={channel} props={props}>
       <TileRow>
         <Tile label="Headlines, last 7 days" value={fmtNum(week)} />
@@ -92,19 +133,23 @@ export function NewsPage(props: PageProps) {
       </TileRow>
       <div style={grid(360)}>
         <Card title="What this tells you"><InsightList items={newsInsights(sigs)} /></Card>
-        <Card title="Headlines per day, last 14 days"><Bars points={countSeries(sigs, 'news', 14)} color="var(--bar)" /></Card>
+        <Card title="Headlines per day, last 14 days"><Bars points={countSeries(sigs.filter((_, i) => !offTopic(all[i])), 'news', 14)} color="var(--bar)" /></Card>
       </div>
       <Card title="Headlines" right={feeds.length > 1 ? (
         <select value={feed} onChange={(e) => setFeed(e.target.value)} aria-label="Feed" style={{ padding: 6, background: 'transparent', color: 'var(--white)', border: '1px solid var(--border)', borderRadius: 5 }}>
           <option value="">All feeds</option>{feeds.map((f) => <option key={f} value={f}>{f}</option>)}
         </select>) : undefined}>
-        {shown.length === 0 ? <Empty>No headlines yet.</Empty> : shown.map((r) => (
-          <div key={r.at + r.title} className="hb-item">
-            <a href={r.url || '#'} onClick={(e) => { e.preventDefault(); if (r.url) openLink(r.url); }} style={{ color: 'var(--white)', fontSize: 14, textDecoration: 'none' }}>{r.title}</a>
-            <div style={note}>{[r.source, r.feed && r.feed !== r.source ? r.feed : '', fmtAgo(r.at)].filter(Boolean).join(' · ')}</div>
+        {shown.length === 0 ? <Empty>No headlines yet.</Empty> : shown.map((r) => <Headline key={r.at + r.title} r={r} />)}
+        {unread && shown.length > 0 ? <div style={{ ...note, marginTop: 10 }}>Some headlines have not been compared with your company profile yet. The Raptor PC app does that while it is open.</div> : null}
+        {other.length > 0 ? (
+          <div style={{ marginTop: 12 }}>
+            <button type="button" className="cx-btn plain" aria-expanded={showOther} onClick={() => setShowOther(!showOther)}>{showOther ? 'Hide' : 'Show'} {other.length} probably not about your business</button>
+            {showOther ? other.map((r) => <Headline key={r.at + r.title} r={r} />) : null}
           </div>
-        ))}
+        ) : null}
       </Card>
     </Shell>
+    <NewsIdeas props={props} />
+    </>
   );
 }

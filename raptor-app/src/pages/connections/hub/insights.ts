@@ -323,14 +323,20 @@ export function smsInsights(sigs: Sig[], cap: number, now = NOW()): Insight[] {
   return out;
 }
 
-export interface NewsRow { title: string; url: string; source: string; feed: string; at: string }
+/** `fit`: 0..100, how close the headline is to what the company does (worked out on a PC from the company profile); null = not looked at yet. */
+export interface NewsRow { title: string; url: string; source: string; feed: string; at: string; fit: number | null; why: string }
+export const NEWS_USEFUL = 25;                      // the same line as USEFUL in raptor/prospects/news_fit.py
+export const offTopic = (r: NewsRow): boolean => r.fit !== null && r.fit < NEWS_USEFUL;
 export function newsRows(sigs: Sig[]): NewsRow[] {
-  return named(sigs, 'news').map((s) => ({ title: s.text_value || '', url: (s.entity && s.entity.url) || '', source: (s.entity && s.entity.source) || '', feed: (s.entity && s.entity.feed) || '', at: s.occurred_at }));
+  return named(sigs, 'news').map((s) => ({ title: s.text_value || '', url: (s.entity && s.entity.url) || '', source: (s.entity && s.entity.source) || '', feed: (s.entity && s.entity.feed) || '', at: s.occurred_at,
+    fit: typeof s.entity?.fit?.s === 'number' ? s.entity.fit.s : null, why: s.entity?.fit?.why || '' }));
 }
 
 export function newsInsights(sigs: Sig[], now = NOW()): Insight[] {
-  const rows = newsRows(sigs);
-  if (!rows.length) return [{ tone: 'info', text: 'No headlines yet. New ones appear here as they are published.' }];
+  const every = newsRows(sigs);
+  if (!every.length) return [{ tone: 'info', text: 'No headlines yet. New ones appear here as they are published.' }];
+  const rows = every.filter((r) => !offTopic(r));
+  if (!rows.length) return [{ tone: 'info', text: 'None of the headlines so far look like they are about your business.' }];
   const out: Insight[] = [];
   const week = rows.filter((r) => new Date(r.at).getTime() > now - 7 * DAY);
   out.push({ tone: 'info', text: `${plural(week.length, 'headline')} in the last 7 days across ${plural(new Set(rows.map((r) => r.feed)).size, 'feed')}.` });
@@ -532,7 +538,7 @@ export function overviewInsights(data: HubData, now = NOW()): Insight[] {
     if (spike) attention.push({ ...spike, tab: 'news' });
     else highlights.push({ ...(newsInsights(news, now)[0]), tab: 'news' });
   }
-  const dataChannels = connsOf(data, ['youtube_public', 'youtube_account', 'ga4', 'google_reviews', 'razorpay', 'stripe', 'webhook', 'meta_page', 'meta_instagram', 'meta_leads']).length;
+  const dataChannels = connsOf(data, ['youtube_public', 'youtube_account', 'ga4', 'google_reviews', 'razorpay', 'stripe', 'webhook', 'meta_page', 'meta_instagram', 'instagram_public', 'meta_leads']).length;
   const alertChannels = connsOf(data, ['slack', 'teams', 'telegram']).length;
   if (dataChannels && !alertChannels) attention.push({ tone: 'info', text: 'Connect Slack, Teams or Telegram to hear about payments, reviews and buying interest the moment they happen.', tab: 'alerts' });
   return [...attention, ...highlights];
@@ -545,7 +551,8 @@ export function tabForProvider(provider: string): string {
   if (provider === 'razorpay' || provider === 'stripe' || provider === 'webhook') return 'payments';
   if (provider === 'slack' || provider === 'teams') return 'alerts';
   if (provider === 'telegram') return 'telegram';
-  if (provider === 'meta_instagram') return 'instagram';
+  if (provider === 'meta_instagram' || provider === 'instagram_public') return 'instagram';
+  if (provider === 'hubspot') return 'crm';
   if (provider === 'meta_page') return 'facebook';
   if (provider === 'meta_leads') return 'leads';
   if (provider === 'sms_twilio') return 'sms';
@@ -576,7 +583,7 @@ export function activityFeed(data: HubData, limit = 14): Activity[] {
     });
   });
   (all.leads || []).filter((s) => s.name === 'lead').forEach((s) => out.push({ at: s.occurred_at, tab: 'leads', label: 'New lead', text: [s.entity && s.entity.name, s.entity && s.entity.email, s.entity && s.entity.phone].filter(Boolean).join(' · ') || 'see Lead Ads', tone: 'good' }));
-  (all.news || []).forEach((s) => out.push({ at: s.occurred_at, tab: 'news', label: 'News', text: (s.text_value || '').slice(0, 120), tone: 'info' }));
+  (all.news || []).filter((s) => !(typeof s.entity?.fit?.s === 'number' && s.entity.fit.s < NEWS_USEFUL)).forEach((s) => out.push({ at: s.occurred_at, tab: 'news', label: 'News', text: (s.text_value || '').slice(0, 120), tone: 'info' }));
   ['alerts', 'telegram'].forEach((k) => (all[k] || []).filter((s) => s.name === 'alert_sent').forEach((s) => out.push({ at: s.occurred_at, tab: k, label: 'Alert sent', text: (s.text_value || '').slice(0, 100), tone: 'info' })));
   (all.sms || []).filter((s) => s.name === 'sms_sent').forEach((s) => out.push({ at: s.occurred_at, tab: 'sms', label: 'SMS sent', text: `to ${(s.entity && s.entity.to) || ''}`, tone: 'info' }));
   return out.sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime()).slice(0, limit);

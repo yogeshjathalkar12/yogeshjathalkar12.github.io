@@ -38,6 +38,7 @@ import CrmDashboard from './pages/crm/CrmDashboard';
 import CrmQuotes from './pages/crm/CrmQuotes';
 import CrmForecast from './pages/crm/CrmForecast';
 import CrmAttention from './pages/crm/CrmAttention';
+import CrmNews from './pages/crm/CrmNews';
 import CrmToday from './pages/crm/CrmToday';
 import CrmWeekly from './pages/crm/CrmWeekly';
 import CrmInbox from './pages/crm/CrmInbox';
@@ -119,6 +120,7 @@ export default function App() {
                       <Route path="forecast" element={<CrmForecast />} />
                       <Route path="today" element={<CrmToday />} />
                       <Route path="attention" element={<CrmAttention />} />
+                      <Route path="news" element={<CrmNews />} />
                       <Route path="weekly" element={<CrmWeekly />} />
                       <Route path="inbox" element={<CrmInbox />} />
                       <Route path="mail" element={<CrmMail />} />

@@ -12,6 +12,7 @@ import { AlertsPage, NewsPage, TelegramPage } from './MessagingPages';
 import { SmsPage } from './SmsPage';
 import PaymentsPage from './PaymentsPage';
 import type { PageProps } from './pagekit';
+import HubSpotPage from './HubSpotPage';
 import ReviewsPage from './ReviewsPage';
 import { FacebookPage, InstagramPage } from './SocialPages';
 import YouTubePage from './YouTubePage';
@@ -22,7 +23,7 @@ import { Notice, note } from './ui';
 
 const PAGES: Record<string, (props: PageProps) => ReactElement> = {
   youtube: YouTubePage, instagram: InstagramPage, facebook: FacebookPage, leads: LeadsPage, analytics: AnalyticsPage, reviews: ReviewsPage, payments: PaymentsPage,
-  alerts: AlertsPage, telegram: TelegramPage, sms: SmsPage, news: NewsPage,
+  alerts: AlertsPage, telegram: TelegramPage, sms: SmsPage, news: NewsPage, crm: HubSpotPage,
 };
 
 const EMPTY: HubData = { connections: [], signals: {} };

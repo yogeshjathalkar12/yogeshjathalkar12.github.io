@@ -136,6 +136,12 @@ export function makeApi(deps: ApiDeps) {
     draftReply: (id: string, input: { text: string; author?: string; context?: string; kind?: 'comment' | 'message' }) =>
       call('POST', `/${enc(id)}/draft-reply`, input).then((r) => ({ draft: String(r.draft || ''), skip: !!r.skip })),
 
+    /** The company profile the whole team shares, or null (none yet, or it could not be read). */
+    companyProfile: async (): Promise<any> => {
+      const { data, error } = await deps.supabase.from('system_dna').select('dna').limit(1);
+      return error || !data?.length ? null : data[0].dna;
+    },
+
     /** Connections, and the last two months of signals of every channel that has one, grouped by channel. */
     async load(now = Date.now()): Promise<HubData> {
       const { data: rows, error } = await deps.supabase.from('connections').select(COLUMNS).order('created_at', { ascending: true });

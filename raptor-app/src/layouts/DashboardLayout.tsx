@@ -13,6 +13,8 @@ import TaskReminders from '../components/crm/TaskReminders';
 import { SECTION_NAME } from '../pages/connections/hub/channels';
 import { hasFeature, isPaid, planKey, planTitle } from '../lib/plans';
 import GoToBox from '../components/GoToBox';
+import AddAccount from '../components/AddAccount';
+import SwitchAccount from '../components/SwitchAccount';
 import CalendarWidget from '../components/CalendarWidget';
 import NavIcon, { type NavIconName } from '../components/NavIcon';
 import Icon from '../components/crm/Icon';
@@ -101,6 +103,7 @@ export function DashboardLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const userBox = useCloseOutside(menuOpen, setMenuOpen);
   const [showPayment, setShowPayment] = useState(false);
+  const [addingAccount, setAddingAccount] = useState(false);
   // Same behaviour as the desktop app: hide the sidebar, bring it back with the
   // "Menu" tab, and remember the choice.
   const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
@@ -187,6 +190,7 @@ export function DashboardLayout() {
                 <NavLink to="/email/setup" className="item"><Icon name="mail" />Email account</NavLink>
                 <NavLink to="/whatsapp/setup" className="item"><Icon name="whatsapp" />WhatsApp account</NavLink>
                 <NavLink to="/settings" className="item"><Icon name="settings" />Settings</NavLink>
+                <SwitchAccount userId={user?.id} onAdd={() => { setMenuOpen(false); setAddingAccount(true); }} onSwitched={() => window.location.reload()} onSignOut={signOut} />
                 <hr />
                 <button type="button" className="item" onClick={signOut}><Icon name="logout" />Sign out</button>
               </div>
@@ -195,6 +199,7 @@ export function DashboardLayout() {
         </div>
       </header>
 
+      {addingAccount && <AddAccount userId={user?.id} onClose={() => setAddingAccount(false)} />}
       <div className={`dash-layout${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
         <nav className="dash-sidebar" aria-label="Main menu" aria-hidden={sidebarCollapsed}>
           <div className="sidebar-head">
