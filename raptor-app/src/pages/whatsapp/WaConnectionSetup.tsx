@@ -257,7 +257,7 @@ export default function WaConnectionSetup() {
               {removing === a.id && <div style={{ marginBottom: '0.8rem' }}><Ask label="Remove this number?" yes="Remove" onYes={() => handleRemove(a.id)} onNo={() => setRemoving('')}>Remove “{a.label}” from Raptor? Nothing goes out from it or comes in any more, and its broadcasts, sequences, replies and chats in Raptor go with it. This cannot be undone.</Ask></div>}
               {note[a.id] && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>{note[a.id]}</div>}
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New access token" placeholder="New access token (if sending stopped)"
+                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New access token" placeholder="New access token (if sending has stopped)"
                   value={tokens[a.id] || ''} onChange={(e) => setTokens((prev) => ({ ...prev, [a.id]: e.target.value }))} />
                 <button type="button" className="cx-btn small" onClick={() => handleSaveToken(a.id)} disabled={savingToken === a.id || !(tokens[a.id] || '').trim()}>{savingToken === a.id ? 'Checking…' : 'Save token'}</button>
               </div>
