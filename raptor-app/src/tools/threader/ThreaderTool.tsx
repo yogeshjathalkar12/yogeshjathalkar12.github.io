@@ -1,3 +1,4 @@
+import PasswordInput from '../../components/PasswordInput';
 import { useState } from 'react';
 import { ToolLayout } from '../../layouts/ToolLayout';
 import { useAuthedFetch } from '../../hooks/useAuthedFetch';
@@ -159,7 +160,7 @@ export default function ThreaderTool() {
               </div>
               <div className="arsenal-field">
                 <label className="arsenal-label">App password</label>
-                <input className="arsenal-input" type="password" value={imapPass} onChange={(e) => setImapPass(e.target.value)} placeholder="••••••••••••••••" />
+                <PasswordInput className="arsenal-input" type="password" value={imapPass} onChange={(e) => setImapPass(e.target.value)} placeholder="••••••••••••••••" />
                 <div className="arsenal-hint">Not your normal password. Create an “app password” in your email account’s security settings (Gmail: Google Account → Security → App passwords). It’s used once to read the headers of your emails and is never saved. Mail server for Gmail: imap.gmail.com.</div>
               </div>
               <div className="arsenal-field-row">

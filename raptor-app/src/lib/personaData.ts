@@ -1,5 +1,6 @@
 // Reading and writing seller personas in the database (db/migrations/2026-12-08_a_seller_personas.sql). What a person may see is decided
 // by the database: their own records and persona, personas an admin shared, the company playbook; an owner or admin sees everything.
+import { loadNames, shortName } from './team';
 import { supabase } from './supabaseClient';
 import { selectAll } from './selectAll';
 import { isNotInstalled } from './dbMissing';
@@ -106,8 +107,7 @@ async function saveCard(state: SellerState, personId: string, card: PersonaCard,
 }
 
 const nameFrom = (email: string | null | undefined, id: string) => {
-  const local = (email || '').split('@')[0].replace(/[._-]+/g, ' ').trim();
-  return local ? local.replace(/\b\p{L}/gu, (c) => c.toUpperCase()) : `Member ${id.slice(0, 4)}`;
+  return email ? shortName(email) : `Member ${id.slice(0, 4)}`;
 };
 
 /** Rebuilds what the signed-in person may rebuild: everyone's persona and the company playbook for an owner or admin, otherwise their own. */
@@ -119,7 +119,7 @@ export async function rebuild(state: SellerState): Promise<number> {
     ? [...src.records.map((r) => r.person_id), ...src.calls.map((c) => c.created_by || ''), ...rows.map((r) => r.person_id)]
     : [state.me]);
   ids.delete('');
-  const { data: labels } = await supabase.rpc('member_labels', { p_ids: [...ids] });
+  const [{ data: labels }] = await Promise.all([supabase.rpc('member_labels', { p_ids: [...ids] }), loadNames()]);
   const emails = new Map(((labels || []) as Array<{ user_id: string; email: string }>).map((l) => [l.user_id, l.email]));
   const cards: PersonaCard[] = [];
   for (const id of ids) {

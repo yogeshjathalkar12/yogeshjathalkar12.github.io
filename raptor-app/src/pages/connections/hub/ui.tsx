@@ -1,3 +1,4 @@
+import PasswordInput from '../../../components/PasswordInput';
 import { useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import type { FieldDef } from './core';
@@ -164,7 +165,7 @@ export function FieldInput({ field, value, onChange }: { field: FieldDef; value:
       ) : field.multiline ? (
         <textarea id={id} style={{ ...inputStyle, minHeight: 90, fontFamily: field.secret ? 'var(--mono, monospace)' : 'inherit', fontSize: field.secret ? 12 : 13.5 }} value={value} placeholder={field.placeholder} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} />
       ) : (
-        <input id={id} style={inputStyle} type={field.secret ? 'password' : 'text'} value={value} placeholder={field.placeholder} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} />
+        <PasswordInput id={id} style={inputStyle} type={field.secret ? 'password' : 'text'} value={value} placeholder={field.placeholder} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} />
       )}
       {field.help ? <div style={{ ...note, fontSize: 12, marginTop: 4 }}>{field.help}</div> : null}
     </div>

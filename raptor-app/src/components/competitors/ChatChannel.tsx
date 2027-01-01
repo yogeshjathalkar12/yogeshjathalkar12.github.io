@@ -1,3 +1,4 @@
+import PasswordInput from '../PasswordInput';
 import { useCallback, useEffect, useState } from 'react';
 import { chatStatus, saveChat, sendChatTest, CHAT_SQL, SERVICE_NAMES, type ChatHook } from '../../lib/chatAlerts';
 import { useOrg } from '../../hooks/OrgContext';
@@ -46,7 +47,7 @@ export function ChatChannel() {
       )}
       {isOwner && (
         <form onSubmit={(e) => { e.preventDefault(); if (url.trim()) run(() => saveChat(url.trim(), hook?.send_updates ?? true).then(() => setUrl('')), 'Channel saved. Send a test to check it.'); }} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-          <input aria-label="Channel webhook address" type="password" autoComplete="off" placeholder={hook ? 'Paste a new address to replace it' : 'Paste the incoming webhook address'} value={url} onChange={(e) => setUrl(e.target.value)} style={{ ...fieldInputStyle, flex: '1 1 240px', marginBottom: 0 }} />
+          <PasswordInput aria-label="Channel webhook address" type="password" autoComplete="off" placeholder={hook ? 'Paste a new address to replace it' : 'Paste the incoming webhook address'} value={url} onChange={(e) => setUrl(e.target.value)} style={{ ...fieldInputStyle, flex: '1 1 240px', marginBottom: 0 }} />
           <button type="submit" style={toolPrimaryStyle} disabled={busy || !url.trim()}>Save</button>
           {hook && <button type="button" style={toolBtnStyle} disabled={busy} onClick={() => run(sendChatTest, 'Test sent to {to}.')}>Send a test</button>}
           {hook && <button type="button" style={toolBtnStyle} disabled={busy} onClick={() => run(() => saveChat('', null), 'Channel removed.')}>Remove</button>}

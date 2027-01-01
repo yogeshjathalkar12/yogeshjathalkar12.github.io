@@ -1,3 +1,4 @@
+import PasswordInput from '../components/PasswordInput';
 import { useEffect, useState } from 'react';
 import { ToolLayout } from '../layouts/ToolLayout';
 import { useAuthedFetch } from '../hooks/useAuthedFetch';
@@ -216,7 +217,7 @@ export default function ContentTool() {
             </div>
             <div className="arsenal-field" style={{ flex: 1 }}>
               <label className="arsenal-label">API Key</label>
-              <input
+              <PasswordInput
                 className="arsenal-input"
                 type="password"
                 value={newKeyValue}

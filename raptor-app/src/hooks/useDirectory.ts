@@ -26,6 +26,13 @@ export function useDirectory() {
     reload();
   }, [user, orgLoading, status, reload]);
 
+  // somebody was given another name: show it in the lists that are open
+  useEffect(() => {
+    const again = () => setEntries((old) => [...old]);
+    window.addEventListener('raptor:names', again);
+    return () => window.removeEventListener('raptor:names', again);
+  }, []);
+
   return useMemo(() => ({
     entries,
     loading,
@@ -44,7 +51,9 @@ export function useMemberLabels(ids: Array<string | null | undefined>) {
     if (!key) { setLabels({}); return; }
     let cancelled = false;
     loadMemberLabels(key.split(',')).then((l) => { if (!cancelled) setLabels(l); });
-    return () => { cancelled = true; };
+    const again = () => setLabels((old) => ({ ...old }));
+    window.addEventListener('raptor:names', again);
+    return () => { cancelled = true; window.removeEventListener('raptor:names', again); };
   }, [key]);
   return labels;
 }

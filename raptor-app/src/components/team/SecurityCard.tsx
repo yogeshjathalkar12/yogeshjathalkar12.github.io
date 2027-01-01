@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { supabase } from '../../lib/supabaseClient';
 import { useOrg } from '../../hooks/OrgContext';
 import { type Enrollment, type VerifiedFactor, getAssurance, listVerifiedFactors, removeFactor, startEnrollment, verifyCode } from '../../lib/mfa';
 import { setRequireMfa } from '../../lib/team';
@@ -64,6 +65,18 @@ export default function SecurityCard() {
     } finally { setBusy(false); }
   }
 
+  // Sign out leaves the other devices signed in; this is for a lost phone or a shared computer.
+  async function signOutOthers() {
+    if (!window.confirm('Sign out every other device that uses your account? This browser stays signed in.')) return;
+    setError(null); setNotice(null); setBusy(true);
+    try {
+      const { error: failed } = await supabase.auth.signOut({ scope: 'others' });
+      if (failed) throw failed;
+      setNotice('Your other devices are signed out. It can take up to an hour until each one notices.');
+    } catch (err: any) { setError(err.message || 'That did not work. Please try again.'); }
+    finally { setBusy(false); }
+  }
+
   const enabled = (factors?.length || 0) > 0;
 
   return (
@@ -109,6 +122,12 @@ export default function SecurityCard() {
           </label>
         </div>
       )}
+
+      <div style={{ marginTop: '1.4rem', paddingTop: '1.2rem', borderTop: '1px solid var(--border)' }}>
+        <div style={{ fontSize: '0.76rem', color: 'var(--white)', marginBottom: '0.3rem' }}>Your other devices</div>
+        <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginBottom: '0.8rem', lineHeight: 1.6 }}>Signing out here leaves your phone and PC app signed in. Lost a phone? Sign all the others out.</div>
+        <button type="button" style={{ ...ghostBtnStyle, flex: 'none' }} disabled={busy} onClick={signOutOthers}>Sign out other devices</button>
+      </div>
 
       {error && <div style={{ color: 'var(--red)', fontSize: '0.74rem', marginTop: '0.8rem' }}>{error}</div>}
       {notice && <div style={{ color: 'var(--green)', fontSize: '0.74rem', marginTop: '0.8rem' }}>{notice}</div>}

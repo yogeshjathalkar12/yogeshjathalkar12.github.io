@@ -1,3 +1,4 @@
+import PasswordInput from '../../components/PasswordInput';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { requireSession } from '../../lib/session';
@@ -219,7 +220,7 @@ export default function EmailConnectionSetup() {
       </div>
       <div style={rowStyle}>
         <div><label style={labelStyle}>Username (blank = your address)</label><input style={fieldInputStyle} value={form.username} onChange={setField('username')} /></div>
-        <div><label style={labelStyle}>App password</label><input style={fieldInputStyle} type="password" value={form.password} onChange={setField('password')} autoComplete="off" /></div>
+        <div><label style={labelStyle}>App password</label><PasswordInput style={fieldInputStyle} type="password" value={form.password} onChange={setField('password')} autoComplete="off" /></div>
       </div>
 
       <div style={rowStyle}>

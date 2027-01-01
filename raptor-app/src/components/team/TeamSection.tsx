@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { type OrgMember, PERMISSIONS, loadMembers, logAudit, reinstateMember, resendInvite, resetMemberMfa, setMemberAdmin, setMemberManager, type SentInvite, sentInvites, withdrawInvite } from '../../lib/team';
+import { shortName, loadNames, type OrgMember, PERMISSIONS, loadMembers, logAudit, reinstateMember, resendInvite, resetMemberMfa, setMemberAdmin, setMemberManager, type SentInvite, sentInvites, withdrawInvite } from '../../lib/team';
 import { useOrg } from '../../hooks/OrgContext';
 import TransferOwnershipModal from './TransferOwnershipModal';
 import InviteMemberModal from './InviteMemberModal';
 import EditPermissionsModal from './EditPermissionsModal';
 import RemoveMemberModal from './RemoveMemberModal';
 import AuditLog from './AuditLog';
+import MemberName from './MemberName';
 import { ghostBtnStyle, primaryBtnStyle } from '../crm/Modal';
 
 const STATUS_COLORS: Record<string, string> = { active: 'var(--green)', invited: 'var(--yellow, #eab308)', removed: 'var(--dim2)' };
@@ -35,7 +36,8 @@ export default function TeamSection() {
 
   const load = useCallback(async () => {
     try {
-      setMembers(await loadMembers());
+      const [found] = await Promise.all([loadMembers(), loadNames()]);
+      setMembers(found);
       setError(null);
       setInvites(await sentInvites().catch(() => []));
     } catch (e: any) {
@@ -46,6 +48,11 @@ export default function TeamSection() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    const again = () => setMembers((old) => [...old]);
+    window.addEventListener('raptor:names', again);
+    return () => window.removeEventListener('raptor:names', again);
+  }, []);
 
   async function handleResend(m: OrgMember) {
     setNotice(null);
@@ -141,11 +148,11 @@ export default function TeamSection() {
         <div key={m.id} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.8rem', padding: '0.8rem 0', borderTop: '1px solid var(--border)' }}>
           <div style={{ flex: '1 1 200px', minWidth: 0 }}>
             <div style={{ fontSize: '0.82rem', color: 'var(--white)' }}>
-              {m.email}{' '}
+              <MemberName userId={m.user_id} email={m.email || ''} canEdit />{' '}
               {m.is_admin && !m.is_owner && <span style={{ fontSize: '0.76rem', color: 'var(--purple)', textTransform: 'none', letterSpacing: 0, marginRight: 4 }}>admin</span>}
               <span style={{ fontSize: '0.76rem', color: STATUS_COLORS[m.status], textTransform: 'none', letterSpacing: 0 }}>{m.status}</span>
             </div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 2 }}>{summarize(m)}</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--dim)', marginTop: 2 }}>{m.email} · {summarize(m)}</div>
             {!m.is_owner && (isOwner || !m.is_admin) && (
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.4rem', marginTop: '0.45rem' }}>
                 <span style={{ fontSize: '0.76rem', color: 'var(--dim2)', letterSpacing: 0, textTransform: 'none' }}>Reports to</span>
@@ -156,7 +163,7 @@ export default function TeamSection() {
                 >
                   <option value="">Owner (top level)</option>
                   {members.filter((x) => x.status === 'active' && !x.is_owner && x.user_id !== m.user_id).map((x) => (
-                    <option key={x.user_id} value={x.user_id}>{x.email}</option>
+                    <option key={x.user_id} value={x.user_id}>{shortName(x.email)}</option>
                   ))}
                 </select>
               </div>

@@ -1,3 +1,4 @@
+import PasswordInput from '../../components/PasswordInput';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { requireSession } from '../../lib/session';
@@ -192,12 +193,12 @@ export default function WaConnectionSetup() {
           </div>
           <div>
             <label style={fieldLabelStyle} htmlFor="wa-token">{FIELDS.token[0]}</label>
-            <input id="wa-token" type="password" autoComplete="new-password" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-token-help" value={accessToken} onChange={(e) => setAccessToken(e.target.value)} />
+            <PasswordInput id="wa-token" type="password" autoComplete="new-password" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-token-help" value={accessToken} onChange={(e) => setAccessToken(e.target.value)} />
             <div id="wa-token-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.token[1]}</div>
           </div>
           <div>
             <label style={fieldLabelStyle} htmlFor="wa-secret">{FIELDS.secret[0]}</label>
-            <input id="wa-secret" type="password" autoComplete="new-password" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-secret-help" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} />
+            <PasswordInput id="wa-secret" type="password" autoComplete="new-password" style={{ ...fieldInputStyle, marginBottom: '0.3rem' }} aria-describedby="wa-secret-help" value={appSecret} onChange={(e) => setAppSecret(e.target.value)} />
             <div id="wa-secret-help" style={{ fontSize: '0.8rem', color: 'var(--dim)', lineHeight: 1.5 }}>{FIELDS.secret[1]}</div>
           </div>
           <div>
@@ -257,12 +258,12 @@ export default function WaConnectionSetup() {
               {removing === a.id && <div style={{ marginBottom: '0.8rem' }}><Ask label="Remove this number?" yes="Remove" onYes={() => handleRemove(a.id)} onNo={() => setRemoving('')}>Remove “{a.label}” from Raptor? Nothing goes out from it or comes in any more, and its broadcasts, sequences, replies and chats in Raptor go with it. This cannot be undone.</Ask></div>}
               {note[a.id] && <div role="status" style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '0.6rem' }}>{note[a.id]}</div>}
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New access token" placeholder="New access token (if sending has stopped)"
+                <PasswordInput className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New access token" placeholder="New access token (if sending has stopped)"
                   value={tokens[a.id] || ''} onChange={(e) => setTokens((prev) => ({ ...prev, [a.id]: e.target.value }))} />
                 <button type="button" className="cx-btn small" onClick={() => handleSaveToken(a.id)} disabled={savingToken === a.id || !(tokens[a.id] || '').trim()}>{savingToken === a.id ? 'Checking…' : 'Save token'}</button>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <input className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New app secret" placeholder="New app secret (only if it changed)"
+                <PasswordInput className="cx-input" style={{ flex: 1 }} type="password" autoComplete="new-password" aria-label="New app secret" placeholder="New app secret (only if it changed)"
                   value={secrets[a.id] || ''} onChange={(e) => setSecrets((prev) => ({ ...prev, [a.id]: e.target.value }))} />
                 <button type="button" className="cx-btn small" onClick={() => handleSaveSecret(a.id)} disabled={!(secrets[a.id] || '').trim()}>Save secret</button>
               </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Modal, { fieldLabelStyle, fieldInputStyle, ghostBtnStyle } from '../crm/Modal';
-import { type OrgMember, removeMember } from '../../lib/team';
+import { type OrgMember, removeMember, shortName } from '../../lib/team';
 import { rebuildAfterRemoval } from '../../lib/personaData';
 
 interface RemoveMemberModalProps {
@@ -72,7 +72,7 @@ export default function RemoveMemberModal({ member, members, onClose, onRemoved 
           <label style={fieldLabelStyle}>Reassign their contacts and deals to</label>
           <select style={fieldInputStyle} value={reassignTo} onChange={(e) => setReassignTo(e.target.value)}>
             {candidates.map((m) => (
-              <option key={m.user_id} value={m.user_id}>{m.email}{m.is_owner ? ' (owner)' : ''}</option>
+              <option key={m.user_id} value={m.user_id}>{shortName(m.email)}{m.is_owner ? ' (owner)' : ''}</option>
             ))}
           </select>
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem', marginBottom: '1rem' }}>{error}</div>}

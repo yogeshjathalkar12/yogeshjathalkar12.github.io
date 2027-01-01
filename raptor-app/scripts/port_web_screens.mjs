@@ -30,6 +30,7 @@ export const SCREENS = [
   'components/email/StoppedNotice.tsx',                   // Email: Shoonya has stopped the sending
   'components/email/PeopleBoard.tsx',                     // Email > People: the CRM and the email list as one
   'pages/team/Personas.tsx', 'components/team/SellerKeeper.tsx',     // sales personas and the recording notice
+  'components/team/MemberName.tsx',                       // the PC's own Team and Settings screens
   'hooks/useDirectory.ts', 'lib/team.ts',                 // also used by the desktop import wizard (port_import_desktop.mjs)
 ];
 // web file -> the desktop file that stands in for it (relative to raptor-ui/src)

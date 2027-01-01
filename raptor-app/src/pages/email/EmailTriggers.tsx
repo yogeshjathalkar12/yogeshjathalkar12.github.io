@@ -1,3 +1,4 @@
+import PasswordInput from '../../components/PasswordInput';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { requireSession } from '../../lib/session';
@@ -320,7 +321,7 @@ export default function EmailTriggers() {
               requests are verified as genuinely from Shopify, on top of the shared secret above.
             </div>
             <div style={{ display: 'flex', gap: '0.6rem' }}>
-              <input
+              <PasswordInput
                 style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }}
                 type="password"
                 placeholder="Shopify webhook signing secret"

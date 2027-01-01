@@ -77,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = async () => {
     leaving.current = true;
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: 'local' });        // only this browser: without it the phone and the PC app are signed out too
     window.location.href = 'https://shoonyaorigins.com/ventures/raptor/';
   };
 

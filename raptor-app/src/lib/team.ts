@@ -1,3 +1,4 @@
+import { keepNames } from './memberNames';
 import { supabase } from './supabaseClient';
 import { requireSession } from './session';
 import { toolApiBase } from './config';
@@ -160,17 +161,39 @@ export interface DirectoryEntry {
   preset: string | null;
 }
 
-/** "jane@acme.com" -> "jane" - what the lists show for a person. */
-export const shortName = (email: string | null | undefined) => (email ? email.split('@')[0] : 'Someone');
+// What the lists show for a person: their name, never the address (lib/memberNames.ts).
+export { shortName } from './memberNames';
 
 function isMissingFunction(err: { code?: string; message?: string } | null): boolean {
   return !!err && (err.code === 'PGRST202' || err.code === '42883' || /could not find the function/i.test(err.message || ''));
 }
 
+// Names of the company's people, read at most once a minute and always before a list of people is shown.
+let namesAt = 0;
+let namesRun: Promise<void> | null = null;
+export function loadNames(again = false): Promise<void> {
+  if (namesRun && !again && Date.now() - namesAt < 60000) return namesRun;
+  namesAt = Date.now();
+  namesRun = (async () => {
+    try {
+      const { data, error } = await supabase.rpc('member_names');
+      if (!error && keepNames(data || []) && typeof window !== 'undefined') window.dispatchEvent(new Event('raptor:names'));
+    } catch { /* the names made from the emails are shown */ }
+  })();
+  return namesRun;
+}
+
+/** An empty name goes back to the one made from the email. */
+export async function saveMemberName(userId: string, name: string) {
+  const { error } = await supabase.rpc('set_member_name', { p_user: userId, p_name: name });
+  if (error) throw new Error(isMissingFunction(error) ? 'Names cannot be changed yet: the database update is still to be run.' : error.message);
+  await loadNames(true);
+}
+
 /** The people the caller can see and assign to. Empty (not an error) if the
  *  database hasn't been upgraded yet - everything then behaves as before. */
 export async function loadDirectory(): Promise<DirectoryEntry[]> {
-  const { data, error } = await supabase.rpc('team_directory');
+  const [{ data, error }] = await Promise.all([supabase.rpc('team_directory'), loadNames()]);
   if (error) {
     if (isMissingFunction(error)) return [];
     throw error;
@@ -181,7 +204,7 @@ export async function loadDirectory(): Promise<DirectoryEntry[]> {
 export async function loadMemberLabels(ids: string[]): Promise<Record<string, string>> {
   const unique = Array.from(new Set(ids.filter(Boolean)));
   if (unique.length === 0) return {};
-  const { data, error } = await supabase.rpc('member_labels', { p_ids: unique });
+  const [{ data, error }] = await Promise.all([supabase.rpc('member_labels', { p_ids: unique }), loadNames()]);
   if (error) return {};
   return Object.fromEntries((data || []).map((r: { user_id: string; email: string }) => [r.user_id, r.email]));
 }

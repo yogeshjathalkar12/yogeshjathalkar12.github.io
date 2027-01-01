@@ -1,10 +1,13 @@
+import PasswordInput from '../components/PasswordInput';
 import type React from 'react';
 import { useState } from 'react';
 import { useCurrency } from '../hooks/CurrencyContext';
 import { useOrg } from '../hooks/OrgContext';
+import { useAuth } from '../hooks/AuthContext';
 import { supabase } from '../lib/supabaseClient';
 import { COUNTRIES } from '../lib/currency';
 import TeamSection from '../components/team/TeamSection';
+import MemberName from '../components/team/MemberName';
 import SecurityCard from '../components/team/SecurityCard';
 import PlanCard from '../components/PlanCard';
 
@@ -18,6 +21,18 @@ const cardStyle: React.CSSProperties = {
 // Optional: lets someone who signed in with Google or an email link also use
 // a password - needed for the Raptor desktop app, which signs in with email
 // and password only.
+function NameCard() {
+  const { user } = useAuth();
+  if (!user?.email) return null;
+  return (
+    <div style={cardStyle}>
+      <div style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 'bold', marginBottom: '0.4rem' }}>Your name</div>
+      <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '0.9rem' }}>What your team sees next to your tasks, deals and calls, instead of your email.</div>
+      <MemberName userId={user.id} email={user.email} canEdit />
+    </div>
+  );
+}
+
 function PasswordCard() {
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -49,8 +64,8 @@ function PasswordCard() {
       <div style={{ fontSize: '0.76rem', color: 'var(--dim)', marginBottom: '1.2rem' }}>
         Optional. If you usually sign in with Google or an emailed link, set a password here to also sign in with your email and password, which the Raptor desktop app needs.
       </div>
-      <input style={inputStyle} type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
-      <input style={inputStyle} type="password" placeholder="Confirm new password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
+      <PasswordInput style={inputStyle} type="password" placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+      <PasswordInput style={inputStyle} type="password" placeholder="Confirm new password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
       {message && <div style={{ fontSize: '0.74rem', color: message.ok ? 'var(--green)' : 'var(--red)', marginBottom: '0.8rem' }}>{message.text}</div>}
       <button
         type="submit"
@@ -136,6 +151,7 @@ export default function Settings() {
         )}
       </div>
 
+      <NameCard />
       <PasswordCard />
 
       <SecurityCard />

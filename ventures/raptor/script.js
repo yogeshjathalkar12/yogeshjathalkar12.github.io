@@ -457,3 +457,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const authParam = new URLSearchParams(window.location.search).get('auth');
   if (authParam === 'login' || authParam === 'signup') openAuth(authParam);
 });
+
+// Show / Hide at the end of every password box, so people can see what they type.
+document.querySelectorAll('input[type=password]').forEach((input) => {
+  const box = document.createElement('span'), button = document.createElement('button');
+  box.style.cssText = 'position:relative;display:block';
+  input.replaceWith(box); box.append(input, button);
+  input.style.paddingRight = '4.4rem';
+  button.type = 'button';
+  button.style.cssText = 'position:absolute;right:4px;top:0;bottom:0;margin:auto 0;height:36px;min-height:0;width:auto;padding:0 .7rem;border:0;background:none;color:inherit;font:600 .875rem/1 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer';
+  const say = () => { const shown = input.type === 'text'; button.textContent = shown ? 'Hide' : 'Show'; button.setAttribute('aria-label', shown ? 'Hide password' : 'Show password'); };
+  button.addEventListener('mousedown', (e) => e.preventDefault());      // the cursor stays in the box
+  button.addEventListener('click', () => { input.type = input.type === 'password' ? 'text' : 'password'; say(); });
+  say();
+});

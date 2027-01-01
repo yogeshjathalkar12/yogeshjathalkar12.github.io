@@ -1,3 +1,4 @@
+import PasswordInput from '../../components/PasswordInput';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useOrg } from '../../hooks/OrgContext';
@@ -133,7 +134,7 @@ export default function CallsPhone() {
               {provider.credential_fields.map((f) => (
                 <label key={f.name} style={{ display: 'block' }}>
                   <span style={small}>{f.label}{f.required ? '' : ' (optional)'}{f.secret && form.id ? ', leave empty to keep the saved one' : ''}</span>
-                  <input type={f.secret ? 'password' : 'text'} autoComplete="off" value={form.credentials[f.name] || ''} onChange={(e) => setForm({ ...form, credentials: { ...form.credentials, [f.name]: e.target.value } })} style={fieldInputStyle} />
+                  <PasswordInput type={f.secret ? 'password' : 'text'} autoComplete="off" value={form.credentials[f.name] || ''} onChange={(e) => setForm({ ...form, credentials: { ...form.credentials, [f.name]: e.target.value } })} style={fieldInputStyle} />
                   {f.help && <span style={{ ...small, display: 'block', marginTop: -12, marginBottom: 12 }}>{f.help}</span>}
                 </label>
               ))}
