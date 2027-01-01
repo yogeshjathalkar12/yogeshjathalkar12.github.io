@@ -27,6 +27,7 @@ export const SCREENS = [
   'pages/calls/CallsAsk.tsx', 'pages/calls/CallDetail.tsx', 'pages/calls/CallsPhone.tsx',
   'lib/training.ts',                                     // the everyday steps, in the PC's own Getting started list
   'components/email/OtherStep.tsx',                       // a WhatsApp or call step, in the PC's own sequences
+  'components/email/MailAway.tsx',                        // Email > Mailbox: go on while the PC is off
   'components/email/StoppedNotice.tsx',                   // Email: Shoonya has stopped the sending
   'components/email/PeopleBoard.tsx',                     // Email > People: the CRM and the email list as one
   'pages/team/Personas.tsx', 'components/team/SellerKeeper.tsx',     // sales personas and the recording notice

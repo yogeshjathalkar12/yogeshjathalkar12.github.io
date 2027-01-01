@@ -6,6 +6,7 @@ import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
 import { MailboxDays } from '../../components/email/DaysBetween';
 import DesktopRelayStatus from './DesktopRelayStatus';
+import MailAway from '../../components/email/MailAway';
 import MailboxApproval from '../../components/email/MailboxApproval';
 import { canAddMailbox, mailboxBlocked, type MailboxApproval as Approval, type MailboxRow } from '../../lib/mailboxGate';
 
@@ -344,6 +345,7 @@ export default function EmailConnectionSetup() {
         <>
           {accountList}
           <div style={{ height: '1.4rem' }} />
+          {accounts.some((a) => a.provider === 'desktop') && <MailAway />}
           {accounts.some((a) => a.provider === 'desktop') && <DesktopRelayStatus />}
           {approval && !room.canAdd && approval.status !== 'active' && <MailboxApproval approval={approval} onChange={loadApproval} />}
           {room.note && <div style={{ ...noteStyle, marginBottom: '0.8rem' }}>{room.note}</div>}
