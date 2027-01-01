@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useColumn } from '../../hooks/useColumn';
 import Modal, { fieldLabelStyle, fieldInputStyle, primaryBtnStyle, ghostBtnStyle } from './Modal';
+import CompanyPicker, { type PickedCompany } from './CompanyPicker';
 import { supabase } from '../../lib/supabaseClient';
 import type { ContactCategory } from '../../lib/contactCategories';
 import { findOrCreateCompany, findOrCreateContact } from '../../lib/crmContacts';
@@ -14,13 +16,17 @@ interface NewContactModalProps {
   categories?: ContactCategory[];
   /** the category being looked at: a new contact starts in it */
   category?: string;
+  /** opened from a company's window: the company is filled in */
+  company?: { id: string; name: string };
 }
 
-export default function NewContactModal({ open, onClose, onCreated, categories = [], category }: NewContactModalProps) {
+export default function NewContactModal({ open, onClose, onCreated, categories = [], category, company: startsWith }: NewContactModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [companyName, setCompanyName] = useState('');
+  const noCompany = (): PickedCompany => (startsWith ? { id: startsWith.id, name: startsWith.name } : { id: null, name: '' });
+  const [company, setCompany] = useState<PickedCompany>(noCompany);
+  const [otherCompany, setOtherCompany] = useState(false);
   const [jobTitle, setJobTitle] = useState('');
   const hasJobTitle = useColumn('contacts', 'job_title');
   const [picked, setPicked] = useState<string | null>(null);
@@ -31,7 +37,7 @@ export default function NewContactModal({ open, onClose, onCreated, categories =
   const [matchedExisting, setMatchedExisting] = useState<any | null>(null);
 
   function reset() {
-    setName(''); setEmail(''); setPhone(''); setCompanyName(''); setJobTitle(''); setStatus('cold'); setPicked(null);
+    setName(''); setEmail(''); setPhone(''); setCompany(noCompany()); setOtherCompany(false); setJobTitle(''); setStatus('cold'); setPicked(null);
     setError(null); setMatchedExisting(null);
   }
 
@@ -45,7 +51,7 @@ export default function NewContactModal({ open, onClose, onCreated, categories =
     setError(null);
     setSaving(true);
     try {
-      const companyId = await findOrCreateCompany(companyName);
+      const companyId = company.id ?? await findOrCreateCompany(company.name);
       const { contact, created } = await findOrCreateContact({ name, email, phone, companyId, status });
       // a new contact takes the title typed; one already on file only gets it if it had none
       if (hasJobTitle && jobTitle.trim() && (created || !contact.job_title)) {
@@ -66,6 +72,7 @@ export default function NewContactModal({ open, onClose, onCreated, categories =
       } else {
         // Don't silently create a duplicate — tell the user we found (and,
         // if anything was missing, updated) their existing record instead.
+        setOtherCompany(!!companyId && contact.company_id !== companyId);
         setMatchedExisting(contact);
       }
     } catch (err: any) {
@@ -83,6 +90,7 @@ export default function NewContactModal({ open, onClose, onCreated, categories =
           <div style={{ fontSize: '0.8rem', color: 'var(--dim)', marginBottom: '1.4rem' }}>
             <strong style={{ color: 'var(--white)' }}>{matchedExisting.name}</strong> already exists as a
             contact — we linked to that record instead of creating a duplicate.
+            {otherCompany && <> They are filed under another company, and that was not changed. <Link className="cx-link" to={`/crm/contacts?open=${matchedExisting.id}`}>Open the contact</Link> to change it.</>}
           </div>
           <button type="button" style={primaryBtnStyle} onClick={handleClose}>Got it</button>
         </div>
@@ -110,7 +118,7 @@ export default function NewContactModal({ open, onClose, onCreated, categories =
           )}
 
           <label style={fieldLabelStyle}>Company</label>
-          <input style={fieldInputStyle} value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
+          <CompanyPicker value={company} onChange={setCompany} />
 
           {categories.length > 0 && (
             <>

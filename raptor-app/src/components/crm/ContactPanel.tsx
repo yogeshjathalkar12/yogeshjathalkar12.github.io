@@ -7,6 +7,8 @@ import { relativeTime } from '../../lib/crmHelpers';
 import Icon, { kindIcon, kindName } from './Icon';
 import { Avatar, Empty, RecordTabs, Score, Segmented } from './ui';
 import { toolApiBase } from '../../lib/config';
+import CompanyPicker, { type PickedCompany } from './CompanyPicker';
+import MoreDetails from './MoreDetails';
 import { findOrCreateCompany } from '../../lib/crmContacts';
 import CustomFieldsSection from './CustomFieldsSection';
 import AttachmentsSection from './AttachmentsSection';
@@ -58,7 +60,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
   const hasJobTitle = useColumn('contacts', 'job_title');
   const [editEmail, setEditEmail] = useState('');
   const [editPhone, setEditPhone] = useState('');
-  const [editCompanyName, setEditCompanyName] = useState('');
+  const [editCompany, setEditCompany] = useState<PickedCompany>({ id: null, name: '' });
   const [editSaving, setEditSaving] = useState(false);
   const [editError, setEditError] = useState<string | null>(null);
 
@@ -90,7 +92,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
     setEditJobTitle(contact.job_title || '');
     setEditEmail(contact?.email || '');
     setEditPhone(contact?.phone || '');
-    setEditCompanyName(contact?.companies?.name || '');
+    setEditCompany({ id: contact?.companies?.name ? contact.company_id || null : null, name: contact?.companies?.name || '' });
     setEditError(null);
     setEditing(true);
   }
@@ -141,7 +143,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
     setEditSaving(true);
     setEditError(null);
     try {
-      const companyId = await findOrCreateCompany(editCompanyName);
+      const companyId = editCompany.id ?? await findOrCreateCompany(editCompany.name);
       const { error: updateErr } = await supabase
         .from('contacts')
         .update({
@@ -334,7 +336,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
                 </>
               )}
               <label style={fieldLabelStyle}>Company</label>
-              <input style={fieldInputStyle} value={editCompanyName} onChange={(e) => setEditCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
+              <CompanyPicker value={editCompany} onChange={setEditCompany} />
               {editError && <div className="cx-error">{editError}</div>}
               <div style={{ display: 'flex', gap: '0.6rem' }}>
                 <button type="button" style={ghostBtnStyle} onClick={() => setEditing(false)} disabled={editSaving}>Cancel</button>
@@ -346,6 +348,7 @@ export default function ContactPanel({ contact, interactions, onClose, onChanged
           <CategorySelect contactId={contact.id} value={contact.category_id} onChanged={onChanged} />
           <SpeakAgain contact={contact} onChanged={onChanged} />
           <TagsEditor table="contacts" recordId={contact.id} tags={contact.tags} onChanged={onChanged} />
+          <MoreDetails table="contacts" record={contact} onChanged={onChanged} />
           <CustomFieldsSection entityType="contact" entity={contact} onChanged={onChanged} />
           <PrivacySection contactId={contact.id} contactName={contact.name || ''} onErased={() => { onChanged(); onClose(); }} />
         </aside>

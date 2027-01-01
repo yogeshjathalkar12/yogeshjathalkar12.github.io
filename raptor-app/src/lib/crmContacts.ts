@@ -1,3 +1,4 @@
+import { likeText } from './companySuggest';
 import { supabase } from './supabaseClient';
 
 // ---------------------------------------------------------------------------
@@ -15,10 +16,11 @@ export async function findOrCreateCompany(name: string): Promise<string | null> 
   const { data: existing, error: findErr } = await supabase
     .from('companies')
     .select('id')
-    .ilike('name', trimmed)
-    .maybeSingle();
+    .ilike('name', likeText(trimmed))
+    .order('created_at')
+    .limit(1);                                     // two companies saved under one name must not stop the form
   if (findErr) throw findErr;
-  if (existing) return existing.id;
+  if (existing?.length) return existing[0].id;
 
   const { data: created, error: createErr } = await supabase
     .from('companies')

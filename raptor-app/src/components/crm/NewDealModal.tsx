@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CompanyPicker, { type PickedCompany } from './CompanyPicker';
 import { supabase } from '../../lib/supabaseClient';
 import DealMoneyFields from './DealMoneyFields';
 import { dealMoneyRow, moneyProblem, ownMoney } from '../../lib/fx';
@@ -18,16 +19,19 @@ interface NewDealModalProps {
   open: boolean;
   onClose: () => void;
   onCreated: () => void;
+  /** opened from a company's window: the company is filled in */
+  company?: { id: string; name: string };
 }
 
-export default function NewDealModal({ open, onClose, onCreated, pipelineId }: NewDealModalProps) {
+export default function NewDealModal({ open, onClose, onCreated, pipelineId, company: startsWith }: NewDealModalProps) {
   const [title, setTitle] = useState('');
   const [value, setValue] = useState('');
   const currencies = useColumn('deals', 'currency');
   const [money, setMoney] = useState(ownMoney);
   const [stage, setStage] = useState('');
   const [stages, setStages] = useState<PipelineStage[]>([]);
-  const [companyName, setCompanyName] = useState('');
+  const noCompany = (): PickedCompany => (startsWith ? { id: startsWith.id, name: startsWith.name } : { id: null, name: '' });
+  const [company, setCompany] = useState<PickedCompany>(noCompany);
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [campaignId, setCampaignId] = useState('');
@@ -61,7 +65,7 @@ export default function NewDealModal({ open, onClose, onCreated, pipelineId }: N
 
   function reset() {
     setTitle(''); setValue(''); setMoney(ownMoney); setStage(stages[0]?.key || '');
-    setCompanyName(''); setContactName(''); setContactEmail(''); setCampaignId(''); setCloseDate(''); setProbability('');
+    setCompany(noCompany()); setContactName(''); setContactEmail(''); setCampaignId(''); setCloseDate(''); setProbability('');
     setError(null);
   }
 
@@ -74,7 +78,7 @@ export default function NewDealModal({ open, onClose, onCreated, pipelineId }: N
     try {
       // Both of these now go through the same identity resolution NewContactModal
       // uses — same person, same company, no matter which form they were typed into.
-      const companyId = await findOrCreateCompany(companyName);
+      const companyId = company.id ?? await findOrCreateCompany(company.name);
 
       let contactId: string | null = null;
       if (contactName.trim()) {
@@ -139,7 +143,7 @@ export default function NewDealModal({ open, onClose, onCreated, pipelineId }: N
         </select>
 
         <label style={fieldLabelStyle}>Company</label>
-        <input style={fieldInputStyle} value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder="e.g. Acme Corp" />
+        <CompanyPicker value={company} onChange={setCompany} />
 
         <label style={fieldLabelStyle}>Contact name</label>
         <input style={fieldInputStyle} value={contactName} onChange={(e) => setContactName(e.target.value)} placeholder="e.g. Jane Doe" />

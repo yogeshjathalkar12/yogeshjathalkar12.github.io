@@ -35,6 +35,9 @@ import BulkBar from '../../components/crm/BulkBar';
 import { useOrg } from '../../hooks/OrgContext';
 import Icon from '../../components/crm/Icon';
 import { Loading, Menu, MenuItem, RecordTabs, SearchBox, Avatar, Empty, Who } from '../../components/crm/ui';
+import MoreDetails from '../../components/crm/MoreDetails';
+import NewContactModal from '../../components/crm/NewContactModal';
+import NewDealModal from '../../components/crm/NewDealModal';
 import TagsEditor from '../../components/crm/TagsEditor';
 import { DesktopRecordTools, desktopColumns } from '../../lib/desktop';
 
@@ -63,6 +66,7 @@ export default function CrmCompanies() {
   const [search, setSearch] = useState('');
   const [showNew, setShowNew] = useState(false);
   const [activeCompany, setActiveCompany] = useState<any | null>(null);
+  const openNow = useRef<string | undefined>(undefined);
   const [showDuplicates, setShowDuplicates] = useState(false);
   const [showImport, setShowImport] = useState(false);
   const [showImportHistory, setShowImportHistory] = useState(false);
@@ -97,7 +101,7 @@ export default function CrmCompanies() {
     try {
       const [companiesRes, contactsRes, dealsRes, fieldDefs, importsRes] = await Promise.all([
         big ? none : selectAll(() => supabase.from('companies').select('*').order('created_at', { ascending: false })),
-        big ? none : selectAll(() => supabase.from('contacts').select('id, name, company_id')),
+        big ? none : selectAll(() => supabase.from('contacts').select('id, name, email, company_id')),
         big ? none : selectAll(() => supabase.from('deals').select('id, title, value, company_id')),
         loadFieldDefs('company').catch(() => [] as CustomFieldDef[]),
         Promise.resolve(supabase.from('crm_imports').select('id, source_name, file_name, started_at')).catch(() => ({ data: [] as any[] })),   // the import log may not exist yet
@@ -110,7 +114,20 @@ export default function CrmCompanies() {
       const labels: Record<string, string> = {};
       for (const i of (importsRes as any).data || []) labels[i.id] = `${i.source_name || i.file_name || 'Import'} · ${String(i.started_at || '').slice(0, 10)}`;
       setImportLabels(labels);
-      if (big) return;                       // its rows, and their contacts and deals, come a page at a time, below
+      if (big) {                             // its rows, and their contacts and deals, come a page at a time, below
+        const id = openNow.current;
+        if (!id) return;
+        const [record, people, theirDeals] = await Promise.all([          // the open company may not be on this page
+          supabase.from('companies').select('*').eq('id', id).maybeSingle(),
+          supabase.from('contacts').select('id, name, email, company_id').eq('company_id', id).limit(1000),
+          supabase.from('deals').select('id, title, value, company_id').eq('company_id', id).limit(1000),
+        ]);
+        if (openNow.current !== id) return;
+        if (record.data) setActiveCompany(record.data);
+        if (!people.error) setContactsByCompany((was) => ({ ...was, [id]: people.data || [] }));
+        if (!theirDeals.error) setDealsByCompany((was) => ({ ...was, [id]: theirDeals.data || [] }));
+        return;
+      }
       setCompanies(companiesRes.data || []);
       setActiveCompany((prev: any) => (prev ? (companiesRes.data || []).find((c: any) => c.id === prev.id) || null : prev));
 
@@ -175,6 +192,7 @@ export default function CrmCompanies() {
   });
   reloadPage.current = big.reload;
   const openId = activeCompany?.id as string | undefined;
+  openNow.current = openId;
   useEffect(() => {
     if (size !== 'large') return;
     setCompanies(big.rows);
@@ -187,7 +205,7 @@ export default function CrmCompanies() {
     if (!ids.length) { setContactsByCompany({}); setDealsByCompany({}); return; }
     let alive = true;
     Promise.all([
-      selectAll(() => supabase.from('contacts').select('id, name, company_id').in('company_id', ids)),
+      selectAll(() => supabase.from('contacts').select('id, name, email, company_id').in('company_id', ids)),
       selectAll(() => supabase.from('deals').select('id, title, value, company_id').in('company_id', ids)),
     ]).then(([contactsRes, dealsRes]) => {
       if (!alive || contactsRes.error || dealsRes.error) return;
@@ -355,6 +373,7 @@ function NewCompanyModal({ open, onClose, onCreated }: { open: boolean; onClose:
 
 function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, onChanged }: { company: any | null; contacts: any[]; deals: any[]; importLabel?: string | null; onClose: () => void; onChanged: () => void }) {
   const [editing, setEditing] = useState(false);
+  const [adding, setAdding] = useState<'contact' | 'deal' | null>(null);
   const [editForm, setEditForm] = useState<CompanyForm>(blankCompanyForm());
   const [saving, setSaving] = useState(false);
   const hasBin = useColumn('companies', 'deleted_at');
@@ -363,6 +382,7 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
 
   useEffect(() => {
     setEditing(false);
+    setAdding(null);
     setError(null);
     setEditForm(companyToForm(company));
   }, [company?.id]);
@@ -409,7 +429,11 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
   const details = filledCompanyDetails(company);
   const site = company.website_url ? company.website_url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : '';
   const total = deals.reduce((sum, d) => sum + (Number(d.value) || 0), 0);
+  const addButton = (kind: 'contact' | 'deal') => (
+    <OwnerOnly permission="create"><div className="cx-tab-acts"><button type="button" className="cx-btn primary" onClick={() => setAdding(kind)}><Icon name="plus" />Add {kind}</button></div></OwnerOnly>
+  );
   return (
+    <>
     <Modal open={!!company} onClose={onClose} title={company.name} width={940} side>
       <div className="cx-rec-head">
         <div className="top">
@@ -453,6 +477,7 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
               </dl>
             </>
           )}
+          <MoreDetails table="companies" record={company} onChanged={onChanged} />
           {hasOwner && <AssigneeSelect table="companies" recordId={company.id} value={company.assignee_id ?? null} onChanged={onChanged} />}
           <TagsEditor table="companies" recordId={company.id} tags={company.tags} onChanged={onChanged} />
           <CustomFieldsSection entityType="company" entity={company} onChanged={onChanged} />
@@ -466,13 +491,13 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
                 <DesktopRecordTools kind="company" record={company} contacts={contacts} onChanged={onChanged} />
               </>
             ) },
-            { key: 'contacts', label: 'Contacts', count: contacts.length, content: contacts.length === 0 ? <Empty icon="users" title="No contacts at this company">A contact joins this list when their company is set to {company.name}.</Empty> : (
-              <div>{contacts.map((c) => (
+            { key: 'contacts', label: 'Contacts', count: contacts.length, content: (
+              <div>{addButton('contact')}{contacts.length === 0 && <Empty icon="users" title="No contacts at this company">Add the people you deal with at {company.name}.</Empty>}{contacts.map((c) => (
                 <Link key={c.id} className="cx-row" to={`/crm/contacts?open=${c.id}`}><Avatar name={c.name} size={30} /><div className="main"><div className="t">{c.name}</div>{(c.job_title || c.email) && <div className="d">{[c.job_title, c.email].filter(Boolean).join(' · ')}</div>}</div><Icon name="right" size={14} /></Link>
               ))}</div>
             ) },
-            { key: 'deals', label: 'Deals', count: deals.length, content: deals.length === 0 ? <Empty icon="board" title="No deals with this company">Deals linked to {company.name} show here.</Empty> : (
-              <div>{deals.map((d) => (
+            { key: 'deals', label: 'Deals', count: deals.length, content: (
+              <div>{addButton('deal')}{deals.length === 0 && <Empty icon="board" title="No deals with this company">Deals linked to {company.name} show here.</Empty>}{deals.map((d) => (
                 <Link key={d.id} className="cx-row" to={`/crm/pipeline?open=${d.id}`}><div className="main"><div className="t">{d.title}</div></div><div className="r" style={{ color: 'var(--white)', fontWeight: 600 }}>{formatCurrency(d.value)}</div><Icon name="right" size={14} /></Link>
               ))}</div>
             ) },
@@ -481,5 +506,8 @@ function CompanyDetailModal({ company, contacts, deals, importLabel, onClose, on
         </div>
       </div>
     </Modal>
+    {adding === 'contact' && <NewContactModal open company={company} onClose={() => setAdding(null)} onCreated={onChanged} />}
+    {adding === 'deal' && <NewDealModal open company={company} onClose={() => setAdding(null)} onCreated={onChanged} />}
+    </>
   );
 }

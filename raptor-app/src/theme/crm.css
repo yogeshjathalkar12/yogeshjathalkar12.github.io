@@ -447,3 +447,21 @@ a.cx-row:hover .t { text-decoration: underline; }
 .pp-head strong { font-weight: 600; margin-right: 10px; } .pp-head span { color: var(--dim); font-size: 0.86rem; }
 .pp-acts { display: flex; flex-wrap: wrap; gap: 8px; } .pp-days { display: inline-flex; align-items: center; gap: 6px; color: var(--dim); font-size: 0.84rem; }
 .people .vt a { color: var(--white); text-decoration: none; } .people .vt a:hover { text-decoration: underline; }
+
+/* the Company box that finds saved companies while typing */
+.cx-pick { position: relative; margin-bottom: 0.9rem; }
+.cx-pick-list { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 45; max-height: 262px; overflow-y: auto; padding: 5px; background: var(--surface); border: 1px solid var(--line2); border-radius: 9px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22); }
+.cx-pick-list .opt { display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 6px; cursor: pointer; font-size: 0.86rem; color: var(--white); }
+.cx-pick-list .opt.on { background: var(--surface2); }
+.cx-pick-list .n { min-width: 0; overflow-wrap: anywhere; }
+.cx-pick-list .d { margin-left: auto; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); font-size: 0.78rem; }
+.cx-pick-list .new { display: flex; align-items: center; gap: 7px; padding: 8px 10px; color: var(--dim); font-size: 0.8rem; }
+
+/* more emails, phones, addresses and websites on a record */
+.cx-more-details { display: grid; gap: 10px; margin: 0 0 18px; justify-items: start; }
+.cx-more-details .line { display: flex; align-items: flex-start; gap: 8px; width: 100%; }
+.cx-more-details .line .main { flex: 1; min-width: 0; }
+.cx-more-details .l { font-size: 0.78rem; color: var(--dim); }
+.cx-more-details .v { font-size: 0.86rem; color: var(--white); overflow-wrap: anywhere; white-space: pre-wrap; }
+.cx-more-details form { display: grid; gap: 9px; width: 100%; }
+.cx-tab-acts { display: flex; justify-content: flex-end; margin-bottom: 10px; }
