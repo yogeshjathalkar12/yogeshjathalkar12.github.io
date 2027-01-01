@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient';
+import { requireSession } from './session';
 import { toolApiBase } from './config';
 
 // Organizations & members. An organization's id is its owner's auth user id
@@ -55,8 +56,7 @@ export interface AuditEntry {
 }
 
 async function teamFetch<T = any>(path: string, body: unknown): Promise<T> {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) throw new Error('Not signed in.');
+  const session = await requireSession();
   const resp = await fetch(`${toolApiBase('team')}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
@@ -68,8 +68,7 @@ async function teamFetch<T = any>(path: string, body: unknown): Promise<T> {
 }
 
 async function teamGet<T>(path: string): Promise<T> {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) throw new Error('Not signed in.');
+  const session = await requireSession();
   const resp = await fetch(`${toolApiBase('team')}${path}`, { headers: { Authorization: `Bearer ${session.access_token}` } });
   if (!resp.ok) throw new Error('Could not load.');
   return resp.json() as Promise<T>;

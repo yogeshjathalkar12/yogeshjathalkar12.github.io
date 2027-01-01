@@ -2,6 +2,7 @@
 // sign-in (so they only get the ones they are allowed to see), and posted to the sending account's list.
 import { useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
+import { requireSession } from '../lib/session';
 import { selectAll } from '../lib/selectAll';
 
 const BATCH = 2000;
@@ -20,8 +21,7 @@ export default function AddCrmContacts({ channel, apiBase, accountId, onAdded }:
     setBusy(true);
     setMessage(null);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const { data, error } = await selectAll(() => {
         const q = supabase.from('contacts').select('id, name, first_name, last_name, email, phone, tags, companies(name)');
         return tag.trim() ? q.contains('tags', [tag.trim()]) : q;

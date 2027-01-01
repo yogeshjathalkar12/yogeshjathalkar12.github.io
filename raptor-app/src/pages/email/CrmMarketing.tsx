@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import { toolApiBase } from '../../lib/config';
 import AudienceSegmentModal from '../../components/crm/AudienceSegmentModal';
 
@@ -66,8 +67,7 @@ export default function CrmMarketing() {
     setDispatchError(null);
 
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
 
       const resp = await fetch(`${EMAIL_API}/crm/dispatch`, {
         method: 'POST',

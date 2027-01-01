@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import { fieldInputStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
 import {
@@ -92,8 +93,7 @@ export default function EmailAnalytics() {
   async function handleRunCheck() {
     setRunningCheck(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${EMAIL_API}/accounts/${accountId}/reputation/check`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${session.access_token}` },
@@ -119,8 +119,7 @@ export default function EmailAnalytics() {
     setLoadingOverview(true);
     setError(null);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${EMAIL_API}/analytics/overview?account_id=${accountId}&days=${days}`, {
         headers: { Authorization: `Bearer ${session.access_token}` },
       });

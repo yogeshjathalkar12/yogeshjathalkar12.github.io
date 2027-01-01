@@ -2,6 +2,7 @@ import { RELEASED } from '../../lib/released';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { supabase } from '../../lib/supabaseClient';
+import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import { toolApiBase } from '../../lib/config';
 import AddCrmContacts from '../../components/AddCrmContacts';
@@ -276,8 +277,7 @@ export default function EmailCampaigns() {
     try {
       // The send endpoint now requires a real user JWT and checks account
       // ownership server-side — it used to accept this call from anyone.
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${EMAIL_API}/campaigns/${campaignId}/send`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${session.access_token}` },
@@ -298,8 +298,7 @@ export default function EmailCampaigns() {
   async function handleDeclareWinner(campaignId: string) {
     setDecidingWinner(campaignId);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error('Not signed in.');
+      const session = await requireSession();
       const resp = await fetch(`${EMAIL_API}/campaigns/${campaignId}/ab-test/declare-winner`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${session.access_token}` },
