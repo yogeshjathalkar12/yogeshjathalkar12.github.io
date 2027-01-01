@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
+import TemplateMedia from '../whatsapp/TemplateMedia';
+import type { HeaderMedia } from '../../lib/waTemplateMedia';
 import Modal, { fieldInputStyle, fieldLabelStyle, ghostBtnStyle, primaryBtnStyle } from './Modal';
 
 // WhatsApp mode and template for the pipeline, the counterpart of the email dialog. Stored per organization
@@ -40,6 +42,9 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
   const [countryCode, setCountryCode] = useState('91');
   const [confirmedAt, setConfirmedAt] = useState<string | null>(null);
   const [optIn, setOptIn] = useState(false);
+  const [media, setMedia] = useState<HeaderMedia | null>(null);
+  const [mediaKept, setMediaKept] = useState(false);          // the database can keep a file (2027-01-02_b has been run)
+  const [adding, setAdding] = useState(false);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,8 +56,11 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
     Promise.all([
       supabase.from('crm_whatsapp_settings').select('mode, account_id, template_name, template_language, params, country_code, opt_in_confirmed_at').maybeSingle(),
       supabase.from('whatsapp_accounts').select('id, label, phone_number_id').order('created_at', { ascending: false }),
+      supabase.from('crm_whatsapp_settings').select('header_media').maybeSingle(),
     ])
-      .then(([settings, accts]) => {
+      .then(([settings, accts, file]) => {
+        setMediaKept(!file.error);
+        setMedia((file.data as any)?.header_media || null);
         if (settings.error) { setError('WhatsApp automation is not available yet: the database part still has to be installed.'); return; }
         const list = accts.data || [];
         setAccounts(list);
@@ -81,7 +89,7 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
       return;
     }
     setSaving(true);
-    const { error: err } = await supabase.rpc('crm_wa_save', {
+    const { error: err } = await supabase.rpc(mediaKept ? 'crm_wa_save_with_media' : 'crm_wa_save', {
       p_mode: mode,
       p_account: accountId || null,
       p_template: template.trim() || null,
@@ -89,6 +97,7 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
       p_params: slots.filter(Boolean),
       p_country_code: countryCode.trim() || '91',
       p_opt_in: optIn,
+      ...(mediaKept ? { p_media: media } : {}),
     });
     setSaving(false);
     if (err) { setError(err.message); return; }
@@ -145,6 +154,8 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
               <label style={fieldLabelStyle}>Template language</label>
               <input style={fieldInputStyle} value={language} placeholder="en_US" onChange={(e) => setLanguage(e.target.value)} />
 
+              <TemplateMedia value={media} onChange={setMedia} onBusy={setAdding} />
+
               <label style={fieldLabelStyle}>What fills the template's blanks</label>
               {slots.map((value, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
@@ -183,7 +194,7 @@ export default function WhatsAppSettingsModal({ open, onClose, onSaved }: Props)
           {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '0.8rem' }}>{error}</div>}
           <div style={{ display: 'flex', gap: '0.6rem' }}>
             <button type="button" style={ghostBtnStyle} onClick={onClose}>Cancel</button>
-            <button type="button" style={primaryBtnStyle} disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save'}</button>
+            <button type="button" style={primaryBtnStyle} disabled={saving || adding} onClick={save}>{saving ? 'Saving…' : 'Save'}</button>
           </div>
         </>
       )}

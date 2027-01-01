@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { fieldInputStyle, fieldLabelStyle } from '../crm/Modal';
+import TemplateMedia from './TemplateMedia';
+import type { HeaderMedia } from '../../lib/waTemplateMedia';
 
 export interface SendNowBody {
   account_id: string;
   phone: string;
   text?: string;
-  template?: { name: string; language: string; params: string[] };
+  template?: { name: string; language: string; params: string[]; media?: HeaderMedia };
 }
 
 interface Props {
@@ -27,6 +29,8 @@ export default function SendNow({ accountId, phone: known, onSend }: Props) {
   const [name, setName] = useState('');
   const [language, setLanguage] = useState('en_US');
   const [params, setParams] = useState<string[]>([]);
+  const [media, setMedia] = useState<HeaderMedia | null>(null);
+  const [adding, setAdding] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -39,7 +43,7 @@ export default function SendNow({ accountId, phone: known, onSend }: Props) {
     try {
       await onSend({
         account_id: accountId, phone,
-        ...(mode === 'text' ? { text: text.trim() } : { template: { name: name.trim(), language: language.trim() || 'en_US', params: params.map((p) => p.trim()) } }),
+        ...(mode === 'text' ? { text: text.trim() } : { template: { name: name.trim(), language: language.trim() || 'en_US', params: params.map((p) => p.trim()), ...(media ? { media } : {}) } }),
       });
       setMessage({ ok: true, text: 'Sent.' });
       setText('');
@@ -77,11 +81,12 @@ export default function SendNow({ accountId, phone: known, onSend }: Props) {
             </div>
           ))}
           {params.length < 10 && <button type="button" className="cx-btn plain small" style={{ marginBottom: 12 }} onClick={() => setParams([...params, ''])}>Add a value for the template</button>}
+          <TemplateMedia value={media} onChange={setMedia} onBusy={setAdding} />
         </>
       )}
       <p style={{ ...noteStyle, margin: '0 0 12px' }}>People who opted out are never messaged.</p>
       {message && <div role={message.ok ? 'status' : 'alert'} style={{ ...noteStyle, marginBottom: 12, color: message.ok ? 'var(--green)' : 'var(--red)' }}>{message.text}</div>}
-      <button type="submit" className="cx-btn primary" disabled={!ready || busy}>{busy ? 'Sending…' : 'Send now'}</button>
+      <button type="submit" className="cx-btn primary" disabled={!ready || busy || adding}>{busy ? 'Sending…' : 'Send now'}</button>
     </form>
   );
 }

@@ -5,6 +5,8 @@ import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
 import WaTemplatePicker, { type PickerItem } from '../../components/whatsapp/WaTemplatePicker';
 import { META_APPROVAL_STEPS, META_GROUPS, META_TEMPLATES, metaDetail, metaCopies } from '../../lib/waTemplates';
+import TemplateMedia from '../../components/whatsapp/TemplateMedia';
+import { KIND_WORDS, type HeaderMedia } from '../../lib/waTemplateMedia';
 import { toolApiBase } from '../../lib/config';
 
 const WHATSAPP_API = toolApiBase('whatsapp');
@@ -20,6 +22,8 @@ export default function WaBroadcasts() {
   const [templateLanguage, setTemplateLanguage] = useState('en_US');
   const [audienceTag, setAudienceTag] = useState('');
   const [usesName, setUsesName] = useState(false);
+  const [media, setMedia] = useState<HeaderMedia | null>(null);
+  const [adding, setAdding] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,9 +73,10 @@ export default function WaBroadcasts() {
         template_language: templateLanguage.trim() || 'en_US',
         audience_tag: audienceTag.trim() || null,
         template_params_use_name: usesName,
+        ...(media ? { header_media: media } : {}),
       });
       if (insertErr) throw insertErr;
-      setName(''); setTemplateName(''); setAudienceTag(''); setUsesName(false); setNotice(null);
+      setName(''); setTemplateName(''); setAudienceTag(''); setUsesName(false); setMedia(null); setNotice(null);
       fetchBroadcasts();
     } catch (err: any) {
       setError(err.message || 'Could not create broadcast.');
@@ -111,7 +116,7 @@ export default function WaBroadcasts() {
         const out = await resp.json().catch(() => ({}));
         setError(out.skipped === 'outside_business_hours' ? 'Nothing sent yet: it is outside this number’s sending hours.'
           : out.skipped === 'daily_cap_reached' ? 'Nothing more sent: today’s limit for this number is reached.'
-          : out.failed ? `${out.failed} message${out.failed === 1 ? '' : 's'} failed. Check the template name and language in WhatsApp Manager.` : null);
+          : out.failed ? `${out.failed} message${out.failed === 1 ? '' : 's'} failed. Check the template name, language and its picture, video or PDF in WhatsApp Manager.` : null);
       }
       fetchBroadcasts();
     } catch (err) {
@@ -169,8 +174,9 @@ export default function WaBroadcasts() {
             <input type="checkbox" checked={usesName} onChange={(e) => setUsesName(e.target.checked)} />
             This template has one variable, {'{{1}}'}, to be filled with each contact&rsquo;s first name
           </label>
+          <TemplateMedia value={media} onChange={setMedia} onBusy={setAdding} />
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
-          <button type="submit" style={primaryBtnStyle} disabled={creating}>
+          <button type="submit" style={primaryBtnStyle} disabled={creating || adding}>
             {creating ? 'Creating…' : 'Create Broadcast'}
           </button>
         </form>
@@ -189,7 +195,7 @@ export default function WaBroadcasts() {
                 <div>
                   <div style={{ fontSize: '0.84rem', color: 'var(--white)' }}>{b.name}</div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--dim)' }}>
-                    {b.status} {total > 0 && `· ${sent}/${total} sent${failed ? `, ${failed} failed` : ''}`}
+                    {b.status}{b.header_media ? ` · with a ${KIND_WORDS[b.header_media.kind as HeaderMedia['kind']] || 'file'}` : ''} {total > 0 && `· ${sent}/${total} sent${failed ? `, ${failed} failed` : ''}`}
                   </div>
                 </div>
                 {b.status !== 'done' && (

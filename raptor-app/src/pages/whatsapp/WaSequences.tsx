@@ -3,11 +3,15 @@ import { useEffect, useState } from 'react';
 import { supabase } from '../../lib/supabaseClient';
 import { requireSession } from '../../lib/session';
 import { fieldInputStyle, primaryBtnStyle } from '../../components/crm/Modal';
+import TemplateMedia from '../../components/whatsapp/TemplateMedia';
+import type { HeaderMedia } from '../../lib/waTemplateMedia';
 import { toolApiBase } from '../../lib/config';
 import WaTemplatePicker, { type PickerItem } from '../../components/whatsapp/WaTemplatePicker';
 import { META_APPROVAL_STEPS, WA_SEQUENCES, sequenceCopies, sequenceDetail, sequenceSteps } from '../../lib/waTemplates';
 
 const WHATSAPP_API = toolApiBase('whatsapp');
+
+interface Step { template_name: string; template_language: string; delay_hours: number; media?: HeaderMedia | null }
 
 export default function WaSequences() {
   const [accounts, setAccounts] = useState<any[]>([]);
@@ -16,7 +20,8 @@ export default function WaSequences() {
   const [loading, setLoading] = useState(true);
 
   const [name, setName] = useState('');
-  const [steps, setSteps] = useState([{ template_name: '', template_language: 'en_US', delay_hours: 0 }]);
+  const [adding, setAdding] = useState(false);
+  const [steps, setSteps] = useState<Step[]>([{ template_name: '', template_language: 'en_US', delay_hours: 0 }]);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -58,7 +63,7 @@ export default function WaSequences() {
     detail: sequenceDetail(t), copy: sequenceCopies(t),
   }));
 
-  function updateStep(idx: number, patch: Partial<{ template_name: string; template_language: string; delay_hours: number }>) {
+  function updateStep(idx: number, patch: Partial<Step>) {
     setSteps((prev) => prev.map((s, i) => (i === idx ? { ...s, ...patch } : s)));
   }
   function addStep() { setSteps((prev) => [...prev, { template_name: '', template_language: 'en_US', delay_hours: 24 }]); }
@@ -82,7 +87,7 @@ export default function WaSequences() {
         delay_hours: i === 0 ? 0 : s.delay_hours,
         template_name: s.template_name.trim(),
         template_language: s.template_language.trim() || 'en_US',
-      }));
+      })).map((row, i) => (steps.some((s) => s.media) ? { ...row, header_media: steps[i].media || null } : row));
       const { error: stepErr } = await supabase.from('whatsapp_sequence_steps').insert(stepRows);
       if (stepErr) throw stepErr;
 
@@ -157,7 +162,8 @@ export default function WaSequences() {
         <form onSubmit={handleCreate} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
           <input style={fieldInputStyle} placeholder="Sequence name" value={name} onChange={(e) => setName(e.target.value)} />
           {steps.map((step, idx) => (
-            <div key={idx} style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+            <div key={idx}>
+            <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', marginBottom: '0.5rem' }}>
               <span style={{ fontSize: '0.72rem', color: 'var(--dim)', width: 50 }}>Step {idx + 1}</span>
               <input style={{ ...fieldInputStyle, marginBottom: 0, flex: 1 }} placeholder="Template name" value={step.template_name} onChange={(e) => updateStep(idx, { template_name: e.target.value })} />
               {idx > 0 && (
@@ -165,12 +171,14 @@ export default function WaSequences() {
               )}
               {steps.length > 1 && <button type="button" onClick={() => removeStep(idx)} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--red)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.3rem 0.5rem' }}>✕</button>}
             </div>
+            <TemplateMedia value={step.media || null} onChange={(m) => updateStep(idx, { media: m })} onBusy={setAdding} />
+            </div>
           ))}
           <button type="button" onClick={addStep} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--dim)', borderRadius: '4px', fontSize: '0.72rem', padding: '0.4rem', alignSelf: 'flex-start' }}>
             + Add step
           </button>
           {error && <div style={{ color: 'var(--red)', fontSize: '0.76rem' }}>{error}</div>}
-          <button type="submit" style={primaryBtnStyle} disabled={creating}>{creating ? 'Creating…' : 'Create Sequence'}</button>
+          <button type="submit" style={primaryBtnStyle} disabled={creating || adding}>{creating ? 'Creating…' : 'Create Sequence'}</button>
         </form>
       </div>
 
