@@ -25,6 +25,9 @@ export const SCREENS = [
   'components/crm/WhatsAppDispatcher.tsx',                // sends the queued CRM WhatsApp messages while the app is open
   ...['WaInbox', 'WaBroadcasts', 'WaSequences', 'WaTriggers', 'WaFlows', 'WaFlowBuilder', 'WaConnectionSetup', 'WhatsappGuide'].map((n) => `pages/whatsapp/${n}.tsx`),
   'pages/calls/CallsAsk.tsx', 'pages/calls/CallDetail.tsx', 'pages/calls/CallsPhone.tsx',
+  'lib/training.ts',                                     // the everyday steps, in the PC's own Getting started list
+  'components/email/OtherStep.tsx',                       // a WhatsApp or call step, in the PC's own sequences
+  'components/email/StoppedNotice.tsx',                   // Email: Shoonya has stopped the sending
   'components/email/PeopleBoard.tsx',                     // Email > People: the CRM and the email list as one
   'pages/team/Personas.tsx', 'components/team/SellerKeeper.tsx',     // sales personas and the recording notice
   'hooks/useDirectory.ts', 'lib/team.ts',                 // also used by the desktop import wizard (port_import_desktop.mjs)

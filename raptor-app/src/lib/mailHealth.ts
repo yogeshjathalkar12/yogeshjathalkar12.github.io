@@ -84,6 +84,16 @@ export function worstFirst(list: MailHealth[]): Row[] {
     .sort((a, b) => RANK[a.level] - RANK[b.level] || b.why.length - a.why.length || b.h.sent_30 - a.h.sent_30 || a.h.name.localeCompare(b.h.name));
 }
 
+/** Shoonya stopped their email (db/migrations/2027-01-06_b_stop_sending.sql); `since` is empty when it runs again. */
+export interface Stop { since: string | null; reason: string | null; times: number; last_end: string | null }
+export type Stops = Record<string, Stop>;
+
+/** The words a company reads when its email is stopped; the person at Shoonya reads and changes them first. */
+export function draftStop(why: Reason[]): string {
+  const lines = why.slice(0, 3).map((r) => `${r.tell} ${r.fix}`);
+  return `We have stopped email from your Raptor account, so that your mailbox and domain are not blocked.\n\n${lines.length ? `${lines.join('\n\n')}\n\n` : ''}Nothing is deleted. Write to service.raptor@shoonyaorigins.com when this is fixed and we switch it back on.`;
+}
+
 /** A ready-written notice; the person at Shoonya reads and changes it before it goes. */
 export function draftWarning(why: Reason[]): { title: string; body: string } {
   const act = why.some((r) => r.level === 'act');

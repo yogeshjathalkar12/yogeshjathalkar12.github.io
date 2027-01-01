@@ -10,11 +10,13 @@ import { type PipelineStage, loadPipelineStages, stageByKey } from '../lib/pipel
 import { type HomeDeal, STUCK_DAYS, pipelineSnapshot, stuckDeals, todayLabel } from '../lib/homeData';
 import MyAccessCard from '../components/team/MyAccessCard';
 import MyTasksCard from '../components/MyTasksCard';
+import TrainingCard from '../components/TrainingCard';
+import { hasFeature } from '../lib/plans';
 
 // Home: what needs you, then the pipeline, then the tools. Every figure is counted from the saved deals and tasks.
 export default function DashboardHome() {
   const { user } = useAuth();
-  const { credits, totalCredits } = useCredits();
+  const { credits, totalCredits, plan } = useCredits();
   const displayName = (user?.user_metadata?.full_name || user?.email || 'User').split(' ')[0];
 
   const [deals, setDeals] = useState<HomeDeal[]>([]);
@@ -122,6 +124,7 @@ export default function DashboardHome() {
         </div>
 
         <div className="ui-col">
+          <TrainingCard outreach={hasFeature(plan, 'automation')} />
           <MyTasksCard />
           <MyAccessCard />
           <section className="ui-panel tight">

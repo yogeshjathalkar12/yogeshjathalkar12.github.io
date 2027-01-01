@@ -30,6 +30,7 @@ function sendHeld(out: any): string {
   const why: Record<string, string> = {
     outside_business_hours: 'Nothing sent yet: it is outside this mailbox’s sending hours.',
     daily_cap_reached: 'Nothing more sent: today’s sending limit for this mailbox is reached.',
+    stopped_by_shoonya: 'Nothing sent: Shoonya has stopped your email sending. The reason is at the top of this page.',
     mailbox_needs_approval: 'Nothing sent: this mailbox is waiting for approval.',
     provider_rate_limited: 'Nothing sent: the mail service asked us to wait. It will be tried again.',
     missing_unsubscribe_placeholder: 'Nothing sent: the email needs {{unsubscribe_url}}.',
