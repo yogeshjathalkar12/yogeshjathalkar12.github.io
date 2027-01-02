@@ -260,9 +260,9 @@ export default function DealDetailModal({ deal, onClose, onSaved }: DealDetailMo
             </div>
           )}
 
-          <label style={fieldLabelStyle}>Campaign</label>
+          <label style={fieldLabelStyle}>Sales target</label>
           <select style={fieldInputStyle} value={campaignId} onChange={(e) => setCampaignId(e.target.value)}>
-            <option value="">No campaign</option>
+            <option value="">No sales target</option>
             {campaigns.map((c) => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}

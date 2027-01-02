@@ -16,7 +16,7 @@ export const SECTIONS: Section[] = [
   { name: 'Companies', screens: [{ name: 'Companies', path: '/crm/companies' }] },
   { name: 'Tasks', screens: [{ name: 'Tasks', path: '/crm/tasks' }, { name: 'Activity', path: '/crm/activity' }] },
   { name: 'Inbox', screens: [{ name: 'Team inbox', path: '/crm/inbox' }, ...(RELEASED.companyMail ? [{ name: 'Company mail', path: '/crm/mail' }] : []), { name: 'Tickets', path: '/crm/tickets' }] },
-  { name: 'Marketing', screens: [{ name: 'Campaigns', path: '/crm/campaigns' }, { name: 'Web forms', path: '/crm/forms' }, { name: 'Booking', path: '/crm/booking' }, { name: 'Marketing', path: '/crm/marketing' }] },
+  { name: 'Marketing', screens: [{ name: 'Sales targets', path: '/crm/campaigns' }, { name: 'Web forms', path: '/crm/forms' }, { name: 'Booking', path: '/crm/booking' }, { name: 'Marketing', path: '/crm/marketing' }] },
   { name: 'Automation', screens: [{ name: 'Automations', path: '/crm/automations' }] },
   { name: 'Reports', screens: [{ name: 'Reports', path: '/crm/reports' }, { name: 'Forecast', path: '/crm/forecast' }, { name: 'Weekly results', path: '/crm/weekly' }, { name: 'Analytics', path: '/crm/analytics' }] },
   { name: 'Guide', screens: [{ name: 'Guide', path: '/crm/guide' }] },

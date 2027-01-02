@@ -44,7 +44,7 @@ export default function CampaignModal({ open, campaign, onClose, onSaved }: Camp
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Campaign name is required.');
+      setError('Give the sales target a name.');
       return;
     }
     setError(null);
@@ -71,16 +71,16 @@ export default function CampaignModal({ open, campaign, onClose, onSaved }: Camp
       onClose();
     } catch (err: any) {
       console.error('Failed to save campaign:', err);
-      setError(err.message || 'Could not save this campaign.');
+      setError(err.message || 'Could not save this sales target.');
     } finally {
       setSaving(false);
     }
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={campaign ? 'Edit campaign' : 'New campaign'}>
+    <Modal open={open} onClose={onClose} title={campaign ? 'Edit sales target' : 'New sales target'}>
       <form onSubmit={handleSubmit}>
-        <label style={fieldLabelStyle}>Campaign name</label>
+        <label style={fieldLabelStyle}>Name of the sales target</label>
         <input
           style={fieldInputStyle}
           value={name}
@@ -133,7 +133,7 @@ export default function CampaignModal({ open, campaign, onClose, onSaved }: Camp
         <div style={{ display: 'flex', gap: '0.7rem', marginTop: '0.4rem' }}>
           <button type="button" style={ghostBtnStyle} onClick={onClose} disabled={saving}>Cancel</button>
           <button type="submit" style={primaryBtnStyle} disabled={saving}>
-            {saving ? 'Saving…' : campaign ? 'Save changes' : 'Create campaign'}
+            {saving ? 'Saving…' : campaign ? 'Save changes' : 'Create sales target'}
           </button>
         </div>
       </form>

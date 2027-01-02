@@ -19,7 +19,7 @@ export const PERMISSIONS: { key: Permission; label: string; hint: string }[] = [
   { key: 'edit', label: 'Edit records', hint: 'Change records they can see' },
   { key: 'delete', label: 'Delete records', hint: 'Remove records they can see' },
   { key: 'manage_pipeline', label: 'Manage pipeline', hint: 'Pipeline stages and custom fields' },
-  { key: 'manage_automations', label: 'Manage automations', hint: 'Automations and campaigns' },
+  { key: 'manage_automations', label: 'Manage automations', hint: 'Automations and sales targets' },
 ];
 
 // Presets only pre-fill the toggles - the toggles are what's stored.

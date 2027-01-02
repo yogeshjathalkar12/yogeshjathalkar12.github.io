@@ -76,7 +76,7 @@ export default function CrmCampaigns() {
       fetchAll();
     } catch (error: any) {
       console.error('Failed to delete campaign:', error);
-      alert(error.message || 'Could not delete this campaign.');
+      alert(error.message || 'Could not delete this sales target.');
     }
   }
 
@@ -88,17 +88,17 @@ export default function CrmCampaigns() {
     return { totalDeals: campaignDeals.length, wonCount: won.length, wonValue };
   }
 
-  if (loading) return <Loading what="campaigns" />;
+  if (loading) return <Loading what="sales targets" />;
 
   return (
     <div>
       <div className="crm-bar">
-        <p className="cx-lead" style={{ margin: 0 }}>Group deals under a shared push and track progress against a target.</p>
-        <div className="cx-push"><button type="button" className="cx-btn primary" onClick={openNew}><Icon name="plus" />New campaign</button></div>
+        <p className="cx-lead" style={{ margin: 0 }}>Set how many sales you want from an offer and see how far you are. Emails are sent from Email, not from here.</p>
+        <div className="cx-push"><button type="button" className="cx-btn primary" onClick={openNew}><Icon name="plus" />New sales target</button></div>
       </div>
 
       {campaigns.length === 0 ? (
-        <div className="cx-panel"><Empty icon="tag" title="No campaigns yet">Create one to track sales toward a target.</Empty></div>
+        <div className="cx-panel"><Empty icon="tag" title="No sales targets yet">For example: 10 sales of the Diwali offer. Choose it on each deal, and your wins are counted here.</Empty></div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: 14 }}>
           {campaigns.map((c) => {

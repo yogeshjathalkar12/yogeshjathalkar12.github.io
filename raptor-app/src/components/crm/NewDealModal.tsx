@@ -134,9 +134,9 @@ export default function NewDealModal({ open, onClose, onCreated, pipelineId, com
         {forecast && <ForecastFields closeDate={closeDate} probability={probability} stageChance={stageProbability(stages.find((s) => s.key === stage), stages)} onCloseDate={setCloseDate} onProbability={setProbability} />}
 
 
-        <label style={fieldLabelStyle}>Campaign</label>
+        <label style={fieldLabelStyle}>Sales target</label>
         <select style={fieldInputStyle} value={campaignId} onChange={(e) => setCampaignId(e.target.value)}>
-          <option value="">No campaign</option>
+          <option value="">No sales target</option>
           {campaigns.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
           ))}
