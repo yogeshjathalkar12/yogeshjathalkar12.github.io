@@ -71,7 +71,7 @@ export default function ImportUndoPanel({ batchId, onDone, onCancel, client }: {
           <span>Also remove the imported records that were edited since (nothing that something else points at is ever removed).</span>
         </label>
       )}
-      <div style={{ ...small, marginBottom: '1rem' }}>Every removed record is first copied to a safe archive, so support can bring it back.</div>
+      <div style={{ ...small, marginBottom: '1rem' }}>Every removed record is first copied to a safe archive, so you can bring the import back later with “Import again” in the import history.</div>
       {busy && <div style={{ ...small, marginBottom: '0.8rem' }}>Removing… {removed} so far. Keep this window open.</div>}
       {error && <div style={{ color: 'var(--red)', fontSize: '0.8rem', marginBottom: '0.8rem' }}>{error} You can press Undo again; nothing is lost.</div>}
       <div style={{ display: 'flex', gap: '0.7rem' }}>
@@ -87,4 +87,10 @@ export function describeUndoReport(r: any): string {
   const del = counts(r.deleted);
   const kept = Object.values(r.kept || {}).reduce((a: number, b) => a + (b as number), 0);
   return `Removed ${del}.${kept ? ` ${kept} stayed because they are in use or were edited.` : ''}${r.fields_restored ? ` ${r.fields_restored} filled field${r.fields_restored === 1 ? '' : 's'} put back.` : ''}`;
+}
+
+export function describeAgainReport(r: any): string {
+  if (!r) return '';
+  const there = Object.values(r.already_there || {}).reduce((a: number, b) => a + (b as number), 0);
+  return `Brought back ${counts(r.back)}.${there ? ` ${there} ${there === 1 ? 'was' : 'were'} already in the CRM and not added twice.` : ''}${r.fields_filled ? ` ${r.fields_filled} field${r.fields_filled === 1 ? '' : 's'} filled again.` : ''}`;
 }

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { analyseSheet } from '../src/lib/import/sheetShape.ts';
 import { suggestSetup } from '../src/lib/import/columnGuess.ts';
 import { parseTables, planImport } from '../src/lib/import/plan.ts';
-import { runImport, loadExisting, runUndo } from '../src/lib/import/run.ts';
+import { listImports, loadExisting, runAgain, runImport, runUndo } from '../src/lib/import/run.ts';
 
 const OPTS = { dateOrder: 'ambiguous', extraPlaceholders: new Set(), stageMap: {}, stageKeys: new Set(['lead', 'won']), defaultStage: 'lead' };
 const emptyExisting = () => ({ companies: [], contacts: [], deals: [], defs: { company: new Map(), contact: new Map(), deal: new Map() } });
@@ -227,3 +227,14 @@ test('new contacts are shared out by the rules before the import is closed', asy
   assert.ok(!without.log.some((l) => l[0] === 'assign'));
 });
 
+
+test('an undone import comes back in rounds, and only a database that can do it offers it', async () => {
+  let n = 0;
+  const rounds = [];
+  const report = await runAgain('b', (r) => rounds.push(r.back.contacts), { rpc: async (fn, a) => (assert.deepEqual([fn, a.p_batch], ['crm_import_redo', 'b']), { data: ++n < 3 ? { done: false, back: { contacts: n } } : { done: true }, error: null }) });
+  assert.deepEqual([report.done, rounds], [true, [1, 2]]);
+  await assert.rejects(runAgain('b', undefined, { rpc: async () => ({ data: null, error: { message: 'no' } }) }), /no/);
+  const db = (knows) => ({ from: () => ({ select: (cols) => ({ order: () => ({ limit: async () => (cols.includes('redone_at') && !knows ? { error: { code: '42703' } } : { data: [{ id: 'b' }], error: null }) }) }) }) });
+  assert.equal((await listImports(db(true)))[0].again, true);
+  assert.equal((await listImports(db(false)))[0].again, undefined);
+});

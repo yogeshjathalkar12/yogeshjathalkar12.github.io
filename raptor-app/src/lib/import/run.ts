@@ -235,11 +235,17 @@ export async function runImport(plan: Plan, existing: Existing, opts: RunOptions
 export interface ImportRow {
   id: string; source_name: string | null; file_name: string | null; status: 'open' | 'committed' | 'undone' | 'undone_partial';
   counts: any; started_at: string; committed_at: string | null; undone_at: string | null; undo_report: any;
+  /** the database can bring an undone import back (2027-01-10_a_import_again.sql) */
+  again?: boolean;
 }
 
 export async function listImports(db?: DbClient): Promise<ImportRow[]> {
   const client = db ?? await appClient();
-  const { data, error } = await client.from('crm_imports').select('id,source_name,file_name,status,counts,started_at,committed_at,undone_at,undo_report').order('started_at', { ascending: false }).limit(50);
+  const columns = 'id,source_name,file_name,status,counts,started_at,committed_at,undone_at,undo_report';
+  const read = (cols: string) => client.from('crm_imports').select(cols).order('started_at', { ascending: false }).limit(50);
+  const withAgain = await read(`${columns},redone_at`);
+  if (!withAgain.error) return (withAgain.data || []).map((r: any) => ({ ...r, again: true }));
+  const { data, error } = await read(columns);          // a database without that file: no "Import again"
   if (error) throw error;
   return (data || []) as ImportRow[];
 }
@@ -261,4 +267,16 @@ export async function runUndo(batchId: string, includeEdited: boolean, onRound?:
     if (data?.done) return data;
   }
   throw new Error('Undo is taking too many rounds. Press Undo again to continue; nothing is lost.');
+}
+
+/** Brings an undone import back from the copies Undo kept (no file needed), in rounds until the database says it is done. */
+export async function runAgain(batchId: string, onRound?: (r: any) => void, db?: DbClient): Promise<any> {
+  const client = db ?? await appClient();
+  for (let round = 0; round < 200; round++) {
+    const { data, error } = await client.rpc('crm_import_redo', { p_batch: batchId, p_limit: 1500 });
+    if (error) throw new Error(msg(error));
+    if (data?.done) return data;
+    onRound?.(data);
+  }
+  throw new Error('This import is taking too long to bring back. Press "Import again" once more: it goes on where it stopped.');
 }
