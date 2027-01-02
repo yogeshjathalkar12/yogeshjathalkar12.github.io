@@ -13,6 +13,7 @@ import TaskReminders from '../components/crm/TaskReminders';
 import { SECTION_NAME } from '../pages/connections/hub/channels';
 import { hasFeature, isPaid, planKey, planTitle } from '../lib/plans';
 import GoToBox from '../components/GoToBox';
+import { menuTarget, rememberTab } from '../lib/lastTab';
 import AddAccount from '../components/AddAccount';
 import SwitchAccount from '../components/SwitchAccount';
 import CalendarWidget from '../components/CalendarWidget';
@@ -70,8 +71,10 @@ function Group({ id, label, tag, children }: { id: string; label: string; tag?: 
   );
 }
 
+const lastTabs: Record<string, string> = {};      // the tab you were last on in each section
+
 function Item({ to, icon, label, tag, end }: { to: string; icon: NavIconName; label: string; tag?: string | null; end?: boolean }) {
-  return <NavLink to={to} end={end} className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}><NavIcon name={icon} />{label}{tag && <span className="nav-tag">{tag}</span>}</NavLink>;
+  return <NavLink to={menuTarget(lastTabs, to)} end={end} className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}><NavIcon name={icon} />{label}{tag && <span className="nav-tag">{tag}</span>}</NavLink>;
 }
 
 /** Drag the menu's edge to the width you like (remembered); double-click puts it back. */
@@ -115,6 +118,7 @@ export function DashboardLayout() {
     }
   });
   const { pathname } = useLocation();
+  rememberTab(lastTabs, pathname);
   useEffect(() => { if (isPhone()) setSidebarCollapsed(true); }, [pathname]);
   useEffect(() => {
     if (isPhone()) return;                      // opening and closing on a phone does not change what the computer remembers

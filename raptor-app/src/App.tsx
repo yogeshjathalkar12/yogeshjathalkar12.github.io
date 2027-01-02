@@ -105,7 +105,7 @@ export default function App() {
                     <Route path="/shoonya" element={<Suspense fallback={<ToolFallback />}><UsageDashboard /></Suspense>} />
 
                     <Route path="/crm" element={<CrmLayout />}>
-                      <Route index element={<Navigate to="dashboard" replace />} />
+                      <Route index element={<Navigate to="pipeline" replace />} />
                       <Route path="overview" element={<Navigate to="/crm/dashboard" replace />} />      {/* the old Overview tab is now the top of the Dashboard */}
                       <Route path="pipeline" element={<CrmPipeline />} />
                       <Route path="contacts" element={<CrmContacts />} />
