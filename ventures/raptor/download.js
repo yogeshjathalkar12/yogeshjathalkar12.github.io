@@ -16,7 +16,7 @@
     windows: 'https://raptor-download.yogeshjathalkar.workers.dev/windows',
     mac: 'https://raptor-download.yogeshjathalkar.workers.dev/mac',
     // The phone app (Android). A fixed file in its own GitHub release, so it never changes with a desktop release.
-    android: 'https://github.com/yogeshjathalkar12/raptor-dist/releases/download/mobile-v0.4.0/Raptor-0.4.0-android.apk'
+    android: 'https://github.com/yogeshjathalkar12/raptor-dist/releases/download/mobile-v0.7.0/Raptor-0.7.0-android.apk'
   };
 
   // The newest versions, read from the download server (its /version page) so the window never shows an old number. release.js (loaded just before this file) already
@@ -73,15 +73,15 @@
       '<a class="dl-guide" href="/ventures/raptor/install-mac.html">Mac (Apple Silicon) beta install guide</a>' +
       '<button type="button" class="dl-option" data-os="android">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>' +
-      '<b>Android</b><small>Phone app &middot; v0.4.0</small></button>' +
+      '<b>Android</b><small>Phone app &middot; v0.7.0</small></button>' +
       '</div></div>' +
       '<div class="dl-step" id="dlStep2" hidden>' +
       '<div class="dl-ok"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
       '<h3>Download started</h3>' +
       '<p id="dlMsg">Your download should begin in a moment. If nothing happens, <button type="button" class="dl-retry" id="dlRetry">try again</button>.</p>' +
-      '<div id="dlAndroidNote" hidden><p>Nothing downloading? <a href="' + LINKS.android + '" rel="noopener" data-dl-start>Tap here to download the app</a> (101 MB).</p>' +
+      '<div id="dlAndroidNote" hidden><p>Nothing downloading? <a href="' + LINKS.android + '" rel="noopener" data-dl-start>Tap here to download the app</a> (102 MB).</p>' +
       '<p>Then open the downloaded file on your phone. If Android asks, allow your browser to install apps, then tap Install. Sign in with your Raptor account.</p>' +
-      '<p><b>Already have Raptor on your phone?</b> Open it once while online, uninstall it, then install this version. This is needed only this once; your data stays in your account.</p></div>' +
+      '<p><b>Already have version 0.4.0 or later?</b> Just install this one over it. <b>Older than that?</b> Open it once while online, uninstall it, then install this version. Your data stays in your account.</p></div>' +
       '<div id="dlMacNote" hidden>' +
       '<p>New to Mac installs? Read the <a href="/ventures/raptor/install-mac.html">install guide</a>.</p>' +
       '<div class="dl-fix"><b>Error -10661, &ldquo;The application can&rsquo;t be opened&rdquo;?</b><ol>' +
